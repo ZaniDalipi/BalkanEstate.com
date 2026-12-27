@@ -79,6 +79,9 @@ export interface ISubscription extends Document {
   expiryReminderSent?: boolean; // For non-auto-renewing subscriptions (3-day reminder)
   expiryWarningSent?: boolean; // 5-hour-before-expiry warning email/notification
 
+  /** A plan from an agency code that runs a few days more after the agency was deleted. */
+  keepsWithoutAgency?: boolean;
+
   // Audit
   lastUpdated: Date;
   lastValidated?: Date;
@@ -237,6 +240,7 @@ const SubscriptionSchema: Schema = new Schema(
       type: Boolean,
       default: false,
     },
+    keepsWithoutAgency: { type: Boolean },
     expiryWarningSent: {
       type: Boolean,
       default: false,

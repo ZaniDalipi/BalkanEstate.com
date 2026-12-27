@@ -27,7 +27,7 @@ export const FREE_ACCESS: PlanAccess = {
 };
 
 /** What the plan is called decides first; its product's own tier covers plans staff made under any other name. */
-const kindOf = (productId: string, product?: PlanNumbers | null): 'pro' | 'agency' | 'buyer' | null => {
+export const planKindOf = (productId: string, product?: PlanNumbers | null): 'pro' | 'agency' | 'buyer' | null => {
   if (productId.includes('buyer')) return 'buyer';
   if (productId.includes('pro')) return 'pro';
   if (productId.includes('enterprise') || productId.includes('agency')) return 'agency';
@@ -53,7 +53,7 @@ export const planAccess = (
       promotionCoupons: 0, // They share the agency's
     };
   }
-  switch (kindOf(productId, product)) {
+  switch (planKindOf(productId, product)) {
     case 'pro': {
       const limits = productId.includes('monthly') ? PRO_TIER_LIMITS.MONTHLY : PRO_TIER_LIMITS.YEARLY;
       return {

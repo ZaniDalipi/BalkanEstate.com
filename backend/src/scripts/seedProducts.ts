@@ -70,11 +70,11 @@ export const PRODUCTS = [
     billingPeriod: 'monthly' as const,
     durationDays: 30,
     features: [
-      '20 listings per month',
+      '{listingsLimit} listings per month',
       '3 promotion coupons/month (2 highlighted + 1 premium)',
-      '20 insights per month',
+      '{aiInsightsLimit} insights per month',
       'Unlimited AI chat (no spam)',
-      'Unlimited saved searches',
+      '{savedSearchesLimit} saved searches',
       'Unlimited auto-generate image description',
       'Advanced analytics & insights',
       'Lead management dashboard',
@@ -94,15 +94,17 @@ export const PRODUCTS = [
     isVisible: true,
     hasFreeTrial: false,
     gracePeriodDays: 3,
-    listingsLimit: 20, // 20 listings per month
+    listingsLimit: 30, // a month
+    agencyListings: 30, // added to the agency's total for each paid month
+    privateListings: 30, // a month as a private seller while in an agency
     promotionCoupons: 3, // 2 highlighted + 1 premium
     premiumCoupons: 1, // 1 premium placement
     highlightedCoupons: 2, // 2 highlighted
     featuredCoupons: 0,
     agentCoupons: 0,
-    savedSearchesLimit: -1, // unlimited
+    savedSearchesLimit: 50,
     aiMessagesLimit: -1, // unlimited (rate limited)
-    aiInsightsLimit: 20, // 20 insights per month
+    aiInsightsLimit: 30, // a month
     imageDescriptionLimit: -1, // unlimited
   },
 
@@ -112,7 +114,7 @@ export const PRODUCTS = [
   {
     productId: 'pro_yearly',
     name: 'Pro Yearly',
-    description: 'Best deal for committed sellers - 250 listings per year!',
+    description: 'Best deal for committed sellers - 500 listings per year!',
     type: 'subscription' as const,
     tier: 'pro' as const,
     price: 200,
@@ -120,11 +122,11 @@ export const PRODUCTS = [
     billingPeriod: 'yearly' as const,
     durationDays: 365,
     features: [
-      '250 listings per year',
+      '{listingsLimit} listings per year',
       '3 promotion coupons/month (2 highlighted + 1 premium)',
-      '20 insights per month',
+      '{aiInsightsLimit} insights per month',
       'Unlimited AI chat (no spam)',
-      'Unlimited saved searches',
+      '{savedSearchesLimit} saved searches',
       'Unlimited auto-generate image description',
       'All Pro Monthly features',
       'Save vs monthly billing',
@@ -143,15 +145,17 @@ export const PRODUCTS = [
     isVisible: true,
     hasFreeTrial: false,
     gracePeriodDays: 3,
-    listingsLimit: 250, // 250 listings per year
+    listingsLimit: 500, // a year, may all be posted in one month
+    agencyListings: 500, // added to the agency's total
+    privateListings: 35, // a month as a private seller while in an agency
     promotionCoupons: 3, // 2 highlighted + 1 premium per month
     premiumCoupons: 1, // 1 premium placement
     highlightedCoupons: 2, // 2 highlighted
     featuredCoupons: 0,
     agentCoupons: 0,
-    savedSearchesLimit: -1, // unlimited
+    savedSearchesLimit: 50,
     aiMessagesLimit: -1, // unlimited (rate limited)
-    aiInsightsLimit: 20, // 20 insights per month
+    aiInsightsLimit: 30, // a month
     imageDescriptionLimit: -1, // unlimited
   },
 
@@ -169,11 +173,11 @@ export const PRODUCTS = [
     billingPeriod: 'monthly' as const,
     durationDays: 30,
     features: [
-      '20 listings per month',
+      '{listingsLimit} listings per month',
       '3 promotion coupons/month (2 highlighted + 1 premium)',
-      '20 insights per month',
+      '{aiInsightsLimit} insights per month',
       'Unlimited AI chat (no spam)',
-      'Unlimited saved searches',
+      '{savedSearchesLimit} saved searches',
       'Unlimited auto-generate image description',
       'Advanced analytics & insights',
       'Lead management dashboard',
@@ -193,21 +197,23 @@ export const PRODUCTS = [
     isVisible: true,
     hasFreeTrial: false,
     gracePeriodDays: 3,
-    listingsLimit: 20,
+    listingsLimit: 30, // a month
+    agencyListings: 30, // added to the agency's total for each paid month
+    privateListings: 30, // a month as a private seller while in an agency
     promotionCoupons: 3,
     premiumCoupons: 1,
     highlightedCoupons: 2,
     featuredCoupons: 0,
     agentCoupons: 0,
-    savedSearchesLimit: -1,
+    savedSearchesLimit: 50,
     aiMessagesLimit: -1,
-    aiInsightsLimit: 20,
+    aiInsightsLimit: 30, // a month
     imageDescriptionLimit: -1,
   },
   {
     productId: 'seller_pro_yearly',
     name: 'Pro Yearly',
-    description: 'Best deal for committed sellers - 250 listings per year!',
+    description: 'Best deal for committed sellers - 500 listings per year!',
     type: 'subscription' as const,
     tier: 'pro' as const,
     price: 200,
@@ -215,11 +221,11 @@ export const PRODUCTS = [
     billingPeriod: 'yearly' as const,
     durationDays: 365,
     features: [
-      '250 listings per year',
+      '{listingsLimit} listings per year',
       '3 promotion coupons/month (2 highlighted + 1 premium)',
-      '20 insights per month',
+      '{aiInsightsLimit} insights per month',
       'Unlimited AI chat (no spam)',
-      'Unlimited saved searches',
+      '{savedSearchesLimit} saved searches',
       'Unlimited auto-generate image description',
       'All Pro Monthly features',
       'Save vs monthly billing',
@@ -238,21 +244,23 @@ export const PRODUCTS = [
     isVisible: true,
     hasFreeTrial: false,
     gracePeriodDays: 3,
-    listingsLimit: 250,
+    listingsLimit: 500, // a year, may all be posted in one month
+    agencyListings: 500, // added to the agency's total
+    privateListings: 35, // a month as a private seller while in an agency
     promotionCoupons: 3,
     premiumCoupons: 1,
     highlightedCoupons: 2,
     featuredCoupons: 0,
     agentCoupons: 0,
-    savedSearchesLimit: -1,
+    savedSearchesLimit: 50,
     aiMessagesLimit: -1,
-    aiInsightsLimit: -1,
+    aiInsightsLimit: 30, // a month
     imageDescriptionLimit: -1,
   },
   {
     productId: 'seller_enterprise_yearly',
     name: 'Enterprise',
-    description: 'Complete agency solution - 750 listings, 5 team members, and shared promotion pool.',
+    description: 'Complete agency solution - 5,000 listings a year, 5 team members, and shared promotion pool.',
     type: 'subscription' as const,
     tier: 'agency' as const,
     price: 1000,
@@ -260,14 +268,14 @@ export const PRODUCTS = [
     billingPeriod: 'yearly' as const,
     durationDays: 365,
     features: [
-      '750 listings (expandable)',
+      '{listingsLimit} listings per year, shared by the team (expandable)',
       '5 team members included',
       'Agency branding page',
       '5 promotion coupons/month (2 premier + 2 highlighted + 1 featured)',
       'Agent registration codes',
-      'Unlimited saved searches',
+      '{savedSearchesLimit} saved searches',
       'Unlimited AI usage (no spam)',
-      'Unlimited generate insights for all agents',
+      '{aiInsightsLimit} insights per month for each agent',
       'Dedicated account manager',
       'Team dashboard & analytics',
       '{residencesPerYear} free new-build project per year',
@@ -288,16 +296,17 @@ export const PRODUCTS = [
     isVisible: true,
     hasFreeTrial: false,
     gracePeriodDays: 7,
-    listingsLimit: 500,
+    listingsLimit: 5000, // a year, shared by the whole agency
+    privateListings: 30, // a month, the owner's own listings as a private seller
     promotionCoupons: 5, // 2 premier + 2 highlighted + 1 featured
     premiumCoupons: 2, // 2 premium premier
     highlightedCoupons: 2, // 2 highlighted
     featuredCoupons: 1, // 1 featured
     agentCoupons: 5,
     teamMembersLimit: 5, // 5 agents via coupons (owner is +1 on top)
-    savedSearchesLimit: -1,
+    savedSearchesLimit: 50,
     aiMessagesLimit: -1,
-    aiInsightsLimit: -1, // unlimited
+    aiInsightsLimit: 30, // per person and month
     imageDescriptionLimit: -1, // unlimited
   },
 
@@ -307,7 +316,7 @@ export const PRODUCTS = [
   {
     productId: 'agency_yearly',
     name: 'Enterprise',
-    description: 'Complete agency solution - 750 listings, 5 team members, and shared promotion pool.',
+    description: 'Complete agency solution - 5,000 listings a year, 5 team members, and shared promotion pool.',
     type: 'subscription' as const,
     tier: 'agency' as const,
     price: 1000,
@@ -315,14 +324,14 @@ export const PRODUCTS = [
     billingPeriod: 'yearly' as const,
     durationDays: 365,
     features: [
-      '750 listings (expandable)',
+      '{listingsLimit} listings per year, shared by the team (expandable)',
       '5 team members included',
       'Agency branding page',
       '5 promotion coupons/month (2 premier + 2 highlighted + 1 featured)',
       'Agent registration codes',
-      'Unlimited saved searches',
+      '{savedSearchesLimit} saved searches',
       'Unlimited AI usage (no spam)',
-      'Unlimited generate insights for all agents',
+      '{aiInsightsLimit} insights per month for each agent',
       'Dedicated account manager',
       'Team dashboard & analytics',
     ],
@@ -340,16 +349,17 @@ export const PRODUCTS = [
     isVisible: true,
     hasFreeTrial: false,
     gracePeriodDays: 7,
-    listingsLimit: 1000, // 1000 listings for enterprise
+    listingsLimit: 5000, // a year, shared by the whole agency
+    privateListings: 30, // a month, the owner's own listings as a private seller
     promotionCoupons: 5, // 2 premier + 2 highlighted + 1 featured
     premiumCoupons: 2, // 2 premium premier
     highlightedCoupons: 2, // 2 highlighted
     featuredCoupons: 1, // 1 featured
     agentCoupons: 5, // 5 team member registration codes
     teamMembersLimit: 5, // 5 agents via coupons (owner is +1 on top)
-    savedSearchesLimit: -1, // unlimited
+    savedSearchesLimit: 50,
     aiMessagesLimit: -1, // unlimited (rate limited)
-    aiInsightsLimit: -1, // unlimited for all agents
+    aiInsightsLimit: 30, // per person and month
     imageDescriptionLimit: -1, // unlimited
   },
 
@@ -367,10 +377,10 @@ export const PRODUCTS = [
     billingPeriod: 'monthly' as const,
     durationDays: 30,
     features: [
-      '{listingsLimit} active listings per month',
-      'Unlimited saved searches',
+      '{listingsLimit} private listings per month',
+      '{savedSearchesLimit} saved searches',
       'Unlimited AI chat',
-      'Unlimited generate insights',
+      '{aiInsightsLimit} insights per month',
       'Full analytics',
       'Agency team support',
     ],
@@ -388,16 +398,16 @@ export const PRODUCTS = [
     hasFreeTrial: false,
     gracePeriodDays: 7,
     // Limits — admin can update these via admin panel
-    listingsLimit: 30, // 30 active listings per month for agency agents
+    listingsLimit: 30, // a month as a private seller; for the agency they use its total
     promotionCoupons: 0, // Shared with agency pool, not individual
     premiumCoupons: 0,
     highlightedCoupons: 0,
     featuredCoupons: 0,
     agentCoupons: 0,
     teamMembersLimit: 1,
-    savedSearchesLimit: -1, // unlimited
+    savedSearchesLimit: 50,
     aiMessagesLimit: -1, // unlimited (rate limited)
-    aiInsightsLimit: -1, // unlimited
+    aiInsightsLimit: 30, // a month
     imageDescriptionLimit: -1, // unlimited
   },
 

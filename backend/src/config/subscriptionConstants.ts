@@ -52,6 +52,10 @@ export const FREE_TIER_LIMITS: {
 export const PRO_TIER_LIMITS: {
   MONTHLY: {
     LISTINGS: number;
+    /** What the member adds to the total of their agency for the paid period. */
+    AGENCY_LISTINGS: number;
+    /** Listings a month as a private seller while in an agency. */
+    PRIVATE_LISTINGS: number;
     PROMOTION_COUPONS: number;
     PREMIUM_COUPONS: number;
     HIGHLIGHTED_COUPONS: number;
@@ -63,6 +67,8 @@ export const PRO_TIER_LIMITS: {
   };
   YEARLY: {
     LISTINGS: number;
+    AGENCY_LISTINGS: number;
+    PRIVATE_LISTINGS: number;
     PROMOTION_COUPONS: number;
     PREMIUM_COUPONS: number;
     HIGHLIGHTED_COUPONS: number;
@@ -74,23 +80,27 @@ export const PRO_TIER_LIMITS: {
   };
 } = {
   MONTHLY: {
-    LISTINGS: 20,
+    LISTINGS: 30, // a month
+    AGENCY_LISTINGS: 30,
+    PRIVATE_LISTINGS: 30,
     PROMOTION_COUPONS: 3, // 2 highlighted + 1 premium
     PREMIUM_COUPONS: 1,
     HIGHLIGHTED_COUPONS: 2,
-    AI_INSIGHTS: 20,
-    SAVED_SEARCHES: -1, // unlimited
+    AI_INSIGHTS: 30,
+    SAVED_SEARCHES: 50,
     AI_MESSAGES: -1, // unlimited (rate limited)
     IMAGE_DESCRIPTIONS: -1, // unlimited
     ROOM_STYLES: 50, // AI room restyles per month (image generation — capped for cost)
   },
   YEARLY: {
-    LISTINGS: 450,
+    LISTINGS: 500, // a year, may all be posted in one month
+    AGENCY_LISTINGS: 500,
+    PRIVATE_LISTINGS: 35,
     PROMOTION_COUPONS: 3, // per month
     PREMIUM_COUPONS: 1,
     HIGHLIGHTED_COUPONS: 2,
-    AI_INSIGHTS: 20, // per month
-    SAVED_SEARCHES: -1, // unlimited
+    AI_INSIGHTS: 30, // per month
+    SAVED_SEARCHES: 50,
     AI_MESSAGES: -1, // unlimited
     IMAGE_DESCRIPTIONS: -1, // unlimited
     ROOM_STYLES: 50, // AI room restyles per month (image generation — capped for cost)
@@ -100,6 +110,7 @@ export const PRO_TIER_LIMITS: {
 // Enterprise tier limits
 export const ENTERPRISE_TIER_LIMITS: {
   LISTINGS: number;
+  PRIVATE_LISTINGS: number;
   TEAM_MEMBERS: number;
   PROMOTION_COUPONS: number;
   PREMIUM_COUPONS: number;
@@ -111,17 +122,18 @@ export const ENTERPRISE_TIER_LIMITS: {
   IMAGE_DESCRIPTIONS: number;
   ROOM_STYLES: number;
 } = {
-  LISTINGS: 1000,
+  LISTINGS: 5000, // a year, shared by the whole agency
+  PRIVATE_LISTINGS: 30, // a month, the owner's own
   TEAM_MEMBERS: 5,
   PROMOTION_COUPONS: 5,
   PREMIUM_COUPONS: 1,
   HIGHLIGHTED_COUPONS: 2,
   FEATURED_COUPONS: 2,
-  AI_INSIGHTS: -1, // unlimited
-  SAVED_SEARCHES: -1, // unlimited
+  AI_INSIGHTS: 30, // per person and month
+  SAVED_SEARCHES: 50, // per person
   AI_MESSAGES: -1, // unlimited
   IMAGE_DESCRIPTIONS: -1, // unlimited
-  ROOM_STYLES: -1, // unlimited
+  ROOM_STYLES: 50, // per person and month
 };
 
 // Trial limits (for agents on trial)
@@ -136,7 +148,7 @@ export const TRIAL_LIMITS: {
 // Agency tier limits
 export const AGENCY_TIER_LIMITS = {
   YEARLY: {
-    LISTINGS: 1000,
+    LISTINGS: 5000,
     AGENT_COUPONS: 5, // Monthly agent coupons
     PROMOTION_COUPONS: 5,
     PREMIUM_COUPONS: 1,
@@ -145,7 +157,7 @@ export const AGENCY_TIER_LIMITS = {
     TEAM_MEMBERS: 5,
   },
   YEARLY_LARGE: {
-    LISTINGS: 1000,
+    LISTINGS: 5000,
     AGENT_COUPONS: 10,
     PROMOTION_COUPONS: 10,
     PREMIUM_COUPONS: 5,
@@ -157,7 +169,7 @@ export const AGENCY_TIER_LIMITS = {
 
 // Agency agent limits (per agent, monthly)
 export const AGENCY_AGENT_LIMITS = {
-  LISTINGS_PER_MONTH: 30, // 30 active listings per month per agent
+  LISTINGS_PER_MONTH: 30, // as a private seller; for the agency they use its total
   BILLING_PERIOD: 'monthly' as const,
   DURATION_DAYS: 30,
 };

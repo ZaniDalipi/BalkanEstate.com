@@ -56,7 +56,9 @@ export interface IProduct extends Document {
   maxActiveSubscriptions?: number;
 
   // Seller/Agent Subscription Benefits
-  listingsLimit?: number; // Number of active listings (3 free, 20 pro, 500 agency)
+  listingsLimit?: number; // 3 online (free), 30 a month or 500 a year (Pro), 5000 a year for the whole agency
+  agencyListings?: number; // Pro: what a member adds to the total of their agency for each paid period
+  privateListings?: number; // Listings a month as a private seller while in an agency
   promotionCoupons?: number; // Total monthly promotion coupons
 
   // Promotion coupon breakdown
@@ -227,8 +229,11 @@ const ProductSchema: Schema = new Schema(
     // Seller/Agent Subscription Benefits
     listingsLimit: {
       type: Number,
-      default: 3, // 3 for free, 20 for pro, 500 for agency
+      default: 3,
+      min: 0,
     },
+    agencyListings: { type: Number, min: 0, max: 100_000 },
+    privateListings: { type: Number, min: 0, max: 100_000 },
     promotionCoupons: {
       type: Number,
       default: 0, // Total: 0 for free, 3 for pro, 5 for agency
