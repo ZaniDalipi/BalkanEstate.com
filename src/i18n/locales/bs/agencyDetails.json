@@ -116,7 +116,9 @@
     "soldCountLabel": "Prodano ({{count}})",
     "serviceAreaLocation": "Lokacija područja rada",
     "portfolio": "Portfolio nekretnina",
-    "totalProperties": "Ukupno nekretnina: {{count}}"
+    "totalProperties": "Ukupno nekretnina: {{count}}",
+    "rentedCount": "Iznajmljenih: {{count}}",
+    "rentedCountLabel": "Iznajmljeno ({{count}})"
   },
   "editModal": {
     "title": "Uredite Agenciju",

@@ -8,6 +8,7 @@ import { useAppContext } from '../context/AppContext';
 import { ArrowLeftIcon, XMarkIcon, ShieldCheckIcon, PencilIcon, ChevronRightIcon } from '../constants';
 import NotificationCenter from '../src/shared/components/NotificationCenter';
 import { convertToUploadableImage, isHeicFile } from '../src/shared/utils/imageConversion';
+import { listingPin } from '../src/features/agencies/domain/listingPins';
 import { ListingPortfolio } from '../src/features/portfolio';
 import AgencyJoinRequestsModal from './AgencyJoinRequestsModal';
 import InvitationCodeModal from './InvitationCodeModal';
@@ -500,10 +501,11 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency, loaded }) =
   }, [agents]);
 
   // Memoized filtered properties to avoid recalculating on every render
-  const { activeProperties, soldProperties } = useMemo(() => {
+  const { activeProperties, soldProperties, rentedProperties } = useMemo(() => {
     const active = agencyProperties.filter(p => p.status === 'active');
     const sold = agencyProperties.filter(p => p.status === 'sold');
-    return { activeProperties: active, soldProperties: sold };
+    const rented = agencyProperties.filter(p => p.status === 'rented');
+    return { activeProperties: active, soldProperties: sold, rentedProperties: rented };
   }, [agencyProperties]);
 
   // Properties with coordinates - memoized
@@ -2689,7 +2691,7 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency, loaded }) =
               <div>
                 <h2 className="text-xl font-bold text-slate-900">{t('agencyDetails:properties.map', 'Properties Map')}</h2>
                 <p className="text-xs text-slate-500">
-                  ({t('agencyDetails:properties.activeCount', '{{count}} active', { count: activeProperties.length })}, {t('agencyDetails:properties.soldCount', '{{count}} sold', { count: soldProperties.length })})
+                  ({t('agencyDetails:properties.activeCount', '{{count}} active', { count: activeProperties.length })}, {t('agencyDetails:properties.soldCount', '{{count}} sold', { count: soldProperties.length })}{rentedProperties.length > 0 && <>, {t('agencyDetails:properties.rentedCount', '{{count}} rented', { count: rentedProperties.length })}</>})
                 </p>
               </div>
             </div>
@@ -2713,9 +2715,7 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency, loaded }) =
                     key={property.id || property._id}
                     position={[property.lat!, property.lng!]}
                     icon={L.icon({
-                      iconUrl: property.status === 'sold'
-                        ? 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-red.png'
-                        : 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-green.png',
+                      iconUrl: listingPin(property.status).iconUrl,
                       shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
                       iconSize: [25, 41],
                       iconAnchor: [12, 41],
@@ -2752,7 +2752,7 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency, loaded }) =
                         </div>
                         <button
                           type="button"
-                          className={`w-full text-white px-3 py-2 rounded-lg font-semibold text-sm ${property.status === 'sold' ? 'bg-red-600 hover:bg-red-700' : 'bg-emerald-600 hover:bg-emerald-700'}`}
+                          className={`w-full text-white px-3 py-2 rounded-lg font-semibold text-sm ${listingPin(property.status).button}`}
                         >
                           {t('agencyDetails:properties.viewDetails', 'View Details')}
                         </button>
@@ -2762,7 +2762,7 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency, loaded }) =
                 ))}
               </MapContainer>
             </div>
-            <div className="mt-4 flex items-center justify-center gap-6 text-sm">
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm">
               <div className="flex items-center gap-2">
                 <div className="w-4 h-4 bg-emerald-500 rounded-full"></div>
                 <span className="text-slate-600">{t('agencyDetails:properties.forSaleCount', 'For Sale ({{count}})', { count: activeProperties.length })}</span>
@@ -2771,6 +2771,12 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency, loaded }) =
                 <div className="w-4 h-4 bg-red-500 rounded-full"></div>
                 <span className="text-slate-600">{t('agencyDetails:properties.soldCountLabel', 'Sold ({{count}})', { count: soldProperties.length })}</span>
               </div>
+              {rentedProperties.length > 0 && (
+                <div className="flex items-center gap-2">
+                  <div className="w-4 h-4 bg-orange-500 rounded-full"></div>
+                  <span className="text-slate-600">{t('agencyDetails:properties.rentedCountLabel', 'Rented ({{count}})', { count: rentedProperties.length })}</span>
+                </div>
+              )}
             </div>
           </div>
         )}

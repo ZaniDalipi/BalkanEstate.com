@@ -116,7 +116,9 @@
     "soldCountLabel": "Të shitura ({{count}})",
     "serviceAreaLocation": "Vendndodhja e zonës së shërbimit",
     "portfolio": "Portofoli i pronave",
-    "totalProperties": "{{count}} prona gjithsej"
+    "totalProperties": "{{count}} prona gjithsej",
+    "rentedCount": "{{count}} të dhëna me qira",
+    "rentedCountLabel": "Të dhëna me qira ({{count}})"
   },
   "editModal": {
     "title": "Redakto Agjencin",

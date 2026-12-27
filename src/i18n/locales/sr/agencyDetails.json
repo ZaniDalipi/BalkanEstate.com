@@ -116,7 +116,9 @@
     "soldCountLabel": "Продато ({{count}})",
     "serviceAreaLocation": "Локација подручја рада",
     "portfolio": "Портфолио некретнина",
-    "totalProperties": "Укупно некретнина: {{count}}"
+    "totalProperties": "Укупно некретнина: {{count}}",
+    "rentedCount": "Издатих: {{count}}",
+    "rentedCountLabel": "Издато ({{count}})"
   },
   "editModal": {
     "title": "Уреди Агенцију",

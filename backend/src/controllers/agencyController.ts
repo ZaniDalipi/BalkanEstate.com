@@ -29,6 +29,7 @@ import {
 import { shownAchievements, type AchievementRecord } from '../modules/achievements';
 import { agencyYearFor } from '../modules/billing';
 import { countUnknownCode, refuseGuessers, startFeatured } from '../modules/promotions';
+import { PUBLIC_STATUSES } from '../modules/properties';
 import AgencyJoinRequest from '../models/AgencyJoinRequest';
 import { createNotificationWithPush } from '../services/engagementService';
 import { syncAgentAttributesToAgency, recalculateAgencyAttributes } from '../services/agencyAttributeSyncService';
@@ -735,7 +736,7 @@ export const getAgency = async (
 
       const rawProperties = await Property.find({
         sellerId: { $in: sellerIds },
-        status: { $in: ['active', 'sold'] }, // Include both active and sold properties
+        status: { $in: [...PUBLIC_STATUSES] }, // On offer, sold and rented
         createdAsRole: 'agent', // Only show listings posted as agent on the agency page
       })
         .populate('sellerId', 'name email phone avatarUrl avatarOptions gender role agencyName')
