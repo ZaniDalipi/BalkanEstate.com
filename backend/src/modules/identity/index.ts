@@ -4,7 +4,7 @@ export { accountOf, checkSignIn, confirmPassword, tooManyAttempts } from './appl
 export { signInWithProvider, type ExternalProfile } from './application/externalSignIn';
 export { allowNewAccount } from './application/newAccount';
 export { forgetSecondFactor, removeSecondFactor } from './application/secondFactor';
-export { addToSignInHistory } from './application/signInHistory';
+export { recordSignIn } from './application/signInHistory';
 export { deviceOf, endAllSessions, removeExpiredSessions, startSession } from './application/sessions';
 export { countAttempt, secondsToWait, takeAttempt } from './infrastructure/attempts';
 export { internationalPhone } from './domain/accountFields';
