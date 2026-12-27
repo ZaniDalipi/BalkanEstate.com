@@ -1,5 +1,6 @@
 import React, { createContext, useReducer, useContext, Dispatch, useCallback, useEffect, useRef, useMemo } from 'react';
 import { returnAfterSignIn } from '@/src/app/router/returnAfterSignIn';
+import { carryAuthReturn, forgetAuthReturn } from '@/src/shared/auth/authReturn';
 import { User, Property, SavedSearch, Conversation, AppState, AppAction, Filters, Message, AuthModalView, SearchPageState } from '../types';
 import {
   checkAuth as apiCheckAuth,
@@ -446,6 +447,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // Check if email verification is required
     if (!user.isEmailVerified) {
       dispatch({ type: 'SET_PENDING_EMAIL_VERIFICATION', payload: user.email });
+      // The email's link opens in another tab, which goes on from here.
+      carryAuthReturn();
       return user;
     }
 
@@ -499,6 +502,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // Check if email verification is required
     if (!user.isEmailVerified) {
       dispatch({ type: 'SET_PENDING_EMAIL_VERIFICATION', payload: user.email });
+      // The email's link opens in another tab, which goes on from here.
+      carryAuthReturn();
       // Don't navigate away - let the App.tsx handle showing the verification page
       return user;
     }
@@ -521,6 +526,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const logout = useCallback(async () => {
     await apiLogout();
+    forgetAuthReturn();
     // Disconnect from WebSocket
     socketService.disconnect();
     dispatch({ type: 'SET_AUTH_STATE', payload: { isAuthenticated: false, user: null } });

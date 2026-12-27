@@ -5,6 +5,7 @@ import { Building2, LayoutGrid, Images } from 'lucide-react';
 import { optimizeImageUrl, imageSrcSet } from '@/config/mediaConfig';
 import type { LinkedListing, PublicUnit } from '../../../../types';
 import { planViewerPhotos, unitPhotos } from './unitGallery';
+import { useReopenPhoto } from '@/src/features/property-details/hooks/useReopenPhoto';
 
 const ImageViewerModal = lazy(() => import('@/src/features/property-details/components/ImageViewerModal'));
 const FloorPlanViewerModal = lazy(() => import('@/src/features/property-details/components/FloorPlanViewerModal'));
@@ -31,6 +32,8 @@ export const UnitMedia: React.FC<UnitMediaProps> = ({ unit, primaryListing, onMo
     setViewer(v);
     onModalChange(true);
   };
+  // Back from Google/Apple sign-in: the photo they wanted to reimagine or send, open again.
+  useReopenPhoto(photos, (index) => open({ kind: 'photos', index }));
   const close = () => {
     setViewer(null);
     onModalChange(false);

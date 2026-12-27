@@ -15,6 +15,8 @@ import { isEmailTakenError, sameEmail } from '../utils/emailTaken';
 import { fullPhoneNumber, validatePhone } from '../utils/signupPhone';
 import { isSecondStepNeeded } from '../two-step/pendingSecondStep';
 import { useWait } from '../waiting/useWait';
+import { useEscapeLayer } from '@/src/features/developments/components/public/explorer/useEscapeLayer';
+import { useFocusTrap } from '@/src/features/developments/components/public/explorer/drawer/useFocusTrap';
 import { isPasswordTooLong } from '@/src/shared/utils/validation';
 import PasswordTooLongNotice from './PasswordTooLongNotice';
 import WaitNotice from '../waiting/WaitNotice';
@@ -159,9 +161,9 @@ const SocialButton: React.FC<{ icon: React.ReactNode; label: string, onClick: ()
         type="button"
         onClick={onClick}
         disabled={disabled}
-        className="w-full flex items-center justify-center gap-3 py-3.5 landscape:py-2 px-4
-                   bg-white/60 backdrop-blur-sm border border-white/40
-                   rounded-2xl hover:bg-white/80 hover:border-white/60
+        className="w-full flex items-center justify-center gap-3 py-3.5 compact:py-0 compact:h-12 px-4
+                   bg-white/60 backdrop-blur-sm border border-neutral-300/70
+                   rounded-2xl hover:bg-white/80 hover:border-neutral-300
                    hover:shadow-lg  
                    transition-all duration-300 disabled:opacity-50
                    group"
@@ -265,7 +267,6 @@ const AuthPage: React.FC = () => {
 
     // Unsaved changes tracking
     const [showCloseConfirmation, setShowCloseConfirmation] = useState(false);
-    const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
 
     useEffect(() => {
         // Fetch available OAuth providers
@@ -297,17 +298,9 @@ const AuthPage: React.FC = () => {
         setIsLoading(false);
         setFieldErrors({});
         setTouched({});
-        setHasUnsavedChanges(false);
     }, [state.isAuthModalOpen, state.authModalView]);
 
-    // Track unsaved changes
-    useEffect(() => {
-        const hasChanges = email.trim() !== '' ||
-                          password.trim() !== '' ||
-                          confirmPassword.trim() !== '' ||
-                          phoneNumber.trim() !== '';
-        setHasUnsavedChanges(hasChanges);
-    }, [email, password, confirmPassword, phoneNumber]);
+    const hasUnsavedChanges = [email, password, confirmPassword, phoneNumber].some((value) => value.trim() !== '');
 
     // The modal is an overlay, not a page: opening it leaves the URL alone.
     // `/login` and `/register` are entry points that open it over the search
@@ -324,7 +317,6 @@ const AuthPage: React.FC = () => {
         setConfirmPassword('');
         setPhoneNumber('');
         setPhoneCountryCode(ALL_PHONE_COUNTRY_CODES[0].code);
-        setHasUnsavedChanges(false);
     };
 
     // The user dismissed the window without signing in.
@@ -340,6 +332,16 @@ const AuthPage: React.FC = () => {
         // This protects against accidental form submission cancellation
         e.stopPropagation();
     };
+
+    // The close button and Esc: typed text is only thrown away once confirmed.
+    const requestClose = () => {
+        if (hasUnsavedChanges) setShowCloseConfirmation(true);
+        else handleClose();
+    };
+
+    const dialogRef = useRef<HTMLDivElement>(null);
+    const trapTab = useFocusTrap(dialogRef);
+    useEscapeLayer(dialogRef, requestClose, !socialLoginProvider && !showCloseConfirmation);
 
     const handleConfirmClose = () => {
         setShowCloseConfirmation(false);
@@ -522,15 +524,15 @@ const AuthPage: React.FC = () => {
 
     // Glassmorphism input styles
     const glassInputClasses = (hasError: boolean) => `
-        block w-full px-4 py-4 landscape:py-2.5 text-base landscape:text-sm text-neutral-900
+        block w-full px-4 py-4 compact:py-0 compact:h-12 text-base text-neutral-900
         bg-white/50 backdrop-blur-sm rounded-2xl
         border-2 transition-all duration-300
         ${hasError
             ? 'border-red-300 focus:border-red-400 focus:ring-4 focus:ring-red-100'
-            : 'border-white/60 hover:border-white/80 focus:border-primary/50 focus:ring-4 focus:ring-primary/10'
+            : 'border-neutral-300/70 hover:border-neutral-300 focus:border-primary/50 focus:ring-4 focus:ring-primary/10'
         }
         focus:outline-none focus:bg-white/70
-        placeholder:text-neutral-400
+        placeholder:text-neutral-500
     `;
 
     const renderContent = () => {
@@ -540,10 +542,10 @@ const AuthPage: React.FC = () => {
                 return (
                     <>
                         {/* Glass tab switcher */}
-                        <div className="bg-white/30 backdrop-blur-md p-1.5 landscape:p-1 rounded-2xl flex items-center space-x-1 border border-white/40 shadow-inner mb-6 landscape:mb-3 landscape:mr-10">
+                        <div className="bg-white/30 backdrop-blur-md p-1.5 compact:p-1 rounded-2xl flex items-center space-x-1 border border-white/40 shadow-inner mb-6 compact:mb-3">
                             <button
                                 onClick={() => dispatch({ type: 'SET_AUTH_MODAL_VIEW', payload: 'login' })}
-                                className={`w-1/2 px-4 py-2.5 landscape:py-1.5 rounded-xl text-base landscape:text-sm font-semibold transition-all duration-300 ${
+                                className={`w-1/2 px-4 min-h-11 py-2.5 compact:py-1 rounded-xl text-base font-semibold transition-all duration-300 ${
                                     state.authModalView === 'login'
                                         ? 'bg-white/90 text-primary shadow-lg  '
                                         : 'text-neutral-600 hover:bg-white/40'
@@ -553,7 +555,7 @@ const AuthPage: React.FC = () => {
                             </button>
                             <button
                                 onClick={() => dispatch({ type: 'SET_AUTH_MODAL_VIEW', payload: 'signup' })}
-                                className={`w-1/2 px-4 py-2.5 landscape:py-1.5 rounded-xl text-base landscape:text-sm font-semibold transition-all duration-300 ${
+                                className={`w-1/2 px-4 min-h-11 py-2.5 compact:py-1 rounded-xl text-base font-semibold transition-all duration-300 ${
                                     state.authModalView === 'signup'
                                         ? 'bg-white/90 text-primary shadow-lg  '
                                         : 'text-neutral-600 hover:bg-white/40'
@@ -573,12 +575,9 @@ const AuthPage: React.FC = () => {
 
                         {isWaiting && <WaitNotice wait={isSignup ? signupWait : wait} reason={isSignup ? 'accounts' : 'tries'} className="mb-4" />}
 
-                        {/* Phone held sideways: fields pair up two across (email | password;
-                            signing up, email and phone get a row each, then password | confirm)
-                            so the whole form fits the short screen. */}
-                        <form onSubmit={handleEmailSubmit} noValidate className="space-y-4 landscape:space-y-0 landscape:grid landscape:grid-cols-2 landscape:gap-x-3 landscape:gap-y-2.5 landscape:items-start">
+                        <form onSubmit={handleEmailSubmit} noValidate className="space-y-4 compact:space-y-2">
                             {/* Email field */}
-                            <div className={state.authModalView === 'signup' ? 'landscape:col-span-2' : undefined}>
+                            <div>
                                 <input
                                     type="email"
                                     id="email"
@@ -612,11 +611,11 @@ const AuthPage: React.FC = () => {
 
                             {/* Phone number field (signup only, required) */}
                             {state.authModalView === 'signup' && (
-                                <div className="landscape:col-span-2">
+                                <div>
                                     <div className={`flex items-center rounded-2xl border-2 transition-all duration-300 bg-white/50 backdrop-blur-sm overflow-hidden ${
                                         fieldErrors.phone && touched.phone
                                             ? 'border-red-300 focus-within:border-red-400 focus-within:ring-4 focus-within:ring-red-100'
-                                            : 'border-white/60 hover:border-white/80 focus-within:border-primary/50 focus-within:ring-4 focus-within:ring-primary/10'
+                                            : 'border-neutral-300/70 hover:border-neutral-300 focus-within:border-primary/50 focus-within:ring-4 focus-within:ring-primary/10'
                                     }`}>
                                         <select
                                             value={phoneCountryCode}
@@ -630,7 +629,7 @@ const AuthPage: React.FC = () => {
                                                 }
                                                 recheckPhone(newCode, phoneNumber);
                                             }}
-                                            className="bg-transparent text-sm text-neutral-700 font-medium pl-4 pr-1 py-4 landscape:py-2.5 border-none focus:outline-none focus:ring-0 cursor-pointer max-w-[140px] flex-shrink-0"
+                                            className="bg-transparent text-sm text-neutral-700 font-medium pl-4 pr-1 py-4 compact:py-0 compact:h-11 border-none focus:outline-none focus:ring-0 cursor-pointer max-w-[140px] flex-shrink-0"
                                         >
                                             {ALL_PHONE_COUNTRY_CODES.map((cc, i) => (
                                                 <React.Fragment key={`${cc.country}-${cc.code}`}>
@@ -656,7 +655,7 @@ const AuthPage: React.FC = () => {
                                                 recheckPhone(phoneCountryCode, formatted);
                                             }}
                                             onBlur={() => handleBlur('phone')}
-                                            className="flex-1 min-w-0 bg-transparent text-base landscape:text-sm text-neutral-900 px-3 py-4 landscape:py-2.5 border-none focus:outline-none focus:ring-0 placeholder:text-neutral-400"
+                                            className="flex-1 min-w-0 bg-transparent text-base text-neutral-900 px-3 py-4 compact:py-0 compact:h-11 border-none focus:outline-none focus:ring-0 placeholder:text-neutral-500"
                                             placeholder={getPhonePlaceholder(phoneCountryCode)}
                                             autoComplete="tel-national"
                                         />
@@ -693,7 +692,7 @@ const AuthPage: React.FC = () => {
                                     <button
                                         type="button"
                                         onClick={() => setShowPassword(!showPassword)}
-                                        className="absolute right-4 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-600 focus:outline-none transition-colors p-1 rounded-lg hover:bg-white/50"
+                                        className="absolute right-1 top-1/2 -translate-y-1/2 h-11 w-11 flex items-center justify-center text-neutral-400 hover:text-neutral-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors rounded-xl hover:bg-white/50"
                                         aria-label={showPassword ? t('auth:validation.hidePassword', 'Hide password') : t('auth:validation.showPassword', 'Show password')}
                                     >
                                         {showPassword ? (
@@ -714,11 +713,11 @@ const AuthPage: React.FC = () => {
 
                             {/* Forgot password link */}
                             {state.authModalView === 'login' && (
-                                <div className="text-right landscape:col-span-2 landscape:-mt-1">
+                                <div className="text-right">
                                     <button
                                         type="button"
                                         onClick={() => dispatch({ type: 'SET_AUTH_MODAL_VIEW', payload: 'forgotPassword'})}
-                                        className="text-sm font-semibold text-primary hover:text-primary-dark transition-colors"
+                                        className="min-h-11 -my-3 text-sm font-semibold text-primary hover:text-primary-dark transition-colors"
                                     >
                                         {t('auth:login.forgotPassword')}
                                     </button>
@@ -750,7 +749,7 @@ const AuthPage: React.FC = () => {
                                         <button
                                             type="button"
                                             onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                                            className="absolute right-4 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-600 focus:outline-none transition-colors p-1 rounded-lg hover:bg-white/50"
+                                            className="absolute right-1 top-1/2 -translate-y-1/2 h-11 w-11 flex items-center justify-center text-neutral-400 hover:text-neutral-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors rounded-xl hover:bg-white/50"
                                             aria-label={showConfirmPassword ? t('auth:validation.hidePassword', 'Hide password') : t('auth:validation.showPassword', 'Show password')}
                                         >
                                             {showConfirmPassword ? (
@@ -771,7 +770,7 @@ const AuthPage: React.FC = () => {
                             <button
                                 type="submit"
                                 disabled={isLoading || isWaiting}
-                                className="w-full mt-4 py-4 px-6 landscape:col-span-2 landscape:mt-1 landscape:py-2.5 rounded-2xl text-base landscape:text-sm font-bold text-white
+                                className="w-full mt-4 py-4 px-6 compact:mt-0 compact:py-0 compact:h-12 rounded-2xl text-base font-bold text-white
                                            bg-primary hover:bg-primary-dark
                                            shadow-lg   hover:shadow-md  
                                            transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]
@@ -794,12 +793,12 @@ const AuthPage: React.FC = () => {
                         {/* Social login section */}
                         {(availableProviders.google || availableProviders.apple) && (
                             <>
-                                <div className="my-6 landscape:my-3 flex items-center">
+                                <div className="my-6 compact:my-2.5 flex items-center">
                                     <div className="flex-grow h-px bg-gradient-to-r from-transparent via-neutral-300/60 to-transparent"></div>
                                     <span className="flex-shrink mx-4 text-neutral-500 font-medium text-sm">{t('auth:login.orContinueWith')}</span>
                                     <div className="flex-grow h-px bg-gradient-to-r from-transparent via-neutral-300/60 to-transparent"></div>
                                 </div>
-                                <div className="space-y-3 landscape:space-y-0 landscape:grid landscape:grid-cols-2 landscape:gap-2">
+                                <div className="space-y-3 compact:space-y-2">
                                     {availableProviders.google && (
                                         <SocialButton
                                             icon={<GoogleIcon/>}
@@ -871,7 +870,7 @@ const AuthPage: React.FC = () => {
                             <button
                                 type="button"
                                 onClick={() => dispatch({ type: 'SET_AUTH_MODAL_VIEW', payload: 'login' })}
-                                className="w-full text-sm font-semibold text-primary hover:text-primary-dark transition-colors mt-2"
+                                className="w-full min-h-11 text-sm font-semibold text-primary hover:text-primary-dark transition-colors"
                             >
                                 {t('auth:forgotPassword.backToLogin')}
                             </button>
@@ -904,6 +903,9 @@ const AuthPage: React.FC = () => {
         }
     };
 
+    const dialogLabel = state.authModalView === 'signup' ? t('auth:signup.title')
+        : state.authModalView === 'login' ? t('auth:login.title')
+        : t('auth:forgotPassword.title');
 
     return (
         <>
@@ -940,9 +942,10 @@ const AuthPage: React.FC = () => {
                 }
             `}</style>
 
-            {/* Backdrop with animated gradient */}
+            {/* Backdrop with animated gradient. Above the full-screen photo viewer (6000) and the
+                room styler (6100), which ask to sign in; below the second step (9000) and alerts (9999). */}
             <div
-                className="fixed inset-0 z-[5000] flex justify-center items-start md:items-center landscape:items-center p-0 md:p-4 landscape:p-2 overflow-y-auto overflow-x-hidden"
+                className="fixed inset-0 z-[8000] flex justify-center items-start tablet:items-center p-0 tablet:p-4 overflow-y-auto overflow-x-hidden"
                 onClick={handleBackdropClick}
             >
                 {/* Glassmorphism backdrop */}
@@ -951,13 +954,17 @@ const AuthPage: React.FC = () => {
 
                 {/* Modal container with liquid glass effect */}
                 <div
-                    className="relative bg-white/80 backdrop-blur-md w-full min-h-screen
-                               md:min-h-0 md:h-auto md:max-w-md md:max-h-[90vh]
-                               landscape:min-h-0 landscape:h-auto landscape:max-w-3xl landscape:max-h-[calc(100dvh-1rem)]
-                               landscape:rounded-2xl landscape:my-2
-                               md:rounded-2xl md:shadow-lg md:shadow-black/20
-                               md:border md:border-white/50
-                               flex flex-col md:my-4 overflow-y-auto
+                    ref={dialogRef}
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label={dialogLabel}
+                    tabIndex={-1}
+                    onKeyDown={trapTab}
+                    className="relative outline-none bg-white/80 backdrop-blur-md w-full min-h-screen
+                               tablet:min-h-0 tablet:max-w-lg tablet:max-h-[calc(100dvh-2rem)]
+                               tablet:rounded-2xl tablet:shadow-lg tablet:shadow-black/20
+                               tablet:border tablet:border-white/50
+                               flex flex-col overflow-y-auto
                                animate-in fade-in-0 zoom-in-95 duration-300"
                     onClick={(e) => e.stopPropagation()}
                 >
@@ -966,14 +973,8 @@ const AuthPage: React.FC = () => {
 
                     {/* Close button with glass effect */}
                     <button
-                        onClick={() => {
-                            if (hasUnsavedChanges) {
-                                setShowCloseConfirmation(true);
-                            } else {
-                                handleClose();
-                            }
-                        }}
-                        className="absolute z-10 p-2 rounded-full
+                        onClick={requestClose}
+                        className="absolute z-10 h-11 w-11 flex items-center justify-center rounded-full
                                    bg-white/60 backdrop-blur-sm border border-white/50
                                    text-neutral-500 hover:text-neutral-800 hover:bg-white/80
                                    transition-all duration-300  active:scale-95
@@ -989,15 +990,13 @@ const AuthPage: React.FC = () => {
 
                     {/* Content */}
                     <div
-                        className="relative p-6 sm:p-8 w-full max-w-md mx-auto pb-16 md:pb-8
-                                   landscape:max-w-none landscape:grid landscape:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] landscape:gap-6 landscape:items-center landscape:px-6 landscape:pb-5"
-                        style={{ paddingTop: 'calc(1.5rem + env(safe-area-inset-top, 0px))' }}
+                        className="relative p-6 sm:p-8 w-full max-w-md mx-auto pb-16 tablet:max-w-none tablet:pb-8
+                                   pt-[calc(1.5rem+env(safe-area-inset-top,0px))] sm:pt-[calc(1.5rem+env(safe-area-inset-top,0px))]
+                                   compact:pt-4 compact:pb-4"
                     >
-                        {/* Phone held sideways: a wide card, brand on the left and the
-                            form on the right, so every field shows at once. */}
-                        <div className="landscape:flex landscape:flex-col landscape:items-center landscape:justify-center">
-                        {/* Magical Logo Container */}
-                        <div className="flex justify-center items-center mb-6 pt-4 md:pt-0 landscape:mb-3 landscape:pt-0">
+                        {/* Magical Logo Container. `compact:` (most tablets and laptops) gets a small
+                            logo and tight gaps, so every field and button shows without scrolling. */}
+                        <div className="flex justify-center items-center mb-6 pt-4 tablet:pt-0 compact:mb-2">
                             <div className="relative group">
                                 {/* Outer glow rings */}
                                 <div className="absolute inset-0 rounded-2xl bg-primary/40 blur-xl opacity-60 group-hover:opacity-80 transition-opacity duration-500 " style={{ animationDuration: '3s' }} />
@@ -1005,7 +1004,7 @@ const AuthPage: React.FC = () => {
 
                                 {/* Main container with floating animation */}
                                 <div
-                                    className="relative p-4 landscape:p-2 rounded-2xl bg-white/90 backdrop-blur-md border border-white/60 shadow-lg "
+                                    className="relative p-4 compact:p-1.5 rounded-2xl bg-white/90 backdrop-blur-md border border-white/60 shadow-lg "
                                     style={{
                                         animation: 'float 4s ease-in-out infinite',
                                     }}
@@ -1013,10 +1012,10 @@ const AuthPage: React.FC = () => {
                                     {/* Inner shine effect */}
                                     <div className="absolute inset-0 bg-gradient-to-br from-white/80 via-transparent to-white/40 pointer-events-none rounded-2xl" />
 
-                                    <div className="absolute bottom-3 left-3 w-1.5 h-1.5 bg-primary rounded-full opacity-50 " style={{ animationDuration: '2.5s', animationDelay: '0.5s' }} />
+                                    <div className="absolute bottom-3 left-3 compact:hidden w-1.5 h-1.5 bg-primary rounded-full opacity-50 " style={{ animationDuration: '2.5s', animationDelay: '0.5s' }} />
 
                                     {/* Logo SVG - Full size display */}
-                                    <div className="relative w-20 h-20 sm:w-24 sm:h-24 landscape:w-16 landscape:h-16 flex items-center justify-center">
+                                    <div className="relative w-20 h-20 sm:w-24 sm:h-24 compact:w-12 compact:h-12 flex items-center justify-center">
                                         <LogoIcon className="w-full h-full drop-shadow-md" />
                                     </div>
                                 </div>
@@ -1025,15 +1024,12 @@ const AuthPage: React.FC = () => {
                         </div>
 
                         {/* Title */}
-                        <h2 className="text-xl sm:text-2xl landscape:text-lg font-bold text-neutral-800 text-center mb-6 landscape:mb-0">
+                        <h2 className="text-xl sm:text-2xl compact:text-lg compact:leading-6 font-bold text-neutral-800 text-center text-balance mb-6 compact:mb-3">
                             {state.authModalView === 'login' ? t('auth:login.subtitle') :
                              state.authModalView === 'signup' ? t('auth:signup.subtitle') : ''}
                         </h2>
-                        </div>
 
-                        <div className="landscape:min-w-0">
-                            {renderContent()}
-                        </div>
+                        {renderContent()}
                     </div>
                 </div>
             </div>

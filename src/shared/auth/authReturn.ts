@@ -4,8 +4,9 @@
  * Signing in comes back to the page the sign-in window was opened over (a
  * listing, a photo, the home page), also after Google/Apple, which leave the
  * site and return on /auth/callback. Only when there is no such page (the
- * `/login` entry point) does it end on the last page the user had open, or home. An "intent" (e.g. "follow this residence") lets the page
- * finish the action the user asked for once they are back and signed in.
+ * `/login` entry point) does it end on the last page the user had open, or
+ * home. An "intent" (e.g. "follow this residence", "reimagine this photo") lets
+ * the page finish the action the user asked for once they are back and signed in.
  * Both expire after 30 minutes and only same-site paths are accepted.
  */
 
@@ -25,9 +26,11 @@ export function safeReturnPath(raw: unknown): string | null {
 }
 
 export interface AuthIntent {
-  kind: 'follow-residence';
-  /** What the intent is about (the residence slug). */
+  kind: 'follow-residence' | 'reimagine-photo' | 'send-drawing';
+  /** What the intent is about (the residence slug, the photo's address). */
   key: string;
+  /** What the action still needs (the drawing). Storage can be edited, so whoever takes it checks it. */
+  data?: unknown;
 }
 
 interface Stored<T> {
@@ -116,16 +119,21 @@ export function rememberIntent(intent: AuthIntent): void {
   store(INTENT_KEY, intent);
 }
 
-/** Whether the pending intent is this one; if so it is used up. A different intent is left in place. */
-export function takeIntent(kind: AuthIntent['kind'], key: string): boolean {
+/** The pending intent, left in place, or null. */
+export function peekIntent(): AuthIntent | null {
   try {
-    const intent = readFresh<AuthIntent>(sessionStorage.getItem(INTENT_KEY), Date.now());
-    if (!intent || intent.kind !== kind || intent.key !== key) return false;
-    sessionStorage.removeItem(INTENT_KEY);
-    return true;
+    return readFresh<AuthIntent>(sessionStorage.getItem(INTENT_KEY), Date.now());
   } catch {
-    return false;
+    return null;
   }
+}
+
+/** The pending intent if it is this one, and then it is used up; else null. A different intent is left in place. */
+export function takeIntent(kind: AuthIntent['kind'], key: string): AuthIntent | null {
+  const intent = peekIntent();
+  if (!intent || intent.kind !== kind || intent.key !== key) return null;
+  forgetIntent();
+  return intent;
 }
 
 export function forgetIntent(): void {
@@ -134,4 +142,52 @@ export function forgetIntent(): void {
   } catch {
     // nothing to clear
   }
+}
+
+const PENDING_KEYS = [RETURN_KEY, INTENT_KEY];
+const carriedKey = (key: string) => `${key}:carried`;
+
+/**
+ * A new account has to confirm its email first, and that link usually opens in
+ * another tab, which cannot see this tab's storage. Leaves the page and the
+ * action where that tab finds them (see `pickUpAuthReturn`).
+ */
+export function carryAuthReturn(): void {
+  try {
+    PENDING_KEYS.forEach((key) => {
+      const raw = sessionStorage.getItem(key);
+      if (raw) localStorage.setItem(carriedKey(key), raw);
+      else localStorage.removeItem(carriedKey(key));
+    });
+  } catch {
+    // Storage off: the confirmed account starts on the home page.
+  }
+}
+
+/** Takes over what another tab left with `carryAuthReturn`; what this tab remembers itself wins. */
+export function pickUpAuthReturn(): void {
+  try {
+    PENDING_KEYS.forEach((key) => {
+      const raw = localStorage.getItem(carriedKey(key));
+      if (raw && !sessionStorage.getItem(key)) sessionStorage.setItem(key, raw);
+    });
+  } catch {
+    // Storage off: nothing was carried.
+  }
+  dropCarriedAuthReturn();
+}
+
+function dropCarriedAuthReturn(): void {
+  try {
+    PENDING_KEYS.forEach((key) => localStorage.removeItem(carriedKey(key)));
+  } catch {
+    // nothing to clear
+  }
+}
+
+/** Signing out: nothing of this person's is left to come back to, in any tab. */
+export function forgetAuthReturn(): void {
+  forgetIntent();
+  forgetReturnPath();
+  dropCarriedAuthReturn();
 }

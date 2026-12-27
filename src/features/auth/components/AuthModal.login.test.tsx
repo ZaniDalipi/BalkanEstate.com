@@ -76,4 +76,24 @@ describe('Signing in', () => {
     expect(screen.getByText('Invalid credentials')).toBeTruthy();
     expect(app.dispatch).not.toHaveBeenCalledWith(closed);
   });
+
+  it('is a named dialog that takes the focus, above the photo viewer (6000) and the room styler (6100)', () => {
+    const dialog = screen.getByRole('dialog', { name: 'auth:login.title' });
+    expect(document.activeElement).toBe(dialog);
+    const layer = dialog.parentElement?.className.match(/z-\[(\d+)\]/)?.[1];
+    expect(Number(layer)).toBeGreaterThan(6100);
+  });
+
+  it('closes on Esc, asking first when something was typed', () => {
+    fireEvent.change(field('email'), { target: { value: 'ana@example.com' } });
+    fireEvent.keyDown(field('email'), { key: 'Escape' });
+    expect(screen.getByText('Unsaved Changes')).toBeTruthy();
+    expect(app.dispatch).not.toHaveBeenCalledWith(closed);
+
+    fireEvent.keyDown(document.body, { key: 'Escape' });
+    expect(screen.queryByText('Unsaved Changes')).toBeNull();
+    fireEvent.change(field('email'), { target: { value: '' } });
+    fireEvent.keyDown(field('email'), { key: 'Escape' });
+    expect(app.dispatch).toHaveBeenCalledWith(closed);
+  });
 });

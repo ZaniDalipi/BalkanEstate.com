@@ -123,10 +123,9 @@ test('filter sheet stays on top of the sidebar and header after rotating to land
   await context.close();
 });
 
-for (const vp of [{ width: 900, height: 410 }, { width: 667, height: 375 }]) {
-  test(`login and sign-up show every field without scrolling on a sideways phone (${vp.width}×${vp.height})`, async ({ browser }) => {
-    // Sideways, the auth card goes wide (brand left, form right) with fields
-    // two across, so nothing has to be scrolled to.
+// The lowest is an iPad held sideways with the browser's bars showing.
+for (const vp of [{ width: 1024, height: 690 }, { width: 1180, height: 820 }, { width: 744, height: 1133 }, { width: 820, height: 1180 }]) {
+  test(`login and sign-up show every field without scrolling on a tablet (${vp.width}×${vp.height})`, async ({ browser }) => {
     const context = await browser.newContext({ viewport: vp, hasTouch: true, isMobile: true });
     const page = await context.newPage();
     await prepare(page);
@@ -136,7 +135,7 @@ for (const vp of [{ width: 900, height: 410 }, { width: 667, height: 375 }]) {
 
     const allInView = () =>
       page.evaluate(() => {
-        const dialog = document.querySelector('form')?.closest('div.relative.bg-white\\/80');
+        const dialog = document.querySelector('form')?.closest('[role="dialog"]');
         const fields = [...document.querySelectorAll('form input:not([type="hidden"]), form button[type="submit"]')];
         const vh = window.innerHeight;
         return {

@@ -1264,6 +1264,11 @@ html[data-zoom] {
    SHORT_LANDSCAPE_QUERY in src/hooks/useMediaQuery.ts — keep them in step. */
 @custom-variant landscape (@media (orientation: landscape) and (max-height: 500px) and (min-width: 568px));
 @custom-variant tablet-landscape (@media (orientation: landscape) and (min-width: 768px) and (max-width: 1024px));
+/* The sign-in window. `tablet:` = wide enough for a centred card (the smallest tablet is 744px
+   wide). `compact:` = that card on a screen too low for its roomy spacing: tablets held sideways,
+   upright ones with the browser bars showing, laptops. */
+@custom-variant tablet (@media (min-width: 700px));
+@custom-variant compact (@media (min-width: 700px) and (max-height: 960px));
 
 /* Leaflet Map Popup Styling */
 .leaflet-popup-content-wrapper {

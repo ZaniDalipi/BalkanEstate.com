@@ -107,6 +107,14 @@ src/app/router/
   page it opened over (`authReturn.ts`), and `returnAfterSignIn()` goes back
   there after email, sign-up and Google/Apple sign-in, or stays put when the
   user is already on it.
+- **Signing in also finishes what the user asked for.** A button that needs an
+  account (follow a residence, reimagine a photo, send a drawing) goes through
+  `useContinueAfterSignIn` (`src/features/auth/hooks`): it remembers the action,
+  opens the sign-in window and carries on once the user is signed in, also when
+  that meant leaving the page for Google or Apple. Closing the window forgets it.
+  A cancelled Google/Apple sign-in goes back to the same page without the
+  action. The verification email opens in a new tab, so `carryAuthReturn()` /
+  `pickUpAuthReturn()` hand the page and the action over to that tab.
 - **Saved-search emails open their search.** They link to
   `/saved-searches/:searchId` (`savedSearchUrl` on the backend), which opens
   that search with its map. A signed-out visitor gets the sign-in window first
@@ -2067,16 +2075,22 @@ Height is handled separately:
   `landscape:py-6/8`, so a hero never fills a sideways phone on its own.
 - **Layering (z-index) — keep overlays aware of the chrome.** Sidebar rail 50,
   floating header 1001, full-screen sheets (the filter sheets on Search,
-  Rentals, Villas) 1100, menu drawer 1300, dialogs 5000+. A full-screen sheet
+  Rentals, Villas) 1100, menu drawer 1300, dialogs 5000+, full-screen photos
+  6000, the room styler over them 6100, sign-in window 8000, its Google/Apple
+  progress window 8100, admin second step 9000, alerts 9999. The sign-in window
+  can be asked for from anywhere, so it goes above whatever asked for it. A
+  dialog that only sits beside the page (the cookie banner) carries
+  `data-layer="none"`, or `isTopmostLayer` would give it the keyboard. A full-screen sheet
   sits above the rail and header (it can stay open while a phone rotates into
   the ≥768px layout that shows them); a fixed bar that should sit *beside*
   the rail (comparison bar, property action bar) starts at
   `md:left-(--sidebar-rail-w)`.
-- **Login / sign-up** (`AuthModal.tsx`): sideways, the card goes wide (up to
-  `max-w-3xl`) with the logo and heading on the left and the form on the
-  right; fields pair up two across (log in: email | password; sign up: email,
-  phone, then password | confirm), so every field and the submit button are on
-  screen without scrolling. Portrait and desktop keep the single column.
+- **Login / sign-up** (`AuthModal.tsx`): one column everywhere (logo, title,
+  fields, button, then Google/Apple). Phones get the whole screen, everything
+  from 700px a centred card (`tablet:`). Up to 960px tall the card uses a small
+  logo and tight gaps (`compact:`), so on every tablet, either way up, all
+  fields and buttons show without scrolling. Both variants are in
+  `src/index.css`.
 - **Centred dialogs** use `.dialog-fit` (`src/index.css`): capped at the visible
   height (minus notch and backdrop padding) and scrolling inside, so their
   buttons stay reachable at 360px tall. `Modal.tsx` already caps itself.

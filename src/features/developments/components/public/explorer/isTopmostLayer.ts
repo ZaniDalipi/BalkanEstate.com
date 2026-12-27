@@ -19,8 +19,9 @@ const stackZ = (el: Element): number => {
   return max;
 };
 
+/** `data-layer="none"`: a notice that takes no keys (the cookie banner), so it never counts as the layer above. */
 const isShown = (el: HTMLElement): boolean => {
-  if (el.closest('[hidden],[inert],[aria-hidden="true"]')) return false;
+  if (el.closest('[hidden],[inert],[aria-hidden="true"],[data-layer="none"]')) return false;
   const cs = window.getComputedStyle(el);
   return cs.display !== 'none' && cs.visibility !== 'hidden';
 };
