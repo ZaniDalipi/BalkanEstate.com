@@ -1344,6 +1344,8 @@
     "pagination": "Stranice oglasa",
     "previousPage": "Prethodna",
     "nextPage": "Sljedeća",
-    "goToPage": "Stranica {{page}}"
+    "goToPage": "Stranica {{page}}",
+    "rangeError": "Maksimum je manji od minimuma.",
+    "showResults": "Prikaži rezultate ({{total}})"
   }
 }

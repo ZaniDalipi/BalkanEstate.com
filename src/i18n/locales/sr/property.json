@@ -1343,6 +1343,8 @@
     "pagination": "Странице огласа",
     "previousPage": "Претходна",
     "nextPage": "Следећа",
-    "goToPage": "Страница {{page}}"
+    "goToPage": "Страница {{page}}",
+    "rangeError": "Максимум је мањи од минимума.",
+    "showResults": "Прикажи резултате ({{total}})"
   }
 }

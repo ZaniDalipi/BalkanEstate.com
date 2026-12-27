@@ -1342,6 +1342,8 @@
     "pagination": "Σελίδες καταχωρίσεων",
     "previousPage": "Προηγούμενη",
     "nextPage": "Επόμενη",
-    "goToPage": "Σελίδα {{page}}"
+    "goToPage": "Σελίδα {{page}}",
+    "rangeError": "Το μέγιστο είναι μικρότερο από το ελάχιστο.",
+    "showResults": "Εμφάνιση αποτελεσμάτων ({{total}})"
   }
 }

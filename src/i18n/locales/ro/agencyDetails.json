@@ -158,7 +158,9 @@
     "soldCountLabel": "Vândute ({{count}})",
     "serviceAreaLocation": "Locația zonei deservite",
     "portfolio": "Portofoliu de proprietăți",
-    "totalProperties": "{{count}} proprietăți în total"
+    "totalProperties": "{{count}} proprietăți în total",
+    "rentedCount": "{{count}} închiriate",
+    "rentedCountLabel": "Închiriate ({{count}})"
   },
   "editModal": {
     "title": "Editează Agenția",

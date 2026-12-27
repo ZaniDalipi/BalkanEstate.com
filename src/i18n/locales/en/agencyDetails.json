@@ -116,7 +116,9 @@
     "soldCountLabel": "Sold ({{count}})",
     "serviceAreaLocation": "Service Area Location",
     "portfolio": "Property Portfolio",
-    "totalProperties": "{{count}} total properties"
+    "totalProperties": "{{count}} total properties",
+    "rentedCount": "{{count}} rented",
+    "rentedCountLabel": "Rented ({{count}})"
   },
   "editModal": {
     "title": "Edit Agency",

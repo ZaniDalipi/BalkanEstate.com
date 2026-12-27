@@ -158,7 +158,9 @@
     "soldCountLabel": "Πωληθέντα ({{count}})",
     "serviceAreaLocation": "Τοποθεσία περιοχής εξυπηρέτησης",
     "portfolio": "Χαρτοφυλάκιο ακινήτων",
-    "totalProperties": "{{count}} ακίνητα συνολικά"
+    "totalProperties": "{{count}} ακίνητα συνολικά",
+    "rentedCount": "{{count}} νοικιασμένα",
+    "rentedCountLabel": "Νοικιασμένα ({{count}})"
   },
   "editModal": {
     "title": "Επεξεργασία Γραφείου",

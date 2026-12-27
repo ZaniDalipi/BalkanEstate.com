@@ -1326,7 +1326,7 @@
   "portfolio": {
     "active": "Listime aktive",
     "sold": "Të shitura",
-    "rented": "Me qira",
+    "rented": "Të dhëna me qira",
     "statusLabel": "Statusi",
     "searchLabel": "Kërko në këto prona",
     "searchPlaceholder": "Qyteti, lloji, dhomat, çmimi, ID…",
@@ -1342,6 +1342,8 @@
     "pagination": "Faqet e listimeve",
     "previousPage": "E mëparshme",
     "nextPage": "Tjetra",
-    "goToPage": "Faqja {{page}}"
+    "goToPage": "Faqja {{page}}",
+    "rangeError": "Maksimumi është më i vogël se minimumi.",
+    "showResults": "Shfaq rezultatet ({{total}})"
   }
 }

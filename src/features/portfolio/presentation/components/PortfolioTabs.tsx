@@ -37,7 +37,7 @@ const PortfolioTabs: React.FC<PortfolioTabsProps> = ({ view, onStatus, onType })
   ];
 
   return (
-    <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+    <div className="flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-center lg:justify-between">
       <div role="group" aria-label={t('property:portfolio.statusLabel', 'Status')} className="rounded-xl bg-slate-100 p-1 lg:w-auto">
         <div className={ROW}>
           {tabs.map(({ status, count }) => {
@@ -48,9 +48,10 @@ const PortfolioTabs: React.FC<PortfolioTabsProps> = ({ view, onStatus, onType })
                 type="button"
                 aria-pressed={isOn}
                 onClick={() => onStatus(status)}
-                className={`flex min-h-11 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-3 text-sm font-medium transition-colors sm:px-4 ${isOn ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'}`}
+                // On a phone the count goes under the name, so all three tabs fit without scrolling.
+                className={`flex min-h-11 flex-1 flex-col items-center justify-center gap-1 rounded-lg px-1.5 py-1.5 text-center text-sm font-medium leading-tight transition-colors sm:flex-row sm:gap-2 sm:whitespace-nowrap sm:px-4 sm:py-0 ${isOn ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'}`}
               >
-                <span aria-hidden="true" className={`h-2 w-2 flex-shrink-0 rounded-full ${isOn ? TONES[status].dot : 'bg-slate-300'}`} />
+                <span aria-hidden="true" className={`hidden h-2 w-2 flex-shrink-0 rounded-full sm:block ${isOn ? TONES[status].dot : 'bg-slate-300'}`} />
                 {names[status]}
                 <span className={`rounded-md px-2 py-0.5 text-xs font-bold tabular-nums ${isOn ? TONES[status].count : 'bg-slate-200 text-slate-600'}`}>{count}</span>
               </button>

@@ -22,22 +22,24 @@ export const PortfolioFailed: React.FC<{ onRetry: () => void }> = ({ onRetry }) 
 interface PortfolioEmptyProps {
   view: Pick<PortfolioView, 'type' | 'types' | 'elsewhere'>;
   searching: boolean;
+  filtering: boolean;
   onClearSearch: () => void;
+  onClearFilters: () => void;
   onChange: (change: PortfolioChange) => void;
 }
 
 /** Nothing to list here: why, and where there is something. */
-export const PortfolioEmpty: React.FC<PortfolioEmptyProps> = ({ view, searching, onClearSearch, onChange }) => {
-  const { t } = useTranslation('property');
+export const PortfolioEmpty: React.FC<PortfolioEmptyProps> = ({ view, searching, filtering, onClearSearch, onClearFilters, onChange }) => {
+  const { t } = useTranslation(['property', 'search']);
   const names = useStatusNames();
   const inTab = (status: PortfolioStatus, count: number) =>
     `${names[status]} (${count})`;
 
   return (
     <div className="rounded-2xl bg-gray-50 px-4 py-12 text-center">
-      <SoftIcon name={searching ? 'search' : 'home'} className="mx-auto mb-4 block h-14 w-14" />
+      <SoftIcon name={searching || filtering ? 'search' : 'home'} className="mx-auto mb-4 block h-14 w-14" />
       <p className="font-medium text-gray-900">
-        {searching ? t('property:portfolio.noMatches', 'No properties match your search') : t('property:portfolio.noListings', 'No listings available')}
+        {searching || filtering ? t('property:portfolio.noMatches', 'No properties match your search') : t('property:portfolio.noListings', 'No listings available')}
       </p>
       {searching && (
         <p className="mx-auto mt-1 max-w-md text-sm text-gray-500">
@@ -53,6 +55,7 @@ export const PortfolioEmpty: React.FC<PortfolioEmptyProps> = ({ view, searching,
         {view.elsewhere.map(({ status, count }) => (
           <button key={status} type="button" onClick={() => onChange({ status, type: null })} className={BUTTON}>{inTab(status, count)}</button>
         ))}
+        {filtering && <button type="button" onClick={onClearFilters} className={BUTTON}>{t('search:filters.resetFilters', 'Reset Filters')}</button>}
         {searching && <button type="button" onClick={onClearSearch} className={BUTTON}>{t('property:portfolio.clearSearch', 'Clear search')}</button>}
       </div>
     </div>

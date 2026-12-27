@@ -158,7 +158,9 @@
     "soldCountLabel": "Продадени ({{count}})",
     "serviceAreaLocation": "Местоположение на района на обслужване",
     "portfolio": "Портфолио от имоти",
-    "totalProperties": "Общо имоти: {{count}}"
+    "totalProperties": "Общо имоти: {{count}}",
+    "rentedCount": "{{count}} отдадени",
+    "rentedCountLabel": "Отдадени ({{count}})"
   },
   "editModal": {
     "title": "Редактирай Агенцията",

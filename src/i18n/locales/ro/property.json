@@ -1343,6 +1343,8 @@
     "pagination": "Pagini de anunțuri",
     "previousPage": "Anterioara",
     "nextPage": "Următoarea",
-    "goToPage": "Pagina {{page}}"
+    "goToPage": "Pagina {{page}}",
+    "rangeError": "Maximul este mai mic decât minimul.",
+    "showResults": "Arată rezultatele ({{total}})"
   }
 }
