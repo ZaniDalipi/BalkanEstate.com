@@ -105,13 +105,7 @@
   "properties": {
     "activeListings": "АКТИВНИ ОГЛАСИ",
     "soldProperties": "ПРОДАДЕНИ НЕДВИЖНОСТИ",
-    "activeListingsTitle": "Активни огласи",
-    "soldPropertiesTitle": "Продадени недвижности",
     "propertiesCount": "{{count}} недвижности",
-    "noActiveListings": "Моментално нема активни огласи",
-    "noSoldProperties": "Сè уште нема продадени недвижности",
-    "checkBackSoon": "Проверете повторно наскоро",
-    "soldWillAppear": "Продадените недвижности ќе се прикажат тука",
     "map": "Карта на имоти",
     "activeCount": "{{count}} активни",
     "soldCount": "{{count}} продадени",
@@ -122,10 +116,7 @@
     "soldCountLabel": "Продадени ({{count}})",
     "serviceAreaLocation": "Локација на подрачјето на работа",
     "portfolio": "Портфолио на имоти",
-    "totalProperties": "Вкупно имоти: {{count}}",
-    "rented": "Изнајмено",
-    "allCount": "Сите ({{count}})",
-    "forRentCount": "Под наем ({{count}})"
+    "totalProperties": "Вкупно имоти: {{count}}"
   },
   "editModal": {
     "title": "Уреди податоци за агенцијата",

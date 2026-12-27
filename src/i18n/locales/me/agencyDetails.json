@@ -105,13 +105,7 @@
   "properties": {
     "activeListings": "AKTIVNI OGLASI",
     "soldProperties": "PRODATE NEKRETNINE",
-    "activeListingsTitle": "Aktivni Oglasi",
-    "soldPropertiesTitle": "Prodate Nekretnine",
     "propertiesCount": "{{count}} nekretnina",
-    "noActiveListings": "Trenutno nema aktivnih oglasa",
-    "noSoldProperties": "Još nema prodatih nekretnina",
-    "checkBackSoon": "Vratite se uskoro za nove nekretnine",
-    "soldWillAppear": "Prodate nekretnine će se pojaviti ovdje",
     "map": "Mapa nekretnina",
     "activeCount": "Aktivnih: {{count}}",
     "soldCount": "Prodatih: {{count}}",
@@ -122,10 +116,7 @@
     "soldCountLabel": "Prodato ({{count}})",
     "serviceAreaLocation": "Lokacija područja rada",
     "portfolio": "Portfolio nekretnina",
-    "totalProperties": "Ukupno nekretnina: {{count}}",
-    "rented": "Izdato",
-    "allCount": "Sve ({{count}})",
-    "forRentCount": "Za izdavanje ({{count}})"
+    "totalProperties": "Ukupno nekretnina: {{count}}"
   },
   "editModal": {
     "title": "Uredite Agenciju",

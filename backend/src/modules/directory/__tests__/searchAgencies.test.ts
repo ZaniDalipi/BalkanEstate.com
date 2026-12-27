@@ -64,6 +64,46 @@ describe('GET /api/agencies, in an order', () => {
     expect(await ask({ sort: 'name', search: 'nobody' })).toMatchObject({ names: [], pagination: { total: 0 }, summary: { mostAgents: 0 } });
   });
 
+  describe('by place', () => {
+    beforeEach(async () => {
+      await agency('In Tirana', [2], { city: 'Tiranë', country: 'Albania' });
+      await agency('In Durrës', [1], { city: 'Durrës', country: 'Albania', description: 'We also sell in Tirana' });
+      await agency('Tirana Homes', [], { city: 'Zagreb', country: 'Croatia', description: 'Albania and Tirana' });
+      await agency('No place', [], { city: undefined, country: undefined, description: 'Tirana' });
+    });
+
+    it.each(['Tirana', 'tirane', 'Тирана', 'Tirana, Albania'])('finds only the agencies there: %s', async (search) => {
+      expect((await ask({ sort: 'name', search })).names).toEqual(['In Tirana']);
+    });
+
+    it('finds only the agencies of a country, and still finds an agency by its name', async () => {
+      expect((await ask({ sort: 'name', search: 'Albania' })).names).toEqual(['In Durrës', 'In Tirana']);
+      expect((await ask({ sort: 'name', search: 'tirana homes' })).names).toEqual(['Tirana Homes']);
+    });
+
+    it('narrows by the chosen country and city, together with the text', async () => {
+      const inAlbania = await ask({ sort: 'name', country: 'AL' });
+      expect(inAlbania).toMatchObject({ names: ['In Durrës', 'In Tirana'], pagination: { total: 2 }, summary: { totalProperties: 3 } });
+      expect((await ask({ sort: 'name', country: 'AL', city: 'Durres' })).names).toEqual(['In Durrës']);
+      expect((await ask({ sort: 'name', country: 'AL', search: 'homes' })).names).toEqual([]);
+    });
+
+    it('offers the places that have agencies', async () => {
+      const { body } = await request(app).get('/api/agencies/places');
+      expect(body.countries).toEqual([
+        { code: 'AL', count: 2, cities: [{ name: 'Durrës', count: 1 }, { name: 'Tirana', count: 1 }] },
+        { code: 'HR', count: 1, cities: [{ name: 'Zagreb', count: 1 }] },
+      ]);
+    });
+
+    it('survives a hand-edited link', async () => {
+      for (const query of ['country[$ne]=1', 'city[]=x', 'search[$ne]=1', 'country=Atlantis']) {
+        const { status, body } = await request(app).get(`/api/agencies?sort=name&${query}`);
+        expect([query, status, body.pagination.total]).toEqual([query, 200, 4]);
+      }
+    });
+  });
+
   it('answers callers that ask for no order as before', async () => {
     await agency('Low', [9], { score: 1 });
     await agency('High', [], { score: 9 });

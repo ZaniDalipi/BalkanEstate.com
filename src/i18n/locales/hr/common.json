@@ -970,5 +970,14 @@
   "rotateDevice": {
     "title": "Okrenite mobitel uspravno",
     "body": "BalkanEstate na mobitelima radi u okomitom položaju. Zakrenite mobitel da biste nastavili."
+  },
+  "placeFilter": {
+    "country": "Država",
+    "city": "Grad",
+    "allCountries": "Sve države",
+    "allCities": "Svi gradovi",
+    "clear": "Prikaži sva mjesta",
+    "failed": "Popis država i gradova nije se mogao učitati.",
+    "retry": "Pokušaj ponovno"
   }
 }

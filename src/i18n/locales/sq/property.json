@@ -1322,5 +1322,26 @@
       "seeHome": "Shiko shtëpinë",
       "notNow": "Jo tani"
     }
+  },
+  "portfolio": {
+    "active": "Listime aktive",
+    "sold": "Të shitura",
+    "rented": "Me qira",
+    "statusLabel": "Statusi",
+    "searchLabel": "Kërko në këto prona",
+    "searchPlaceholder": "Qyteti, lloji, dhomat, çmimi, ID…",
+    "noMatchesHint": "Provo një qytet, një lloj prone, një veçori, “2 dhoma” ose “nën 100k”.",
+    "pageOf": "Faqja {{page}} nga {{total}}",
+    "failed": "Këto prona nuk u ngarkuan dot.",
+    "retry": "Provo përsëri",
+    "all": "Të gjitha",
+    "noListings": "Nuk ka listime të disponueshme",
+    "clearSearch": "Pastro kërkimin",
+    "noMatches": "Asnjë pronë nuk përputhet me kërkimin tuaj",
+    "showingRange": "Duke treguar {{from}}–{{to}} nga {{total}}",
+    "pagination": "Faqet e listimeve",
+    "previousPage": "E mëparshme",
+    "nextPage": "Tjetra",
+    "goToPage": "Faqja {{page}}"
   }
 }

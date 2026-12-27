@@ -2,7 +2,7 @@ import { Request, Response } from 'express';
 import { pagingOf } from '../utils/paging';
 import mongoose from 'mongoose';
 import { escapeRegex } from '../utils/escapeRegex';
-import { agencyText, ranksAgencies, searchAgencies } from '../modules/directory';
+import { agencyFilter, agencyText, ranksAgencies, searchAgencies } from '../modules/directory';
 import Agency from '../models/Agency';
 import User, { IUser } from '../models/User';
 import Agent from '../models/Agent';
@@ -461,9 +461,13 @@ export const getAgencies = async (
     const { city, country, featured, page = 1, limit = 12, name, search } = req.query;
 
     const filter: any = {};
+    const ranks = ranksAgencies(req.query.sort);
 
-    // Universal search - searches across multiple fields
-    if (search && typeof search === 'string' && search.trim()) {
+    if (ranks) {
+      // The directory page: a place finds only the agencies there
+      Object.assign(filter, await agencyFilter(req.query));
+    } else if (search && typeof search === 'string' && search.trim()) {
+      // Universal search - searches across multiple fields
       Object.assign(filter, agencyText(search));
       agencyLogger.info(`🔍 Universal search for agencies: "${search}"`);
     } else {
@@ -508,7 +512,7 @@ export const getAgencies = async (
     agencyLogger.info(`📄 Fetching agencies: page ${pageNum}, limit ${limitNum}, skip ${skip}`);
 
     // The directory page asks for an order; it is worked out over everything that matches.
-    const ranked = ranksAgencies(req.query.sort) ? await searchAgencies(req.query.sort, filter, skip, limitNum) : null;
+    const ranked = ranks ? await searchAgencies(req.query.sort, filter, skip, limitNum) : null;
 
     const found = await Agency.find(ranked ? { _id: { $in: ranked.ids } } : filter)
       .populate('ownerId', 'name avatarUrl avatarOptions gender')

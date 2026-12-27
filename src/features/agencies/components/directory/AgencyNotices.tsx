@@ -25,10 +25,11 @@ interface NoAgenciesProps {
   searching: boolean;
   mine: boolean;
   onCreate: () => void;
+  onClear: () => void;
 }
 
 /** Nothing to list: why, and what to do next. */
-export const NoAgencies: React.FC<NoAgenciesProps> = ({ searching, mine, onCreate }) => {
+export const NoAgencies: React.FC<NoAgenciesProps> = ({ searching, mine, onCreate, onClear }) => {
   const { t } = useTranslation('agents');
   return (
     <div className="bg-gradient-to-br from-gray-50 to-white rounded-2xl sm:rounded-2xl border-2 border-gray-200 p-10 sm:p-16 text-center">
@@ -49,6 +50,15 @@ export const NoAgencies: React.FC<NoAgenciesProps> = ({ searching, mine, onCreat
               ? t('agencies.noAgencyCreated')
               : t('agencies.beFirstAgency')}
         </p>
+        {searching && (
+          <button
+            type="button"
+            onClick={onClear}
+            className="mb-3 min-h-11 w-full sm:mb-0 sm:mr-3 sm:w-auto rounded-xl sm:rounded-2xl border-2 border-primary px-6 py-3 text-sm sm:text-base font-semibold text-primary hover:bg-primary hover:text-white transition-colors"
+          >
+            {t('filters.clearAllFilters')}
+          </button>
+        )}
         <button
           onClick={onCreate}
           className="inline-flex items-center gap-2 sm:gap-3 bg-primary text-white px-6 sm:px-8 py-3 sm:py-4 rounded-xl sm:rounded-2xl font-semibold hover:shadow-xl transition-all text-sm sm:text-base"

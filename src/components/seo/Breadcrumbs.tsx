@@ -171,14 +171,14 @@ export const generateAgentBreadcrumbs = (agent: {
   if (agent.country) {
     items.push({
       label: agent.country,
-      href: `/agents?country=${encodeURIComponent(agent.country)}`,
+      href: `/agents?inCountry=${encodeURIComponent(agent.country)}`,
     });
   }
 
   if (agent.city) {
     items.push({
       label: agent.city,
-      href: `/agents?city=${encodeURIComponent(agent.city)}`,
+      href: `/agents?${agent.country ? `inCountry=${encodeURIComponent(agent.country)}&` : ''}inCity=${encodeURIComponent(agent.city)}`,
     });
   }
 

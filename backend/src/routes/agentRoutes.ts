@@ -15,6 +15,7 @@ import {
   recomputeAgentScores,
 } from '../controllers/agentController';
 import { protect } from '../middleware/auth';
+import { getAgentPlaces } from '../modules/directory';
 import { decryptPayload } from '../middleware/decryptPayload';
 
 const router = express.Router();
@@ -23,6 +24,7 @@ const router = express.Router();
 router.get('/', getAgents);
 router.get('/leaderboard', getTopAgents);
 router.get('/totals', getAgentTotals);
+router.get('/places', getAgentPlaces);
 router.get('/user/:userId', getAgentByUserId);
 router.get('/:id', getAgent);
 router.get('/:id/market-insights', getAgentMarketInsights);

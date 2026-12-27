@@ -105,13 +105,7 @@
   "properties": {
     "activeListings": "АКТИВНИ ОГЛАСИ",
     "soldProperties": "ПРОДАТЕ НЕКРЕТНИНЕ",
-    "activeListingsTitle": "Активни Огласи",
-    "soldPropertiesTitle": "Продате Некретнине",
     "propertiesCount": "{{count}} некретнина",
-    "noActiveListings": "Тренутно нема активних огласа",
-    "noSoldProperties": "Још нема продатих некретнина",
-    "checkBackSoon": "Проверите ускоро за нове некретнине",
-    "soldWillAppear": "Продате некретнине ће се појавити овде",
     "map": "Мапа некретнина",
     "activeCount": "Активних: {{count}}",
     "soldCount": "Продатих: {{count}}",
@@ -122,10 +116,7 @@
     "soldCountLabel": "Продато ({{count}})",
     "serviceAreaLocation": "Локација подручја рада",
     "portfolio": "Портфолио некретнина",
-    "totalProperties": "Укупно некретнина: {{count}}",
-    "rented": "Издато",
-    "allCount": "Све ({{count}})",
-    "forRentCount": "За издавање ({{count}})"
+    "totalProperties": "Укупно некретнина: {{count}}"
   },
   "editModal": {
     "title": "Уреди Агенцију",

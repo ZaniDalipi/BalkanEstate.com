@@ -147,13 +147,7 @@
     },
     "activeListings": "ΕΝΕΡΓΕΣ ΑΓΓΕΛΙΕΣ",
     "soldProperties": "ΠΩΛΗΘΕΝΤΑ ΑΚΙΝΗΤΑ",
-    "activeListingsTitle": "Ενεργές αγγελίες",
-    "soldPropertiesTitle": "Πωληθέντα ακίνητα",
     "propertiesCount": "{{count}} ακίνητα",
-    "noActiveListings": "Δεν υπάρχουν ενεργές αγγελίες αυτή τη στιγμή",
-    "noSoldProperties": "Δεν υπάρχουν ακόμη πωληθέντα ακίνητα",
-    "checkBackSoon": "Επιστρέψτε σύντομα για νέα ακίνητα",
-    "soldWillAppear": "Τα πωληθέντα ακίνητα θα εμφανίζονται εδώ",
     "map": "Χάρτης ακινήτων",
     "activeCount": "{{count}} ενεργά",
     "soldCount": "{{count}} πωληθέντα",
@@ -164,10 +158,7 @@
     "soldCountLabel": "Πωληθέντα ({{count}})",
     "serviceAreaLocation": "Τοποθεσία περιοχής εξυπηρέτησης",
     "portfolio": "Χαρτοφυλάκιο ακινήτων",
-    "totalProperties": "{{count}} ακίνητα συνολικά",
-    "rented": "Νοικιάστηκε",
-    "allCount": "Όλα ({{count}})",
-    "forRentCount": "Προς ενοικίαση ({{count}})"
+    "totalProperties": "{{count}} ακίνητα συνολικά"
   },
   "editModal": {
     "title": "Επεξεργασία Γραφείου",

@@ -8,6 +8,7 @@ import { getPropertiesBySellerId } from '@/src/features/properties/api/propertyA
 import { useTrackView } from '@/src/features/view-stats/hooks';
 import { updateAgentProfile, toggleSavedAgent, checkSavedAgent, getAgent as fetchAgentById } from '@/src/features/agents/api/agentApi';
 import { Credential, getCredentials, getAgentPublicCredentials } from '@/src/features/credentials/api/credentialApi';
+import { useAgentTab } from '../presentation/hooks/useAgentTab';
 import { useNotification } from '@/src/shared/hooks/useNotification';
 import { sendMessage } from '@/src/features/conversations/api/conversationApi';
 import { API_URL } from '@/src/shared/api/config';
@@ -81,7 +82,7 @@ export function useAgentProfile({ agent }: { agent: Agent }) {
 
     // ─── State ───────────────────────────────────────────────────────────────
 
-    const [activeTab, setActiveTab] = useState<'overview' | 'listings' | 'reviews'>('overview');
+    const { activeTab, setActiveTab } = useAgentTab();
     const [showReviewForm, setShowReviewForm] = useState(false);
     const [savedAgent, setSavedAgent] = useState(false);
     const [showShareToast, setShowShareToast] = useState(false);
@@ -103,6 +104,7 @@ export function useAgentProfile({ agent }: { agent: Agent }) {
     const [agentCredentials, setAgentCredentials] = useState<Credential[]>([]);
     const [fetchedProperties, setFetchedProperties] = useState<any[]>([]);
     const [loadingProperties, setLoadingProperties] = useState(true);
+    const [propertiesFailed, setPropertiesFailed] = useState(false);
     const { success, error: showError } = useNotification();
     const shareToastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
     const isMountedRef = useRef(true);
@@ -152,11 +154,11 @@ export function useAgentProfile({ agent }: { agent: Agent }) {
     const agentUserId = agent.userId || agent.id;
 
     // Combine fetched properties with state.properties, removing duplicates
-    const stateProperties = state.properties.filter(p =>
+    const stateProperties = useMemo(() => state.properties.filter(p =>
         String(p.sellerId) === String(agentUserId) ||
         String(p.sellerId) === String(agent.userId) ||
         String(p.sellerId) === String(agent.id)
-    );
+    ), [state.properties, agentUserId, agent.userId, agent.id]);
     const allAgentProperties = useMemo(() => {
         const propertyMap = new Map();
         // Add fetched properties first
@@ -274,19 +276,23 @@ export function useAgentProfile({ agent }: { agent: Agent }) {
     }, [agent.id]);
 
     // Function to fetch agent's properties
-    const fetchAgentProperties = useCallback(async () => {
+    const fetchAgentProperties = useCallback(async ({ quiet = false } = {}) => {
         if (!isMountedRef.current) return;
-        setLoadingProperties(true);
+        // A refresh in the background leaves what the visitor is looking at on screen.
+        if (!quiet) setLoadingProperties(true);
         try {
             // Try fetching with agent.userId first, then agent.id
             const userId = agent.userId || agent.id;
             if (userId) {
                 const properties = await getPropertiesBySellerId(String(userId));
-                if (isMountedRef.current) setFetchedProperties(properties);
+                if (isMountedRef.current) {
+                    setFetchedProperties(properties);
+                    setPropertiesFailed(false);
+                }
             }
         } catch (error) {
-            // Error removed
             // Don't clear - we still have state.properties as fallback
+            if (isMountedRef.current) setPropertiesFailed(true);
         } finally {
             if (isMountedRef.current) setLoadingProperties(false);
         }
@@ -301,15 +307,15 @@ export function useAgentProfile({ agent }: { agent: Agent }) {
     useRealtimeProperties({
         onPropertyCreated: () => {
             // Refresh agent's listings when a new property is created
-            fetchAgentProperties();
+            fetchAgentProperties({ quiet: true });
         },
         onPropertyUpdated: () => {
             // Refresh agent's listings when a property is updated
-            fetchAgentProperties();
+            fetchAgentProperties({ quiet: true });
         },
         onPropertyDeleted: () => {
             // Refresh agent's listings when a property is deleted
-            fetchAgentProperties();
+            fetchAgentProperties({ quiet: true });
         },
     });
 
@@ -758,6 +764,8 @@ export function useAgentProfile({ agent }: { agent: Agent }) {
         isSavingProfile,
         agentCredentials, setAgentCredentials,
         loadingProperties,
+        propertiesFailed,
+        retryProperties: () => void fetchAgentProperties(),
         editForm, setEditForm,
 
         // Computed

@@ -2,6 +2,7 @@ import express from 'express';
 import mongoose from 'mongoose';
 import request from 'supertest';
 import '../../../__tests__/setup';
+import Agency from '../../../models/Agency';
 import Agent from '../../../models/Agent';
 import Property from '../../../models/Property';
 import User from '../../../models/User';
@@ -60,7 +61,10 @@ describe('GET /api/agents', () => {
     await agent('Ana Split', { bio: 'sold in Split' });
     await agent('Ivo', { serviceAreas: ['Split'] });
     await agent('Eva', { specializations: ['Split-level homes'] });
-    expect((await ask({ search: 'split' })).total).toBe(3);
+    await agent('Homer');
+    expect((await ask({ search: 'home' })).total).toBe(2);
+    // A place finds who works there, not who shares its name or mentions it.
+    expect((await ask({ search: 'split' })).names).toEqual(['Ivo']);
     expect((await ask({ search: 'split', in: 'name' })).names).toEqual(['Ana Split']);
     expect((await ask({ search: 'split', in: 'location' })).names).toEqual(['Ivo']);
     expect((await ask({ search: 'split', in: 'specialization' })).names).toEqual(['Eva']);
@@ -70,6 +74,31 @@ describe('GET /api/agents', () => {
     await agent('Local', {}, { city: 'Belgrade', country: 'Serbia' });
     await agent('Other', {}, { city: 'Zagreb', country: 'Croatia' });
     expect((await ask({ search, in: 'location' })).names).toEqual(['Local']);
+  });
+
+  it('narrows by the chosen country and city', async () => {
+    await agent('Lives there', {}, { city: 'Tiranë', country: 'Albania' });
+    await agent('Works there', { serviceAreas: ['Tirana'] }, { city: 'Zagreb', country: 'Croatia' });
+    await agent('Office there', { officeAddress: 'Rruga Myslym Shyri 5, Tirana' });
+    await agent('Next door', {}, { city: 'Durrës', country: 'Albania' });
+    await agent('Mentions it', { bio: 'Tirana, Albania' }, { city: 'Zagreb', country: 'Croatia' });
+    const names = async (query: Record<string, string>) => (await ask({ sort: 'name', ...query })).names;
+    expect(await names({ inCountry: 'AL', inCity: 'Tirana' })).toEqual(['Lives there', 'Office there', 'Works there']);
+    expect(await names({ inCountry: 'AL' })).toEqual(['Lives there', 'Next door', 'Office there', 'Works there']);
+    expect(await names({ search: 'Albania' })).toEqual(['Lives there', 'Next door', 'Office there', 'Works there']);
+    expect(await names({ inCountry: 'HR', search: 'mentions' })).toEqual(['Mentions it']);
+    const { body } = await request(app).get('/api/agents/places');
+    expect(body.countries).toEqual([
+      { code: 'AL', count: 4, cities: [{ name: 'Durrës', count: 1 }, { name: 'Tirana', count: 3 }] },
+      { code: 'HR', count: 2, cities: [{ name: 'Zagreb', count: 2 }] },
+    ]);
+  });
+
+  it('finds an agent without an address where their agency is', async () => {
+    const agencyId = new mongoose.Types.ObjectId();
+    await Agency.collection.insertOne({ _id: agencyId, name: 'A', slug: 'a', invitationCode: 'A', city: 'Budva', country: 'Montenegro' } as never);
+    await agent('Ana', { agencyId });
+    expect((await ask({ search: 'Budva' })).names).toEqual(['Ana']);
   });
 
   it('sorts by each order', async () => {

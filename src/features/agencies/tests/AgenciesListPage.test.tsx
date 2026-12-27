@@ -1,5 +1,5 @@
 /** The agencies page as a visitor uses it: the link holds the search, the server answers it. */
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { NuqsAdapter } from 'nuqs/adapters/react-router/v7';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
@@ -23,12 +23,18 @@ const TOTAL = 25;
 const SUMMARY = { totalAgents: 90, totalProperties: 800, mostProperties: 70, mostAgents: 9, mostExperience: 30 };
 let asked: URLSearchParams[] = [];
 let failing = false;
+let failingPlaces = false;
+const PLACES = [
+  { code: 'AL', count: 5, cities: [{ name: 'Durrës', count: 1 }, { name: 'Tirana', count: 4 }] },
+  { code: 'RS', count: 2, cities: [{ name: 'Belgrade', count: 2 }] },
+];
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
 
 function answer(input: string) {
   const url = new URL(input, 'http://localhost');
   const path = url.pathname.replace(/^.*\/api/, '');
   if (path === '/agencies/mine1') return json({ agency: { _id: 'mine1', name: 'My agency', totalAgents: 2 } });
+  if (path === '/agencies/places') return failingPlaces ? json({ message: 'down' }, 500) : json({ countries: PLACES });
   if (path !== '/agencies') return json({});
   asked.push(url.searchParams);
   if (failing) return json({ message: 'down' }, 500);
@@ -45,6 +51,7 @@ function answer(input: string) {
 beforeEach(() => {
   asked = [];
   failing = false;
+  failingPlaces = false;
   currentUser = null;
   vi.stubGlobal('fetch', vi.fn(async (input: string) => answer(input)));
 });
@@ -74,7 +81,7 @@ describe('agencies page', () => {
   it('puts the order and the filter in the link, and Back takes them out one by one', async () => {
     open();
     await screen.findByText('#1 Agency 1');
-    fireEvent.change(screen.getByRole('combobox'), { target: { value: 'name' } });
+    fireEvent.change(screen.getByRole('combobox', { name: 'filters.sortBy' }), { target: { value: 'name' } });
     await waitFor(() => expect(link()).toEqual({ sort: 'name' }));
     expect(screen.getByTestId('agency-cards-skeleton')).toBeInTheDocument();
     fireEvent.click(screen.getByText('agencies.filterFeatured'));
@@ -111,6 +118,40 @@ describe('agencies page', () => {
   it('lists everyone for "my agency" without an agency', async () => {
     open('/agencies?show=mine');
     await screen.findByText('#1 Agency 1');
+  });
+
+  it('narrows to a country, then a city, and back to everywhere', async () => {
+    open();
+    fireEvent.change(await screen.findByLabelText('common:placeFilter.country'), { target: { value: 'AL' } });
+    await waitFor(() => expect(link()).toEqual({ country: 'AL' }));
+    const city = screen.getByLabelText('common:placeFilter.city');
+    expect(within(city).getAllByRole('option').map((option) => option.textContent)).toEqual(['common:placeFilter.allCities', 'Durrës (1)', 'Tirana (4)']);
+    fireEvent.change(city, { target: { value: 'AL|Tirana' } });
+    await waitFor(() => expect(lastAsked()).toMatchObject({ country: 'AL', city: 'Tirana' }));
+    fireEvent.click(screen.getByText('common:placeFilter.clear'));
+    await waitFor(() => expect(link()).toEqual({}));
+  });
+
+  it('takes a city before its country, and a country by name from a link', async () => {
+    open('/agencies?country=Albania');
+    expect(await screen.findByLabelText('common:placeFilter.country')).toHaveValue('AL');
+    expect(lastAsked().country).toBe('Albania');
+    fireEvent.change(screen.getByLabelText('common:placeFilter.country'), { target: { value: '' } });
+    await waitFor(() => expect(link()).toEqual({}));
+    fireEvent.change(screen.getByLabelText('common:placeFilter.city'), { target: { value: 'RS|Belgrade' } });
+    await waitFor(() => expect(link()).toEqual({ country: 'RS', city: 'Belgrade' }));
+  });
+
+  it('leads out of a search nobody matches, and out of a failed list of places', async () => {
+    failingPlaces = true;
+    open('/agencies?q=nobody&country=AL');
+    expect(await screen.findByRole('alert')).toHaveTextContent('common:placeFilter.failed');
+    failingPlaces = false;
+    fireEvent.click(screen.getByText('common:placeFilter.retry'));
+    expect(await screen.findByLabelText('common:placeFilter.country')).toHaveValue('AL');
+    fireEvent.click(await screen.findByText('filters.clearAllFilters'));
+    await screen.findByText('#1 Agency 1');
+    expect(link()).toEqual({});
   });
 
   it('says when nothing matches, and when the list could not be loaded', async () => {

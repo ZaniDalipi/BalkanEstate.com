@@ -8,8 +8,7 @@ import { useAppContext } from '../context/AppContext';
 import { ArrowLeftIcon, XMarkIcon, ShieldCheckIcon, PencilIcon, ChevronRightIcon } from '../constants';
 import NotificationCenter from '../src/shared/components/NotificationCenter';
 import { convertToUploadableImage, isHeicFile } from '../src/shared/utils/imageConversion';
-import PropertyCard from '../src/features/property-details/components/PropertyCard';
-import PropertyCardSkeleton from '../src/features/property-details/components/PropertyCardSkeleton';
+import { ListingPortfolio } from '../src/features/portfolio';
 import AgencyJoinRequestsModal from './AgencyJoinRequestsModal';
 import InvitationCodeModal from './InvitationCodeModal';
 import FeaturedSubscriptionCard from './shared/FeaturedSubscriptionCard';
@@ -36,7 +35,7 @@ import { toggleAgencyFavorite, checkAgencyFavorite } from '../src/features/saved
 import { SocialShare } from '../src/components/marketing/SocialShare';
 import { goBack, navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
-import { ListingTypePicture, SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
+import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
 import { externalHref } from '@/src/shared/utils/externalUrl';
 
 // Map invalidator component
@@ -160,6 +159,7 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency, loaded }) =
   const [agents, setAgents] = useState<Agent[]>(loaded ? agency.agents || [] : []);
   const [agencyProperties, setAgencyProperties] = useState<any[]>(loaded?.properties ?? []);
   const [loading, setLoading] = useState(!loaded);
+  const [propertiesFailed, setPropertiesFailed] = useState(false);
   const [isJoinRequestsModalOpen, setIsJoinRequestsModalOpen] = useState(false);
   const [joinRequestsRefreshKey, setJoinRequestsRefreshKey] = useState(0);
   const [pendingJoinRequestCount, setPendingJoinRequestCount] = useState(0);
@@ -174,8 +174,6 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency, loaded }) =
   const [showAllMembers, setShowAllMembers] = useState(true);
   const [isLeavingAgency, setIsLeavingAgency] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
-  const [propertyView, setPropertyView] = useState<'active' | 'sold' | 'rented'>('active');
-  const [propertyTypeView, setPropertyTypeView] = useState<'all' | 'sale' | 'rent'>('all');
   const [subscriptionKey, setSubscriptionKey] = useState(0);
   const [showGradientPicker, setShowGradientPicker] = useState(false);
   const [showCoverControls, setShowCoverControls] = useState(false);
@@ -472,11 +470,13 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency, loaded }) =
         setAgencyData(data.agency);
         setAgents(data.agency.agents || []);
         setAgencyProperties(data.properties || []);
+        setPropertiesFailed(false);
       } else {
         // Fallback to prop data if API fails
         setAgencyData(agency);
         setAgents(agency.agents || []);
         setAgencyProperties([]);
+        setPropertiesFailed(true);
       }
 
     } catch (_error) {
@@ -484,6 +484,7 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency, loaded }) =
       setAgencyData(agency);
       setAgents(agency.agents || []);
       setAgencyProperties([]);
+      setPropertiesFailed(true);
     } finally {
       if (!silent) setLoading(false);
     }
@@ -499,11 +500,10 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency, loaded }) =
   }, [agents]);
 
   // Memoized filtered properties to avoid recalculating on every render
-  const { activeProperties, soldProperties, rentedProperties } = useMemo(() => {
+  const { activeProperties, soldProperties } = useMemo(() => {
     const active = agencyProperties.filter(p => p.status === 'active');
     const sold = agencyProperties.filter(p => p.status === 'sold');
-    const rented = agencyProperties.filter(p => p.status === 'rented');
-    return { activeProperties: active, soldProperties: sold, rentedProperties: rented };
+    return { activeProperties: active, soldProperties: sold };
   }, [agencyProperties]);
 
   // Properties with coordinates - memoized
@@ -1169,11 +1169,6 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency, loaded }) =
     // Force re-render of subscription card
     setSubscriptionKey((prev) => prev + 1);
   };
-
-  // Scroll to top when property view changes
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [propertyView]);
 
   // Sync positions when agencyData changes (e.g., after re-fetch) — skip during active repositioning
   useEffect(() => {
@@ -2836,145 +2831,21 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency, loaded }) =
         )}
 
         {/* Properties Section with Tab Navigation */}
-        <div className="bg-white rounded-2xl shadow-xl p-6 md:p-8 border border-slate-100">
-          {/* Section Header with Tabs */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-            <div className="flex items-center gap-3">
-              <SoftIcon name="home" className="w-10 h-10 flex-shrink-0" />
-              <div>
-                <h2 className="text-xl font-bold text-slate-900">{t('agencyDetails:properties.portfolio', 'Property Portfolio')}</h2>
-                <p className="text-xs text-slate-500">{t('agencyDetails:properties.totalProperties', '{{count}} total properties', { count: agencyProperties.length })}</p>
-              </div>
-            </div>
-
-            {/* Tab Buttons */}
-            <div className="flex bg-slate-100 rounded-xl p-1">
-              <button
-                onClick={() => setPropertyView('active')}
-                className={`relative flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg transition-all duration-300 ${
-                  propertyView === 'active'
-                    ? 'bg-white text-slate-900 shadow-sm'
-                    : 'text-slate-500 hover:text-slate-700'
-                }`}
-              >
-                <span className={`w-2 h-2 rounded-full ${propertyView === 'active' ? 'bg-emerald-500' : 'bg-slate-300'}`}></span>
-                {t('agencyDetails:properties.activeListingsTitle')}
-                <span className={`ml-1 px-2 py-0.5 text-xs font-bold rounded-md ${
-                  propertyView === 'active' ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-500'
-                }`}>
-                  {activeProperties.length}
-                </span>
-              </button>
-              <button
-                onClick={() => setPropertyView('sold')}
-                className={`relative flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg transition-all duration-300 ${
-                  propertyView === 'sold'
-                    ? 'bg-white text-slate-900 shadow-sm'
-                    : 'text-slate-500 hover:text-slate-700'
-                }`}
-              >
-                <span className={`w-2 h-2 rounded-full ${propertyView === 'sold' ? 'bg-amber-500' : 'bg-slate-300'}`}></span>
-                {t('agencyDetails:properties.soldPropertiesTitle')}
-                <span className={`ml-1 px-2 py-0.5 text-xs font-bold rounded-md ${
-                  propertyView === 'sold' ? 'bg-amber-100 text-amber-700' : 'bg-slate-200 text-slate-500'
-                }`}>
-                  {soldProperties.length}
-                </span>
-              </button>
-              {rentedProperties.length > 0 && (
-                <button
-                  onClick={() => setPropertyView('rented')}
-                  className={`relative flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg transition-all duration-300 ${
-                    propertyView === 'rented'
-                      ? 'bg-white text-slate-900 shadow-sm'
-                      : 'text-slate-500 hover:text-slate-700'
-                  }`}
-                >
-                  <span className={`w-2 h-2 rounded-full ${propertyView === 'rented' ? 'bg-orange-500' : 'bg-slate-300'}`}></span>
-                  {t('agencyDetails:properties.rented', 'Rented')}
-                  <span className={`ml-1 px-2 py-0.5 text-xs font-bold rounded-md ${
-                    propertyView === 'rented' ? 'bg-orange-100 text-orange-700' : 'bg-slate-200 text-slate-500'
-                  }`}>
-                    {rentedProperties.length}
-                  </span>
-                </button>
-              )}
+        <div className="bg-white rounded-2xl shadow-xl p-4 sm:p-6 md:p-8 border border-slate-100">
+          <div className="flex items-center gap-3 mb-6">
+            <SoftIcon name="home" className="w-10 h-10 flex-shrink-0" />
+            <div>
+              <h2 className="text-xl font-bold text-slate-900">{t('agencyDetails:properties.portfolio', 'Property Portfolio')}</h2>
+              <p className="min-h-4 text-xs text-slate-500">{!loading && t('agencyDetails:properties.totalProperties', '{{count}} total properties', { count: agencyProperties.length })}</p>
             </div>
           </div>
-
-          {/* Listing Type Filter (Sale / Rent) */}
-          {(() => {
-            const allProps = [...activeProperties, ...soldProperties, ...rentedProperties];
-            const currentProps = propertyView === 'active' ? activeProperties : propertyView === 'sold' ? soldProperties : rentedProperties;
-            const allSaleCount = allProps.filter(p => (p.listingType || 'sale') === 'sale').length;
-            const allRentCount = allProps.filter(p => p.listingType === 'rent').length;
-            const saleCount = currentProps.filter(p => (p.listingType || 'sale') === 'sale').length;
-            const rentCount = currentProps.filter(p => p.listingType === 'rent').length;
-            if (allSaleCount > 0 && allRentCount > 0) {
-              return (
-                <div className="flex gap-2 mb-6">
-                  <button
-                    onClick={() => setPropertyTypeView('all')}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-                      propertyTypeView === 'all' ? 'bg-slate-800 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                    }`}
-                  >
-                    {t('agencyDetails:properties.allCount', 'All ({{count}})', { count: currentProps.length })}
-                  </button>
-                  <button
-                    onClick={() => setPropertyTypeView('sale')}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-                      propertyTypeView === 'sale' ? 'bg-emerald-600 text-white' : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
-                    }`}
-                  >
-                    <ListingTypePicture type="sale" className="inline-block w-4 h-4 mr-1 align-[-3px]" />{t('agencyDetails:properties.forSaleCount', 'For Sale ({{count}})', { count: saleCount })}
-                  </button>
-                  <button
-                    onClick={() => setPropertyTypeView('rent')}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-                      propertyTypeView === 'rent' ? 'bg-blue-600 text-white' : 'bg-blue-50 text-blue-700 hover:bg-blue-100'
-                    }`}
-                  >
-                    <ListingTypePicture type="rent" className="inline-block w-4 h-4 mr-1 align-[-3px]" />{t('agencyDetails:properties.forRentCount', 'For Rent ({{count}})', { count: rentCount })}
-                  </button>
-                </div>
-              );
-            }
-            return null;
-          })()}
-
-          {/* Properties Grid */}
-          {(() => {
-            const baseProps = propertyView === 'active' ? activeProperties : propertyView === 'sold' ? soldProperties : rentedProperties;
-            const displayProps = propertyTypeView === 'all' ? baseProps : baseProps.filter(p => (p.listingType || 'sale') === propertyTypeView);
-            if (loading) {
-              return (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                  {[1, 2, 3].map(i => <PropertyCardSkeleton key={i} />)}
-                </div>
-              );
-            }
-            if (displayProps.length > 0) {
-              return (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                  {displayProps.map(property => (
-                    <PropertyCard key={property.id || property._id} property={property} />
-                  ))}
-                </div>
-              );
-            }
-            return (
-              <div className="py-16 text-center">
-                <SoftIcon name="home" className="w-16 h-16 mx-auto mb-4" />
-                <p className="text-slate-500 font-medium">
-                  {propertyView === 'active' ? t('agencyDetails:properties.noActiveListings') : t('agencyDetails:properties.noSoldProperties')}
-                </p>
-                <p className="text-sm text-slate-400 mt-1">
-                  {propertyView === 'active' ? t('agencyDetails:properties.checkBackSoon') : t('agencyDetails:properties.soldWillAppear')}
-                </p>
-              </div>
-            );
-          })()}
+          <ListingPortfolio
+            listings={agencyProperties}
+            columns="three"
+            loading={loading}
+            failed={propertiesFailed}
+            onRetry={() => void fetchAgencyData()}
+          />
         </div>
       </div>
 

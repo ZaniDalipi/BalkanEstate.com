@@ -6,6 +6,8 @@ const PARSERS = {
   q: parseAsString.withDefault(''),
   show: parseAsStringLiteral(AGENCY_SHOWS).withDefault('all'),
   sort: parseAsStringLiteral(AGENCY_SORTS).withDefault('properties'),
+  country: parseAsString.withDefault(''),
+  city: parseAsString.withDefault(''),
 };
 
 /** The agency directory's search, held by the link alone. A choice is a step Back can undo. */

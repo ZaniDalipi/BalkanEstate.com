@@ -80,7 +80,7 @@ const AgentFilterPanel: React.FC<AgentFilterPanelProps> = ({ search, update }) =
             aria-label={t('agents:filters.minimumRating')}
           value={search.minRating ?? 0}
             onChange={(e) => update({ minRating: AGENT_RATINGS.find((rating) => rating === Number(e.target.value)) ?? null })}
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary focus:border-primary"
+            className="select-chevron min-h-11 w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary focus:border-primary"
           >
             <option value="0">{t('agents:filters.anyRating')}</option>
             <option value="3">{t('agents:filters.stars', { count: 3 })}</option>
@@ -96,7 +96,7 @@ const AgentFilterPanel: React.FC<AgentFilterPanelProps> = ({ search, update }) =
             aria-label={t('agents:filters.experience')}
           value={search.minExperience ?? 0}
             onChange={(e) => update({ minExperience: AGENT_EXPERIENCE.find((years) => years === Number(e.target.value)) ?? null })}
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary focus:border-primary"
+            className="select-chevron min-h-11 w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary focus:border-primary"
           >
             <option value="0">{t('agents:filters.anyExperience')}</option>
             <option value="1">{t('agents:filters.yearsPlus', { count: 1 })}</option>
@@ -113,7 +113,7 @@ const AgentFilterPanel: React.FC<AgentFilterPanelProps> = ({ search, update }) =
             aria-label={t('agents:filters.priceRangeFocus')}
           value={search.price ?? 'all'}
             onChange={(e) => update({ price: AGENT_PRICES.find((price) => price === e.target.value) ?? null })}
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary focus:border-primary"
+            className="select-chevron min-h-11 w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary focus:border-primary"
           >
             <option value="all">{t('agents:filters.allPriceRanges')}</option>
             <option value="affordable">{t('agents:filters.affordable')}</option>

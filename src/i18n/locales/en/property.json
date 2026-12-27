@@ -1322,5 +1322,26 @@
       "seeHome": "See the home",
       "notNow": "Not now"
     }
+  },
+  "portfolio": {
+    "active": "Active listings",
+    "sold": "Sold",
+    "rented": "Rented",
+    "statusLabel": "Status",
+    "searchLabel": "Search these properties",
+    "searchPlaceholder": "City, type, rooms, price, ID…",
+    "noMatchesHint": "Try a city, a property type, a feature, “2 bedrooms” or “under 100k”.",
+    "pageOf": "Page {{page}} of {{total}}",
+    "failed": "These properties could not be loaded.",
+    "retry": "Try again",
+    "all": "All",
+    "noListings": "No listings available",
+    "clearSearch": "Clear search",
+    "noMatches": "No properties match your search",
+    "showingRange": "Showing {{from}}–{{to}} of {{total}}",
+    "pagination": "Listing pages",
+    "previousPage": "Previous",
+    "nextPage": "Next",
+    "goToPage": "Page {{page}}"
   }
 }

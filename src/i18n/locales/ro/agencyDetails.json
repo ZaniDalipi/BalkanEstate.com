@@ -147,13 +147,7 @@
     },
     "activeListings": "ANUNȚURI ACTIVE",
     "soldProperties": "PROPRIETĂȚI VÂNDUTE",
-    "activeListingsTitle": "Anunțuri active",
-    "soldPropertiesTitle": "Proprietăți vândute",
     "propertiesCount": "{{count}} proprietăți",
-    "noActiveListings": "Momentan nu există anunțuri active",
-    "noSoldProperties": "Încă nu există proprietăți vândute",
-    "checkBackSoon": "Revino curând pentru proprietăți noi",
-    "soldWillAppear": "Proprietățile vândute vor apărea aici",
     "map": "Harta proprietăților",
     "activeCount": "{{count}} active",
     "soldCount": "{{count}} vândute",
@@ -164,10 +158,7 @@
     "soldCountLabel": "Vândute ({{count}})",
     "serviceAreaLocation": "Locația zonei deservite",
     "portfolio": "Portofoliu de proprietăți",
-    "totalProperties": "{{count}} proprietăți în total",
-    "rented": "Închiriat",
-    "allCount": "Toate ({{count}})",
-    "forRentCount": "De închiriat ({{count}})"
+    "totalProperties": "{{count}} proprietăți în total"
   },
   "editModal": {
     "title": "Editează Agenția",

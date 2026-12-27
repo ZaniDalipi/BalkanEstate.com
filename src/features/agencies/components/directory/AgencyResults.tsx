@@ -11,16 +11,18 @@ interface AgencyResultsProps {
   searching: boolean;
   mine: boolean;
   onCreate: () => void;
+  /** Back to every agency. */
+  onClear: () => void;
 }
 
 /** The agency cards, and what stands in for them while loading, on failure or with no match. */
-const AgencyResults: React.FC<AgencyResultsProps> = ({ found, searching, mine, onCreate }) => {
+const AgencyResults: React.FC<AgencyResultsProps> = ({ found, searching, mine, onCreate, onClear }) => {
   const { t } = useTranslation(['agents', 'common']);
   const { agencies, total = 0 } = found;
 
   if (found.isLoading) return <AgencyCardsSkeleton count={6} />;
   if (agencies.length === 0) {
-    return found.isError ? <AgenciesFailed onRetry={found.retry} /> : <NoAgencies searching={searching} mine={mine} onCreate={onCreate} />;
+    return found.isError ? <AgenciesFailed onRetry={found.retry} /> : <NoAgencies searching={searching} mine={mine} onCreate={onCreate} onClear={onClear} />;
   }
   return (
     <div className="space-y-6 sm:space-y-8">

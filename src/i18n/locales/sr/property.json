@@ -1323,5 +1323,26 @@
       "seeHome": "Pogledaj nekretninu",
       "notNow": "Ne sada"
     }
+  },
+  "portfolio": {
+    "active": "Активни огласи",
+    "sold": "Продато",
+    "rented": "Издато",
+    "statusLabel": "Статус",
+    "searchLabel": "Претражи ове некретнине",
+    "searchPlaceholder": "Град, тип, собе, цена, ID…",
+    "noMatchesHint": "Пробајте град, тип некретнине, карактеристику, „2 собе“ или „до 100k“.",
+    "pageOf": "Страница {{page}} од {{total}}",
+    "failed": "Ове некретнине нису могле да се учитају.",
+    "retry": "Покушај поново",
+    "all": "Све",
+    "noListings": "Нема доступних огласа",
+    "clearSearch": "Обриши претрагу",
+    "noMatches": "Ниједна некретнина не одговара претрази",
+    "showingRange": "Приказано {{from}}–{{to}} од {{total}}",
+    "pagination": "Странице огласа",
+    "previousPage": "Претходна",
+    "nextPage": "Следећа",
+    "goToPage": "Страница {{page}}"
   }
 }

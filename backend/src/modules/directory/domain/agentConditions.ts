@@ -59,6 +59,9 @@ export function searchedFields(searchIn: unknown): string[] {
   }
 }
 
+/** Whether a text in this search can mean a place: not when only names or specialties are asked for. */
+export const searchesPlaces = (searchIn: unknown): boolean => searchIn !== 'name' && searchIn !== 'specialization';
+
 /** Sort orders by name; anything else is the site's own score. `_id` settles ties, so pages never overlap. */
 export function agentSort(sort: unknown): Record<string, 1 | -1> {
   switch (sort) {

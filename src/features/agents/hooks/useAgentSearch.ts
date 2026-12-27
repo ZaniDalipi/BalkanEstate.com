@@ -25,6 +25,8 @@ const PARSERS = {
   city: parseAsString.withDefault(''),
   area: parseAsString.withDefault(''),
   country: parseAsString.withDefault(''),
+  inCountry: parseAsString.withDefault(''),
+  inCity: parseAsString.withDefault(''),
 };
 
 /** The agent directory's search, held by the link alone. A choice is a step Back can undo. */

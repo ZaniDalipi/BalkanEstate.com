@@ -30,6 +30,7 @@ function answer(input: string) {
   const url = new URL(input, 'http://localhost');
   const path = url.pathname.replace(/^.*\/api/, '');
   if (path === '/agents/totals') return json({ agents: TOTAL, activeListings: 77 });
+  if (path === '/agents/places') return json({ countries: [{ code: 'AL', count: 5, cities: [{ name: 'Tirana', count: 4 }] }] });
   if (path === '/agencies') return json({ agencies: [], pagination: { total: 5 } });
   if (path.startsWith('/agents/')) return path.endsWith('AGT-3') ? json({ agent: agent(3) }) : json({ message: 'Agent not found' }, 404);
   if (path !== '/agents') return json({});
@@ -117,6 +118,15 @@ describe('agents page', () => {
     expect(link()).toEqual({});
   });
 
+  it('narrows to a city, and back with the other filters', async () => {
+    open('/agents?q=nobody');
+    fireEvent.change(await screen.findByLabelText('common:placeFilter.city'), { target: { value: 'AL|Tirana' } });
+    await waitFor(() => expect(link()).toEqual({ q: 'nobody', inCountry: 'AL', inCity: 'Tirana' }));
+    await waitFor(() => expect(lastAsked()).toEqual({ search: 'nobody', inCountry: 'AL', inCity: 'Tirana', sort: 'rating', page: '1', limit: '9' }));
+    fireEvent.click(await screen.findByText('agents:filters.clearAllFilters'));
+    await waitFor(() => expect(link()).toEqual({}));
+  });
+
   it('lists the agents near a place, and leads back to all of them', async () => {
     open('/agents?near=42.00,21.43&city=Skopje&area=Centar&country=MK&sort=nearest');
     expect(screen.getByTestId('near-count-skeleton')).toBeInTheDocument();
@@ -124,6 +134,7 @@ describe('agents page', () => {
     expect(lastAsked()).toEqual({ near: '42.00,21.43', city: 'Skopje', area: 'Centar', country: 'MK', sort: 'nearest', page: '1', limit: '9' });
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('near.title');
     expect(screen.getByText('near.found')).toBeInTheDocument();
+    expect(screen.queryByLabelText('common:placeFilter.country')).not.toBeInTheDocument();
     fireEvent.click(screen.getByText('near.showAll'));
     await waitFor(() => expect(link()).toEqual({}));
     await waitFor(() => expect(lastAsked()).toEqual({ sort: 'rating', page: '1', limit: '9' }));
