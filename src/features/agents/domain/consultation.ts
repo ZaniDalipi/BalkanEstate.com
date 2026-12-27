@@ -1,14 +1,17 @@
 /** Asking an agent for a consultation: what can be chosen, what is wrong with it, and how the agent reads it. */
 
+import { addDays, isoDay } from '@/src/shared/utils/calendarDays';
 import { fromISODate } from '@/src/shared/utils/dmyDate';
 import { validateDmyDate, validateTextField, validateUpcomingTime, type FieldCheck } from '@/src/shared/utils/validation';
 
 export const CONSULTATION_TIMES = ['09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00'] as const;
 export const CONSULTATION_TOPICS = ['buying', 'selling', 'investing', 'market', 'other'] as const;
 export const MAX_NOTES = 1000;
+/** How far ahead somebody can ask for. */
+const DAYS_AHEAD = 90;
 
 export interface ConsultationForm {
-  /** yyyy-mm-dd, as a date input gives it. */
+  /** yyyy-mm-dd */
   date: string;
   time: string;
   topic: string;
@@ -22,8 +25,8 @@ export const EMPTY_CONSULTATION: ConsultationForm = { date: '', time: '', topic:
 export const timesOn = (date: string, now: Date): string[] =>
   CONSULTATION_TIMES.filter((time) => validateUpcomingTime(date, time, now).isValid);
 
-/** The first day somebody can ask for: today, or tomorrow once the last time of today has passed. */
-export function earliestDay(now: Date): Date {
+/** Today, or tomorrow once the last time of today has passed. */
+function earliestDay(now: Date): Date {
   const last = CONSULTATION_TIMES[CONSULTATION_TIMES.length - 1];
   const [hours, minutes] = last.split(':').map(Number);
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hours, minutes);
@@ -31,15 +34,29 @@ export function earliestDay(now: Date): Date {
   return new Date(now.getFullYear(), now.getMonth(), day);
 }
 
-/** The form after a change; a time that the new date no longer offers has to be chosen again. */
+/** The first and last day somebody can ask for. */
+export function bookableDays(now: Date): { min: string; max: string } {
+  return { min: isoDay(earliestDay(now)), max: addDays(isoDay(now), DAYS_AHEAD) };
+}
+
+const isBookable = (date: string, now: Date): boolean => {
+  const { min, max } = bookableDays(now);
+  return date >= min && date <= max;
+};
+
+/** The form after a change; a date or time that is no longer offered (also in a saved draft) has to be chosen again. */
 export function changeConsultation(form: ConsultationForm, change: Partial<ConsultationForm>, now: Date): ConsultationForm {
-  const next = { ...form, ...change };
+  const changed = { ...form, ...change };
+  const next = isBookable(changed.date, now) ? changed : { ...changed, date: '' };
   return next.time && !timesOn(next.date, now).includes(next.time) ? { ...next, time: '' } : next;
 }
 
+const startOf = (day: string): Date => new Date(`${day}T00:00:00`);
+
 const checkDate = (date: string, now: Date): FieldCheck => {
-  const typed = fromISODate(date);
-  return typed ? validateDmyDate(typed, { min: earliestDay(now) }) : validateTextField('', { required: true, max: 10 });
+  const { min, max } = bookableDays(now);
+  const chosen = validateTextField(fromISODate(date), { required: true, max: 10 });
+  return chosen.isValid ? validateDmyDate(fromISODate(date), { min: startOf(min), max: startOf(max) }) : chosen;
 };
 
 const checkTime = ({ date, time }: ConsultationForm, now: Date): FieldCheck => {

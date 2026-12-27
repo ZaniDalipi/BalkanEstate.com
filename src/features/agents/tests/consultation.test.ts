@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  changeConsultation, checkConsultation, CONSULTATION_TIMES, consultationMessage, earliestDay, EMPTY_CONSULTATION, failureOf, MAX_NOTES, timesOn,
+  bookableDays, changeConsultation, checkConsultation, CONSULTATION_TIMES, consultationMessage, EMPTY_CONSULTATION, failureOf, MAX_NOTES, timesOn,
 } from '../domain/consultation';
 
 const NOON = new Date(2026, 11, 28, 12, 0);
@@ -15,9 +15,13 @@ describe('the times that can be chosen', () => {
     expect(timesOn('', NOON)).toEqual([...CONSULTATION_TIMES]);
   });
 
-  it('starts tomorrow once the last time of today has passed, also into a new year', () => {
-    expect(earliestDay(NOON)).toEqual(new Date(2026, 11, 28));
-    expect(earliestDay(EVENING)).toEqual(new Date(2027, 0, 1));
+  it('offers 90 days, from tomorrow once the last time of today has passed', () => {
+    expect(bookableDays(NOON)).toEqual({ min: '2026-12-28', max: '2027-03-28' });
+    expect(bookableDays(EVENING)).toEqual({ min: '2027-01-01', max: '2027-03-31' });
+  });
+
+  it.each(['0002-01-01', '0020-12-29', '2026-12-27', '2028-01-01'])('drops the date %s, also from a saved draft', (date) => {
+    expect(changeConsultation(EMPTY_CONSULTATION, { ...good, date }, NOON)).toEqual({ ...good, date: '' });
   });
 
   it('drops a chosen time that the new date no longer offers', () => {
@@ -37,6 +41,8 @@ describe('checkConsultation', () => {
 
   it('refuses a day or a time that has passed, and notes that are too long', () => {
     expect(wrong({ date: '2026-12-27', time: '' })).toEqual([['date', 'dateTooEarly'], ['time', 'required']]);
+    expect(wrong({ date: '2028-01-01' })).toEqual([['date', 'dateTooLate']]);
+    expect(wrong({ date: '0020-12-29', time: '' })).toEqual([['date', 'dateNotReal'], ['time', 'required']]);
     expect(wrong({ date: '2026-12-28', time: '12:00' })).toEqual([['time', 'timePassed']]);
     expect(wrong({ notes: 'x'.repeat(MAX_NOTES + 1) })).toEqual([['notes', 'maxLength']]);
   });

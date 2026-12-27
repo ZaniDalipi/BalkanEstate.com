@@ -1,8 +1,8 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import LabelledControl from '@/src/shared/components/forms/LabelledControl';
-import { formatDMY, toISODate } from '@/src/shared/utils/dmyDate';
-import { CONSULTATION_TOPICS, earliestDay, MAX_NOTES, timesOn, type ConsultationField, type ConsultationForm } from '../../../domain/consultation';
+import DatePickerField from '@/src/shared/components/forms/calendar/DatePickerField';
+import { bookableDays, CONSULTATION_TOPICS, MAX_NOTES, timesOn, type ConsultationField, type ConsultationForm } from '../../../domain/consultation';
 
 interface Props {
   form: ConsultationForm;
@@ -26,10 +26,9 @@ const ConsultationFields: React.FC<Props> = ({ form, errors, onChange, disabled 
   return (
     <>
       <div className="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2">
-        <LabelledControl label={t('profilePage.consultationModal.preferredDate', 'Preferred Date *')} error={errors.date}>
-          {(control) => <input {...control} type="date" required disabled={disabled} value={form.date} min={toISODate(formatDMY(earliestDay(now)))}
-            onChange={(e) => onChange({ date: e.target.value })} />}
-        </LabelledControl>
+        {/* Side by side, the open calendar goes under both fields */}
+        <DatePickerField label={t('profilePage.consultationModal.preferredDate', 'Preferred Date *')} error={errors.date} disabled={disabled}
+          value={form.date} onChange={(date) => onChange({ date })} {...bookableDays(now)} calendarClassName="min-[480px]:order-last min-[480px]:col-span-2" />
         <LabelledControl label={t('profilePage.consultationModal.preferredTime', 'Preferred Time *')} error={errors.time}>
           {(control) => (
             <select {...control} required disabled={disabled} value={form.time} onChange={(e) => onChange({ time: e.target.value })}>

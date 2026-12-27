@@ -980,5 +980,33 @@
     "clear": "Prikaži sva mjesta",
     "failed": "Spisak država i gradova nije mogao da se učita.",
     "retry": "Pokušaj ponovo"
+  },
+  "calendar": {
+    "chooseDate": "Odaberite datum",
+    "previousMonth": "Prethodni mjesec",
+    "nextMonth": "Sljedeći mjesec",
+    "months": [
+      "Januar",
+      "Februar",
+      "Mart",
+      "April",
+      "Maj",
+      "Jun",
+      "Jul",
+      "Avgust",
+      "Septembar",
+      "Oktobar",
+      "Novembar",
+      "Decembar"
+    ],
+    "weekdays": [
+      "Pon",
+      "Uto",
+      "Sre",
+      "Čet",
+      "Pet",
+      "Sub",
+      "Ned"
+    ]
   }
 }

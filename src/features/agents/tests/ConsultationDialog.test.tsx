@@ -19,7 +19,6 @@ vi.mock('@/src/app/router/navigation', () => ({ navigate: (...args: unknown[]) =
 const { default: ConsultationDialog } = await import('../presentation/components/consultation/ConsultationDialog');
 
 const agent = { id: 'a1', userId: 'u1', name: 'Ana Agent' } as Agent;
-const nextYear = `${new Date().getFullYear() + 1}-06-15`;
 const onClose = vi.fn();
 
 const open = (ownProfile = false) => render(
@@ -28,8 +27,16 @@ const open = (ownProfile = false) => render(
 );
 const send = () => fireEvent.click(screen.getByRole('button', { name: 'Schedule Consultation' }));
 const choose = (label: string, value: string) => fireEvent.change(screen.getByLabelText(label), { target: { value } });
+const date = () => screen.getByLabelText(/^Preferred Date \*/);
+/** The last day of next month: always ahead, and within what can be chosen. */
+const pickDate = () => {
+  fireEvent.click(date());
+  fireEvent.click(screen.getByRole('button', { name: 'Next month' }));
+  const days = screen.getAllByRole('button', { name: /\d{2}\/\d{2}\/\d{4}/ }).filter((day) => day !== date());
+  fireEvent.click(days[days.length - 1]);
+};
 const fill = () => {
-  choose('Preferred Date *', nextYear);
+  pickDate();
   choose('Preferred Time *', '10:00');
   choose('Topic *', 'selling');
 };
@@ -52,11 +59,23 @@ describe('ConsultationDialog', () => {
     open();
     send();
     expect(await screen.findAllByRole('alert')).toHaveLength(3);
-    expect(screen.getByLabelText('Preferred Date *')).toHaveAccessibleDescription('This field is required');
-    await waitFor(() => expect(screen.getByLabelText('Preferred Date *')).toHaveFocus());
+    expect(date()).toHaveAccessibleDescription('This field is required');
+    await waitFor(() => expect(date()).toHaveFocus());
     choose('Topic *', 'buying');
     expect(screen.getByLabelText('Topic *')).not.toHaveAttribute('aria-invalid');
     expect(createConversation).not.toHaveBeenCalled();
+  });
+
+  it('takes the date from a calendar, where it cannot be typed and Esc only closes the calendar', () => {
+    open();
+    expect(document.querySelector('input')).toBeNull();
+    fireEvent.click(date());
+    fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
+    expect(screen.queryByRole('button', { name: 'Next month' })).not.toBeInTheDocument();
+    expect(onClose).not.toHaveBeenCalled();
+    pickDate();
+    expect(date()).toHaveAccessibleName(/^Preferred Date \* \w{3}, \d{2}\/\d{2}\/\d{4}$/);
+    expect(date()).toHaveFocus();
   });
 
   it('sends the request once, then opens the conversation', async () => {

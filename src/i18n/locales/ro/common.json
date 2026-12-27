@@ -980,5 +980,33 @@
     "clear": "Arată toate locurile",
     "failed": "Lista țărilor și orașelor nu a putut fi încărcată.",
     "retry": "Încearcă din nou"
+  },
+  "calendar": {
+    "chooseDate": "Alegeți data",
+    "previousMonth": "Luna anterioară",
+    "nextMonth": "Luna următoare",
+    "months": [
+      "Ianuarie",
+      "Februarie",
+      "Martie",
+      "Aprilie",
+      "Mai",
+      "Iunie",
+      "Iulie",
+      "August",
+      "Septembrie",
+      "Octombrie",
+      "Noiembrie",
+      "Decembrie"
+    ],
+    "weekdays": [
+      "Lun",
+      "Mar",
+      "Mie",
+      "Joi",
+      "Vin",
+      "Sâm",
+      "Dum"
+    ]
   }
 }

@@ -980,5 +980,33 @@
     "clear": "Shfaq të gjitha vendet",
     "failed": "Lista e shteteve dhe qyteteve nuk u ngarkua dot.",
     "retry": "Provo përsëri"
+  },
+  "calendar": {
+    "chooseDate": "Zgjidhni datën",
+    "previousMonth": "Muaji i kaluar",
+    "nextMonth": "Muaji tjetër",
+    "months": [
+      "Janar",
+      "Shkurt",
+      "Mars",
+      "Prill",
+      "Maj",
+      "Qershor",
+      "Korrik",
+      "Gusht",
+      "Shtator",
+      "Tetor",
+      "Nëntor",
+      "Dhjetor"
+    ],
+    "weekdays": [
+      "Hën",
+      "Mar",
+      "Mër",
+      "Enj",
+      "Pre",
+      "Sht",
+      "Die"
+    ]
   }
 }
