@@ -12,7 +12,7 @@
 import { describe, it, expect } from 'vitest';
 import { stripAttributesForType, attributeEntries, statsForType } from '@/shared/property/typeAttributes';
 import { transformBackendProperty, transformToBackendProperty } from '@/src/features/properties/api/propertyApi';
-import { ALLOWED_PROPERTY_FIELDS } from '@/backend/src/controllers/propertyController';
+import { ALLOWED_PROPERTY_FIELDS } from '@/backend/src/config/propertyFields';
 import { normalizeTypeAttributes } from '@/backend/src/config/typeAttributes';
 import { sanitizeProperty } from '@/backend/src/utils/responseSanitizer';
 import type { Property } from '@/types';

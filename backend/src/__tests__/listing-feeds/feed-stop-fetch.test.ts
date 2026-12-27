@@ -6,6 +6,7 @@
  */
 
 import { Types } from 'mongoose';
+import { waitFor } from '../helpers/waitFor';
 import type { Request, Response } from 'express';
 import ListingSource from '../../models/ListingSource';
 import { stopPreview } from '../../controllers/userListingSourceController';
@@ -26,13 +27,6 @@ const call = async (handler: (req: Request, res: Response) => Promise<void>, req
   return out;
 };
 const tick = () => new Promise((r) => setTimeout(r, 5));
-const waitFor = async (check: () => Promise<boolean>, tries = 100) => {
-  for (let i = 0; i < tries; i++) {
-    if (await check()) return;
-    await tick();
-  }
-  throw new Error('condition not met');
-};
 
 describe('stopping vs deleting', () => {
   it('fails the job with a code that says why, and aborts its signal with that reason', () => {

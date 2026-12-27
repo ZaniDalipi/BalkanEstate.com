@@ -13,6 +13,7 @@ import { getPreviewJob, isPreviewRunning, startPreviewJob, previewWithCheckpoint
 import { createJobStore } from '../../services/backgroundJobs';
 import { walkPages } from '../../services/listingAdapters/pagination/walkPages';
 import { isJobCancelled, JOB_CANCELLED_CODE } from '../../services/jobCancellation';
+import { waitFor } from '../helpers/waitFor';
 import * as previewService from '../../services/listingPreviewService';
 import type { PreviewResult } from '../../services/listingPreviewService';
 
@@ -85,8 +86,8 @@ describe('deleting a feed', () => {
     );
 
     const job = startPreviewJob(source, String(userId), { limit: 50, newOnly: true }, previewWithCheckpoint);
-    await tick(); await tick(); await tick();
-    expect(pagesRead).toBeGreaterThan(0);
+    // It writes to the database first, so how long the first page takes depends on the machine
+    await waitFor(() => pagesRead > 0);
 
     const out = await call(remove, { user: { _id: userId }, params: { id: String(source._id) } });
     expect(out.status).toBe(200);
