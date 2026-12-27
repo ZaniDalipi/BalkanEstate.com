@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useQueryClient } from '@tanstack/react-query';
 import { XMarkIcon } from '@/constants';
@@ -15,6 +15,7 @@ import BeforeAfterSlider from './BeforeAfterSlider';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { saveImage } from '@/src/shared/utils/pwa';
+import { useEscapeLayer } from '@/src/features/developments/components/public/explorer/useEscapeLayer';
 
 interface RoomStylerModalProps {
     /** URL of the room photo to restyle: our media CDN, or a feed listing's photo */
@@ -31,6 +32,8 @@ const RoomStylerModal: React.FC<RoomStylerModalProps> = ({ imageUrl, owner, onCl
     const { t } = useTranslation(['property']);
     const { state} = useAppContext();
     const queryClient = useQueryClient();
+    const layerRef = useRef<HTMLDivElement>(null);
+    useEscapeLayer(layerRef, onClose);
 
     // Fetch the user's real quota FIRST so we only show "limit reached" when the
     // account has actually run out — subscribers/agency users see their true limit.
@@ -108,7 +111,7 @@ const RoomStylerModal: React.FC<RoomStylerModalProps> = ({ imageUrl, owner, onCl
     const generateDisabled = status === 'loading' || isExhausted;
 
     return (
-        <div className="fixed inset-0 z-[6100] flex items-stretch justify-center bg-black/95 backdrop-blur-md p-0 sm:items-center sm:p-6" role="dialog" aria-modal="true">
+        <div className="fixed inset-0 z-[6100] flex items-stretch justify-center bg-black/95 backdrop-blur-md p-0 sm:items-center sm:p-6" ref={layerRef} role="dialog" aria-modal="true" aria-label={t('property:roomStyler.title', 'Reimagine this room')}>
             <div className="relative flex h-full w-full max-h-full flex-col overflow-hidden bg-white shadow-lg dark:bg-neutral-900 sm:h-auto sm:max-h-[95vh] sm:max-w-6xl sm:rounded-2xl">
 
                 {/* Header */}

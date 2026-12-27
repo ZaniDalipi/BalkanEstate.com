@@ -15,6 +15,8 @@ import { isEmailTakenError, sameEmail } from '../utils/emailTaken';
 import { fullPhoneNumber, validatePhone } from '../utils/signupPhone';
 import { isSecondStepNeeded } from '../two-step/pendingSecondStep';
 import { useWait } from '../waiting/useWait';
+import { useEscapeLayer } from '@/src/features/developments/components/public/explorer/useEscapeLayer';
+import { useFocusTrap } from '@/src/features/developments/components/public/explorer/drawer/useFocusTrap';
 import { isPasswordTooLong } from '@/src/shared/utils/validation';
 import PasswordTooLongNotice from './PasswordTooLongNotice';
 import WaitNotice from '../waiting/WaitNotice';
@@ -265,7 +267,6 @@ const AuthPage: React.FC = () => {
 
     // Unsaved changes tracking
     const [showCloseConfirmation, setShowCloseConfirmation] = useState(false);
-    const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
 
     useEffect(() => {
         // Fetch available OAuth providers
@@ -297,17 +298,9 @@ const AuthPage: React.FC = () => {
         setIsLoading(false);
         setFieldErrors({});
         setTouched({});
-        setHasUnsavedChanges(false);
     }, [state.isAuthModalOpen, state.authModalView]);
 
-    // Track unsaved changes
-    useEffect(() => {
-        const hasChanges = email.trim() !== '' ||
-                          password.trim() !== '' ||
-                          confirmPassword.trim() !== '' ||
-                          phoneNumber.trim() !== '';
-        setHasUnsavedChanges(hasChanges);
-    }, [email, password, confirmPassword, phoneNumber]);
+    const hasUnsavedChanges = [email, password, confirmPassword, phoneNumber].some((value) => value.trim() !== '');
 
     // The modal is an overlay, not a page: opening it leaves the URL alone.
     // `/login` and `/register` are entry points that open it over the search
@@ -324,7 +317,6 @@ const AuthPage: React.FC = () => {
         setConfirmPassword('');
         setPhoneNumber('');
         setPhoneCountryCode(ALL_PHONE_COUNTRY_CODES[0].code);
-        setHasUnsavedChanges(false);
     };
 
     // The user dismissed the window without signing in.
@@ -340,6 +332,16 @@ const AuthPage: React.FC = () => {
         // This protects against accidental form submission cancellation
         e.stopPropagation();
     };
+
+    // The close button and Esc: typed text is only thrown away once confirmed.
+    const requestClose = () => {
+        if (hasUnsavedChanges) setShowCloseConfirmation(true);
+        else handleClose();
+    };
+
+    const dialogRef = useRef<HTMLDivElement>(null);
+    const trapTab = useFocusTrap(dialogRef);
+    useEscapeLayer(dialogRef, requestClose, !socialLoginProvider && !showCloseConfirmation);
 
     const handleConfirmClose = () => {
         setShowCloseConfirmation(false);
@@ -904,6 +906,9 @@ const AuthPage: React.FC = () => {
         }
     };
 
+    const dialogLabel = state.authModalView === 'signup' ? t('auth:signup.title')
+        : state.authModalView === 'login' ? t('auth:login.title')
+        : t('auth:forgotPassword.title');
 
     return (
         <>
@@ -940,9 +945,10 @@ const AuthPage: React.FC = () => {
                 }
             `}</style>
 
-            {/* Backdrop with animated gradient */}
+            {/* Backdrop with animated gradient. Above the full-screen photo viewer (6000) and the
+                room styler (6100), which ask to sign in; below the second step (9000) and alerts (9999). */}
             <div
-                className="fixed inset-0 z-[5000] flex justify-center items-start md:items-center landscape:items-center p-0 md:p-4 landscape:p-2 overflow-y-auto overflow-x-hidden"
+                className="fixed inset-0 z-[8000] flex justify-center items-start md:items-center landscape:items-center p-0 md:p-4 landscape:p-2 overflow-y-auto overflow-x-hidden"
                 onClick={handleBackdropClick}
             >
                 {/* Glassmorphism backdrop */}
@@ -951,7 +957,13 @@ const AuthPage: React.FC = () => {
 
                 {/* Modal container with liquid glass effect */}
                 <div
-                    className="relative bg-white/80 backdrop-blur-md w-full min-h-screen
+                    ref={dialogRef}
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label={dialogLabel}
+                    tabIndex={-1}
+                    onKeyDown={trapTab}
+                    className="relative outline-none bg-white/80 backdrop-blur-md w-full min-h-screen
                                md:min-h-0 md:h-auto md:max-w-md md:max-h-[90vh]
                                landscape:min-h-0 landscape:h-auto landscape:max-w-3xl landscape:max-h-[calc(100dvh-1rem)]
                                landscape:rounded-2xl landscape:my-2
@@ -966,13 +978,7 @@ const AuthPage: React.FC = () => {
 
                     {/* Close button with glass effect */}
                     <button
-                        onClick={() => {
-                            if (hasUnsavedChanges) {
-                                setShowCloseConfirmation(true);
-                            } else {
-                                handleClose();
-                            }
-                        }}
+                        onClick={requestClose}
                         className="absolute z-10 p-2 rounded-full
                                    bg-white/60 backdrop-blur-sm border border-white/50
                                    text-neutral-500 hover:text-neutral-800 hover:bg-white/80

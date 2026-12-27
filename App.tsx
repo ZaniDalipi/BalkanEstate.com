@@ -26,6 +26,7 @@ import { preloadRouteWhenIdle } from './src/app/navigation/routePreload';
 import { createAppRouter } from './src/app/router/routes';
 import { navigate, goBack } from './src/app/router/navigation';
 import { paths } from './src/app/router/paths';
+import { forgetIntent, takeReturnPath } from './src/shared/auth/authReturn';
 import { useConfirmationStore } from './src/shared/api/changeConfirmation';
 import { readSecondStep, useSecondStepStore } from './src/features/auth/two-step/pendingSecondStep';
 import { useRouteView } from './src/app/router/useRouteView';
@@ -713,6 +714,14 @@ const AppShell: React.FC = () => {
                         message: t('common:errors.authFailedMessage'),
                     },
                 });
+                // Cancelled at Google/Apple: back to the page (an open photo) they came from, once the
+                // redirect that adds the language to this address is through.
+                forgetIntent();
+                void checkAuthStatus().then(() => {
+                    const cameFrom = takeReturnPath();
+                    if (cameFrom) navigate(cameFrom, { replace: true });
+                });
+                return;
             }
 
             // The dialog finishes the sign-in; the normal check below still ends the loading screen.

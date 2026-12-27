@@ -9,7 +9,10 @@ import { useSendPhotoToChat } from '@/src/features/messaging/hooks/useSendPhotoT
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { SoftIcon } from '@/src/shared/illustrations';
+import { useContinueAfterSignIn } from '@/src/features/auth/hooks/useContinueAfterSignIn';
+import { isTopmostLayer } from '@/src/features/developments/components/public/explorer/isTopmostLayer';
 import { ViewerMorphLayer } from './ViewerMorphLayer';
+import { drawStroke, readDrawing, type Point, type Stroke } from '../utils/drawing';
 
 import { canReimaginePhoto } from '../../room-styler/utils/canReimaginePhoto';
 import type { PhotoOwner } from '../../room-styler/types/photoOwner';
@@ -30,9 +33,6 @@ interface ImageViewerModalProps {
     onIndexChange?: (index: number) => void;
 }
 
-type Point = { x: number; y: number };
-type Stroke = { points: Point[]; color: string; width: number };
-
 const MIN_ZOOM = 1;
 const MAX_ZOOM = 4;
 const SWIPE_THRESHOLD = 50;
@@ -49,6 +49,7 @@ const ImageViewerModal: React.FC<ImageViewerModalProps> = ({ images, startIndex,
     const [imageLoaded, setImageLoaded] = useState(false);
     const { send: sendToChat, isSending: isSendingToChat } = useSendPhotoToChat(propertyId);
     const [showStyler, setShowStyler] = useState(false);
+    const viewerRef = useRef<HTMLDivElement>(null);
 
     // The AI Room Styler works on our own stored photos, and on external
     // photos of a known listing, development or draft (fetched on demand, never stored).
@@ -59,13 +60,17 @@ const ImageViewerModal: React.FC<ImageViewerModalProps> = ({ images, startIndex,
     const currentUrl = images[currentIndex]?.url;
     const canRestyle = canReimaginePhoto(currentUrl, owner);
 
+    // Signed out: log in over the photo first, then the styler opens on this same photo.
+    const signInToReimagine = useContinueAfterSignIn({
+        kind: 'reimagine-photo',
+        key: currentUrl ?? '',
+        isAuthed: state.isAuthenticated,
+        onContinue: () => setShowStyler(true),
+    });
     const openStyler = useCallback(() => {
-        if (!state.isAuthenticated) {
-            dispatch({ type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: true, view: 'login' } });
-            return;
-        }
-        setShowStyler(true);
-    }, [state.isAuthenticated, dispatch]);
+        if (state.isAuthenticated) setShowStyler(true);
+        else signInToReimagine();
+    }, [state.isAuthenticated, signInToReimagine]);
 
     // Zoom / pan
     const [zoom, setZoom] = useState(1);
@@ -89,6 +94,24 @@ const ImageViewerModal: React.FC<ImageViewerModalProps> = ({ images, startIndex,
     const imageElRef = useRef<HTMLImageElement | null>(null);
     const imageAreaRef = useRef<HTMLDivElement>(null);
 
+    // Another photo starts without a drawing. Compared by address, not by the `images` array: signing
+    // in renders the page again with a new array of the same photos, which must not wipe the drawing.
+    const drawnOnUrl = useRef(currentUrl);
+    useEffect(() => {
+        if (drawnOnUrl.current === currentUrl) return;
+        drawnOnUrl.current = currentUrl;
+        setStrokes([]); setAnnotateMode(false);
+    }, [currentUrl]);
+
+    // Signed out: log in over the photo first, then the drawing is back on it, ready to send.
+    // Below the reset, so a drawing brought back after Google/Apple is not wiped by it.
+    const signInToSendDrawing = useContinueAfterSignIn({
+        kind: 'send-drawing',
+        key: currentUrl ?? '',
+        isAuthed: state.isAuthenticated,
+        onContinue: (drawing) => { setStrokes(readDrawing(drawing)); setAnnotateMode(true); },
+    });
+
     // Touch tracking (never causes re-renders)
     const touchStartRef = useRef<{ x: number; y: number; time: number } | null>(null);
     const lastTapRef = useRef(0);
@@ -101,18 +124,6 @@ const ImageViewerModal: React.FC<ImageViewerModalProps> = ({ images, startIndex,
     const mouseDragOriginRef = useRef<{ x: number; y: number } | null>(null);
 
     // ── Canvas draw ──────────────────────────────────────────────────────────
-    const drawStroke = (ctx: CanvasRenderingContext2D, s: Stroke) => {
-        if (s.points.length < 2) return;
-        ctx.beginPath();
-        ctx.strokeStyle = s.color;
-        ctx.lineWidth = s.width;
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-        ctx.moveTo(s.points[0].x, s.points[0].y);
-        for (let i = 1; i < s.points.length; i++) ctx.lineTo(s.points[i].x, s.points[i].y);
-        ctx.stroke();
-    };
-
     useEffect(() => {
         const canvas = canvasRef.current;
         if (!canvas || !annotateMode) return;
@@ -195,6 +206,7 @@ const ImageViewerModal: React.FC<ImageViewerModalProps> = ({ images, startIndex,
 
     const sendAnnotatedToChat = useCallback(async () => {
         if (isSendingToChat) return;
+        if (!state.isAuthenticated) { signInToSendDrawing(strokes); return; }
         const drawnOn = buildAnnotatedCanvas();
         if (!drawnOn) return;
         try {
@@ -205,7 +217,7 @@ const ImageViewerModal: React.FC<ImageViewerModalProps> = ({ images, startIndex,
             console.error('Failed to send annotated image:', err);
             dispatch({ type: 'SHOW_ALERT', payload: { type: 'error', title: t('property:imageViewer.annotate.sendError', 'Error'), message: t('property:imageViewer.annotate.sendFailed', 'Failed to send annotated image.') } });
         }
-    }, [isSendingToChat, buildAnnotatedCanvas, sendToChat, dispatch, t]);
+    }, [isSendingToChat, state.isAuthenticated, strokes, signInToSendDrawing, buildAnnotatedCanvas, sendToChat, dispatch, t]);
 
     // ── Zoom helpers ─────────────────────────────────────────────────────────
     const resetZoom = useCallback(() => { setZoom(1); setPanX(0); setPanY(0); }, []);
@@ -345,8 +357,8 @@ const ImageViewerModal: React.FC<ImageViewerModalProps> = ({ images, startIndex,
 
     useEffect(() => {
         setImageError(false); setImageLoaded(false);
-        resetZoom(); setStrokes([]); setAnnotateMode(false);
-    }, [currentIndex, images, resetZoom]);
+        resetZoom();
+    }, [currentIndex, currentUrl, resetZoom]);
 
     // Warm neighbours with the exact request the <img> below will make — same
     // srcSet/sizes/crossOrigin. Preloading a single hard-coded width (or without
@@ -365,6 +377,8 @@ const ImageViewerModal: React.FC<ImageViewerModalProps> = ({ images, startIndex,
 
     useEffect(() => {
         const onKey = (e: KeyboardEvent) => {
+            // The keys belong to whatever is open over the photo: the styler, or the login being typed in.
+            if (e.defaultPrevented || showStyler || !isTopmostLayer(viewerRef.current)) return;
             if (e.key === 'ArrowRight' && !annotateMode) goNext();
             else if (e.key === 'ArrowLeft' && !annotateMode) goPrev();
             else if (e.key === 'Escape') { if (annotateMode) setAnnotateMode(false); else if (zoomRef.current > 1) resetZoom(); else onClose(); }
@@ -375,7 +389,7 @@ const ImageViewerModal: React.FC<ImageViewerModalProps> = ({ images, startIndex,
         };
         window.addEventListener('keydown', onKey);
         return () => window.removeEventListener('keydown', onKey);
-    }, [goNext, goPrev, onClose, resetZoom, zoomIn, zoomOut, annotateMode, undo]);
+    }, [goNext, goPrev, onClose, resetZoom, zoomIn, zoomOut, annotateMode, undo, showStyler]);
 
     useEffect(() => {
         document.body.style.overflow = 'hidden';
@@ -389,7 +403,7 @@ const ImageViewerModal: React.FC<ImageViewerModalProps> = ({ images, startIndex,
     // Portalled to <body>: the pages that open the viewer can sit in their own
     // stacking context, which would leave the z-50 sidebar rail painted on top.
     return createPortal(
-        <div className="fixed inset-0 bg-black z-[6000] flex flex-col" role="dialog" aria-modal="true">
+        <div ref={viewerRef} className="fixed inset-0 bg-black z-[6000] flex flex-col" role="dialog" aria-modal="true">
 
             {/* ── Top bar ─────────────────────────────────────────────────── */}
             <div

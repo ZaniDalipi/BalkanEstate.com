@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { verifyEmail as verifyEmailApi, resendVerificationEmail } from '@/services/apiService';
 import { LogoIcon } from '@/constants';
 import { navigate } from '@/src/app/router/navigation';
+import { pickUpAuthReturn, takeReturnPath } from '@/src/shared/auth/authReturn';
 import { paths } from '@/src/app/router/paths';
 import { isSecondStepNeeded } from '../two-step/pendingSecondStep';
 
@@ -38,6 +39,8 @@ const VerifyEmailPage: React.FC<VerifyEmailPageProps> = ({ onVerificationComplet
   }, []);
 
   const handleVerify = async (verifyToken: string) => {
+    // The page they signed up from, when this link opened in a new tab
+    pickUpAuthReturn();
     setIsLoading(true);
     setError(null);
 
@@ -48,13 +51,13 @@ const VerifyEmailPage: React.FC<VerifyEmailPageProps> = ({ onVerificationComplet
         const hasToken = !!result.accessToken;
         setIsAutoLoggedIn(hasToken);
         setSuccess(true);
-        // If tokens were returned, user is auto-logged in — redirect to home
+        // If tokens were returned, user is auto-logged in — back to the page they signed up from, else home
         // Otherwise redirect to login page
         setTimeout(() => {
           if (onVerificationComplete) {
             onVerificationComplete();
           } else {
-            window.location.href = hasToken ? '/' : '/login';
+            window.location.href = hasToken ? takeReturnPath() ?? '/' : '/login';
           }
         }, 3000);
       } else {

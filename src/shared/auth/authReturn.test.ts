@@ -1,6 +1,8 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { backStorage } from '@/src/tests/backStorage';
 import {
-  AUTH_RETURN_TTL_MS, readFresh, rememberReturnPath, rememberSignInOrigin, safeReturnPath, signedInLandingPage, signInDestination, takeReturnPath,
+  AUTH_RETURN_TTL_MS, carryAuthReturn, forgetAuthReturn, pickUpAuthReturn, readFresh, rememberIntent, rememberReturnPath, rememberSignInOrigin,
+  safeReturnPath, signedInLandingPage, signInDestination, takeIntent, takeReturnPath,
 } from './authReturn';
 
 describe('safeReturnPath', () => {
@@ -96,5 +98,57 @@ describe('signedInLandingPage', () => {
     expect(signedInLandingPage(null, '/')).toBe('/');
     expect(signedInLandingPage('https://evil.test/', '/')).toBe('/');
     expect(signedInLandingPage('/en/login', '/')).toBe('/');
+  });
+});
+
+describe('takeIntent', () => {
+  beforeEach(() => void backStorage('sessionStorage'));
+
+  it('hands over the request with its data, once', () => {
+    rememberIntent({ kind: 'send-drawing', key: 'p.jpg', data: [1] });
+    expect(takeIntent('send-drawing', 'p.jpg')?.data).toEqual([1]);
+    expect(takeIntent('send-drawing', 'p.jpg')).toBeNull();
+  });
+
+  it('leaves a request about something else in place', () => {
+    rememberIntent({ kind: 'reimagine-photo', key: 'p.jpg' });
+    expect(takeIntent('reimagine-photo', 'other.jpg')).toBeNull();
+    expect(takeIntent('send-drawing', 'p.jpg')).toBeNull();
+    expect(takeIntent('reimagine-photo', 'p.jpg')).not.toBeNull();
+  });
+});
+
+describe('confirming a new account in another tab', () => {
+  const signUpTab = () => {
+    backStorage('sessionStorage');
+    const shared = backStorage('localStorage');
+    rememberReturnPath('/en/property/abc?photo=4');
+    rememberIntent({ kind: 'reimagine-photo', key: 'p4.jpg' });
+    carryAuthReturn();
+    return shared;
+  };
+
+  it('goes on there with the page and the request, and leaves nothing behind', () => {
+    const shared = signUpTab();
+    backStorage('sessionStorage'); // the other tab's own, empty storage
+    pickUpAuthReturn();
+    expect(takeReturnPath()).toBe('/en/property/abc?photo=4');
+    expect(takeIntent('reimagine-photo', 'p4.jpg')).not.toBeNull();
+    expect(shared.size).toBe(0);
+  });
+
+  it('does not replace what that tab remembers itself', () => {
+    signUpTab();
+    backStorage('sessionStorage');
+    rememberReturnPath('/en/agents/42');
+    pickUpAuthReturn();
+    expect(takeReturnPath()).toBe('/en/agents/42');
+  });
+
+  it('is forgotten when the user signs out', () => {
+    const shared = signUpTab();
+    forgetAuthReturn();
+    expect(shared.size).toBe(0);
+    expect(takeReturnPath()).toBeNull();
   });
 });

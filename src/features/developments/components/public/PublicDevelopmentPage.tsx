@@ -13,6 +13,7 @@ import { ResidenceExplorer } from './explorer/ResidenceExplorer';
 import { ApartmentDetailsDrawer } from './explorer/drawer/ApartmentDetailsDrawer';
 import { useResidenceChrome } from './hero/useResidenceChrome';
 import { useResidenceSections } from './hero/useResidenceSections';
+import { ReopenedResidencePhoto } from './gallery/ReopenedResidencePhoto';
 import { ResidenceChapters } from './story/ResidenceChapters';
 import { useResidenceStory } from './story/useResidenceStory';
 
@@ -113,6 +114,7 @@ const PublicDevelopmentPage: React.FC = () => {
         revealRef={explorerRef}
         floors={floors}
       />
+      <ReopenedResidencePhoto photos={[...story.photos, ...(development.milestones ?? []).flatMap((m) => m.photoUrl ?? [])]} developmentId={development.id} />
     </main>
   );
 };
