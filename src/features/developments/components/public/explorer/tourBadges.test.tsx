@@ -1,7 +1,9 @@
 import React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { render, renderHook, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import { TourButton } from './drawer/TourButton';
+import { UnitTour } from './drawer/UnitTour';
 import { UnitFacts } from './RegionCardFacts';
 import { BuildingChips } from './BuildingChips';
 import { computeBuildingFacts, useRegionCard } from './useRegionCard';
@@ -12,6 +14,24 @@ vi.mock('react-i18next', async () => (await import('./__tests__/i18nMock')).defa
 const unit = (id: string, over: Partial<PublicUnit> = {}): PublicUnit =>
   ({ id, developmentId: 'd', buildingId: 'b1', floorId: 'f1', unitNumber: id.toUpperCase(), unitType: 'apartment', availability: 'available', listingIds: [], ...over }) as PublicUnit;
 const TOUR = 'https://my.matterport.com/show/?m=abc';
+
+describe('UnitTour', () => {
+  const rooms = { tourRoomCount: 1, tourRooms: [{ id: 'r1', kind: 'kitchen' as const, url: 'k.jpg', width: 4096, height: 2048 }] };
+  const show = (over: Partial<PublicUnit>) => render(<UnitTour unit={unit('a1', over)} />, { wrapper: MemoryRouter });
+
+  it('offers the uploaded rooms and the apartment’s own link side by side', () => {
+    show({ ...rooms, virtualTourUrl: TOUR, tourSource: 'unit' });
+    expect(screen.getByRole('button', { name: /Open the 360° tour/ })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Open the tour on another site/ })).toHaveAttribute('href', TOUR);
+  });
+  it('leaves out a listing’s tour when the apartment has its own rooms, and needs no rooms for a link', () => {
+    const { unmount } = show({ ...rooms, virtualTourUrl: TOUR, tourSource: 'listing' });
+    expect(screen.queryByRole('link')).toBeNull();
+    unmount();
+    show({ virtualTourUrl: TOUR, tourSource: 'unit' });
+    expect(screen.getByRole('link', { name: /Open the 360° tour/ })).toBeInTheDocument();
+  });
+});
 
 describe('TourButton', () => {
   it('opens the tour in a new tab, safely', () => {

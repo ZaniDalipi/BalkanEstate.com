@@ -12,10 +12,15 @@ interface UnitTourProps {
   onOpenChange?: (open: boolean) => void;
 }
 
-/** The way into an apartment's 360° tour: its own rooms, else the link to a tour elsewhere. */
+/** The way into an apartment's 360° tour: its own 360° rooms, the link to a tour elsewhere, or both. A linked listing's tour only stands in when the apartment has none of its own. */
 export const UnitTour: React.FC<UnitTourProps> = ({ unit, onOpenChange }) => {
   const txt = useUnitText();
   if (tourRoomCount(unit) === 0) return <TourButton unit={unit} />;
   const area = unitArea(unit);
-  return <RoomsTour unit={unit} title={[txt.title(unit), area ? formatArea(area) : null].filter(Boolean).join(' · ')} onOpenChange={onOpenChange} />;
+  return (
+    <div className="space-y-3">
+      <RoomsTour unit={unit} title={[txt.title(unit), area ? formatArea(area) : null].filter(Boolean).join(' · ')} onOpenChange={onOpenChange} />
+      {unit.tourSource === 'unit' && <TourButton unit={unit} second />}
+    </div>
+  );
 };

@@ -746,8 +746,9 @@ the Zillow sheet:
 
 ### The apartment's own 360° rooms
 
-Instead of a link, an apartment can have a tour of its own: one 360° picture per
-room (`DevelopmentUnit.tourRooms`, at most 20). The rooms win over the link.
+Instead of a link, or beside it, an apartment can have a tour of its own: one 360° picture per
+room (`DevelopmentUnit.tourRooms`, at most 20). With both, visitors see the rooms first and a
+second button to the tour elsewhere; a linked listing's tour is not added to them.
 
 - **Owner:** unit editor → *360° rooms*. Several files at once; each must be a whole
   sphere (twice as wide as high), at least 2048 px wide, JPG/PNG/WebP up to 25 MB.

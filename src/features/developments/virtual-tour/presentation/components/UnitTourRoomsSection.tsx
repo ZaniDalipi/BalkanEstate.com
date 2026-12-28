@@ -73,7 +73,7 @@ export const UnitTourRoomsSection: React.FC<UnitTourRoomsSectionProps> = ({ deve
         <p className="text-xs text-slate-500">{t('inventory.tourRooms.count', { n: rooms.length, max: MAX_TOUR_ROOMS, defaultValue: '{{n}} of {{max}}' })}</p>
       </div>
       <p className="mb-3 text-xs leading-relaxed text-slate-500">
-        {t('inventory.tourRooms.help', 'Upload one 360° picture per room, from a 360° camera, a phone app or a rendering (twice as wide as high). Buyers walk through the apartment on this site. The rooms are shown instead of a tour link.')}
+        {t('inventory.tourRooms.help', 'Upload one 360° picture per room, from a 360° camera, a phone app or a rendering (twice as wide as high). Buyers walk through the apartment on this site. You can use a tour link, these pictures, or both.')}
       </p>
       <ul className={cn('space-y-2', saving && 'opacity-70')}>
         {rooms.map((r, i) => (

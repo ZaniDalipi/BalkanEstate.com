@@ -8,6 +8,7 @@ import { useUnitAdmin } from '../../../hooks/useUnitAdmin';
 import type { DashboardUnit, DevelopmentBuilding, DevelopmentFloor } from '../../../types';
 import { FillFromListing } from './FillFromListing';
 import { UnitEditSections } from './UnitEditBody';
+import { UnitTourField } from './UnitTourField';
 import { UnitMediaSections } from './UnitMediaSections';
 import { roleCan } from './permissions';
 import { useUnitEditor } from './useUnitEditor';
@@ -97,7 +98,14 @@ export const UnitEditDialog: React.FC<UnitEditDialogProps> = ({ developmentId, u
           />
         )}
         <UnitEditSections developmentId={developmentId} unit={unit} form={editor.form} set={editor.set} errors={editor.errors} disabled={disabled} buildings={buildings} floors={floors} />
-        <UnitMediaSections developmentId={developmentId} unit={unit} role={role} onChanged={() => setMediaChanged(true)} onPendingFloorplan={setPendingFloorplan} />
+        <UnitMediaSections
+          developmentId={developmentId}
+          unit={unit}
+          role={role}
+          onChanged={() => setMediaChanged(true)}
+          onPendingFloorplan={setPendingFloorplan}
+          tourLink={<UnitTourField unit={unit} form={editor.form} set={editor.set} errors={editor.errors} disabled={disabled} />}
+        />
         <div className="sticky bottom-0 flex flex-wrap items-center gap-2 border-t border-slate-200 bg-white pt-3">
           {perms.unit && (
             <Button type="button" variant="ghost" onClick={onDelete} disabled={isDeleting} className="text-red-700 hover:bg-red-50 hover:text-red-800">

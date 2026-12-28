@@ -485,7 +485,8 @@
       "showPlan": "Arată planul",
       "hidePlan": "Ascunde planul",
       "failed": "Imaginea la 360° pentru „{{room}}” nu s-a încărcat. Încercați din nou sau mergeți în altă încăpere.",
-      "flat": "Acest browser nu poate afișa încăperea la 360°. Glisați de-a lungul imaginii."
+      "flat": "Acest browser nu poate afișa încăperea la 360°. Glisați de-a lungul imaginii.",
+      "openElsewhere": "Deschide turul pe alt site"
     },
     "showcase": {
       "back": "Înapoi la clădire",
@@ -988,7 +989,7 @@
     "tourRooms": {
       "title": "Încăperi la 360°",
       "count": "{{n}} din {{max}}",
-      "help": "Încărcați câte o imagine la 360° pentru fiecare încăpere, de la o cameră 360°, dintr-o aplicație de telefon sau dintr-o randare (de două ori mai lată decât înaltă). Cumpărătorii se plimbă prin apartament pe acest site. Încăperile se arată în locul linkului turului.",
+      "help": "Încărcați câte o imagine la 360° pentru fiecare încăpere, de la o cameră 360°, dintr-o aplicație de telefon sau dintr-o randare (de două ori mai lată decât înaltă). Cumpărătorii se plimbă prin apartament pe acest site. Puteți folosi un link de tur, aceste imagini sau ambele.",
       "add": "Adaugă imagini la 360°",
       "uploading": "Se încarcă {{at}} din {{of}}…",
       "badType": "Folosiți imagini JPG, PNG sau WebP.",

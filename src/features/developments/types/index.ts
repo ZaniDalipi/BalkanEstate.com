@@ -248,7 +248,7 @@ export interface DevelopmentUnit {
    * responses: the tour buyers see (its own, else its linked listing's; see `tourSource`).
    */
   virtualTourUrl?: string;
-  /** The home's own 360° tour, one panorama per room (shown instead of the link). */
+  /** The home's own 360° tour, one panorama per room (may stand beside the link). */
   tourRooms?: TourRoom[];
   price?: number;
   currency?: string;

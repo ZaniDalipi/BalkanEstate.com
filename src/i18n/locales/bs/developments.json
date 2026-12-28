@@ -485,7 +485,8 @@
       "showPlan": "Prikaži tlocrt",
       "hidePlan": "Sakrij tlocrt",
       "failed": "Slika od 360° za “{{room}}” nije učitana. Pokušajte ponovo ili idite u drugu prostoriju.",
-      "flat": "Ovaj preglednik ne može prikazati prostoriju u 360°. Pomičite se duž slike."
+      "flat": "Ovaj preglednik ne može prikazati prostoriju u 360°. Pomičite se duž slike.",
+      "openElsewhere": "Otvori turu na drugoj stranici"
     },
     "showcase": {
       "back": "Nazad na zgradu",
@@ -988,7 +989,7 @@
     "tourRooms": {
       "title": "Prostorije u 360°",
       "count": "{{n}} od {{max}}",
-      "help": "Učitajte jednu sliku od 360° po prostoriji, s kamere od 360°, iz aplikacije na telefonu ili iz vizualizacije (dvostruko šira nego viša). Kupci prolaze kroz stan na ovoj stranici. Prostorije se prikazuju umjesto linka ture.",
+      "help": "Učitajte jednu sliku od 360° po prostoriji, s kamere od 360°, iz aplikacije na telefonu ili iz vizualizacije (dvostruko šira nego viša). Kupci prolaze kroz stan na ovoj stranici. Možete koristiti link ture, ove slike ili oboje.",
       "add": "Dodaj slike od 360°",
       "uploading": "Učitavanje {{at}} od {{of}}…",
       "badType": "Koristite slike JPG, PNG ili WebP.",

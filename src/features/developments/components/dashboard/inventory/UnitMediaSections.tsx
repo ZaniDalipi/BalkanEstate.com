@@ -14,6 +14,8 @@ interface UnitMediaSectionsProps {
   onChanged?: () => void;
   /** A floorplan file is picked but not uploaded yet (the dialog uploads it on Save). */
   onPendingFloorplan?: (file: File | null) => void;
+  /** The tour link field: beside the 360° rooms, as the other way to give the unit a tour. */
+  tourLink?: React.ReactNode;
 }
 
 /**
@@ -23,7 +25,7 @@ interface UnitMediaSectionsProps {
  * picked floor plan waits for Save — unless photos are placed on it first,
  * which uploads it then.
  */
-export const UnitMediaSections: React.FC<UnitMediaSectionsProps> = ({ developmentId, unit, role, onChanged, onPendingFloorplan }) => {
+export const UnitMediaSections: React.FC<UnitMediaSectionsProps> = ({ developmentId, unit, role, onChanged, onPendingFloorplan, tourLink }) => {
   const [live, setLive] = useState<DashboardUnit>(unit);
   const [planFile, setPlanFileState] = useState<File | null>(null);
   const { uploadFloorplan } = useUnitAdmin(developmentId);
@@ -67,6 +69,7 @@ export const UnitMediaSections: React.FC<UnitMediaSectionsProps> = ({ developmen
         canRemove={canRemove}
         onUnit={onUnit}
       />
+      {tourLink}
       <UnitTourRoomsSection
         developmentId={developmentId}
         unitId={unit.id}

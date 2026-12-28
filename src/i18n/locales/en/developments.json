@@ -459,7 +459,8 @@
       "showPlan": "Show the plan",
       "hidePlan": "Hide the plan",
       "failed": "The 360° picture of “{{room}}” could not be loaded. Try again, or go to another room.",
-      "flat": "This browser can’t show the room in 360°. Slide along the picture instead."
+      "flat": "This browser can’t show the room in 360°. Slide along the picture instead.",
+      "openElsewhere": "Open the tour on another site"
     },
     "showcase": {
       "back": "Back to building",
@@ -981,7 +982,7 @@
     "tourRooms": {
       "title": "360° rooms",
       "count": "{{n}} of {{max}}",
-      "help": "Upload one 360° picture per room, from a 360° camera, a phone app or a rendering (twice as wide as high). Buyers walk through the apartment on this site. The rooms are shown instead of a tour link.",
+      "help": "Upload one 360° picture per room, from a 360° camera, a phone app or a rendering (twice as wide as high). Buyers walk through the apartment on this site. You can use a tour link, these pictures, or both.",
       "add": "Add 360° pictures",
       "uploading": "Uploading {{at}} of {{of}}…",
       "badType": "Use JPG, PNG or WebP pictures.",

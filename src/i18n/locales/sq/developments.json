@@ -483,7 +483,8 @@
       "showPlan": "Shfaq planimetrinë",
       "hidePlan": "Fshih planimetrinë",
       "failed": "Fotoja 360° e “{{room}}” nuk u ngarkua. Provoni përsëri ose shkoni në një dhomë tjetër.",
-      "flat": "Ky shfletues nuk mund ta shfaqë dhomën në 360°. Rrëshqitni përgjatë fotos."
+      "flat": "Ky shfletues nuk mund ta shfaqë dhomën në 360°. Rrëshqitni përgjatë fotos.",
+      "openElsewhere": "Hap turin në një faqe tjetër"
     },
     "showcase": {
       "back": "Kthehu te ndërtesa",
@@ -981,7 +982,7 @@
     "tourRooms": {
       "title": "Dhomat 360°",
       "count": "{{n}} nga {{max}}",
-      "help": "Ngarkoni një foto 360° për çdo dhomë, nga një kamerë 360°, një aplikacion telefoni ose një vizualizim (dy herë më e gjerë se e lartë). Blerësit ecin nëpër apartament në këtë faqe. Dhomat shfaqen në vend të lidhjes së turit.",
+      "help": "Ngarkoni një foto 360° për çdo dhomë, nga një kamerë 360°, një aplikacion telefoni ose një vizualizim (dy herë më e gjerë se e lartë). Blerësit ecin nëpër apartament në këtë faqe. Mund të përdorni një lidhje turi, këto foto ose të dyja.",
       "add": "Shto foto 360°",
       "uploading": "Po ngarkohet {{at}} nga {{of}}…",
       "badType": "Përdorni foto JPG, PNG ose WebP.",
