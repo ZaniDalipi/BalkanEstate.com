@@ -54,6 +54,7 @@ import {
   userLocationScaleForZoom,
 } from '../utils/userLocationMarker';
 import { handMoves, mapIdOptions, NORTH_AND_FLAT } from '../camera/mapCamera';
+import { useTrackpadTurn } from '../camera/useTrackpadTurn';
 import { readMapView, saveMapView, clearOpenedProperty, rememberOpenedProperty } from '../mapViewMemory';
 import {
   createClusterActivation,
@@ -411,6 +412,8 @@ export function useGoogleMap(props: GoogleMapComponentProps) {
       }
     }
   }, [isDrawing, map]);
+
+  useTrackpadTurn(isDrawing ? null : map);
 
   // Drawing event handlers
   useEffect(() => {

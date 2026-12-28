@@ -199,13 +199,6 @@
   },
   "map": {
     "camera": {
-      "title": "Kut karte",
-      "hint": "Drži Shift i povuci, ili koristi dva prsta, za okretanje i naginjanje karte",
-      "tiltMore": "Nagni više",
-      "tiltLess": "Nagni manje",
-      "turnLeft": "Okreni lijevo",
-      "turnRight": "Okreni desno",
-      "faceNorth": "Sjever prema gore",
       "reset": "Izravnaj kartu: sjever gore, pogled odozgo",
       "north": "Sjever"
     },

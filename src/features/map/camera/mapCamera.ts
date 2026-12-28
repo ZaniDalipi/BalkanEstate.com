@@ -1,10 +1,10 @@
 /**
- * Turning and tilting the search map. Pure; `useMapCamera` drives the map with it.
+ * Turning and tilting the search map. Pure; `useMapCompass` and
+ * `useTrackpadTurn` drive the map with it.
  *
  * Only Google's vector map can turn and tilt. Whether a visitor may do it by
- * hand is otherwise decided by check boxes on the map ID in Google Cloud, which
- * are off for a new map ID, so we say it here: a new key or map ID then can't
- * lock the map again.
+ * hand would otherwise depend on check boxes on the map ID in Google Cloud, so
+ * we say it here: another key or map ID then can't lock the map.
  */
 
 export interface CameraAngle {
@@ -16,13 +16,11 @@ export interface CameraAngle {
 
 export const NORTH_AND_FLAT: CameraAngle = { heading: 0, tilt: 0 };
 
-export const TURN_STEP_DEG = 45;
-export const TILT_STEP_DEG = 22.5;
 /** The most Google's vector map leans (less when zoomed out: Google holds it back itself). */
 export const MAX_TILT_DEG = 67.5;
 export const CAMERA_MOVE_MS = 350;
 
-/** Lets visitors turn and tilt the map by hand: Shift + drag, or two fingers. */
+/** Lets visitors turn and tilt the map by hand: two fingers on a touch screen, Shift + drag with a mouse. */
 export const handMoves = (enabled: boolean): google.maps.MapOptions => ({
   headingInteractionEnabled: enabled,
   tiltInteractionEnabled: enabled,

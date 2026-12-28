@@ -1,6 +1,6 @@
 import React from 'react';
 import { AnimatePresence } from 'framer-motion';
-import MobileCompassButton from '../../camera/MobileCompassButton';
+import MapCompassButton from '../../camera/MapCompassButton';
 import { Legend, ClimateRiskLegend } from '../GoogleMapLegend';
 import type { GoogleMapControlsProps } from '../GoogleMapControls';
 import MapButtonStack from './MapButtonStack';
@@ -38,7 +38,7 @@ const MobileMapControls: React.FC<GoogleMapControlsProps> = (props) => {
           isDrawing={isDrawing}
           onDrawStart={props.onDrawStart}
         />
-        <MobileCompassButton map={props.map} isDrawing={isDrawing} />
+        <MapCompassButton map={props.map} isDrawing={isDrawing} />
         <AnimatePresence>
           {drawnBounds && !isDrawing && (
             <MobileDrawnAreaBar

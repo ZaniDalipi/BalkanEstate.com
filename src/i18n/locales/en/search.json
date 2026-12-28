@@ -215,13 +215,6 @@
   },
   "map": {
     "camera": {
-      "title": "Map angle",
-      "hint": "Hold Shift and drag, or use two fingers, to turn and tilt the map",
-      "tiltMore": "Tilt more",
-      "tiltLess": "Tilt less",
-      "turnLeft": "Turn left",
-      "turnRight": "Turn right",
-      "faceNorth": "Point north up",
       "reset": "Straighten the map: north up, seen from above",
       "north": "North"
     },

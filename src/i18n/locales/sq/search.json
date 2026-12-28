@@ -199,13 +199,6 @@
   },
   "map": {
     "camera": {
-      "title": "Këndi i hartës",
-      "hint": "Mbaj Shift dhe tërhiq, ose përdor dy gishta, për ta rrotulluar dhe pjerrësuar hartën",
-      "tiltMore": "Pjerrëso më shumë",
-      "tiltLess": "Pjerrëso më pak",
-      "turnLeft": "Rrotullo majtas",
-      "turnRight": "Rrotullo djathtas",
-      "faceNorth": "Vendos veriun lart",
       "reset": "Drejto hartën: veriu lart, pamje nga sipër",
       "north": "Veriu"
     },
