@@ -462,7 +462,7 @@
   "neighborhood": {
     "title": "Neighborhood Insights",
     "description": "Discover what's around this property. Our AI can provide details on nearby schools, parks, and transport.",
-    "loginRequired": "Login required - Free users get 3 insights/month, premium users get 20/month",
+    "loginRequired": "Login required - Free users get 3 insights/month, premium users get 30/month",
     "generateInsights": "Generate Insights",
     "loginAndGenerate": "Login & Generate Insights",
     "usageInfo": "Usage: {{used}}/{{limit}} insights used this month",

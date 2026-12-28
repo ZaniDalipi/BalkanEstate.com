@@ -50,7 +50,6 @@ function lowestPrice(p: PromotionPlan['pricing']): { price: number; duration: st
   if (p.duration14) opts.push({ price: p.duration14, duration: '14' });
   if (p.duration28) opts.push({ price: p.duration28, duration: '28' });
   if (p.duration30) opts.push({ price: p.duration30, duration: '30' });
-  if (p.duration90) opts.push({ price: p.duration90, duration: '90' });
   if (opts.length === 0) return { price: 0, duration: '30' };
   return opts.reduce((m, o) => (o.price < m.price ? o : m), opts[0]);
 }

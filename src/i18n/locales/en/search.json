@@ -438,7 +438,7 @@
       "upgradeToSellerPro": "Upgrade to Seller Pro for unlimited AI messages:",
       "upgradeToBuyerPro": "Upgrade to Buyer Pro for unlimited AI messages:",
       "benefit1": "Unlimited AI property assistant messages",
-      "sellerBenefit2": "List up to 250 properties per year",
+      "sellerBenefit2": "List up to 500 properties per year",
       "sellerBenefit3": "AI-powered property descriptions & insights",
       "buyerBenefit2": "Instant notifications for new listings",
       "buyerBenefit3": "Advanced market insights & saved searches",
@@ -850,5 +850,9 @@
     "removeKeyword": "Remove {{keyword}}",
     "livingShort": "{{count}}+ living",
     "kitchensShort": "{{count}}+ kitchen"
+  },
+  "savedSearchLimit": {
+    "getPro": "You can save {{limit}} searches on your plan. Delete one, or get Pro to save more.",
+    "deleteOne": "You can save {{limit}} searches. Delete one to save a new one."
   }
 }

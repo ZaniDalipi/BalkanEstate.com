@@ -641,7 +641,8 @@
     "selectDuration": "Zgjidhni kohëzgjatjen",
     "current": "Aktual",
     "upgrade": "Përmirëso",
-    "mostPopular": "Më popullorja"
+    "mostPopular": "Më popullorja",
+    "tooLong": "Një promovim mund të zgjasë më së shumti {{longest}} ditë nga sot. Ditë që mund të shtoni ende: {{possible}}."
   },
   "addToFavorites": "Shto te të preferuarat",
   "guides": {

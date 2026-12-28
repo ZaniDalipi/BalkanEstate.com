@@ -8,14 +8,14 @@ import { ArrowLeftIcon } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { apiRequest } from '@/src/shared/api';
 import { validatePaymentRedirectUrl } from '@/src/utils/security';
-import { replacePlaceholders } from '@/src/shared/utils/featurePlaceholders';
+import { replacePlaceholders, translateFeature } from '@/src/shared/utils/featurePlaceholders';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 
 interface EnterprisePlan {
   name: string;
   price: number;
-  /** Monthly listing allowance, from the database product */
+  /** A year, shared by the whole agency, from the database product */
   listingsLimit?: number;
   interval: 'month' | 'year';
   productId: string;
@@ -28,13 +28,13 @@ const DEFAULT_ENTERPRISE_PLAN: EnterprisePlan = {
   interval: 'year',
   productId: 'seller_enterprise_yearly',
   features: [
-    '750 Active Listings',
+    '5,000 listings per year, shared by the team (expandable)',
     'Create & Manage Your Agency',
     '5 Agent Invitation Coupons',
-    'Unlimited Saved Searches',
+    '50 saved searches',
     'Full Analytics Dashboard',
     'Priority Support',
-    '10 Monthly Promotion Coupons',
+    '5 promo coupons/month',
     'Team Management Tools',
   ],
 };
@@ -553,7 +553,7 @@ const AgencyPaymentPage: React.FC = () => {
               {enterprisePlan.features.map((feature, idx) => (
                 <div key={idx} className="flex items-start gap-3">
                   <SoftIcon name="check" className="w-6 h-6 flex-shrink-0" />
-                  <span className="text-neutral-700">{feature}</span>
+                  <span className="text-neutral-700">{translateFeature(feature, t)}</span>
                 </div>
               ))}
             </div>
@@ -572,7 +572,7 @@ const AgencyPaymentPage: React.FC = () => {
                 {!!enterprisePlan.listingsLimit && (
                   <div className="flex items-center gap-2 text-sm text-neutral-600">
                     <SoftIcon name="home" className="w-6 h-6 flex-shrink-0" />
-                    <span>{t('pricing:featureTranslations.listingsPerMonth', '{{count}} listings per month', { count: enterprisePlan.listingsLimit })}</span>
+                    <span>{t('pricing:featureTranslations.listingsPerYear', '{{count}} listings per year', { count: enterprisePlan.listingsLimit })}</span>
                   </div>
                 )}
                 <div className="flex items-center gap-2 text-sm text-neutral-600">

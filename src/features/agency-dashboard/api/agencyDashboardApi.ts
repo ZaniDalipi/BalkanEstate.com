@@ -2,6 +2,7 @@
 // Handles all agency dashboard API calls
 // Transforms backend responses to match frontend types
 
+import { refusalFrom, type ListingRefusal } from '@/src/features/my-plan';
 import { apiRequest } from '@/src/shared/api';
 import type {
   OverviewData,
@@ -133,23 +134,26 @@ function mapProperty(p: Record<string, unknown>): DashboardProperty {
   };
 }
 
+/** How many were changed, how many not, and why not. */
+export interface BulkActionResult { affected: number; refused: number; refusal: ListingRefusal | null }
+
 export const bulkPropertyAction = async (
   agencyId: string,
   request: BulkActionRequest
-): Promise<{ success: boolean; affected: number }> => {
-  // Backend uses 'activate' rather than 'promote'
-  const backendAction = request.action === 'promote' ? 'activate' : request.action;
+): Promise<BulkActionResult> => {
   const result = await apiRequest<Record<string, unknown>>(
     `${BASE}/${agencyId}/properties/bulk-action`,
     {
       method: 'POST',
-      body: { propertyIds: request.propertyIds, action: backendAction },
+      body: { propertyIds: request.propertyIds, action: request.action },
       requiresAuth: true,
     }
   );
+  const why = typeof result.why === 'object' && result.why !== null ? (result.why as Record<string, unknown>) : null;
   return {
-    success: true,
-    affected: (result.affected as number) ?? 0,
+    affected: Number(result.affected ?? 0),
+    refused: Number(result.refused ?? 0),
+    refusal: why && refusalFrom({ code: why.code, details: why }),
   };
 };
 

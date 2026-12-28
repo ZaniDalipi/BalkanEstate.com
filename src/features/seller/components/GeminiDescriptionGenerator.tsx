@@ -129,7 +129,7 @@ const GeminiDescriptionGenerator: React.FC<{
                     </div>
                 }
             >
-                <ListingSuccessCelebration isEdit={!!propertyToEdit} />
+                <ListingSuccessCelebration isEdit={!!propertyToEdit} isHidden={!!propertyToEdit?.planHiddenAt && propertyToEdit.status === 'draft'} />
             </ErrorBoundary>
         );
     }

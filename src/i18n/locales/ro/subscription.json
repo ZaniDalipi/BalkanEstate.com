@@ -39,7 +39,7 @@
         "title": "Promovat",
         "description": "Prioritate în rezultatele căutării",
         "price": "€1.99+",
-        "duration": "7-90 zile",
+        "duration": "7-30 zile",
         "benefits": {
           "topResults": "În topul rezultatelor căutării",
           "badge": "Insignă de promovat",
@@ -50,7 +50,7 @@
         "title": "Evidențiat",
         "description": "Ieșiți în evidență cu culoare",
         "price": "€3.99+",
-        "duration": "7-90 zile",
+        "duration": "7-30 zile",
         "popular": "Popular",
         "benefits": {
           "allFeatured": "Toate beneficiile Promovat",
@@ -62,7 +62,7 @@
         "title": "Premium",
         "description": "Afișare pe pagina principală",
         "price": "€7.99+",
-        "duration": "7-90 zile",
+        "duration": "7-30 zile",
         "benefits": {
           "allHighlight": "Toate beneficiile Evidențiat",
           "carousel": "Carusel pe pagina principală",
@@ -88,7 +88,6 @@
     "timeRemaining": "Timp Rămas",
     "dayLeft": "zi rămasă",
     "daysLeft": "zile rămase",
-    "listingLimit": "Limită de Anunțuri",
     "listingUsage": "{{used}} din {{limit}} această lună",
     "remaining": "rămase",
     "couponSubscription": "Abonament cu Cupon",
@@ -253,7 +252,7 @@
     "refreshesMonthly": "Se reîmprospătează lunar",
     "lastRefresh": "Ultima reîmprospătare: {{date}}",
     "agentBenefits": "Beneficii pentru agenți:",
-    "agentBenefitsDesc": "Fiecare agent primește 30 de anunțuri active pe lună cu cuponul de abonament. Agenții pot folosi fondul de promovare al agenției pentru anunțuri recomandate.",
+    "agentBenefitsDesc": "Cu un cod, agentul publică pentru agenție din totalul comun și primește {{count}} anunțuri private pe lună. Agenții împart cupoanele de promovare ale agenției.",
     "couponTitle": "Abonament cu cupon",
     "couponDescription": "Beneficiezi gratuit de acest plan printr-un cod de cupon. Când perioada gratuită se încheie, poți continua cu un plan plătit.",
     "couponValue": "Valoarea cuponului: GRATUIT",
@@ -270,16 +269,6 @@
     "expiresOn": "Expiră pe {{date}}",
     "storePayment": "Plată prin {{store}}",
     "keepAccessUntil": "Vei avea acces până pe {{date}}",
-    "enterpriseFeatures": {
-      "listings750": "750 de anunțuri active",
-      "createAgency": "Creează-ți propria agenție",
-      "agentCoupons5": "5 cupoane de invitație pentru agenți",
-      "unlimitedSearches": "Căutări salvate nelimitate",
-      "fullAnalytics": "Panou complet de analiză",
-      "prioritySupport": "Asistență prioritară",
-      "promoCoupons10": "10 cupoane lunare de promovare",
-      "teamTools": "Instrumente de gestionare a echipei"
-    },
     "bestForAgencies": "Cel mai bun pentru agenții",
     "buildAgencyDesc": "Construiește și gestionează-ți agenția imobiliară",
     "startYourAgency": "Pornește-ți agenția",
@@ -297,7 +286,6 @@
       "cancelled": "ANULAT",
       "free": "GRATUIT"
     },
-    "listingLimitYearly": "Anunțuri anuale",
     "listingUsageYearly": "{{used}} din {{limit}} anul acesta",
     "perYearLabel": "Pe an",
     "loadFailed": "Planul tău nu a putut fi încărcat. Încearcă din nou.",
@@ -433,7 +421,7 @@
     "benefit1": "Mai multe anunțuri în fiecare lună",
     "benefit2": "3 cupoane promoționale/lună",
     "benefit3": "Chat AI nelimitat",
-    "benefit4": "20 analize/lună",
+    "benefit4": "30 analize/lună",
     "viewPlans": "Vezi planurile și prețurile"
   },
   "errors": {
@@ -455,7 +443,8 @@
   "metrics": {
     "listingsMonth": "Anunțuri/Lună",
     "listings": "Anunțuri",
-    "promoCoupons": "Cupoane"
+    "promoCoupons": "Cupoane",
+    "listingsYear": "Anunțuri/An"
   },
   "common": {
     "more": "mai mult"
@@ -504,7 +493,6 @@
       "requestMoreListings": "Solicită mai multe anunțuri",
       "note": "Notă:",
       "requestMoreListings2": "Solicită mai multe anunțuri",
-      "youReApproachingYourMonthly": "Te apropii de limita lunară de anunțuri. Anunță-ne dacă vrei să o mărim, iar echipa noastră îți va analiza cererea.",
       "requestSentSuccessfully": "✓ Cererea a fost trimisă cu succes!",
       "ourTeamWillReviewYour": "Echipa noastră îți va analiza cererea și te va contacta în curând.",
       "tellUsWhyYouNeed": "Spune-ne de ce ai nevoie de mai multe anunțuri... (opțional)",

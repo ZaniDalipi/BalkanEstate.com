@@ -172,8 +172,6 @@
     "subscriptionDeactivated": "Pretplata je uspješno deaktivirana",
     "subscriptionActivateError": "Neuspješno aktiviranje pretplate",
     "subscriptionDeactivateError": "Neuspješno deaktiviranje pretplate",
-    "listingLimitOverride": "Prilagođeno ograničenje oglasa",
-    "listingLimitDesc": "trenutačno {{current}} — vrijedi za vlasnika + sve agente",
     "deleteTitle": "Izbriši agenciju"
   },
   "discountCodes": {
@@ -595,9 +593,7 @@
       },
       "limitsSection": "Ograničenja i Kvote",
       "listingsLimit": "Ograničenje Oglasa",
-      "listingsLimitDesc": "Maksimalan broj aktivnih oglasa nekretnina dozvoljen za ovaj plan",
-      "activeListings": "Aktivni Oglasi",
-      "listingsLimitHelp": "-1 = neograničeno | Besplatno: 3 | Pro: 20 | Agencija: 500",
+      "listingsLimitHelp": "Besplatno: 3 na mreži | Pro mjesečni: 30 mjesečno | Pro godišnji: 500 godišnje | Agencija: 5.000 godišnje, zajednički",
       "savedSearches": "Spremljene Pretrage",
       "unlimitedHelp": "-1 = neograničeno",
       "promoCouponsPerMonth": "Promotivni Kuponi (mjesečno)",
@@ -653,7 +649,12 @@
       "includedBuildings": "Zgrada uključeno po projektu",
       "includedBuildingsDesc": "Svaki projekt može imati ovoliko zgrada; više se otključava po projektu. Koristite {includedBuildings} u opisu.",
       "residencesPerYear": "Besplatni projekti po godini pretplate",
-      "residencesPerYearDesc": "Agencije mogu besplatno objaviti ovoliko projekata svake godine pretplate. Koristite {residencesPerYear} u opisu."
+      "residencesPerYearDesc": "Agencije mogu besplatno objaviti ovoliko projekata svake godine pretplate. Koristite {residencesPerYear} u opisu.",
+      "agencyListings": "Dodaje agenciji",
+      "agencyListingsHelp": "Dodaje se zajedničkom broju dok je netko s ovim planom u agenciji",
+      "privateListings": "Privatni oglasi u agenciji",
+      "privateListingsHelp": "Mjesečno, kao privatni prodavatelj",
+      "roomStylesPerMonth": "Stilovi soba/mj."
     },
     "placeholders": {
       "title": "Dostupni Placeholderi",
@@ -727,7 +728,6 @@
     "featuredEverywhere": "Istaknuto posvuda na platformi",
     "sevenDays": "7 dana",
     "thirtyDays": "30 dana",
-    "ninetyDays": "90 dana",
     "moreFeatures": "+{{count}} drugih značajki",
     "availability": "Dostupnost",
     "weekly": "Tjedno",
@@ -791,8 +791,6 @@
     "subscriptionSection": "Pretplata",
     "status": "Status",
     "tier": "Razina",
-    "listingLimitOverride": "Ručno postavljanje limita oglasa",
-    "listingLimitDesc": "(trenutno {{current}}/mj. · {{active}} aktivnih)",
     "listingsPerMonth": "oglasa / mjesečno",
     "apply": "Primijeni",
     "saving": "Spremanje…",
@@ -814,7 +812,6 @@
     "rejectLicense": "Odbij licenciju",
     "emailReadOnly": "E-poštu može promijeniti samo sam korisnik.",
     "subscriptionManagedNote": "Detaljima pretplate upravlja se u odjeljku Upravljanje pretplatama.",
-    "monthlyListingCounter": "Mjesečni brojač oglasa",
     "twoStep": {
       "title": "Prijava u dva koraka",
       "on": "Postavljeno",
@@ -1670,7 +1667,6 @@
       "n7Days": "7 dana",
       "n14Days": "14 dana",
       "n28Days": "28 dana",
-      "n90Days": "90 dana",
       "eGFeatured": "npr. Istaknuto",
       "shortDescription": "Kratak opis",
       "featured": "Istaknuto",
@@ -1680,7 +1676,6 @@
       "n7Days2": "7 dana",
       "n14Days2": "14 dana",
       "n28Days2": "28 dana",
-      "n90Days2": "90 dana",
       "eGPopular": "npr. Popularno",
       "eGSpringSaleLimited": "npr. Proljetna rasprodaja, Ograničeno vrijeme",
       "eG15Was": "npr. 1.5 = bilo 50% više"
@@ -1690,16 +1685,6 @@
       "expires": "Istječe",
       "source": "Izvor",
       "productName": "Naziv proizvoda",
-      "noChangesToSave": "Nema promjena za spremanje",
-      "saveChanges": "Spremi promjene",
-      "listingsMonth": "oglasa/mjesečno",
-      "notifyUserOfLimitIncrease": "Obavijesti korisnika o povećanju ograničenja",
-      "limitUpdatedSuccessfully": "✓ Ograničenje je uspješno ažurirano",
-      "current": "(trenutačno:",
-      "resetMonthresetdateToToday": "Postavi monthResetDate na danas",
-      "willUpdate": "Bit će ažurirano",
-      "counterUpdatedSuccessfully": "✓ Brojač je uspješno ažuriran",
-      "active": "aktivnih)",
       "active2": "Aktivna",
       "inactive": "Neaktivna",
       "selectPlan": "— Odaberite plan —",
@@ -2357,6 +2342,26 @@
       "expiryBeforeStart": "Datum isteka mora biti nakon datuma početka.",
       "startInFuture": "Datum početka ne može biti u budućnosti.",
       "tooLong": "Plan može trajati najviše {{years}} godina."
+    }
+  },
+  "listingAmount": {
+    "title": "Oglasi",
+    "add": "Oglasi za dodavanje",
+    "addHint": "Samo za mjesec ili godinu koja sada traje. Minus vraća dodane.",
+    "used": "Ispravi koliko je iskorišteno",
+    "usedHint": "Ostavite prazno da broj ostane isti.",
+    "reason": "Razlog (neobavezno)",
+    "tell": "Obavijesti ih kada se dodaju oglasi",
+    "save": "Spremi promjenu",
+    "saved": "Spremljeno",
+    "loadFailed": "Oglasi nisu učitani.",
+    "retry": "Pokušaj ponovno",
+    "freePlan": "Bez plaćenog plana broj je fiksan. Prvo dodijelite ovom računu plan.",
+    "planEnded": "Plan agencije je istekao. Prvo ga obnovite.",
+    "problem": {
+      "nothing": "Unesite koliko oglasa dodati, ili koliko je iskorišteno.",
+      "add": "Unesite cijeli broj, najviše 100.000.",
+      "used": "Unesite cijeli broj od 0 do 100.000."
     }
   }
 }

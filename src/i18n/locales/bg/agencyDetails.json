@@ -221,9 +221,9 @@
       "cancel": "Отказ"
     },
     "removeAgent": "Сигурни ли сте, че искате да премахнете {{name}} от {{agency}}?",
-    "removeAgentDetails": "This will:\n- Remove them from your agency\n- Clear their agency affiliation\n- Keep their properties and reviews intact",
+    "removeAgentDetails": "Това ще:\n- Премахне агента от вашата агенция\n- Прекрати плана, получен с код на агенцията. Pro, който агентът плаща сам, остава\n- Освободи мястото, което е ползвал\n- Запази обявите и отзивите му",
     "leaveAgency": "Сигурни ли сте, че искате да напуснете {{agency}}?",
-    "leaveAgencyDetails": "This will:\n- Remove you from this agency\n- Clear your agency affiliation\n- Keep your properties and reviews intact\n- Change your status to Independent Agent",
+    "leaveAgencyDetails": "Това ще:\n- Ви премахне от тази агенция\n- Прекрати плана, който получихте с код на агенцията. Pro, който плащате сами, остава\n- Ви направи независим агент\n- Запази обявите и отзивите ви",
     "toggleAdmin": "Сигурни ли сте, че искате да {{action}} {{name}}?",
     "removeAdminRights": "премахнете администраторските права на",
     "makeAdminRights": "направите администратор",

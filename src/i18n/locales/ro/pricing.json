@@ -3,7 +3,6 @@
     "1week": "1 Săptămână",
     "2weeks": "2 Săptămâni",
     "4weeks": "4 Săptămâni",
-    "90days": "90 Zile",
     "bestValue": "CEA MAI BUNĂ VALOARE",
     "selectDuration": "Selectați durata:",
     "noPlansAvailable": "Nu există planuri disponibile pentru evidențierea agenției în acest moment."
@@ -231,7 +230,11 @@
     "instantEmailNotification": "Notificare instantanee prin e-mail",
     "aiMessages": "{{count}} mesaje AI",
     "generateInsights": "{{count}} Generare analize",
-    "autoLabelingImages": "{{count}} Etichetare automată a imaginilor la crearea unui anunț nou"
+    "autoLabelingImages": "{{count}} Etichetare automată a imaginilor la crearea unui anunț nou",
+    "teamListingsPerYear": "{{count}} anunțuri pe an, comune pentru echipă (se pot extinde)",
+    "privateListingsPerMonth": "{{count}} anunțuri private pe lună",
+    "savedSearchesCount": "{{count}} căutări salvate",
+    "teamInsightsPerMonth": "{{count}} analize pe lună pentru fiecare agent"
   },
   "agency": {
     "title": "Agenție Recomandată",
@@ -290,8 +293,7 @@
   },
   "duration": {
     "7days": "7 zile",
-    "30days": "30 de zile",
-    "90days": "90 de zile"
+    "30days": "30 de zile"
   },
   "coupon": {
     "title": "Aveți un cupon de la vânzător?",

@@ -162,9 +162,9 @@
   },
   "confirmations": {
     "removeAgent": "Da li ste sigurni da želite ukloniti {{name}} iz {{agency}}?",
-    "removeAgentDetails": "Ovo će:\n- Ukloniti ih iz Vaše agencije\n- Očistiti njihovu pripadnost agenciji\n- Zadržati njihove nekretnine i recenzije netaknutim",
+    "removeAgentDetails": "Ovo će:\n- Ukloniti agenta iz Vaše agencije\n- Završiti plan koji je dobio kodom agencije. Pro koji sam plaća ostaje\n- Osloboditi mjesto koje je koristio\n- Zadržati njegove oglase i recenzije",
     "leaveAgency": "Da li ste sigurni da želite napustiti {{agency}}?",
-    "leaveAgencyDetails": "Ovo će:\n- Ukloniti Vas iz ove agencije\n- Očistiti Vašu pripadnost agenciji\n- Zadržati Vaše nekretnine i recenzije netaknutim\n- Promijeniti Vaš status u Nezavisni Agent",
+    "leaveAgencyDetails": "Ovo će:\n- Ukloniti Vas iz ove agencije\n- Završiti plan koji ste dobili kodom agencije. Pro koji sami plaćate ostaje\n- Učiniti Vas nezavisnim agentom\n- Zadržati Vaše oglase i recenzije",
     "toggleAdmin": "Da li ste sigurni da želite {{action}} {{name}}?",
     "removeAdminRights": "ukloniti admin prava od",
     "makeAdminRights": "postaviti za admina",

@@ -10,7 +10,7 @@ import { OwnPlanFailed, OwnPlanLoading } from './subscription/OwnPlanStates';
 import { PlanTimeLeft } from '@/src/features/subscription';
 import { UpgradeOptionsGrid, useUpgradeOptions } from './upgrade-plan-card';
 import { RoomStylerUsageCard } from '../../src/features/room-styler';
-import { replacePlaceholders, ProductValues } from '../../src/shared/utils/featurePlaceholders';
+import { replacePlaceholders, translateAndReplacePlaceholders, translateFeature, type ProductValues } from '../../src/shared/utils/featurePlaceholders';
 import { API_URL } from '../../src/shared/api/config';
 import { apiRequest, csrfHeaders, ensureCsrfToken } from '../../src/shared/api/httpClient';
 import { tokenService } from '../../src/shared/api/tokenService';
@@ -128,13 +128,13 @@ const AGENCY_AGENT_PLAN: Plan = {
   price: 0,
   period: 'month',
   periodMonths: 1,
-  features: ['30 active listings per month', 'Unlimited saved searches', 'Unlimited AI chat', 'Full analytics', 'Agency team support'],
+  features: ['30 private listings per month', '50 saved searches', 'Unlimited AI chat', 'Full analytics', 'Agency team support'],
   listingLimit: 30,
   color: '#0d9488',
   tier: 2,
   badge: 'Agency Member',
   badgeColor: 'emerald',
-  savedSearchesLimit: 'unlimited',
+  savedSearchesLimit: 50,
   promotionCouponsMonthly: 'shared',
   aiMessagesLimit: 'unlimited',
   analyticsLevel: 'full',
@@ -148,23 +148,6 @@ const PERIOD_TO_MONTHS: Record<string, number> = {
   weekly: 0.25,
   quarterly: 3,
   one_time: 0,
-};
-
-// Map product IDs to listing limits (NEW MONETIZATION SYSTEM)
-// NOTE: These match the new product seeder values
-const LISTING_LIMITS: Record<string, number> = {
-  free: 3,
-  seller_pro_monthly: 20,  // 20 listings per month
-  seller_pro_yearly: 250,  // 250 listings per year
-  seller_enterprise_yearly: 750, // 750 listings for enterprise
-  // New tiers (from new monetization system)
-  free_tier: 3,
-  pro_monthly: 20,  // 20 listings per month
-  pro_yearly: 250,  // 250 listings per year
-  agency_yearly: 750,  // 750 listings for enterprise
-  buyer_monthly: 0,  // Buyers don't create listings
-  // Agency agent tier (joined via coupon)
-  agency_agent_yearly: 30,  // 30 listings per month for agency agents (fallback; real value comes from DB)
 };
 
 // Map product IDs to CSS gradient strings (inline styles to avoid Tailwind purge)
@@ -255,12 +238,6 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
     productId: string;
   } | null>(null);
 
-  // Request more listings state
-  const [showRequestMoreModal, setShowRequestMoreModal] = useState(false);
-  const [requestMessage, setRequestMessage] = useState('');
-  const [sendingRequest, setSendingRequest] = useState(false);
-  const [requestSuccess, setRequestSuccess] = useState(false);
-  const [requestError, setRequestError] = useState<string | null>(null);
 
   const user = state.currentUser as User;
 
@@ -337,7 +314,7 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
       periodMonths: PERIOD_TO_MONTHS[product.billingPeriod] || 1,
       features: product.features,
       // Use actual DB values for all limits
-      listingLimit: product.listingsLimit ?? LISTING_LIMITS[product.productId] ?? 3,
+      listingLimit: product.listingsLimit ?? FREE_PLAN.listingLimit,
       color: PLAN_COLORS[product.productId] || (tier >= 3 ? '#ea580c' : tier >= 1 ? '#0252CD' : '#6b7280'),
       tier: tier,
       badge: product.badge,
@@ -890,47 +867,6 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
     }
   };
 
-  // Request more listings via email to admin
-  const handleRequestMoreListings = async () => {
-    setSendingRequest(true);
-    setRequestError(null);
-    setRequestSuccess(false);
-
-    try {
-      const token = tokenService.getAccessToken();
-      await ensureCsrfToken();
-
-      const response = await fetch(`${API_URL}/subscriptions/request-more-listings`, {
-        method: 'POST',
-        credentials: 'include',
-        headers: {
-          'Authorization': `Bearer ${token}`,
-          'Content-Type': 'application/json',
-          ...csrfHeaders(),
-        },
-        body: JSON.stringify({
-          message: requestMessage,
-        }),
-      });
-
-      if (response.ok) {
-        setRequestSuccess(true);
-        setRequestMessage('');
-        setTimeout(() => {
-          setShowRequestMoreModal(false);
-          setRequestSuccess(false);
-        }, 2000);
-      } else {
-        const data = await response.json();
-        setRequestError(data.message || 'Failed to send request');
-      }
-    } catch (error: any) {
-      setRequestError(error.message || 'An error occurred while sending your request');
-    } finally {
-      setSendingRequest(false);
-    }
-  };
-
   // Cancel subscription
   const handleCancelSubscription = async () => {
     if (!subscription) return;
@@ -1100,7 +1036,7 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
     const rawBenefits: string[] = featuredProduct?.features?.slice(0, 4) ?? (
       isBuyerRole
         ? ['Instant Property Alerts', 'Unlimited Saved Searches', 'Early Access to Listings', 'Advanced Market Insights']
-        : ['{listingsLimit} listings per month', '3 Promo Coupons/Month', 'Unlimited AI Chat', '20 Insights/Month']
+        : ['3 Promo Coupons/Month', 'Unlimited AI Chat', '30 insights per month', '50 saved searches']
     );
     // Replace {listingsLimit} and other placeholders with actual product values
     const noBenefits = featuredProduct
@@ -1256,7 +1192,7 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
             {subscriptionDetails.currentPlan.features.map((feature, idx) => (
               <span key={idx} className="inline-flex items-center gap-1 px-2 py-1 bg-white/20 rounded-full text-xs">
                 <CheckCircleIcon className="w-3 h-3" />
-                {currentProduct ? replacePlaceholders(feature, currentProduct) : feature}
+                {currentProduct ? translateAndReplacePlaceholders(feature, currentProduct, t) : translateFeature(feature, t)}
               </span>
             ))}
           </div>
@@ -1266,113 +1202,6 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
       {/* AI Room Styler usage */}
       <RoomStylerUsageCard enabled={!!user} />
 
-      {/* Listing Limit Info - Monthly Counter (or Yearly Total for Yearly Plans) */}
-      <div className="bg-white rounded-xl border border-neutral-200 p-4 shadow-sm">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <SoftIcon name="home" className="w-9 h-9 flex-shrink-0" />
-            <div>
-              <p className="font-semibold text-neutral-800">
-                {t('management.listingLimit', 'Monthly Listings')}
-              </p>
-              <p className="text-sm text-neutral-500">
-                {(() => {
-                  const limit = user.subscription?.listingsLimit || currentProduct?.listingsPerMonth || currentProduct?.listingsLimit || subscriptionDetails.currentPlan.listingLimit || 30;
-                  const used = user.subscription?.listingsCreatedThisMonth || 0;
-
-                  return t('management.listingUsage', {
-                        used,
-                        limit,
-                        defaultValue: '{{used}} of {{limit}} this month'
-                      });
-                })()}
-              </p>
-            </div>
-          </div>
-          <div className="text-right">
-            {(() => {
-              const limit = user.subscription?.listingsLimit || currentProduct?.listingsPerMonth || currentProduct?.listingsLimit || subscriptionDetails.currentPlan.listingLimit || 30;
-              const used = user.subscription?.listingsCreatedThisMonth || 0;
-              const remaining = Math.max(0, limit - used);
-              const isOverLimit = used >= limit;
-
-              return (
-                <>
-                  <p className={`text-2xl font-bold ${isOverLimit ? 'text-red-600' : 'text-neutral-800'}`}>
-                    {remaining}
-                  </p>
-                  <p className={`text-xs ${isOverLimit ? 'text-red-500' : 'text-neutral-500'}`}>
-                    {isOverLimit ? t('subscription:ui.subscriptionManagement.limitReached', 'limit reached') : t('management.remaining', 'remaining')}
-                  </p>
-                </>
-              );
-            })()}
-          </div>
-        </div>
-
-        {/* Progress Bar - Interactive & Color-Coded */}
-        <div className="mt-3">
-          <div className="w-full bg-neutral-100 rounded-full h-3 overflow-hidden">
-            {(() => {
-              const limit = user.subscription?.listingsLimit || currentProduct?.listingsPerMonth || currentProduct?.listingsLimit || subscriptionDetails.currentPlan.listingLimit || 30;
-              const used = user.subscription?.listingsCreatedThisMonth || 0;
-              const percentage = (used / limit) * 100;
-              const isOverLimit = used >= limit;
-              const barColor = isOverLimit ? 'bg-red-500' : percentage >= 80 ? 'bg-amber-500' : 'bg-blue-500';
-
-              return (
-                <div
-                  className={`${barColor} h-full rounded-full transition-all duration-500`}
-                  style={{
-                    width: `${Math.min(100, percentage)}%`,
-                  }}
-                  title={`${used} of ${limit} listings created this month`}
-                />
-              );
-            })()}
-          </div>
-
-          {/* Status message below bar */}
-          <div className="mt-2 text-xs">
-            {(() => {
-              const limit = user.subscription?.listingsLimit || currentProduct?.listingsPerMonth || currentProduct?.listingsLimit || subscriptionDetails.currentPlan.listingLimit || 30;
-              const used = user.subscription?.listingsCreatedThisMonth || 0;
-              const percentage = (used / limit) * 100;
-              const isOverLimit = used >= limit;
-
-              if (isOverLimit) {
-                return <span className="text-red-600 font-semibold"><SoftIcon name="warning" className="inline-block w-4 h-4 mr-1 align-[-3px]" />{t('subscription:ui.subscriptionManagement.monthly', 'Monthly')} {t('subscription:ui.subscriptionManagement.limitReached2', 'limit reached.')} {t('subscription:ui.subscriptionManagement.waitForNextMonthOr', 'Wait for next month or ')}{t('subscription:ui.subscriptionManagement.upgradeYourPlan', 'Upgrade your plan.')}</span>;
-              } else if (percentage >= 90) {
-                return <span className="text-amber-600"><SoftIcon name="bolt" className="inline-block w-4 h-4 mr-1 align-[-3px]" />{t('subscription:ui.subscriptionManagement.almostThere', 'Almost there! (')}{Math.round(percentage)}{t('subscription:ui.subscriptionManagement.used', '% used)')}</span>;
-              } else if (percentage >= 80) {
-                return <span className="text-amber-500">{Math.round(percentage)}{t('subscription:ui.subscriptionManagement.of', '% of')} monthly {t('subscription:ui.subscriptionManagement.limitUsed', 'limit used')}</span>;
-              } else {
-                return <span className="text-green-600">{t('subscription:ui.subscriptionManagement.youHavePlentyOfSpace', '✓ You have plenty of space')} {t('subscription:ui.subscriptionManagement.thisMonth', 'this month')}</span>;
-              }
-            })()}
-          </div>
-
-          {/* Request More Listings button - shown when usage ≥80% */}
-          {(() => {
-            const created = user.subscription?.listingsCreatedThisMonth || 0;
-            const monthlyLimit = user.subscription?.listingsLimit || currentProduct?.listingsPerMonth || currentProduct?.listingsLimit || subscriptionDetails.currentPlan.listingLimit || 30;
-            const percentage = (created / monthlyLimit) * 100;
-
-            return percentage >= 80 ? (
-              <div className="mt-4 pt-4 border-t border-neutral-200">
-                <button
-                  onClick={() => setShowRequestMoreModal(true)}
-                  className="w-full px-4 py-2 bg-blue-50 text-blue-600 border border-blue-200 rounded-lg hover:bg-blue-100 font-medium text-sm transition-colors inline-flex items-center justify-center gap-2"
-                >
-                  <SoftIcon name="envelope" className="w-5 h-5" />
-                  {t('subscription:ui.subscriptionManagement.requestMoreListings', 'Request More Listings')}
-                </button>
-              </div>
-            ) : null;
-          })()}
-        </div>
-      </div>
-
       {/* What's Included in Your Plan - Prominent Feature Breakdown */}
       <div className="bg-white rounded-xl border border-neutral-200 p-6 shadow-sm">
         <h3 className="text-lg font-bold text-neutral-800 mb-4 flex items-center gap-2">
@@ -1380,30 +1209,12 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
         </h3>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {/* Listings - from DB product */}
-          <div className="flex items-start gap-3 p-3 bg-blue-50 rounded-lg">
-            <SoftIcon name="home" className="w-9 h-9 flex-shrink-0" />
-            <div>
-              <p className="font-semibold text-neutral-800">
-                {t('management.activeListings', { count: user.subscription?.listingsLimit ?? currentProduct?.listingsLimit ?? subscriptionDetails.currentPlan.listingLimit, defaultValue: '{{count}} Active Listings' })}
-              </p>
-              <p className="text-sm text-neutral-500">
-                {(user.subscription?.tier === 'agency_agent' || user.subscription?.tier === 'agency_owner')
-                  ? t('management.perMonthPerAgent', 'Per month, per agent')
-                  : t('management.perMonthLabel', 'Per month')}
-              </p>
-              {(user.subscription?.tier === 'agency_agent' || user.subscription?.tier === 'agency_owner') && (
-                <p className="text-xs text-neutral-400 mt-0.5">{t('management.agencyPoolDesc', '{{count}} listing pool / month across the agency', { count: agencyOwnerProductFromDB?.listingsLimit })}</p>
-              )}
-            </div>
-          </div>
-
           {/* Saved Searches - from DB product */}
           <div className="flex items-start gap-3 p-3 bg-purple-50 rounded-lg">
             <SoftIcon name="search" className="w-9 h-9 flex-shrink-0" />
             <div>
               <p className="font-semibold text-neutral-800">
-                {(currentProduct?.savedSearchesLimit ?? -1) === -1 || subscriptionDetails.currentPlan.savedSearchesLimit === 'unlimited'
+                {(currentProduct?.savedSearchesLimit ?? subscriptionDetails.currentPlan.savedSearchesLimit) === -1 || subscriptionDetails.currentPlan.savedSearchesLimit === 'unlimited'
                   ? t('management.unlimitedSavedSearches', 'Unlimited Saved Searches')
                   : t('management.savedSearchesCount', { count: currentProduct?.savedSearchesLimit ?? subscriptionDetails.currentPlan.savedSearchesLimit ?? 3, defaultValue: '{{count}} Saved Searches' })}
               </p>
@@ -1751,7 +1562,7 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
           <div className="mt-4 pt-4 border-t border-neutral-100">
             <div className="bg-purple-50 rounded-lg p-3">
               <p className="text-xs text-purple-700">
-                <strong>{t('management.agentBenefits', 'Agent Benefits:')}</strong> {t('management.agentBenefitsDesc', 'Each agent gets {{count}} active listings per month with their subscription coupon. Agents can use the agency promotion pool for featured listings.', { count: agentProductFromDB?.listingsLimit ?? 30 })}
+                <strong>{t('management.agentBenefits', 'Agent Benefits:')}</strong> {t('management.agentBenefitsDesc', { defaultValue: 'With a code, an agent posts for the agency from its shared total and gets {{count}} private listings a month. They share the promotion coupons of the agency.', count: agentProductFromDB?.listingsLimit ?? 30 })}
               </p>
             </div>
           </div>
@@ -2188,64 +1999,6 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
           onError={handlePaymentError}
           productId={selectedPlanForPayment.productId}
         />
-      )}
-
-      {/* Request More Listings Modal */}
-      {showRequestMoreModal && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-xl max-w-md w-full p-6 shadow-lg">
-            <div className="flex items-center gap-3 mb-4">
-              <SoftIcon name="envelope" className="w-10 h-10 flex-shrink-0" />
-              <h3 className="text-lg font-bold text-neutral-900">{t('subscription:ui.subscriptionManagement.requestMoreListings2', 'Request More Listings')}</h3>
-            </div>
-
-            <p className="text-sm text-neutral-600 mb-4">
-              {t('subscription:ui.subscriptionManagement.youReApproachingYourMonthly', 'You\'re approaching your monthly listing limit. Let us know if you\'d like to increase it, and our team will review your request.')}
-            </p>
-
-            {requestSuccess ? (
-              <div className="bg-green-50 border border-green-200 rounded-lg p-4 mb-4">
-                <p className="text-sm font-medium text-green-800">{t('subscription:ui.subscriptionManagement.requestSentSuccessfully', '✓ Request sent successfully!')}</p>
-                <p className="text-xs text-green-700 mt-1">{t('subscription:ui.subscriptionManagement.ourTeamWillReviewYour', 'Our team will review your request and contact you soon.')}</p>
-              </div>
-            ) : (
-              <>
-                <textarea
-                  value={requestMessage}
-                  onChange={(e) => setRequestMessage(e.target.value)}
-                  placeholder={t('subscription:ui.subscriptionManagement.tellUsWhyYouNeed', 'Tell us why you need more listings... (optional)')}
-                  className="w-full px-3 py-2 border border-neutral-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
-                  rows={4}
-                />
-
-                {requestError && (
-                  <p className="text-xs text-red-600 mt-2">{requestError}</p>
-                )}
-
-                <div className="flex gap-2 mt-4">
-                  <button
-                    onClick={handleRequestMoreListings}
-                    disabled={sendingRequest}
-                    className="flex-1 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 font-medium text-sm transition-colors"
-                  >
-                    {sendingRequest ? 'Sending...' : t('subscription:ui.subscriptionManagement.sendRequest', 'Send Request')}
-                  </button>
-                  <button
-                    onClick={() => {
-                      setShowRequestMoreModal(false);
-                      setRequestMessage('');
-                      setRequestError(null);
-                    }}
-                    disabled={sendingRequest}
-                    className="flex-1 px-4 py-2 border border-neutral-300 text-neutral-700 rounded-lg hover:bg-neutral-50 disabled:opacity-50 font-medium text-sm transition-colors"
-                  >
-                    {t('subscription:ui.subscriptionManagement.cancel', 'Cancel')}
-                  </button>
-                </div>
-              </>
-            )}
-          </div>
-        </div>
       )}
     </div>
   );

@@ -4,7 +4,7 @@
  * Allows dynamic values in pricing features using placeholders like {listingsLimit}
  * These get replaced with actual product values when displayed.
  *
- * Example: "{listingsLimit} listings per month" -> "250 listings per month"
+ * Example: "{listingsLimit} listings per month" -> "30 listings per month"
  */
 
 import { syncProductNumbers } from './syncProductNumbers';
@@ -12,6 +12,8 @@ import { syncProductNumbers } from './syncProductNumbers';
 export interface ProductValues {
   // Listing limits
   listingsLimit?: number;
+  /** Says whether the listings are for a month or a year */
+  billingPeriod?: string;
   listingsPerMonth?: number; // Monthly listing allowance
 
   // Promotion coupons
@@ -71,7 +73,7 @@ export const availablePlaceholders = [
 function formatValue(value: number | undefined | null, defaultValue: string = '0'): string {
   if (value === undefined || value === null || Number.isNaN(value)) return defaultValue;
   if (value === -1) return 'Unlimited';
-  return value.toString();
+  return value.toLocaleString('en-US');
 }
 
 /** Whole months from a duration in days (365 → 12), as the residence rules count them. */
@@ -154,9 +156,12 @@ export function processFeatures(features: string[], product: ProductValues): str
  */
 const featurePatterns: Array<{ pattern: RegExp; key: string; extractValues?: (match: RegExpMatchArray) => Record<string, string> }> = [
   // Listings
-  { pattern: /^(\d+|Unlimited)\s*listings?\s*per\s*year$/i, key: 'listingsPerYear', extractValues: (m) => ({ count: m[1] }) },
-  { pattern: /^(\d+|Unlimited)\s*listings?\s*per\s*month$/i, key: 'listingsPerMonth', extractValues: (m) => ({ count: m[1] }) },
-  { pattern: /^(\d+|Unlimited)\s*listings?\s*\(expandable\)$/i, key: 'listingsExpandable', extractValues: (m) => ({ count: m[1] }) },
+  { pattern: /^(\d[\d,]*|Unlimited)\s*listings?\s*per\s*year$/i, key: 'listingsPerYear', extractValues: (m) => ({ count: m[1] }) },
+  { pattern: /^(\d[\d,]*|Unlimited)\s*listings?\s*per\s*month$/i, key: 'listingsPerMonth', extractValues: (m) => ({ count: m[1] }) },
+  { pattern: /^(\d[\d,]*|Unlimited)\s*listings?\s*\(expandable\)$/i, key: 'listingsExpandable', extractValues: (m) => ({ count: m[1] }) },
+
+  { pattern: /^(\d[\d,]*|Unlimited)\s*listings?\s*per\s*year,\s*shared\s*by\s*the\s*team\s*\(expandable\)$/i, key: 'teamListingsPerYear', extractValues: (m) => ({ count: m[1] }) },
+  { pattern: /^(\d+)\s*private\s*listings?\s*per\s*month$/i, key: 'privateListingsPerMonth', extractValues: (m) => ({ count: m[1] }) },
 
   // Analytics & Dashboard
   { pattern: /^Advanced analytics dashboard$/i, key: 'advancedAnalyticsDashboard' },
@@ -190,6 +195,7 @@ const featurePatterns: Array<{ pattern: RegExp; key: string; extractValues?: (ma
   { pattern: /^Unlimited AI messages? per month$/i, key: 'unlimitedAiMessages' },
   { pattern: /^(\d+)\s*AI messages? per month$/i, key: 'limitedAiMessages', extractValues: (m) => ({ count: m[1] }) },
   { pattern: /^Unlimited (?:AI )?insights? per month$/i, key: 'unlimitedAiInsights' },
+  { pattern: /^(\d+)\s*insights? per month for each agent$/i, key: 'teamInsightsPerMonth', extractValues: (m) => ({ count: m[1] }) },
   { pattern: /^(\d+)\s*insights? per month$/i, key: 'limitedAiInsights', extractValues: (m) => ({ count: m[1] }) },
   { pattern: /^Unlimited AI image descriptions? per month$/i, key: 'unlimitedAiImageDescriptions' },
   { pattern: /^(\d+)\s*AI image descriptions? per month$/i, key: 'limitedAiImageDescriptions', extractValues: (m) => ({ count: m[1] }) },
@@ -199,6 +205,7 @@ const featurePatterns: Array<{ pattern: RegExp; key: string; extractValues?: (ma
   // Saved searches
   { pattern: /^Unlimited saved searches? per month$/i, key: 'unlimitedSavedSearches' },
   { pattern: /^Unlimited saved searches$/i, key: 'unlimitedSavedSearches' },
+  { pattern: /^(\d+)\s*saved searches$/i, key: 'savedSearchesCount', extractValues: (m) => ({ count: m[1] }) },
   { pattern: /^(\d+)\s*saved searches? per month$/i, key: 'limitedSavedSearches', extractValues: (m) => ({ count: m[1] }) },
 
   // Agency features

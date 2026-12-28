@@ -452,6 +452,8 @@ export interface Property {
     inquiries?: number;
     // Dual-role system
     createdAsRole?: UserRole;
+    /** Hidden because the seller's plan ended; it comes back with a new one. */
+    planHiddenAt?: string;
     // Advanced property features
     furnishing?: FurnishingStatus;
     heatingType?: HeatingType;
@@ -795,11 +797,9 @@ export interface AppState {
     comparisonList: string[]; // array of property IDs
     conversations: Conversation[];
     activeConversationId: string | null;
-    pendingProperty: Property | null;
     pendingSubscription: PendingSubscription | null;
     pendingAgencyData: any | null; // Agency form data to be created after payment
     searchPageState: SearchPageState;
-    isListingLimitWarningOpen: boolean;
     isEnterpriseModalOpen: boolean;
     allMunicipalities: Record<string, MunicipalityData[]>;
     pendingRedirect: AppView | null; // View to redirect to after auth
@@ -856,11 +856,9 @@ export type AppAction =
     | { type: 'CREATE_OR_ADD_MESSAGE', payload: { propertyId: string, message: Message } }
     | { type: 'MARK_CONVERSATION_AS_READ', payload: string }
     | { type: 'INCREMENT_CONVERSATION_UNREAD', payload: { conversationId: string; forUserId: string } }
-    | { type: 'SET_PENDING_PROPERTY', payload: Property | null }
     | { type: 'SET_PENDING_SUBSCRIPTION', payload: PendingSubscription | null }
     | { type: 'SET_PENDING_AGENCY_DATA', payload: any | null }
     | { type: 'UPDATE_SEARCH_PAGE_STATE', payload: Partial<SearchPageState> }
-    | { type: 'TOGGLE_LISTING_LIMIT_WARNING', payload: boolean }
     | { type: 'UPDATE_SAVED_SEARCH_ACCESS_TIME', payload: { searchId: string; seenPropertyIds?: string[] } }
     | { type: 'SET_PENDING_REDIRECT', payload: AppView | null }
     | { type: 'SET_PENDING_EMAIL_VERIFICATION', payload: string | null }

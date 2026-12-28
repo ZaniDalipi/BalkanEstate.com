@@ -5,6 +5,7 @@ import { useAppContext } from '@/context/AppContext';
 import { generateSearchName, generateSearchNameFromCoords } from '@/services/geminiService';
 import { initialFilters, type Filters, type SavedSearch } from '@/types';
 import { searchedText } from '../../domain/databaseSearch';
+import { savedSearchLimitFrom } from '../../domain/savedSearchLimit';
 import { changedFilters } from '../../domain/searchHistory';
 import { serializeBounds } from '../mapBounds';
 
@@ -56,8 +57,14 @@ export function useSaveSearch({ criteria, mapBounds, drawnBounds, defaults = ini
             const now = Date.now();
             await addSavedSearch({ ...described, id: `ss-${now}`, createdAt: now, lastAccessed: now, seenPropertyIds: [] });
             showToast(t('search:searchSaved', 'Search saved successfully!'), 'success');
-        } catch {
-            showToast(t('search:couldNotSaveSearch', 'Could not save search. AI might be busy.'), 'error');
+        } catch (error: unknown) {
+            const reached = savedSearchLimitFrom(error);
+            const message = !reached
+                ? t('search:couldNotSaveSearch', 'Could not save search. AI might be busy.')
+                : reached.proHelps
+                    ? t('search:savedSearchLimit.getPro', { defaultValue: 'You can save {{limit}} searches on your plan. Delete one, or get Pro to save more.', limit: reached.limit })
+                    : t('search:savedSearchLimit.deleteOne', { defaultValue: 'You can save {{limit}} searches. Delete one to save a new one.', limit: reached.limit });
+            showToast(message, 'error');
         } finally {
             setIsSaving(false);
         }

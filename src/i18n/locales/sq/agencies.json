@@ -256,7 +256,6 @@
     "whatsIncluded": "Çfarë përfshihet",
     "securePayment": "Pagesë e sigurt",
     "teamSupport": "Mbështetje për ekipin",
-    "unlimitedProperties": "750 shpallje",
     "fullAnalytics": "Analitikë e plotë",
     "payNow": "Paguaj",
     "processing": "Duke u përpunuar...",
@@ -344,7 +343,6 @@
     "duration2weeks": "2 javë",
     "duration4weeks": "4 javë",
     "badgePopular": "POPULLOR",
-    "duration90days": "90 ditë",
     "badgeBestValue": "VLERA MË E MIRË",
     "haveCouponCode": "Keni një kod kuponi?"
   },
@@ -359,7 +357,7 @@
     "switchToDifferent": "Kalo te një Agjenci Tjetër",
     "currentlyWith": "Aktualisht jeni me {{name}}. Kalimi do t'ju heqë nga agjencia juaj aktuale.",
     "welcomeToAgency": "Mirë se erdhët te {{name}}!",
-    "proSubscriptionInfo": "Tani keni një abonim Pro me {{listings}} lista, të vlefshme deri më {{date}}.",
+    "proSubscriptionInfo": "Keni një plan agjenti deri më {{date}}: shpallje private në muaj: {{listings}}, dhe për agjencinë publikoni nga shpalljet e saj të përbashkëta.",
     "viewAgency": "Shiko Agjencisë",
     "done": "Gatë",
     "invitationCode": "Kodi i Ftesës",
@@ -376,8 +374,8 @@
     "onlyAgentsCanRedeem": "Vetëm agjentët e regjistruar mund të aktivizojnë kuponat e agjencisë. Ju lutem regjistrohuni si agjent së pari.",
     "agentCouponBenefits": "Përfitimet e Kuponit të Agjentit",
     "benefitInstantJoin": "Bashkohuni menjëherë me agjencisë (pa nevojë miratimi)",
-    "benefitProSubscription": "Merrni abonim Pro për 1 vit",
-    "benefitListings": "Deri në {{count}} shpallje aktive në muaj",
+    "benefitProSubscription": "Merrni një plan agjenti për sa kohë vlen plani i agjencisë",
+    "benefitListings": "{{count}} shpallje private në muaj, plus shpalljet e përbashkëta të agjencisë",
     "benefitBranding": "Branding i agjencisë në listat tuaja",
     "agentCouponCode": "Kodi i Kuponit të Agjentit",
     "agentCouponCodePlaceholder": "p.sh., ABC-XXXXXXXX",
@@ -388,7 +386,7 @@
     "requestSentTitle": "Kërkesa u Dërgua!",
     "requestSentMessage": "Kërkesa juaj për t'u bashkuar u dërgua te {{name}}.\n\nDo të njoftoheni kur agjencia të përgjigjet.",
     "couponRedeemedTitle": "Kuponi u Aktivizua!",
-    "couponRedeemedMessage": "Ju u bashkuat me {{name}} me një abonim Pro!",
+    "couponRedeemedMessage": "U bashkuat me {{name}} me një plan agjenti!",
     "attributesSynced": "Profili i agjencisë u përditësua me gjuhët, zonat e shërbimit dhe specializimet tuaja.",
     "attributesSyncedDetails": "U shtuan: {{languages}} gjuhë, {{serviceAreas}} zona shërbimi, {{specializations}} specializime, {{certifications}} certifikata.",
     "attributesRecalculated": "Atributet e profilit të agjencisë u rillogaritën.",
@@ -503,7 +501,7 @@
       "failedToSaveImagePosition": "Ruajtja e pozicionit të imazhit dështoi",
       "positionSaved": "Pozicioni u ruajt",
       "failedToGenerateCode": "Gjenerimi i kodit dështoi",
-      "joinedWithPro": "U bashkuat me {{name}} me abonim Pro!"
+      "joinedWithPro": "U bashkuat me {{name}} me një plan agjenti!"
     },
     "agencyPaymentPage": {
       "agencyCreated": "Agjencia u krijua!",

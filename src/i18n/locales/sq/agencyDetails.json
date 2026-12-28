@@ -162,9 +162,9 @@
   },
   "confirmations": {
     "removeAgent": "Jeni i sigurt që dëshironi të hiqni {{name}} nga {{agency}}?",
-    "removeAgentDetails": "Kjo do të:\n- I heq ata nga agjencia juaj\n- Pastron përkatësin e tyre të agjencisë\n- Mban pronat dhe vlerësimet e tyre të paprekura",
+    "removeAgentDetails": "Kjo do të:\n- E heqë agjentin nga agjencia juaj\n- Mbyllë planin e agjentit të marrë me kod të agjencisë. Pro që ka paguar vetë mbetet\n- Lirojë vendin që zinte\n- Ruajë shpalljet dhe vlerësimet",
     "leaveAgency": "Jeni i sigurt që dëshironi të largoheni nga {{agency}}?",
-    "leaveAgencyDetails": "Kjo do të:\n- Ju heq nga kjo agjenci\n- Pastron përkatësin tuaj të agjencisë\n- Mban pronat dhe vlerësimet tuaja të paprekura\n- Ndryshon statusin tuaj në Agjent i Pavarur",
+    "leaveAgencyDetails": "Kjo do të:\n- Ju heqë nga kjo agjenci\n- Mbyllë planin e agjentit që morët me kod të agjencisë. Pro që keni paguar vetë mbetet\n- Ju bëjë agjent të pavarur\n- Ruajë shpalljet dhe vlerësimet tuaja",
     "toggleAdmin": "Jeni i sigurt që dëshironi të {{action}} {{name}}?",
     "removeAdminRights": "hiqni të drejtat e administratorit nga",
     "makeAdminRights": "bëni administrator",

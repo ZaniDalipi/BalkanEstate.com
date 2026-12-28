@@ -3,6 +3,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { removeAgentFromAgency } from '@/src/features/agencies/api/agencyApi';
 import { agencyKeys } from '@/src/features/agencies/api/agencyKeys';
 import { useConfirmation } from '@/src/shared/hooks/useConfirmation';
+import { agencyTeamKeys } from '@/src/shared/query/queryKeys';
 import { agencyDashboardKeys } from '../api/agencyDashboardKeys';
 import type { DashboardAgent } from '../types';
 
@@ -17,6 +18,7 @@ export function useRemoveAgent(agencyId: string, agencyName?: string) {
       queryClient.setQueryData<DashboardAgent[]>(agencyDashboardKeys.agents(agencyId), (team) => team?.filter((agent) => agent.userId !== userId));
       void queryClient.invalidateQueries({ queryKey: agencyDashboardKeys.all });
       void queryClient.invalidateQueries({ queryKey: agencyKeys.all });
+      void queryClient.invalidateQueries({ queryKey: agencyTeamKeys.of(agencyId) });
     },
   });
 

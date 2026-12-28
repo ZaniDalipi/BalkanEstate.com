@@ -101,6 +101,12 @@ describe('ListingSuccessCelebration', () => {
         expect(vi.getTimerCount()).toBe(0);
     });
 
+    it('does not say that buyers see a listing that is hidden because the plan ended', () => {
+        render(<ListingSuccessCelebration isEdit isHidden />);
+        expect(screen.getByText(/Hidden because your plan ended/)).toBeTruthy();
+        expect(screen.queryByText('Visible in search')).toBeNull();
+    });
+
     it('carries its copy in all ten locales', () => {
         for (const locale of LOCALES) {
             const bundle = JSON.parse(

@@ -221,9 +221,9 @@
       "cancel": "Anulează"
     },
     "removeAgent": "Sigur vrei să-l elimini pe {{name}} din {{agency}}?",
-    "removeAgentDetails": "This will:\n- Remove them from your agency\n- Clear their agency affiliation\n- Keep their properties and reviews intact",
+    "removeAgentDetails": "Astfel:\n- Agentul este eliminat din agenția ta\n- Se încheie planul primit cu un cod al agenției. Pro plătit de agent rămâne\n- Se eliberează locul pe care îl folosea\n- Anunțurile și recenziile agentului rămân",
     "leaveAgency": "Sigur vrei să părăsești {{agency}}?",
-    "leaveAgencyDetails": "This will:\n- Remove you from this agency\n- Clear your agency affiliation\n- Keep your properties and reviews intact\n- Change your status to Independent Agent",
+    "leaveAgencyDetails": "Astfel:\n- Ești eliminat din această agenție\n- Se încheie planul primit cu un cod al agenției. Pro plătit de tine rămâne\n- Devii agent independent\n- Anunțurile și recenziile tale rămân",
     "toggleAdmin": "Sigur vrei să {{action}} {{name}}?",
     "removeAdminRights": "elimini drepturile de administrator pentru",
     "makeAdminRights": "faci administrator pe",

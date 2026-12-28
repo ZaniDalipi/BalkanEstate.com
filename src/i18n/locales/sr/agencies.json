@@ -256,7 +256,6 @@
     "whatsIncluded": "Шта је укључено",
     "securePayment": "Безбедно плаћање",
     "teamSupport": "Подршка за тим",
-    "unlimitedProperties": "750 огласа",
     "fullAnalytics": "Потпуна аналитика",
     "payNow": "Плати",
     "processing": "Обрађује се...",
@@ -344,7 +343,6 @@
     "duration2weeks": "2 недеље",
     "duration4weeks": "4 недеље",
     "badgePopular": "ПОПУЛАРНО",
-    "duration90days": "90 дана",
     "badgeBestValue": "НАЈБОЉА ВРЕДНОСТ",
     "haveCouponCode": "Имате код купона?"
   },
@@ -359,7 +357,7 @@
     "switchToDifferent": "Пређи на Другу Агенцију",
     "currentlyWith": "Тренутно сте у {{name}}. Промена ће вас уклонити из тренутне агенције.",
     "welcomeToAgency": "Добродошли у {{name}}!",
-    "proSubscriptionInfo": "Сада имате Про претплату са {{listings}} огласа, важећу до {{date}}.",
+    "proSubscriptionInfo": "Имате агентски план до {{date}}: приватних огласа месечно: {{listings}}, а за агенцију објављујете из њених заједничких огласа.",
     "viewAgency": "Прегледај Агенцију",
     "done": "Готово",
     "invitationCode": "Позивни Код",
@@ -376,8 +374,8 @@
     "onlyAgentsCanRedeem": "Само регистровани агенти могу да искористе купоне агенције. Молимо прво се региструјте као агент.",
     "agentCouponBenefits": "Предности Купона за Агента",
     "benefitInstantJoin": "Тренутно се придружите агенцији (без потребе за одобрењем)",
-    "benefitProSubscription": "Добијте Про претплату на 1 годину",
-    "benefitListings": "Do {{count}} aktivnih oglasa mesečno",
+    "benefitProSubscription": "Добијате агентски план док траје план агенције",
+    "benefitListings": "{{count}} privatnih oglasa mesečno, plus zajednički oglasi agencije",
     "benefitBranding": "Брендирање агенције на вашим огласима",
     "agentCouponCode": "Код Купона за Агента",
     "agentCouponCodePlaceholder": "нпр., ABC-XXXXXXXX",
@@ -388,7 +386,7 @@
     "requestSentTitle": "Захтев Послат!",
     "requestSentMessage": "Ваш захтев за придруживање је послат {{name}}.\n\nБићете обавештени када агенција одговори.",
     "couponRedeemedTitle": "Купон Искоришћен!",
-    "couponRedeemedMessage": "Придружили сте се {{name}} са Про претплатом!",
+    "couponRedeemedMessage": "Придружили сте се агенцији {{name}} уз агентски план!",
     "attributesSynced": "Профил агенције је ажуриран вашим језицима, подручјима услуга и специјализацијама.",
     "attributesSyncedDetails": "Додато: {{languages}} језика, {{serviceAreas}} подручја услуга, {{specializations}} специјализација, {{certifications}} сертификата.",
     "attributesRecalculated": "Атрибути профила агенције су поново израчунати.",
@@ -503,7 +501,7 @@
       "failedToSaveImagePosition": "Чување положаја слике није успело",
       "positionSaved": "Положај је сачуван",
       "failedToGenerateCode": "Генерисање кода није успело",
-      "joinedWithPro": "Придружили сте се агенцији {{name}} уз Pro претплату!"
+      "joinedWithPro": "Придружили сте се агенцији {{name}} уз агентски план!"
     },
     "agencyPaymentPage": {
       "agencyCreated": "Агенција је направљена!",

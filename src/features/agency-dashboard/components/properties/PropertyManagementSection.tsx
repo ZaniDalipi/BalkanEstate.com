@@ -1,5 +1,8 @@
 import React, { useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useBulkOutcome, type BulkOutcome } from '../../hooks/useBulkOutcome';
+import type { BulkPropertyActionPayload } from '../../types';
+import BulkActions from './BulkActions';
 import { useAgencyProperties, useAgencyAgents, useBulkPropertyAction } from '../../hooks';
 import type { PropertyFilters } from '../../types';
 import PropertyTable from './PropertyTable';
@@ -18,6 +21,8 @@ const PropertyManagementSection: React.FC<PropertyManagementSectionProps> = ({ a
 
   const { properties, total, isLoading } = useAgencyProperties(agencyId, filters);
   const { agents } = useAgencyAgents(agencyId);
+  const { outcomeOf, outcomeOfFailure } = useBulkOutcome();
+  const [outcome, setOutcome] = useState<BulkOutcome | null>(null);
   const { bulkPropertyAction, isLoading: isBulkLoading } = useBulkPropertyAction(agencyId);
 
   const agentOptions = agents.map((a) => ({ id: a.userId, name: a.name }));
@@ -42,15 +47,17 @@ const PropertyManagementSection: React.FC<PropertyManagementSectionProps> = ({ a
     setSelectedIds((prev) => (prev.length === ids.length ? [] : ids));
   }, []);
 
-  const handleBulkAction = useCallback(async (action: 'promote' | 'deactivate') => {
+  const handleBulkAction = async (action: BulkPropertyActionPayload['action']) => {
     if (selectedIds.length === 0) return;
+    setOutcome(null);
     try {
-      await bulkPropertyAction({ action, propertyIds: selectedIds });
+      const result = await bulkPropertyAction({ action, propertyIds: selectedIds });
+      setOutcome(outcomeOf(result));
       setSelectedIds([]);
-    } catch {
-      // Error handled by mutation hook
+    } catch (error: unknown) {
+      setOutcome(outcomeOfFailure(error));
     }
-  }, [selectedIds, bulkPropertyAction]);
+  };
 
   return (
     <div className="space-y-4">
@@ -58,28 +65,9 @@ const PropertyManagementSection: React.FC<PropertyManagementSectionProps> = ({ a
         <h2 className="text-xl font-semibold text-gray-900">
           {t('agencyDashboard:properties.title', 'Property Management')}
         </h2>
-        {selectedIds.length > 0 && (
-          <div className="flex items-center gap-2">
-            <span className="text-sm text-gray-600">
-              {t('agencyDashboard:properties.selected', '{{count}} selected', { count: selectedIds.length })}
-            </span>
-            <button
-              onClick={() => handleBulkAction('promote')}
-              disabled={isBulkLoading}
-              className="px-3 py-1.5 text-sm font-medium text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 disabled:opacity-50 transition-colors"
-            >
-              {t('agencyDashboard:properties.promote', 'Promote')}
-            </button>
-            <button
-              onClick={() => handleBulkAction('deactivate')}
-              disabled={isBulkLoading}
-              className="px-3 py-1.5 text-sm font-medium text-white bg-red-600 rounded-lg hover:bg-red-700 disabled:opacity-50 transition-colors"
-            >
-              {t('agencyDashboard:properties.deactivate', 'Deactivate')}
-            </button>
-          </div>
-        )}
+        {selectedIds.length > 0 && <BulkActions count={selectedIds.length} isBusy={isBulkLoading} onAction={(action) => { void handleBulkAction(action); }} />}
       </div>
+      {outcome && <p role={outcome.failed ? 'alert' : 'status'} className={`text-sm ${outcome.failed ? 'text-red-700' : 'text-emerald-700'}`}>{outcome.text}</p>}
 
       <PropertyFiltersBar
         filters={filters}

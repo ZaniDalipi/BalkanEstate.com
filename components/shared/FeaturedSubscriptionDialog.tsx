@@ -5,6 +5,7 @@ import { createFeaturedSubscription } from '../../services/apiService';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { API_URL } from '../../src/shared/api/config';
 import { csrfHeaders, ensureCsrfToken } from '../../src/shared/api/httpClient';
+import { AGENCY_FEATURE_DAYS, type AgencyFeatureDays } from '@/src/features/promotions';
 import { tokenService } from '../../src/shared/api/tokenService';
 
 interface FeaturedProduct {
@@ -31,7 +32,7 @@ const FeaturedSubscriptionDialog: React.FC<FeaturedSubscriptionDialogProps> = ({
   onSuccess,
 }) => {
   const { t } = useTranslation(['agencies', 'common']);
-  const [selectedDuration, setSelectedDuration] = useState<7 | 14 | 28 | 90>(28);
+  const [selectedDuration, setSelectedDuration] = useState<AgencyFeatureDays>(28);
   const [couponCode, setCouponCode] = useState('');
   const [loading, setLoading] = useState(false);
   const [loadingProducts, setLoadingProducts] = useState(true);
@@ -73,7 +74,6 @@ const FeaturedSubscriptionDialog: React.FC<FeaturedSubscriptionDialogProps> = ({
       7: { price: 6.99, label: t('agencies:featuredDialog.duration1week', '1 Week'), productId: 'featured_agency_7days', features: [] },
       14: { price: 11.99, label: t('agencies:featuredDialog.duration2weeks', '2 Weeks'), productId: 'featured_agency_14days', features: [] },
       28: { price: 24.99, label: t('agencies:featuredDialog.duration4weeks', '4 Weeks'), productId: 'featured_agency_28days', badge: t('agencies:featuredDialog.badgePopular', 'POPULAR'), highlighted: true, features: [] },
-      90: { price: 49.99, label: t('agencies:featuredDialog.duration90days', '90 Days'), productId: 'featured_agency_90days', badge: t('agencies:featuredDialog.badgeBestValue', 'BEST VALUE'), features: [] },
     };
 
     for (const product of featuredProducts) {
@@ -225,8 +225,8 @@ const FeaturedSubscriptionDialog: React.FC<FeaturedSubscriptionDialogProps> = ({
                 {/* Duration-based Pricing Options */}
                 <div className="mb-6">
                   <h4 className="font-semibold text-neutral-800 mb-3">{t('agencies:featuredDialog.chooseDuration', 'Choose Duration')}</h4>
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                    {([7, 14, 28, 90] as const).map((days) => {
+                  <div className="grid grid-cols-3 gap-3">
+                    {AGENCY_FEATURE_DAYS.map((days) => {
                       const opt = durationOptions[days];
                       const isSelected = selectedDuration === days;
                       return (

@@ -78,6 +78,7 @@ export function transformBackendProperty(backendProp: any): Property {
     saves: backendProp.saves || 0,
     inquiries: backendProp.inquiries || 0,
     createdAsRole: backendProp.createdAsRole as Property['createdAsRole'],
+    planHiddenAt: backendProp.planHiddenAt,
     listingType: backendProp.listingType || 'sale',
     rentPeriod: backendProp.rentPeriod,
     securityDeposit: backendProp.securityDeposit,

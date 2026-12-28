@@ -133,7 +133,11 @@ const InvitationCodeModal: React.FC<InvitationCodeModalProps> = ({
       setCode('');
       onClose();
     } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : t('invitationCode.verifyFailed');
+      // The browser's own words for "no connection" are English and say nothing to a reader
+      const isOffline = err instanceof TypeError;
+      const errorMessage = isOffline
+        ? t('common:errors.networkError', 'Network error. Please check your connection.')
+        : err instanceof Error ? err.message : t('invitationCode.verifyFailed');
       setError(errorMessage);
     } finally {
       setIsSubmitting(false);

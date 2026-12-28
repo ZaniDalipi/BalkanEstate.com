@@ -11,7 +11,7 @@ describe('agency rules', () => {
     expect(canCreateAgency(plan('agency_owner'), [], { role: 'buyer' }).allowed).toBe(false);
   });
 
-  it.each([['pro', 'active', true], ['agency_owner', 'active', true], ['agency_agent', 'trial', true], ['pro', 'expired', false], ['buyer', 'active', false], ['free', 'active', false]])(
+  it.each([['pro', 'active', true], ['agency_owner', 'active', true], ['agency_agent', 'trial', true], ['pro', 'canceled', true], ['pro', 'expired', false], ['buyer', 'active', false], ['free', 'active', false]])(
     'joining an agency with %s (%s): %s', (tier, status, allowed) => { expect(hasPlanToJoinAgency(plan(tier, status))).toBe(allowed); },
   );
 });

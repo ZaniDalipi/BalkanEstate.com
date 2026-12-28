@@ -3,7 +3,6 @@
     "1week": "1 Недела",
     "2weeks": "2 Недели",
     "4weeks": "4 Недели",
-    "90days": "90 Денови",
     "bestValue": "НАЈДОБРА ВРЕДНОСТ",
     "selectDuration": "Изберете траење:",
     "noPlansAvailable": "Моментално нема достапни планови за истакнување на агенција."
@@ -231,7 +230,11 @@
     "instantEmailNotification": "Моментална е-пошта нотификација",
     "aiMessages": "{{count}} AI пораки",
     "generateInsights": "{{count}} Генерирај анализи",
-    "autoLabelingImages": "{{count}} Автоматско означување слики при креирање на нов оглас"
+    "autoLabelingImages": "{{count}} Автоматско означување слики при креирање на нов оглас",
+    "teamListingsPerYear": "{{count}} огласи годишно, заеднички за тимот (може да се прошири)",
+    "privateListingsPerMonth": "{{count}} приватни огласи месечно",
+    "savedSearchesCount": "{{count}} зачувани пребарувања",
+    "teamInsightsPerMonth": "{{count}} анализи месечно за секој агент"
   },
   "agency": {
     "title": "Истакната агенција",
@@ -290,8 +293,7 @@
   },
   "duration": {
     "7days": "7 дена",
-    "30days": "30 дена",
-    "90days": "90 дена"
+    "30days": "30 дена"
   },
   "coupon": {
     "title": "Имате ли купон од продавачот?",

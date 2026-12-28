@@ -162,9 +162,9 @@
   },
   "confirmations": {
     "removeAgent": "Are you sure you want to remove {{name}} from {{agency}}?",
-    "removeAgentDetails": "This will:\n- Remove them from your agency\n- Cancel their agency-provided Pro plan immediately\n- Free up the agency coupon for reassignment\n- Keep their properties and reviews intact",
+    "removeAgentDetails": "This will:\n- Remove them from your agency\n- End the agent plan they got with a code of your agency. Their own paid Pro stays\n- Free the seat they used\n- Keep their listings and reviews",
     "leaveAgency": "Are you sure you want to leave {{agency}}?",
-    "leaveAgencyDetails": "This will:\n- Remove you from this agency\n- Cancel your agency-provided Pro plan immediately\n- Change your status to Independent Agent\n- Keep your properties and reviews intact",
+    "leaveAgencyDetails": "This will:\n- Remove you from this agency\n- End the agent plan you got with a code of the agency. Your own paid Pro stays\n- Make you an independent agent\n- Keep your listings and reviews",
     "toggleAdmin": "Are you sure you want to {{action}} {{name}}?",
     "removeAdminRights": "remove admin rights from",
     "makeAdminRights": "make admin",

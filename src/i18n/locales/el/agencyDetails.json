@@ -221,9 +221,9 @@
       "cancel": "Ακύρωση"
     },
     "removeAgent": "Είστε σίγουροι ότι θέλετε να αφαιρέσετε τον/την {{name}} από το {{agency}};",
-    "removeAgentDetails": "This will:\n- Remove them from your agency\n- Clear their agency affiliation\n- Keep their properties and reviews intact",
+    "removeAgentDetails": "Με αυτό:\n- Ο μεσίτης αφαιρείται από το γραφείο σας\n- Λήγει το πρόγραμμα που πήρε με κωδικό του γραφείου. Το Pro που πληρώνει ο ίδιος παραμένει\n- Ελευθερώνεται η θέση που χρησιμοποιούσε\n- Οι αγγελίες και οι κριτικές του παραμένουν",
     "leaveAgency": "Είστε σίγουροι ότι θέλετε να αποχωρήσετε από το {{agency}};",
-    "leaveAgencyDetails": "This will:\n- Remove you from this agency\n- Clear your agency affiliation\n- Keep your properties and reviews intact\n- Change your status to Independent Agent",
+    "leaveAgencyDetails": "Με αυτό:\n- Αφαιρείστε από αυτό το γραφείο\n- Λήγει το πρόγραμμα που πήρατε με κωδικό του γραφείου. Το Pro που πληρώνετε εσείς παραμένει\n- Γίνεστε ανεξάρτητος μεσίτης\n- Οι αγγελίες και οι κριτικές σας παραμένουν",
     "toggleAdmin": "Είστε σίγουροι ότι θέλετε να {{action}} {{name}};",
     "removeAdminRights": "αφαιρέσετε τα δικαιώματα διαχειριστή από τον/την",
     "makeAdminRights": "ορίσετε ως διαχειριστή τον/την",

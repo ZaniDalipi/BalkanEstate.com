@@ -1,4 +1,5 @@
 import { useQueryClient, useMutation } from '@tanstack/react-query';
+import { agencyTeamKeys } from '@/src/shared/query/queryKeys';
 import { agencyDashboardKeys } from '../api/agencyDashboardKeys';
 import {
   assignInquiry,
@@ -41,6 +42,7 @@ export function useBulkPropertyAction(agencyId: string) {
       queryClient.invalidateQueries({
         queryKey: agencyDashboardKeys.properties(agencyId),
       });
+      void queryClient.invalidateQueries({ queryKey: agencyTeamKeys.of(agencyId) });
     },
   });
 

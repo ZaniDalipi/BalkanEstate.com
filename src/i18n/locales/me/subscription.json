@@ -39,7 +39,7 @@
         "title": "Istaknuto",
         "description": "Prioritet u rezultatima pretrage",
         "price": "€1.99+",
-        "duration": "7-90 dana",
+        "duration": "7-30 dana",
         "benefits": {
           "topResults": "Vrh rezultata pretrage",
           "badge": "Oznaka istaknuto",
@@ -50,7 +50,7 @@
         "title": "Naglašeno",
         "description": "Istaknite se bojom",
         "price": "€3.99+",
-        "duration": "7-90 dana",
+        "duration": "7-30 dana",
         "popular": "Popularno",
         "benefits": {
           "allFeatured": "Sve prednosti Istaknutog",
@@ -62,7 +62,7 @@
         "title": "Premium",
         "description": "Prikaz na početnoj stranici",
         "price": "€7.99+",
-        "duration": "7-90 dana",
+        "duration": "7-30 dana",
         "benefits": {
           "allHighlight": "Sve prednosti Naglašenog",
           "carousel": "Karusel na početnoj stranici",
@@ -88,7 +88,6 @@
     "timeRemaining": "Preostalo Vrijeme",
     "dayLeft": "dan preostao",
     "daysLeft": "dana preostalo",
-    "listingLimit": "Limit Oglasa",
     "listingUsage": "{{used}} od {{limit}} ovog mjeseca",
     "remaining": "preostalo",
     "couponSubscription": "Coupon Subscription",
@@ -253,7 +252,7 @@
     "refreshesMonthly": "Obnavlja se mjesečno",
     "lastRefresh": "Posljednje obnavljanje: {{date}}",
     "agentBenefits": "Pogodnosti za agente:",
-    "agentBenefitsDesc": "Svaki agent dobija 30 aktivnih oglasa mjesečno uz kupon za pretplatu. Agenti mogu koristiti promotivni fond agencije za istaknute oglase.",
+    "agentBenefitsDesc": "Uz kod agent objavljuje za agenciju iz zajedničkog ukupnog broja i dobija {{count}} privatnih oglasa mjesečno. Agenti dijele promotivne kupone agencije.",
     "couponTitle": "Pretplata uz kupon",
     "couponDescription": "Ovaj plan koristite besplatno uz kod kupona. Kada besplatni period istekne, možete nastaviti uz plaćeni plan.",
     "couponValue": "Vrijednost kupona: BESPLATNO",
@@ -270,16 +269,6 @@
     "expiresOn": "Ističe {{date}}",
     "storePayment": "Plaćanje preko {{store}}",
     "keepAccessUntil": "Imaćete pristup do {{date}}",
-    "enterpriseFeatures": {
-      "listings750": "750 aktivnih oglasa",
-      "createAgency": "Napravite sopstvenu agenciju",
-      "agentCoupons5": "5 kupona za pozivanje agenata",
-      "unlimitedSearches": "Neograničene sačuvane pretrage",
-      "fullAnalytics": "Potpuna analitička tabla",
-      "prioritySupport": "Prioritetna podrška",
-      "promoCoupons10": "10 mjesečnih promotivnih kupona",
-      "teamTools": "Alati za upravljanje timom"
-    },
     "bestForAgencies": "Najbolje za agencije",
     "buildAgencyDesc": "Izgradite i vodite svoju agenciju za nekretnine",
     "startYourAgency": "Pokrenite svoju agenciju",
@@ -297,7 +286,6 @@
       "cancelled": "OTKAZANA",
       "free": "BESPLATNO"
     },
-    "listingLimitYearly": "Godišnji oglasi",
     "listingUsageYearly": "{{used}} od {{limit}} ove godine",
     "perYearLabel": "Godišnje",
     "loadFailed": "Tvoj plan nije mogao da se učita. Pokušaj ponovo.",
@@ -433,7 +421,7 @@
     "benefit1": "Više oglasa svakog mjeseca",
     "benefit2": "3 promotivna kupona/mjesečno",
     "benefit3": "Neograničen AI chat",
-    "benefit4": "20 analiza/mjesečno",
+    "benefit4": "30 analiza/mjesečno",
     "viewPlans": "Pogledaj planove i cijene"
   },
   "errors": {
@@ -455,7 +443,8 @@
   "metrics": {
     "listingsMonth": "Oglasi/Mjesečno",
     "listings": "Oglasi",
-    "promoCoupons": "Kuponi"
+    "promoCoupons": "Kuponi",
+    "listingsYear": "Oglasi/Godišnje"
   },
   "common": {
     "more": "više"
@@ -504,7 +493,6 @@
       "requestMoreListings": "Zatražite više oglasa",
       "note": "Napomena:",
       "requestMoreListings2": "Zatražite više oglasa",
-      "youReApproachingYourMonthly": "Približavate se mjesečnom ograničenju oglasa. Javite nam ako želite povećanje i naš tim će razmotriti zahtjev.",
       "requestSentSuccessfully": "✓ Zahtjev je uspješno poslat!",
       "ourTeamWillReviewYour": "Naš tim će razmotriti zahtjev i uskoro vas kontaktirati.",
       "tellUsWhyYouNeed": "Recite nam zašto vam treba više oglasa... (opciono)",

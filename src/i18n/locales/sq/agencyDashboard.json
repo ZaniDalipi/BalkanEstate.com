@@ -167,7 +167,11 @@
     "dateAll": "Gjithë kohës",
     "date7": "7 ditët e fundit",
     "date30": "30 ditët e fundit",
-    "date90": "90 ditët e fundit"
+    "date90": "90 ditët e fundit",
+    "putOnline": "Vendos online",
+    "bulkDone": "Të ndryshuara: {{number}}.",
+    "bulkRefused": "Të pandryshuara: {{number}}.",
+    "bulkFailed": "Asgjë nuk u ndryshua. Kontrolloni lidhjen dhe provoni përsëri."
   },
   "leads": {
     "title": "Klientët & Kërkesat",

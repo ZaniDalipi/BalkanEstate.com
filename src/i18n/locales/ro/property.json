@@ -433,7 +433,7 @@
   "neighborhood": {
     "title": "Informații Cartier",
     "description": "Descoperă ce se află în jurul acestei proprietăți. AI-ul nostru poate furniza detalii despre școlile, parcurile și transportul din apropiere.",
-    "loginRequired": "Conectare necesară - Utilizatorii gratuiți primesc 3 analize/lună, utilizatorii premium 20/lună",
+    "loginRequired": "Conectare necesară - Utilizatorii gratuiți primesc 3 analize/lună, utilizatorii premium 30/lună",
     "generateInsights": "Generează Analize",
     "loginAndGenerate": "Conectare și Generare Analize",
     "usageInfo": "Utilizare: {{used}}/{{limit}} analize folosite luna aceasta",

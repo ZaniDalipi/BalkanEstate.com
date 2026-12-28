@@ -18,7 +18,6 @@ interface UIState {
   isSubscriptionModalOpen: boolean;
   isEnterpriseModalOpen: boolean;
   isFiltersOpen: boolean;
-  isListingLimitWarningOpen: boolean;
 
   // Active selections
   selectedPropertyId: string | null;
@@ -46,8 +45,6 @@ interface UIState {
   openEnterpriseModal: () => void;
   closeEnterpriseModal: () => void;
   toggleFilters: () => void;
-  openListingLimitWarning: () => void;
-  closeListingLimitWarning: () => void;
 
   // Actions - Selections
   setSelectedProperty: (id: string | null) => void;
@@ -75,7 +72,6 @@ export const useUIStore = create<UIState>()(
         isSubscriptionModalOpen: false,
         isEnterpriseModalOpen: false,
         isFiltersOpen: false,
-        isListingLimitWarningOpen: false,
         selectedPropertyId: null,
         selectedAgentId: null,
         selectedAgencyId: null,
@@ -106,8 +102,6 @@ export const useUIStore = create<UIState>()(
 
         toggleFilters: () => set((state) => ({ isFiltersOpen: !state.isFiltersOpen })),
 
-        openListingLimitWarning: () => set({ isListingLimitWarningOpen: true }),
-        closeListingLimitWarning: () => set({ isListingLimitWarningOpen: false }),
 
 
         // Selection actions

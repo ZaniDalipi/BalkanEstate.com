@@ -3,7 +3,6 @@
     "1week": "1 Week",
     "2weeks": "2 Weeks",
     "4weeks": "4 Weeks",
-    "90days": "90 Days",
     "bestValue": "BEST VALUE",
     "selectDuration": "Select duration:",
     "noPlansAvailable": "No agency feature plans available at this time."
@@ -240,8 +239,7 @@
   },
   "duration": {
     "7days": "7 days",
-    "30days": "30 days",
-    "90days": "90 days"
+    "30days": "30 days"
   },
   "featureTranslations": {
     "listingsPerYear": "{{count}} listings per year",
@@ -282,7 +280,11 @@
     "instantEmailNotification": "Instant Email notification",
     "aiMessages": "{{count}} AI messages",
     "generateInsights": "{{count}} Generate Insights",
-    "autoLabelingImages": "{{count}} Auto labeling images when creating new listing"
+    "autoLabelingImages": "{{count}} Auto labeling images when creating new listing",
+    "teamListingsPerYear": "{{count}} listings per year, shared by the team (expandable)",
+    "privateListingsPerMonth": "{{count}} private listings per month",
+    "savedSearchesCount": "{{count}} saved searches",
+    "teamInsightsPerMonth": "{{count}} insights per month for each agent"
   },
   "specialOffers": {
     "title": "Special Offers",

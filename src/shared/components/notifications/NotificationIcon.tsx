@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-  AlertCircle, Building2, Calendar, CheckCircle, Clock, Home, MessageSquare, ShieldCheck, Star, Ticket, TrendingDown, TrendingUp, UserMinus, UserPlus, XCircle,
+  AlertCircle, Building2, Calendar, CheckCircle, Clock, EyeOff, Home, MessageSquare, ShieldCheck, Star, Ticket, TrendingDown, TrendingUp, UserMinus, UserPlus, XCircle,
 } from 'lucide-react';
 import EventIcon from '@/src/features/listing-events/components/EventIcon';
 
@@ -18,6 +18,11 @@ const ICONS: Record<string, React.ReactElement> = {
   agency_join_welcome: <UserPlus className="w-4 h-4 text-green-600" />,
   agent_left_agency: <UserMinus className="w-4 h-4 text-red-500" />,
   agency_coupon_redeemed: <Ticket className="w-4 h-4 text-indigo-500" />,
+  // Plans and what follows when one ends
+  agency_membership: <Building2 className="w-4 h-4 text-primary" />,
+  agency_member_plan: <Ticket className="w-4 h-4 text-primary" />,
+  plan_ending: <Clock className="w-4 h-4 text-amber-500" />,
+  listings_hidden: <EyeOff className="w-4 h-4 text-amber-500" />,
   new_viewing: <Calendar className="w-4 h-4 text-amber-500" />,
   viewing_approved: <CheckCircle className="w-4 h-4 text-green-500" />,
   viewing_declined: <XCircle className="w-4 h-4 text-red-500" />,

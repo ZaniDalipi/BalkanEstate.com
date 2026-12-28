@@ -219,6 +219,8 @@ export const adminKeys = {
   stats: () => ['admin', 'stats'] as const,
   /** What visitors looked at and used, per time range. */
   heatmap: (range: string) => ['admin', 'heatmap', range] as const,
+  /** How many listings a user or an agency has. */
+  listingAmount: (of: 'user' | 'agency', id: string) => ['admin', 'listing-amount', of, id] as const,
   products: () => productKeys.adminAll(),
   users: (params?: { page?: number; limit?: number; role?: string; search?: string }) =>
     userKeys.adminList(params),
@@ -516,4 +518,20 @@ export const referralKeys = {
   participation: () => [...referralKeys.all, 'participation'] as const,
   contributions: () => [...referralKeys.all, 'transactions'] as const,
   admin: (section: string) => [...referralKeys.all, 'admin', section] as const,
+};
+
+// ============================================================================
+// My plan: listings left, membership of an agency, listings that will be hidden
+// Used by: features/my-plan
+// ============================================================================
+
+export const myPlanKeys = {
+  all: ['myPlan'] as const,
+  mine: (userId: string) => [...myPlanKeys.all, userId] as const,
+};
+
+// The plans, seats and shared listings of an agency's team
+export const agencyTeamKeys = {
+  all: ['agencyTeam'] as const,
+  of: (agencyId: string) => [...agencyTeamKeys.all, agencyId] as const,
 };

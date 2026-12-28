@@ -258,6 +258,8 @@ export interface Property {
   saves?: number;
   inquiries?: number;
   createdAsRole?: UserRole;
+  /** Hidden because the seller's plan ended; it comes back with a new one. */
+  planHiddenAt?: string;
   createdByAgencyId?: string; // Direct reference to the Agency that listed this property
   // Advanced property features
   furnishing?: FurnishingStatus;

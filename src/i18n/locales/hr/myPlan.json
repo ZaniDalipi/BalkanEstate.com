@@ -1,0 +1,164 @@
+{
+  "loadFailed": "Vaši oglasi nisu učitani. Provjerite internetsku vezu.",
+  "listings": {
+    "title": "Oglasi koje možete objaviti",
+    "all": "Svi vaši oglasi",
+    "private": "Kao privatni prodavatelj",
+    "agency": "Za {{name}}, zajednički za sve",
+    "left": {
+      "month": "Preostalo ovaj mjesec",
+      "year": "Preostalo ove godine",
+      "online": "Još možete dodati"
+    },
+    "online": "{{used}} od {{limit}} na mreži",
+    "used": "Iskorišteno {{used}} od {{limit}}",
+    "renews": "Novi od {{date}}",
+    "paused": "Plan agencije je istekao. Nitko ne može objavljivati za nju dok se ne obnovi."
+  },
+  "actions": {
+    "get_pro": "Uzmite Pro",
+    "pro": "Uzmite Pro",
+    "request_more": "Zatražite više oglasa",
+    "post_private": "Objavite kao privatni prodavatelj",
+    "my_listings": "Moji oglasi",
+    "renew": "Obnovi sada"
+  },
+  "refusal": {
+    "kept": "Ono što ste unijeli je sačuvano.",
+    "FREE_LISTING_LIMIT_REACHED": {
+      "title": "Već imate {{limit}} oglasa na mreži",
+      "text": "Uzmite Pro da objavite više, ili prvo uklonite jedan.",
+      "short": "Već imate {{limit}} oglasa na mreži. Uzmite Pro, ili prvo uklonite jedan."
+    },
+    "MONTHLY_LISTING_LIMIT_REACHED": {
+      "title": "Iskoristili ste sve oglase za ovaj mjesec",
+      "text": "Iskoristili ste svih {{limit}}. Novi počinju {{date}}. Veći plan daje vam više.",
+      "short": "Iskoristili ste svih {{limit}} oglasa za ovaj mjesec."
+    },
+    "YEARLY_LISTING_LIMIT_REACHED": {
+      "title": "Iskoristili ste sve oglase za ovu godinu",
+      "text": "Iskoristili ste svih {{limit}}. Novi počinju {{date}}, ili nas možete zatražiti više.",
+      "short": "Iskoristili ste svih {{limit}} oglasa za ovu godinu."
+    },
+    "AGENCY_LISTING_LIMIT_REACHED": {
+      "title": "Vaša agencija je iskoristila sve oglase",
+      "text": "Svih {{limit}} za ovu godinu je iskorišteno. I dalje možete objavljivati kao privatni prodavatelj.",
+      "short": "Vaša agencija je iskoristila svih {{limit}} oglasa za ovu godinu."
+    },
+    "AGENCY_PLAN_ENDED": {
+      "title": "Plan vaše agencije je istekao",
+      "text": "Nitko ne može objavljivati za agenciju dok se plan ne obnovi. I dalje možete objavljivati kao privatni prodavatelj.",
+      "short": "Plan vaše agencije je istekao, pa sada nitko ne može objavljivati za nju."
+    }
+  },
+  "request": {
+    "intro": "Naš tim može dodati više oglasa za ovu godinu. Recite nam koliko trebate.",
+    "message": "Vaša poruka (neobavezno)",
+    "send": "Pošalji zahtjev",
+    "sending": "Šaljem…",
+    "sentTitle": "Zahtjev je poslan",
+    "sentText": "Naš tim će ga pogledati i pisati vam.",
+    "failedTitle": "Zahtjev nije poslan",
+    "failedText": "Provjerite internetsku vezu i pokušajte ponovno."
+  },
+  "membership": {
+    "label": "Vaša agencija",
+    "daysLeft": "Preostalo dana: {{days}}",
+    "paused": {
+      "title": "Plan agencije {{agency}} je istekao",
+      "text": "I dalje ste u agenciji, ali nitko ne može objavljivati za nju dok se plan ne obnovi."
+    },
+    "pausedOwner": {
+      "title": "Plan agencije {{agency}} je istekao",
+      "text": "Nitko ne može objavljivati za agenciju dok ne obnovite plan. Vaši agenti ostaju, a oni s kodom ponovno dobivaju svoj plan kad ga obnovite."
+    },
+    "waiting": {
+      "title": "Uzmite Pro da ostanete u agenciji {{agency}}",
+      "text": "Vaš Pro je istekao, a sva mjesta u agenciji su zauzeta. Bez plana vaše članstvo prestaje {{date}}. Do tada možete objavljivati za agenciju."
+    },
+    "seat": {
+      "title": "U agenciji {{agency}} ste na jednom od njezinih mjesta",
+      "text": "Objavljujete iz oglasa agencije. Kao privatni prodavatelj možete imati {{limit}} oglasa na mreži."
+    },
+    "code": {
+      "title": "Vaš agentski plan daje agencija {{agency}}",
+      "text": "Vrijedi dok ste u agenciji i dok traje njezin plan."
+    },
+    "pro": {
+      "title": "U agenciji {{agency}} ste s vlastitim Pro planom",
+      "text": "Plan je vaš: ne mijenja se kada napustite agenciju."
+    },
+    "owner": {
+      "title": "Vi vodite agenciju {{agency}}",
+      "text": "Vi i vaši agenti dijelite oglase agencije."
+    }
+  },
+  "code": {
+    "enter": "Unesite kod za agenta",
+    "label": "Kod za agenta od vaše agencije",
+    "use": "Iskoristi ovaj kod",
+    "errors": {
+      "empty": "Unesite kod koji ste dobili od agencije.",
+      "format": "Kod izgleda ovako: ABC-12345678.",
+      "COUPON_ALREADY_USED": "Ovaj kod je već iskorišten. Zatražite novi od agencije.",
+      "COUPON_EXPIRED": "Ovaj kod više ne vrijedi. Zatražite novi od agencije.",
+      "INVALID_COUPON": "Ne prepoznajemo ovaj kod. Provjerite ga i pokušajte ponovno.",
+      "NO_SEAT": "Sva mjesta u ovoj agenciji su zauzeta. Uzmite Pro, ili zamolite agenciju da oslobodi mjesto.",
+      "AGENCY_SUBSCRIPTION_INACTIVE": "Plan ove agencije je istekao, pa njezini kodovi sada ne vrijede.",
+      "other": "Kod nije iskorišten. Pokušajte ponovno za koji trenutak."
+    }
+  },
+  "offer": {
+    "title": "Što dobivate uz Pro",
+    "monthly": "Pro mjesečni",
+    "yearly": "Pro godišnji",
+    "perMonth": "Vaši oglasi svakog mjeseca: {{number}}",
+    "perYear": "Vaši oglasi svake godine: {{number}}",
+    "agencyMonth": "Više za vašu agenciju svakog plaćenog mjeseca: {{number}}",
+    "agencyYear": "Više za vašu agenciju za godinu: {{number}}"
+  },
+  "hiding": {
+    "title": "Nakon {{date}} na mreži ostaju samo {{limit}} oglasa",
+    "text": "Vaš plan je istekao. Sada na mreži: {{online}}. Bit će skriveno: {{toHide}}. Ništa se ne briše: vraćaju se kada ponovno budete imali plan.",
+    "privateOnly": "Oglasi vaše agencije ostaju na mreži.",
+    "choose": "Odaberite što ostaje na mreži",
+    "change": "Promijeni odabir",
+    "chosen": "Odabrano {{chosen}} od {{limit}}",
+    "hint": "Možete odabrati {{limit}}. Ako ne odaberete nijedan, na mreži ostaju najnoviji.",
+    "saveFailed": "Vaš odabir nije spremljen. Pokušajte ponovno.",
+    "hidden": "Skriveno jer je vaš plan istekao. Vraća se kada ponovno budete imali plan."
+  },
+  "team": {
+    "listings": "Oglasi agencije",
+    "added": "Od agenata s Pro planom: {{number}}",
+    "seats": "Mjesta",
+    "seatsTaken": "Zauzeto {{taken}} od {{total}}",
+    "unusedCodes": "Kodovi koje još nitko nije iskoristio: {{number}}",
+    "seatsHint": "Za agente s kodom i agente kojima je Pro istekao. Agenti s vlastitim Pro planom ne trebaju mjesto.",
+    "plans": "Planovi tima",
+    "plan": {
+      "owner": "Vlasnik",
+      "pro": "Vlastiti Pro",
+      "code": "Kod agencije",
+      "seat": "Mjesto, bez plana",
+      "waiting": "Bez plana i mjesta"
+    },
+    "posted": "Objavljeno za agenciju: {{number}}",
+    "adds": "Dodaje: {{number}}",
+    "until": "Plan do {{date}}",
+    "leaves": "Bez Pro plana ili koda napušta agenciju. Preostalo dana: {{number}}",
+    "makeCodes": "Izradi nove kodove ({{number}})",
+    "makeCodesFailed": "Kodovi nisu izrađeni. Provjerite vezu i pokušajte ponovno.",
+    "giveCode": "Dodijeli kod",
+    "giveCodeQuestion": "{{name}} dobiva agentski plan do isteka plana vaše agencije. Koristi se jedno od vaših mjesta.",
+    "given": "{{name}} sada ima agentski plan.",
+    "loadFailed": "Mjesta i oglasi agencije nisu učitani. Provjerite internetsku vezu.",
+    "errors": {
+      "NO_SEAT": "Sva mjesta su zauzeta. Prvo neki agent mora otići ili kupiti Pro.",
+      "ALREADY_HAS_CODE": "Ovaj agent već ima kod vaše agencije.",
+      "HAS_OWN_PLAN": "Ovaj agent ima vlastiti Pro i ne treba kod.",
+      "AGENCY_SUBSCRIPTION_INACTIVE": "Plan vaše agencije je istekao. Prvo ga obnovite.",
+      "other": "Kod nije dodijeljen. Provjerite internetsku vezu i pokušajte ponovno."
+    }
+  }
+}

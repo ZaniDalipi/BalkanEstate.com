@@ -69,7 +69,7 @@ const EnterprisePlanCard: React.FC<EnterprisePlanCardProps> = ({
         <div className="mt-6 grid grid-cols-2 gap-3 relative z-10">
           <div className="bg-white/10 backdrop-blur-sm rounded-xl p-3 text-center border border-white/10">
             <p className="text-2xl font-bold text-amber-400">{formatLimit(enterpriseProduct.listingsLimit)}</p>
-            <p className="text-xs text-gray-400">{t('pricing:metrics.listingsMonth', 'Listings/Month')}</p>
+            <p className="text-xs text-gray-400">{t('pricing:metrics.listingsYear', 'Listings/Year')}</p>
           </div>
           <div className="bg-white/10 backdrop-blur-sm rounded-xl p-3 text-center border border-white/10">
             <p className="text-2xl font-bold text-amber-400">{formatLimit(enterpriseProduct.promotionCoupons)}</p>
@@ -82,11 +82,11 @@ const EnterprisePlanCard: React.FC<EnterprisePlanCardProps> = ({
           {(enterpriseProduct.features && enterpriseProduct.features.length > 0
             ? enterpriseProduct.features
             : [
-                '{listingsLimit} listings (expandable)',
-                'Unlimited team members',
+                '{listingsLimit} listings per year, shared by the team (expandable)',
+                '{teamMembersLimit} team members included',
                 'Agency branding page',
                 '5 promo coupons/month',
-                'Unlimited AI & insights',
+                'Unlimited AI chat',
                 'Dedicated account manager',
               ]
           ).map((feature, index) => (

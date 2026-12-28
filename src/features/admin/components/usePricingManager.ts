@@ -80,6 +80,7 @@ export function usePricingManager() {
       aiMessagesLimit: product.aiMessagesLimit ?? 3,
       aiInsightsLimit: product.aiInsightsLimit ?? 3,
       imageDescriptionLimit: product.imageDescriptionLimit ?? 0,
+      roomStyleLimit: product.roomStyleLimit ?? 3,
       savedSearchesLimit: product.savedSearchesLimit ?? 3,
       features: product.features ?? [],
       maxActiveSubscriptions: product.maxActiveSubscriptions ?? 0,
@@ -194,6 +195,10 @@ export function usePricingManager() {
       trialPeriodDays: Number(editingProduct.trialPeriodDays) || 0,
       gracePeriodDays: Number(editingProduct.gracePeriodDays) || 0,
       listingsLimit: Number(editingProduct.listingsLimit) || 0,
+      // Only plans that have these numbers send them
+      ...(editingProduct.agencyListings === undefined ? {} : { agencyListings: Number(editingProduct.agencyListings) || 0 }),
+      ...(editingProduct.privateListings === undefined ? {} : { privateListings: Number(editingProduct.privateListings) || 0 }),
+      roomStyleLimit: Number(editingProduct.roomStyleLimit) || 0,
       promotionCoupons: Number(editingProduct.promotionCoupons) || 0,
       premiumCoupons: Number(editingProduct.premiumCoupons) || 0,
       highlightedCoupons: Number(editingProduct.highlightedCoupons) || 0,

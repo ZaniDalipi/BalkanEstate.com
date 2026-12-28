@@ -172,8 +172,6 @@
     "subscriptionDeactivated": "Abonimi u çaktivizua me sukses",
     "subscriptionActivateError": "Dështoi aktivizimi i abonimit",
     "subscriptionDeactivateError": "Dështoi çaktivizimi i abonimit",
-    "listingLimitOverride": "Mbishkrimi i kufirit të shpalljeve",
-    "listingLimitDesc": "aktualisht {{current}} — vlen për pronarin + të gjithë agjentët",
     "deleteTitle": "Fshi agjencinë"
   },
   "discountCodes": {
@@ -595,9 +593,7 @@
       },
       "limitsSection": "Limitet & Kuotat",
       "listingsLimit": "Limiti i Listimeve",
-      "listingsLimitDesc": "Numri maksimal i listimeve aktive të pronave të lejuara për këtë plan",
-      "activeListings": "Listime Aktive",
-      "listingsLimitHelp": "-1 = pa limit | Falas: 3 | Pro: 20 | Agjenci: 500",
+      "listingsLimitHelp": "Falas: 3 online | Pro mujor: 30 në muaj | Pro vjetor: 500 në vit | Agjenci: 5.000 në vit, të përbashkëta",
       "savedSearches": "Kërkime të Ruajtura",
       "unlimitedHelp": "-1 = pa limit",
       "promoCouponsPerMonth": "Kuponë Promovimi (në muaj)",
@@ -653,7 +649,12 @@
       "includedBuildings": "Ndërtesa të përfshira për projekt",
       "includedBuildingsDesc": "Çdo projekt mund të ketë kaq ndërtesa; më shumë zhbllokohen për projekt. Përdorni {includedBuildings} te veçoritë.",
       "residencesPerYear": "Projekte falas për vit abonimi",
-      "residencesPerYearDesc": "Agjencitë mund të publikojnë falas kaq projekte çdo vit abonimi. Përdorni {residencesPerYear} te veçoritë."
+      "residencesPerYearDesc": "Agjencitë mund të publikojnë falas kaq projekte çdo vit abonimi. Përdorni {residencesPerYear} te veçoritë.",
+      "agencyListings": "Shton në agjenci",
+      "agencyListingsHelp": "Shtohet në totalin e përbashkët kur dikush me këtë plan është në një agjenci",
+      "privateListings": "Shpallje private në agjenci",
+      "privateListingsHelp": "Në muaj, si shitës privat",
+      "roomStylesPerMonth": "Stile dhome/muaj"
     },
     "placeholders": {
       "title": "Placeholderët e Disponueshëm",
@@ -727,7 +728,6 @@
     "featuredEverywhere": "E veçuar kudo në platformë",
     "sevenDays": "7 ditë",
     "thirtyDays": "30 ditë",
-    "ninetyDays": "90 ditë",
     "moreFeatures": "+{{count}} veçori të tjera",
     "availability": "Disponueshmëria",
     "weekly": "Javore",
@@ -790,8 +790,6 @@
     "subscriptionSection": "Abonimi",
     "status": "Statusi",
     "tier": "Niveli",
-    "listingLimitOverride": "Anashkalim i Limitit të Listimeve",
-    "listingLimitDesc": "(aktualisht {{current}}/muaj · {{active}} aktive)",
     "listingsPerMonth": "listime / muaj",
     "apply": "Apliko",
     "saving": "Duke ruajtur…",
@@ -813,7 +811,6 @@
     "rejectLicense": "Refuzo licencën",
     "emailReadOnly": "Email-in mund ta ndryshojë vetëm vetë përdoruesi.",
     "subscriptionManagedNote": "Detajet e abonimit menaxhohen nga Menaxhimi i abonimeve.",
-    "monthlyListingCounter": "Numëruesi mujor i shpalljeve",
     "twoStep": {
       "title": "Hyrja me dy hapa",
       "on": "E vendosur",
@@ -1670,7 +1667,6 @@
       "n7Days": "7 ditë",
       "n14Days": "14 ditë",
       "n28Days": "28 ditë",
-      "n90Days": "90 ditë",
       "eGFeatured": "p.sh., E veçuar",
       "shortDescription": "Përshkrim i shkurtër",
       "featured": "E veçuar",
@@ -1680,7 +1676,6 @@
       "n7Days2": "7 ditë",
       "n14Days2": "14 ditë",
       "n28Days2": "28 ditë",
-      "n90Days2": "90 ditë",
       "eGPopular": "p.sh., Popullor",
       "eGSpringSaleLimited": "p.sh., Ulje pranverore, Kohë e kufizuar",
       "eG15Was": "p.sh., 1.5 = ishte 50% më shumë"
@@ -1690,16 +1685,6 @@
       "expires": "Skadon",
       "source": "Burimi",
       "productName": "Emri i produktit",
-      "noChangesToSave": "Nuk ka ndryshime për t'u ruajtur",
-      "saveChanges": "Ruaj ndryshimet",
-      "listingsMonth": "shpallje/muaj",
-      "notifyUserOfLimitIncrease": "Njofto përdoruesin për rritjen e kufirit",
-      "limitUpdatedSuccessfully": "✓ Kufiri u përditësua me sukses",
-      "current": "(aktualisht:",
-      "resetMonthresetdateToToday": "Rivendos monthResetDate në sot",
-      "willUpdate": "Do të përditësohet",
-      "counterUpdatedSuccessfully": "✓ Numëruesi u përditësua me sukses",
-      "active": "aktive)",
       "active2": "Aktiv",
       "inactive": "Joaktiv",
       "plan": "Plani",
@@ -2365,6 +2350,26 @@
       "expiryBeforeStart": "Data e skadimit duhet të jetë pas datës së fillimit.",
       "startInFuture": "Data e fillimit nuk mund të jetë në të ardhmen.",
       "tooLong": "Një plan mund të zgjasë më së shumti {{years}} vjet."
+    }
+  },
+  "listingAmount": {
+    "title": "Shpallje",
+    "add": "Shpallje për të shtuar",
+    "addHint": "Vetëm për muajin ose vitin që vlen tani. Me minus hiqen ato të shtuara.",
+    "used": "Korrigjo sa janë përdorur",
+    "usedHint": "Lëreni bosh për të mbajtur numrin.",
+    "reason": "Arsyeja (opsionale)",
+    "tell": "Njoftoji kur shtohen shpallje",
+    "save": "Ruaj ndryshimin",
+    "saved": "U ruajt",
+    "loadFailed": "Shpalljet nuk u ngarkuan.",
+    "retry": "Provo përsëri",
+    "freePlan": "Pa një plan me pagesë numri është i caktuar. Jepini më parë kësaj llogarie një plan.",
+    "planEnded": "Plani i agjencisë ka mbaruar. Rinovojeni më parë.",
+    "problem": {
+      "nothing": "Shkruani sa shpallje të shtohen, ose sa janë përdorur.",
+      "add": "Shkruani një numër të plotë, më së shumti 100.000.",
+      "used": "Shkruani një numër të plotë nga 0 deri në 100.000."
     }
   }
 }

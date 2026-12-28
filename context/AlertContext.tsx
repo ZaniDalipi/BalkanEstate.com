@@ -1,8 +1,11 @@
-import React, { createContext, useContext, useState, useCallback, lazy, Suspense } from 'react';
+import React, { createContext, useContext, useState, useCallback, useEffect, lazy, Suspense } from 'react';
 import type { AlertType, AlertAction } from '../components/shared/AlertDialog';
 
 // Lazy load AlertDialog to reduce initial bundle
-const AlertDialog = lazy(() => import('../components/shared/AlertDialog'));
+const loadDialog = () => import('../components/shared/AlertDialog');
+const AlertDialog = lazy(loadDialog);
+/** After the page has loaded, but before somebody loses their connection. */
+const LOAD_AHEAD_MS = 3000;
 
 interface AlertConfig {
   type: AlertType;
@@ -27,6 +30,13 @@ const AlertContext = createContext<AlertContextType | undefined>(undefined);
 export const AlertProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [alert, setAlert] = useState<AlertConfig | null>(null);
   const [isOpen, setIsOpen] = useState(false);
+
+  // "You are offline" is told in this dialog, and offline it can no longer be fetched:
+  // the page would break, and what was typed in a form would be lost.
+  useEffect(() => {
+    const timer = window.setTimeout(() => { loadDialog().catch(() => undefined); }, LOAD_AHEAD_MS);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   const showAlert = useCallback((config: AlertConfig) => {
     setAlert(config);

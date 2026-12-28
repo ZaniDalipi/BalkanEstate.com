@@ -17,6 +17,8 @@ interface Product {
   price: number;
   promotionCoupons?: number;
   listingsLimit?: number;
+  savedSearchesLimit?: number;
+  billingPeriod?: string;
   description?: string;
 }
 
@@ -112,10 +114,10 @@ export const useUpgradeOptions = ({
             // Determine plan type and features
             const displayFeatures = isEnterprise
               ? [
-                  '{listingsLimit} listings per month',
+                  '{listingsLimit} listings per year, shared by the team (expandable)',
                   'Create Your Own Agency',
                   '{agentCoupons} Agent Invitation Coupons',
-                  'Unlimited Saved Searches',
+                  '{savedSearchesLimit} saved searches',
                   'Full Analytics Dashboard',
                   'Priority Support',
                   'Monthly Promotion Coupons',
@@ -125,6 +127,7 @@ export const useUpgradeOptions = ({
 
             // Listing numbers in any product text come from the database limit
             const listingValues = {
+              savedSearchesLimit: matchedProduct?.savedSearchesLimit ?? agencyOwnerProductFromDB?.savedSearchesLimit ?? 50,
               listingsLimit: matchedProduct?.listingsLimit ?? agencyOwnerProductFromDB?.listingsLimit ?? plan.listingLimit,
             };
 

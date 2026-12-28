@@ -167,7 +167,11 @@
     "dateAll": "Tot timpul",
     "date7": "Ultimele 7 zile",
     "date30": "Ultimele 30 de zile",
-    "date90": "Ultimele 90 de zile"
+    "date90": "Ultimele 90 de zile",
+    "putOnline": "Pune online",
+    "bulkDone": "Modificate: {{number}}.",
+    "bulkRefused": "Nemodificate: {{number}}.",
+    "bulkFailed": "Nu s-a modificat nimic. Verifică conexiunea și încearcă din nou."
   },
   "leads": {
     "title": "Clienți potențiali și solicitări",

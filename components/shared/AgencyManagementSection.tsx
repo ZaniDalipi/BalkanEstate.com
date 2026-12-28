@@ -333,14 +333,14 @@ const AgencyManagementSection: React.FC<AgencyManagementSectionProps> = ({ curre
 
         await success(
           t('agencies:management.couponRedeemedTitle', 'Coupon Redeemed!'),
-          t('agencies:management.couponRedeemedMessage', "You've joined {{name}} with a Pro subscription!", { name: data.agency.name })
+          t('agencies:management.couponRedeemedMessage', "You've joined {{name}} with an agent plan!", { name: data.agency.name })
         );
 
         // Refresh user data from server
         onAgencyChange();
       }
     } catch (err) {
-      const message = err instanceof Error ? err.message : 'Network error. Please check your connection and try again.';
+      const message = err instanceof Error && !(err instanceof TypeError) ? err.message : t('common:errors.networkError', 'Network error. Please check your connection.');
       setError(message);
     } finally {
       setLoading(false);
@@ -350,7 +350,7 @@ const AgencyManagementSection: React.FC<AgencyManagementSectionProps> = ({ curre
   const handleLeaveAgency = async () => {
     const confirmed = await confirm({
       title: t('agencies:management.leaveAgencyTitle', 'Leave Agency'),
-      message: t('agencies:management.leaveAgencyMessage', 'Are you sure you want to leave {{name}}? Your agency-provided Pro plan will be canceled immediately and you will be downgraded to the Free tier.', { name: currentUser.agencyName }),
+      message: t('agencies:management.leaveAgencyMessage', 'Are you sure you want to leave {{name}}? You will become an Independent Agent.', { name: currentUser.agencyName }),
       confirmLabel: t('agencies:management.leaveAgency', 'Leave Agency'),
       cancelLabel: t('common:cancel', 'Cancel'),
       type: 'warning',
@@ -483,7 +483,7 @@ const AgencyManagementSection: React.FC<AgencyManagementSectionProps> = ({ curre
                 <div className="flex-1">
                   <h5 className="font-semibold text-green-800">{t('agencies:management.welcomeToAgency', 'Welcome to {{name}}!', { name: couponRedemptionSuccess.agencyName })}</h5>
                   <p className="text-sm text-green-700 mt-1">
-                    {t('agencies:management.proSubscriptionInfo', 'You now have a Pro subscription with {{listings}} listings, valid until {{date}}.', { listings: couponRedemptionSuccess.subscription.listingsLimit, date: new Date(couponRedemptionSuccess.subscription.expiresAt).toLocaleDateString() })}
+                    {t('agencies:management.proSubscriptionInfo', 'You have an agent plan until {{date}}: private listings a month: {{listings}}, and you post for the agency from its shared listings.', { listings: couponRedemptionSuccess.subscription.listingsLimit, date: new Date(couponRedemptionSuccess.subscription.expiresAt).toLocaleDateString() })}
                   </p>
                   <div className="mt-4 flex gap-3">
                     <button
@@ -660,8 +660,8 @@ const AgencyManagementSection: React.FC<AgencyManagementSectionProps> = ({ curre
                         <h5 className="font-semibold text-amber-800">{t('agencies:management.agentCouponBenefits', 'Agent Coupon Benefits')}</h5>
                         <ul className="text-sm text-amber-700 mt-1 space-y-1">
                           <li>• {t('agencies:management.benefitInstantJoin', 'Instantly join the agency (no approval needed)')}</li>
-                          <li>• {t('agencies:management.benefitProSubscription', 'Get a Pro subscription for 1 year')}</li>
-                          <li>• {t('agencies:management.benefitListings', 'Up to {{count}} active listings per month', { count: agentListingsLimit })}</li>
+                          <li>• {t('agencies:management.benefitProSubscription', "Get an agent plan for as long as the agency's plan runs")}</li>
+                          <li>• {t('agencies:management.benefitListings', '{{count}} private listings a month, plus the shared listings of the agency', { count: agentListingsLimit })}</li>
                           <li>• {t('agencies:management.benefitBranding', 'Agency branding on your listings')}</li>
                         </ul>
                       </div>

@@ -3,11 +3,12 @@ import { useTranslation } from 'react-i18next';
 import * as api from '@/services/apiService';
 import { Property } from '@/types';
 import { validatePaymentRedirectUrl } from '@/src/utils/security';
+import { daysToExtend, fittingChoice, LONGEST_PROMOTION_DAYS, type PromotionDays } from '../domain/promotionDays';
 
 // === Shared Types ===
 
 export type PromotionTier = 'featured' | 'highlight' | 'premium';
-export type PromotionDuration = 7 | 15 | 30 | 60 | 90;
+export type PromotionDuration = PromotionDays;
 
 export interface ExtensionTierStyle {
   headerGradient: string;
@@ -67,7 +68,7 @@ export interface PromotionSelectorProps {
   onBack?: () => void;
   isSubmitting?: boolean;
   initialTier?: 'featured' | 'highlight' | 'premium';
-  initialDuration?: 7 | 15 | 30 | 60 | 90;
+  initialDuration?: PromotionDays;
   initialCoupon?: string;
   inModal?: boolean; // When true, reduces padding for modal context
   // Extension mode
@@ -99,7 +100,9 @@ export function usePromotionSelector({
   focusUrgent = false,
   hasUrgentBadge: alreadyHasUrgent = false,
 }: PromotionSelectorProps) {
-  const { t } = useTranslation(['payment']);
+  const { t } = useTranslation(['payment', 'common']);
+  // An extended promotion never runs further than 30 days from today
+  const possibleDays = isExtension ? daysToExtend(currentEndDate) : LONGEST_PROMOTION_DAYS;
   const [tiersData, setTiersData] = useState<api.PromotionTiersResponse | null>(null);
   const [agencyAllocation, setAgencyAllocation] = useState<api.AgencyAllocation | null>(null);
   const [loading, setLoading] = useState(true);
@@ -111,7 +114,7 @@ export function usePromotionSelector({
   const [selectedTier, setSelectedTier] = useState<PromotionTier | null>(
     isExtension || focusUrgent ? currentTier || null : initialTier || null
   );
-  const [selectedDuration, setSelectedDuration] = useState<PromotionDuration>(initialDuration);
+  const [selectedDuration, setSelectedDuration] = useState<PromotionDuration>(() => fittingChoice(initialDuration, possibleDays));
   // Auto-check urgent badge when in focusUrgent mode and property doesn't already have it
   const [hasUrgentBadge, setHasUrgentBadge] = useState(focusUrgent && !alreadyHasUrgent);
   // Track if user wants to upgrade tier in focusUrgent mode
@@ -389,7 +392,11 @@ export function usePromotionSelector({
         setError('Failed to create payment session. Please try again.');
       }
     } catch (err: any) {
-      setError(err.message || 'Failed to process request');
+      // The end date shown here can be older than the server's
+      const possible: unknown = err?.code === 'TOO_LONG' ? err.details?.possible : undefined;
+      setError(typeof possible === 'number'
+        ? t('common:promotions.tooLong', { defaultValue: 'A promotion can run at most {{longest}} days from today. Days you can still add: {{possible}}.', longest: LONGEST_PROMOTION_DAYS, possible })
+        : err.message || 'Failed to process request');
       // Error removed
     } finally {
       setSubmitting(false);
@@ -425,6 +432,7 @@ export function usePromotionSelector({
     validatingCoupon,
     showPaymentComingSoon,
     isPromotionExpired,
+    possibleDays,
     isProcessing,
     extStyle,
 

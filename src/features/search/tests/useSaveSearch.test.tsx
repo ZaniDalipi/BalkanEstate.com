@@ -43,4 +43,16 @@ describe('useSaveSearch', () => {
     expect(await save({}, null, null)).toBeUndefined();
     expect(showToast).toHaveBeenCalledWith(expect.any(String), 'error');
   });
+
+  it.each([['buy_pro', 'getPro'], ['delete_one', 'deleteOne']])('says that the limit is reached, and what helps: %s', async (help, text) => {
+    addSavedSearch.mockRejectedValueOnce(Object.assign(new Error('no'), { code: 'SAVED_SEARCH_LIMIT_REACHED', details: { limit: 3, help } }));
+    await save({ beds: 2 });
+    expect(showToast).toHaveBeenLastCalledWith(expect.stringContaining(`savedSearchLimit.${text}`), 'error');
+  });
+
+  it('says something else when saving failed for another reason', async () => {
+    addSavedSearch.mockRejectedValueOnce(new Error('offline'));
+    await save({ beds: 2 });
+    expect(showToast).toHaveBeenLastCalledWith(expect.not.stringContaining('savedSearchLimit'), 'error');
+  });
 });

@@ -1,6 +1,7 @@
 // Promotion domain types
 
 export type PromotionTierType = 'featured' | 'highlight' | 'premium';
+/** New ones last 7, 15 or 30 days; older ones may have been sold for longer. */
 export type PromotionDuration = 7 | 15 | 30 | 60 | 90;
 
 export interface PromotionTier {

@@ -1,8 +1,11 @@
 import { useState, useEffect } from 'react';
+import { cannotBuy, currentPlanLevel, isCurrentPlan, productLevel } from '../domain/currentPlan';
 import { useTranslation } from 'react-i18next';
+import { useMyPlan } from '@/src/features/my-plan';
 import { useAppContext } from '@/context/AppContext';
 import { CONTACT_CONFIG } from '@/src/shared/config/contact';
 import { UserRole } from '@/types';
+import type { AgencyFeatureDays } from '@/src/features/promotions';
 import { usePricingPageData, type Product } from '../hooks/usePricingData';
 import { recordVisitorEvent } from '@/src/shared/analytics/visitorEvents';
 import { navigate } from '@/src/app/router/navigation';
@@ -43,8 +46,8 @@ export function usePricingPage() {
   // Listing promotion states
   const [selectedPromoTier, setSelectedPromoTier] = useState<'featured' | 'highlight' | 'premium' | null>(null);
   const [selectedListing, setSelectedListing] = useState<UserListing | null>(null);
-  const [selectedDuration, setSelectedDuration] = useState<7 | 30 | 90>(30);
-  const [selectedAgencyDuration, setSelectedAgencyDuration] = useState<7 | 14 | 28 | 90>(28);
+  const [selectedDuration, setSelectedDuration] = useState<7 | 30>(30);
+  const [selectedAgencyDuration, setSelectedAgencyDuration] = useState<AgencyFeatureDays>(28);
   const [includeMapMarker, setIncludeMapMarker] = useState(false);
 
   // Special offer states - auto-select from URL param
@@ -78,21 +81,21 @@ export function usePricingPage() {
 
   // Default/fallback promotion pricing (used if API fails or returns no data)
   const defaultPromotionPricing: Record<string, Record<number, number>> = {
-    featured: { 7: 9, 30: 29, 90: 69 },
-    highlight: { 7: 19, 30: 49, 90: 119 },
-    premium: { 7: 39, 30: 99, 90: 229 },
+    featured: { 7: 9, 30: 29 },
+    highlight: { 7: 19, 30: 49 },
+    premium: { 7: 39, 30: 99 },
   };
 
   // Default/fallback agency feature pricing (duration-based like listing promotions)
   const defaultAgencyFeaturePricing: Record<string, Record<number, number>> = {
-    featured: { 7: 6.99, 14: 11.99, 28: 24.99, 90: 49.99 },
+    featured: { 7: 6.99, 14: 11.99, 28: 24.99 },
   };
 
   // Get dynamic pricing from API or fallback to defaults
   const getPromotionPrice = (tier: string, duration: number): number => {
     const plan = listingPromotionPlans.find(p => p.tier === tier);
     if (plan?.pricing) {
-      const key = `duration${duration}` as 'duration7' | 'duration30' | 'duration90';
+      const key = `duration${duration}` as 'duration7' | 'duration30';
       return plan.pricing[key] ?? defaultPromotionPricing[tier]?.[duration] ?? 0;
     }
     return defaultPromotionPricing[tier]?.[duration] ?? 0;
@@ -102,7 +105,7 @@ export function usePricingPage() {
   const getAgencyPrice = (tier: string, duration: number): number => {
     const plan = agencyFeaturePlans.find(p => p.tier === tier);
     if (plan?.pricing) {
-      const key = `duration${duration}` as 'duration7' | 'duration14' | 'duration28' | 'duration30' | 'duration90';
+      const key = `duration${duration}` as 'duration7' | 'duration14' | 'duration28';
       return plan.pricing[key] ?? defaultAgencyFeaturePricing[tier]?.[duration] ?? 0;
     }
     return defaultAgencyFeaturePricing[tier]?.[duration] ?? 0;
@@ -135,6 +138,10 @@ export function usePricingPage() {
     return !!(user?.agencyId);
   };
 
+  // An owner whose agency's plan ended renews it like any other plan; the agency is already there
+  const { plan: myPlan } = useMyPlan(state.currentUser?.id);
+  const renewsAgency = myPlan?.membership?.standing === 'owner' && !myPlan.membership.runs;
+
   // Check if user already has Enterprise subscription
   const hasEnterpriseSubscription = (): boolean => {
     const user = state.currentUser;
@@ -151,49 +158,6 @@ export function usePricingPage() {
       user.subscriptionStatus === 'grace';
 
     return !!(isEnterpriseTier && isActiveSubscription);
-  };
-
-  // Get the current user's active seller plan level (0=none/free, 1=monthly, 2=yearly, 3=enterprise)
-  const getCurrentSellerPlanLevel = (): number => {
-    const user = state.currentUser;
-    if (!user) return 0;
-
-    // Treat canceled/expired as no active plan — allows re-enrollment even if
-    // user.subscription.status still says 'active' (pending cancellation window)
-    if (user.subscriptionStatus === 'canceled' || user.subscriptionStatus === 'expired') return 0;
-
-    // Safety net: if the billing period has passed but the status field is stale
-    // (worker hasn't run yet), treat the subscription as expired.
-    // Exclude grace period — user still has access despite the date being past.
-    const expiresAt = user.subscription?.expiresAt || user.subscriptionExpiresAt;
-    if (expiresAt && new Date(expiresAt) < new Date() && user.subscriptionStatus !== 'grace') return 0;
-
-    const isActive =
-      user.subscriptionStatus === 'active' ||
-      user.subscriptionStatus === 'trial' ||
-      user.subscriptionStatus === 'grace' ||
-      user.subscription?.status === 'active' ||
-      user.subscription?.status === 'trial';
-
-    if (!isActive) return 0;
-
-    const plan = ((user.subscription as any)?.plan || user.subscriptionPlan || '').toLowerCase();
-    const tier = user.subscription?.tier || '';
-
-    if (plan.includes('enterprise') || tier === 'agency_owner') return 3;
-    if ((plan.includes('pro_yearly') || plan.includes('yearly')) && !plan.includes('buyer')) return 2;
-    if ((plan.includes('pro_monthly') || plan.includes('monthly')) && !plan.includes('buyer')) return 1;
-
-    return 0;
-  };
-
-  // Get the plan level of a target product (0=buyer/other, 1=monthly, 2=yearly, 3=enterprise)
-  const getProductPlanLevel = (productId: string): number => {
-    const id = productId.toLowerCase();
-    if (id.includes('enterprise')) return 3;
-    if (id.includes('yearly')) return 2;
-    if (id.includes('monthly') && !id.includes('buyer')) return 1;
-    return 0;
   };
 
   const handlePlanSelection = (product: Product) => {
@@ -252,9 +216,9 @@ export function usePricingPage() {
     }
 
     // Enforce upgrade path: monthly → yearly → enterprise (no downgrades or same-tier)
-    const targetLevel = getProductPlanLevel(product.productId);
+    const targetLevel = productLevel(product.productId);
     if (targetLevel > 0) {
-      const currentLevel = getCurrentSellerPlanLevel();
+      const currentLevel = currentPlanLevel(state.currentUser);
 
       if (currentLevel >= 3) {
         // Enterprise users can't switch to anything else
@@ -308,7 +272,7 @@ export function usePricingPage() {
     // For Enterprise plan, perform all checks
     const isEnterprisePlan = product.productId.includes('enterprise');
 
-    if (isEnterprisePlan) {
+    if (isEnterprisePlan && !renewsAgency) {
       // Check 1: Must be an agent first
       if (!isUserAgent()) {
         dispatch({
@@ -487,8 +451,7 @@ export function usePricingPage() {
     const price = getAgencyPrice(tier, selectedAgencyDuration);
     const durationLabel = selectedAgencyDuration === 7 ? '1 Week'
       : selectedAgencyDuration === 14 ? '2 Weeks'
-      : selectedAgencyDuration === 28 ? '4 Weeks'
-      : '90 Days';
+      : '4 Weeks';
     setSelectedPlan({
       name: `${planName} - ${durationLabel}`,
       price,
@@ -523,64 +486,8 @@ export function usePricingPage() {
     return state.currentUser.role === 'agent' ? 'agent' : 'private_seller';
   };
 
-  // Determine if a given product is the user's currently active plan
-  const isActivePlan = (productId: string): boolean => {
-    const user = state.currentUser;
-    if (!user) return false;
-
-    // Canceled/expired subscriptions are not active — show re-subscribe option
-    if (user.subscriptionStatus === 'canceled' || user.subscriptionStatus === 'expired') return false;
-
-    // Safety net: stale status — check expiry date directly (exclude grace period)
-    const expiresAt = user.subscription?.expiresAt || user.subscriptionExpiresAt;
-    if (expiresAt && new Date(expiresAt) < new Date() && user.subscriptionStatus !== 'grace') return false;
-
-    const isActive =
-      user.subscriptionStatus === 'active' ||
-      user.subscriptionStatus === 'trial' ||
-      user.subscriptionStatus === 'grace' ||
-      user.subscription?.status === 'active' ||
-      user.subscription?.status === 'trial';
-
-    if (!isActive) return false;
-
-    const plan = ((user.subscription as any)?.plan || user.subscriptionPlan || '').toLowerCase();
-    const tier = user.subscription?.tier || '';
-    const id = productId.toLowerCase();
-
-    // Enterprise
-    if (id.includes('enterprise') && (plan.includes('enterprise') || tier === 'agency_owner')) return true;
-    // Seller Pro Yearly
-    if ((id.includes('pro_yearly') || (id.includes('yearly') && !id.includes('enterprise'))) &&
-        !id.includes('buyer') &&
-        (plan.includes('pro_yearly') || plan.includes('yearly')) &&
-        !plan.includes('enterprise') && !plan.includes('buyer')) return true;
-    // Seller Pro Monthly
-    if ((id.includes('pro_monthly') || (id.includes('monthly') && !id.includes('buyer'))) &&
-        !id.includes('buyer') &&
-        (plan.includes('pro_monthly') || plan.includes('monthly')) &&
-        !plan.includes('yearly') && !plan.includes('enterprise') && !plan.includes('buyer')) return true;
-    // Buyer
-    if (id.includes('buyer') && plan.includes('buyer')) return true;
-
-    return false;
-  };
-
-  // Determine if a plan button should be disabled (current plan OR downgrade)
-  const isPlanDisabled = (productId: string): boolean => {
-    const targetLevel = getProductPlanLevel(productId);
-
-    // Seller plans: disabled if target level <= current level (can't downgrade or re-select)
-    if (targetLevel > 0) {
-      const currentLevel = getCurrentSellerPlanLevel();
-      if (currentLevel > 0 && targetLevel <= currentLevel) return true;
-    }
-
-    // Buyer plan: disabled if already has active buyer plan
-    if (productId.toLowerCase().includes('buyer') && isActivePlan(productId)) return true;
-
-    return false;
-  };
+  const isActivePlan = (productId: string): boolean => isCurrentPlan(state.currentUser, productId);
+  const isPlanDisabled = (productId: string): boolean => cannotBuy(state.currentUser, productId);
 
   // Separate enterprise from other products. Taken from the full catalogue rather than
   // the active tab's slice: the plan is targeted at sellers but the agency tab offers it too.

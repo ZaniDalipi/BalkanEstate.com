@@ -7,17 +7,17 @@ import type { ReviewDecision } from '../types/review';
 import { listMyListingSources } from '../api/listingSourceApi';
 import { IMPORT_REVIEW_PAGE_SIZE, useImportDrafts, useImportReviewActions } from './useImportReview';
 import { useDraftViewer } from './useDraftViewer';
+import { refusalFrom, useRefusalText } from '@/src/features/my-plan';
 
 export interface ReviewNotice {
   tone: 'success' | 'error';
   text: string;
 }
 
-const errorCode = (err: unknown): string | undefined => (err as { code?: string } | null)?.code ?? undefined;
-
 /** State and actions for the imported-drafts review page. */
 export const useImportReviewQueue = () => {
   const { t } = useTranslation('listingFeeds');
+  const refusalText = useRefusalText();
   const [status, setStatusState] = useState<DraftStatus>('pending');
   const [sourceId, setSourceIdState] = useState('');
   const [page, setPage] = useState(1);
@@ -52,8 +52,11 @@ export const useImportReviewQueue = () => {
   }, [page, pages]);
 
   const messageFor = useCallback(
-    (err: unknown) => (errorCode(err) === 'LISTING_LIMIT_REACHED' ? t('review.limitReached') : (err as Error).message),
-    [t]
+    (err: unknown) => {
+      const refusal = refusalFrom(err);
+      return refusal ? refusalText(refusal).short : (err as Error).message;
+    },
+    [refusalText]
   );
 
   /** Resolves to the error message shown to the owner, or null on success. */

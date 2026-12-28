@@ -6,6 +6,7 @@ import { useRemoveAgent } from '../../hooks/useRemoveAgent';
 import AgentTable from './AgentTable';
 import AgentPerformanceCard from './AgentPerformanceCard';
 import InviteAgentPanel from './InviteAgentPanel';
+import { TeamPlans } from '@/src/features/agency-team';
 import { SoftIcon } from '@/src/shared/illustrations';
 
 interface AgentManagementSectionProps {
@@ -46,6 +47,8 @@ const AgentManagementSection: React.FC<AgentManagementSectionProps> = ({ agencyI
       <h2 className="text-2xl font-bold text-gray-900">
         {t('agencyDashboard:agents.title', 'Agent Management')}
       </h2>
+
+      <TeamPlans agencyId={agencyId} />
 
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
         <div className="xl:col-span-2 space-y-6">

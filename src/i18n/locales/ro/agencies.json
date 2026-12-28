@@ -292,7 +292,6 @@
     "whatsIncluded": "Ce este inclus",
     "securePayment": "Plată securizată",
     "teamSupport": "Suport pentru echipă",
-    "unlimitedProperties": "750 de anunțuri",
     "fullAnalytics": "Analiză completă",
     "payNow": "Plătește",
     "processing": "Se procesează...",
@@ -380,7 +379,6 @@
     "duration2weeks": "2 săptămâni",
     "duration4weeks": "4 săptămâni",
     "badgePopular": "POPULAR",
-    "duration90days": "90 de zile",
     "badgeBestValue": "CEL MAI AVANTAJOS",
     "haveCouponCode": "Ai un cod de cupon?"
   },
@@ -395,7 +393,7 @@
     "switchToDifferent": "Treci la o Altă Agenție",
     "currentlyWith": "În prezent ești la {{name}}. Schimbarea te va elimina din agenția actuală.",
     "welcomeToAgency": "Bun venit la {{name}}!",
-    "proSubscriptionInfo": "Acum ai un abonament Pro cu {{listings}} anunțuri, valabil până la {{date}}.",
+    "proSubscriptionInfo": "Ai un plan de agent până pe {{date}}: anunțuri private pe lună: {{listings}}, iar pentru agenție publici din anunțurile ei comune.",
     "viewAgency": "Vezi Agenția",
     "done": "Gata",
     "invitationCode": "Cod de Invitație",
@@ -412,8 +410,8 @@
     "onlyAgentsCanRedeem": "Doar agenții înregistrați pot folosi cupoanele agenției. Vă rugăm să vă înregistrați mai întâi ca agent.",
     "agentCouponBenefits": "Beneficiile Cuponului Agent",
     "benefitInstantJoin": "Alăturați-vă instant agenției (fără aprobare necesară)",
-    "benefitProSubscription": "Obțineți un abonament Pro pentru 1 an",
-    "benefitListings": "Până la {{count}} anunțuri active pe lună",
+    "benefitProSubscription": "Primești un plan de agent cât timp este activ planul agenției",
+    "benefitListings": "{{count}} anunțuri private pe lună, plus anunțurile comune ale agenției",
     "benefitBranding": "Brandingul agenției pe anunțurile dvs.",
     "agentCouponCode": "Cod Cupon Agent",
     "agentCouponCodePlaceholder": "ex., ABC-XXXXXXXX",
@@ -424,7 +422,7 @@
     "requestSentTitle": "Cerere Trimisă!",
     "requestSentMessage": "Cererea ta de alăturare a fost trimisă la {{name}}.\n\nVei fi notificat când agenția răspunde.",
     "couponRedeemedTitle": "Cupon Folosit!",
-    "couponRedeemedMessage": "Te-ai alăturat {{name}} cu un abonament Pro!",
+    "couponRedeemedMessage": "Te-ai alăturat {{name}} cu un plan de agent!",
     "attributesSynced": "Profilul agenției a fost actualizat cu limbile, zonele de servicii și specializările tale.",
     "attributesSyncedDetails": "Adăugate: {{languages}} limbi, {{serviceAreas}} zone de servicii, {{specializations}} specializări, {{certifications}} certificări.",
     "attributesRecalculated": "Atributele profilului agenției au fost recalculate.",
@@ -539,7 +537,7 @@
       "failedToSaveImagePosition": "Salvarea poziției imaginii a eșuat",
       "positionSaved": "Poziția a fost salvată",
       "failedToGenerateCode": "Generarea codului a eșuat",
-      "joinedWithPro": "Te-ai alăturat {{name}} cu abonament Pro!"
+      "joinedWithPro": "Te-ai alăturat {{name}} cu un plan de agent!"
     },
     "agencyPaymentPage": {
       "agencyCreated": "Agenția a fost creată!",

@@ -9,7 +9,7 @@
   },
   "roleSelector": {
     "title": "Objavite Oglas Kao",
-    "description": "Odaberite koju ulogu želite koristiti pri kreiranju ovog oglasa. Svaka uloga ima zasebne limite oglasa i pretplate.",
+    "description": "Odaberite kako objavljujete ovaj oglas. Privatni oglasi i oglasi za vašu agenciju broje se odvojeno.",
     "agent": "Agent",
     "privateSeller": "Privatni Prodavac",
     "sharedLimit": "Dijeljeni limit: {{used}}/{{limit}} ukupno oglasa",
@@ -20,7 +20,6 @@
     "monthlyAvailable": "{{count}} dostupnih oglasa ovaj mjesec",
     "monthlyLimitReached": "Mjesečni limit dostignut. Resetira se sljedećeg mjeseca.",
     "limitReachedShared": "Dijeljeni limit dostignut za obje uloge.",
-    "limitReachedUpgrade": "Limit oglasa dostignut. Nadogradite na Pro za 30 oglasa!",
     "remainingListings": "{{count}} preostalih oglasa",
     "availableListings": "{{count}} dostupnih oglasa",
     "shared": "(dijeljeno)",
@@ -44,7 +43,7 @@
     },
     "becomeAgent": {
       "title": "Želite da objavljujete kao agent?",
-      "description": "Možete se registrovati kao agent za nekretnine u Podešavanjima profila i otključati agentske funkcije i veća ograničenja oglasa."
+      "description": "Možete se registrovati kao agent za nekretnine u Podešavanjima profila i otključati agentske funkcije."
     }
   },
   "createListing": {
@@ -881,17 +880,8 @@
     "deleteFailed": "Brisanje oglasa nije uspjelo",
     "uploadFailed": "Učitavanje fotografija nije uspjelo",
     "invalidData": "Provjerite unesene podatke",
-    "listingLimitReached": "Dostignuto ograničenje oglasa",
-    "listingLimitMessage": "Dostigli ste ograničenje od {{limit}} oglasa za plan {{tierName}}.",
-    "freeListingLimitReached": "Dostignuto besplatno ograničenje oglasa",
-    "freeListingLimitMessage": "Dostigli ste besplatno ograničenje od 3 aktivna oglasa. Pretplatite se na Pro za 30 aktivnih oglasa!",
-    "proListingLimitReached": "Dostignuto Pro ograničenje oglasa",
-    "proSubscriptionRequired": "Potrebna je Pro pretplata",
-    "agentProRequiredMessage": "Agenti moraju imati aktivnu Pro pretplatu za objavu oglasa. Pretplatite se sada i dobijte 30 aktivnih oglasa!",
     "switchRoleRequired": "Potrebna je promjena uloge",
     "buyerCannotCreateListing": "Kupci ne mogu kreirati oglase. Prebacite se na ulogu Privatnog prodavca ili Agenta.",
-    "monthlyLimitReached": "Mjesečni Limit Oglasa Dosegnut",
-    "monthlyLimitMessage": "Iskoristili ste sve oglase ovog mjeseca. Obnavlja se početkom sljedećeg mjeseca.",
     "monthlyLimitMessageWithCount": "Iskoristili ste {{used}} od {{limit}} oglasa ovog mjeseca. Obnavlja se početkom sljedećeg mjeseca.",
     "phoneRequired": "Potreban je broj telefona",
     "phoneRequiredMessage": "Dodajte broj mobilnog telefona u Podešavanjima profila prije kreiranja oglasa."

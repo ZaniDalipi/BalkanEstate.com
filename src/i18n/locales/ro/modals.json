@@ -41,7 +41,7 @@
         "feature2": "Carusel pe pagina principală",
         "feature3": "Cea mai mare vizibilitate a noastră"
       },
-      "duration": "7-90 zile",
+      "duration": "7-30 zile",
       "howItWorks": "Cum funcționează:",
       "howItWorksDescription": "Dă clic pe un nivel de promovare de mai sus pentru a începe sau creează mai întâi un anunț.",
       "promotionGuide": {
@@ -64,16 +64,6 @@
         "marketInsights": "Analize de piață avansate"
       }
     }
-  },
-  "listingLimit": {
-    "title": "Limita Anunțurilor Gratuite Atinsă",
-    "message": "Ați folosit toate anunțurile gratuite! Pentru a publica mai multe, trebuie să vă abonați.",
-    "messageDynamic": "Ai atins limita nivelului {{tierName}} de {{limit}} anunțuri active.",
-    "draftSaved": "Nu-ți face griji! Anunțul tău a fost salvat ca ciornă.",
-    "maybeLater": "Poate mai târziu",
-    "draftNote": "Ciorna ta te va aștepta când revii.",
-    "messageMonthly": "Ai folosit toate cele {{limit}} anunțuri din planul {{tierName}} luna aceasta.",
-    "viewPlans": "Vezi planurile"
   },
   "agentLicense": {
     "title": "Verificare Licență Agent",
@@ -157,7 +147,7 @@
     "formatHintInvitation": "Format: AGY-XXXXXX-XXXXXX",
     "formatHintCoupon": "Format: IND-XXXXXXXX",
     "invitationCodeInfo": "Codul de invitație îți permite să soliciți alăturarea la agenție. Administratorul îți va analiza cererea.",
-    "couponCodeInfo": "Cuponul de agent îți oferă instant abonament Pro (30 de anunțuri/lună) ca parte a acestei agenții.",
+    "couponCodeInfo": "Cuponul de agent îți oferă imediat un plan de agent: 30 de anunțuri private pe lună, iar pentru agenție publici din anunțurile ei comune.",
     "submitRequest": "Trimite cererea",
     "redeemCoupon": "Folosește cuponul",
     "proRequiredForInvite": "Codurile de invitație necesită abonament Pro. Folosiți un cod de cupon furnizat de agenție pentru a vă alătura și a primi Pro automat.",

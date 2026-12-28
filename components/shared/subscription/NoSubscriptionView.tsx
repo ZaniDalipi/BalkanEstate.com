@@ -26,7 +26,7 @@ const NoSubscriptionView: React.FC<NoSubscriptionViewProps> = ({
     t('subscription:noSubscription.benefit1', 'More listings every month'),
     t('subscription:noSubscription.benefit2', '3 Promo Coupons/Month'),
     t('subscription:noSubscription.benefit3', 'Unlimited AI Chat'),
-    t('subscription:noSubscription.benefit4', '20 Insights/Month'),
+    t('subscription:noSubscription.benefit4', '30 Insights/Month'),
   ];
 
   const resolvedTitle = title ?? t('subscription:noSubscription.title', 'Upgrade Your Listings');

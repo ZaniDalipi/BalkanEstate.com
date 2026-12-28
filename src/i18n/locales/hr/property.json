@@ -433,7 +433,7 @@
   "neighborhood": {
     "title": "Uvidi o Susjedstvu",
     "description": "Otkrijte što je u blizini ove nekretnine. Naš AI može pružiti detalje o obližnjim školama, parkovima i prijevozu.",
-    "loginRequired": "Potrebna prijava - Besplatni korisnici dobivaju 3 uvida/mjesec, premium korisnici dobivaju 20/mjesec",
+    "loginRequired": "Potrebna prijava - Besplatni korisnici dobivaju 3 uvida/mjesec, premium korisnici dobivaju 30/mjesec",
     "generateInsights": "Generiraj Uvide",
     "loginAndGenerate": "Prijavi se i Generiraj Uvide",
     "usageInfo": "Korištenje: {{used}}/{{limit}} uvida korišteno ovaj mjesec",

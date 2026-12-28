@@ -172,8 +172,6 @@
     "subscriptionDeactivated": "Abonamentul a fost dezactivat cu succes",
     "subscriptionActivateError": "Activarea abonamentului a eșuat",
     "subscriptionDeactivateError": "Dezactivarea abonamentului a eșuat",
-    "listingLimitOverride": "Limită personalizată de anunțuri",
-    "listingLimitDesc": "în prezent {{current}} — se aplică proprietarului + tuturor agenților",
     "deleteTitle": "Șterge agenția"
   },
   "discountCodes": {
@@ -595,9 +593,7 @@
       },
       "limitsSection": "Limite și Cote",
       "listingsLimit": "Limită Anunțuri",
-      "listingsLimitDesc": "Numărul maxim de anunțuri active de proprietăți permise pentru acest plan",
-      "activeListings": "Anunțuri Active",
-      "listingsLimitHelp": "-1 = nelimitat | Gratuit: 3 | Pro: 20 | Agenție: 500",
+      "listingsLimitHelp": "Gratuit: 3 online | Pro lunar: 30 pe lună | Pro anual: 500 pe an | Agenție: 5.000 pe an, comune",
       "savedSearches": "Căutări Salvate",
       "unlimitedHelp": "-1 = nelimitat",
       "promoCouponsPerMonth": "Cupoane Promoționale (pe lună)",
@@ -653,7 +649,12 @@
       "includedBuildings": "Clădiri incluse per proiect",
       "includedBuildingsDesc": "Fiecare proiect poate avea atâtea clădiri; mai multe se deblochează per proiect. Folosește {includedBuildings} în caracteristici.",
       "residencesPerYear": "Proiecte gratuite pe an de abonament",
-      "residencesPerYearDesc": "Agențiile pot publica gratuit atâtea proiecte în fiecare an de abonament. Folosește {residencesPerYear} în caracteristici."
+      "residencesPerYearDesc": "Agențiile pot publica gratuit atâtea proiecte în fiecare an de abonament. Folosește {residencesPerYear} în caracteristici.",
+      "agencyListings": "Adaugă agenției",
+      "agencyListingsHelp": "Se adaugă la totalul comun cât timp cineva cu acest plan este într-o agenție",
+      "privateListings": "Anunțuri private într-o agenție",
+      "privateListingsHelp": "Pe lună, ca vânzător privat",
+      "roomStylesPerMonth": "Stiluri de camere/lună"
     },
     "placeholders": {
       "title": "Placeholdere Disponibile",
@@ -727,7 +728,6 @@
     "featuredEverywhere": "Recomandat peste tot pe platformă",
     "sevenDays": "7 zile",
     "thirtyDays": "30 de zile",
-    "ninetyDays": "90 de zile",
     "moreFeatures": "+{{count}} alte caracteristici",
     "availability": "Disponibilitate",
     "weekly": "Săptămânal",
@@ -791,8 +791,6 @@
     "subscriptionSection": "Abonament",
     "status": "Stare",
     "tier": "Nivel",
-    "listingLimitOverride": "Setare manuală limită anunțuri",
-    "listingLimitDesc": "(în prezent {{current}}/lună · {{active}} active)",
     "listingsPerMonth": "anunțuri / lună",
     "apply": "Aplică",
     "saving": "Se salvează…",
@@ -814,7 +812,6 @@
     "rejectLicense": "Respinge licența",
     "emailReadOnly": "Emailul poate fi schimbat doar de utilizator.",
     "subscriptionManagedNote": "Detaliile abonamentului sunt gestionate din Gestionarea abonamentelor.",
-    "monthlyListingCounter": "Contor lunar de anunțuri",
     "twoStep": {
       "title": "Conectare în doi pași",
       "on": "Configurată",
@@ -1671,7 +1668,6 @@
       "n7Days": "7 zile",
       "n14Days": "14 zile",
       "n28Days": "28 de zile",
-      "n90Days": "90 de zile",
       "eGFeatured": "ex. Recomandat",
       "shortDescription": "Descriere scurtă",
       "featured": "Recomandat",
@@ -1681,7 +1677,6 @@
       "n7Days2": "7 zile",
       "n14Days2": "14 zile",
       "n28Days2": "28 de zile",
-      "n90Days2": "90 de zile",
       "eGPopular": "ex. Popular",
       "eGSpringSaleLimited": "ex. Reduceri de primăvară, Timp limitat",
       "eG15Was": "ex. 1.5 = era cu 50% mai mult"
@@ -1691,16 +1686,6 @@
       "expires": "Expiră",
       "source": "Sursă",
       "productName": "Numele produsului",
-      "noChangesToSave": "Nu există modificări de salvat",
-      "saveChanges": "Salvează modificările",
-      "listingsMonth": "anunțuri/lună",
-      "notifyUserOfLimitIncrease": "Notifică utilizatorul despre creșterea limitei",
-      "limitUpdatedSuccessfully": "✓ Limita a fost actualizată",
-      "current": "(actual:",
-      "resetMonthresetdateToToday": "Resetează monthResetDate la azi",
-      "willUpdate": "Se va actualiza",
-      "counterUpdatedSuccessfully": "✓ Contorul a fost actualizat",
-      "active": "active)",
       "active2": "Activ",
       "inactive": "Inactiv",
       "selectPlan": "— Selectează planul —",
@@ -2350,6 +2335,26 @@
       "expiryBeforeStart": "Data de expirare trebuie să fie după data de început.",
       "startInFuture": "Data de început nu poate fi în viitor.",
       "tooLong": "Un plan poate dura cel mult {{years}} ani."
+    }
+  },
+  "listingAmount": {
+    "title": "Anunțuri",
+    "add": "Anunțuri de adăugat",
+    "addHint": "Doar pentru luna sau anul în curs. Cu minus le iei înapoi pe cele adăugate.",
+    "used": "Corectează câte sunt folosite",
+    "usedHint": "Lasă gol ca să păstrezi numărul.",
+    "reason": "Motiv (opțional)",
+    "tell": "Anunță-i când se adaugă anunțuri",
+    "save": "Salvează modificarea",
+    "saved": "Salvat",
+    "loadFailed": "Anunțurile nu s-au încărcat.",
+    "retry": "Încearcă din nou",
+    "freePlan": "Fără un plan plătit numărul este fix. Dă-i mai întâi un plan acestui cont.",
+    "planEnded": "Planul agenției s-a încheiat. Reînnoiește-l mai întâi.",
+    "problem": {
+      "nothing": "Introdu câte anunțuri se adaugă sau câte sunt folosite.",
+      "add": "Introdu un număr întreg, cel mult 100.000.",
+      "used": "Introdu un număr întreg de la 0 la 100.000."
     }
   }
 }

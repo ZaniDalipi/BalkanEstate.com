@@ -432,7 +432,7 @@
   "neighborhood": {
     "title": "Informacione për Lagjen",
     "description": "Zbuloni çfarë ka rreth kësaj prone. AI-ja jonë mund të japë detaje për shkolla, parqe dhe transport.",
-    "loginRequired": "Kërkohet hyrja - Përdoruesit pa pagesë marrin 3 analiza/muaj, premium marrin 20/muaj",
+    "loginRequired": "Kërkohet hyrja - Përdoruesit pa pagesë marrin 3 analiza/muaj, premium marrin 30/muaj",
     "generateInsights": "Gjenero Analiza",
     "loginAndGenerate": "Hyni dhe Gjenero Analiza",
     "usageInfo": "Përdorimi: {{used}}/{{limit}} analiza të përdorura këtë muaj",

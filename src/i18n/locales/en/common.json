@@ -644,7 +644,8 @@
     "selectDuration": "Select Duration",
     "current": "Current",
     "upgrade": "Upgrade",
-    "mostPopular": "Most Popular"
+    "mostPopular": "Most Popular",
+    "tooLong": "A promotion can run at most {{longest}} days from today. Days you can still add: {{possible}}."
   },
   "guides": {
     "seoTitle": "Property Buying Guides - How to Buy Real Estate in the Balkans",

@@ -172,8 +172,6 @@
     "subscriptionDeactivated": "Subscription deactivated successfully",
     "subscriptionActivateError": "Failed to activate subscription",
     "subscriptionDeactivateError": "Failed to deactivate subscription",
-    "listingLimitOverride": "Listing Limit Override",
-    "listingLimitDesc": "currently {{current}} — applies to owner + all agents",
     "deleteTitle": "Delete Agency"
   },
   "discountCodes": {
@@ -595,9 +593,7 @@
       },
       "limitsSection": "Limits & Quotas",
       "listingsLimit": "Listings Limit",
-      "listingsLimitDesc": "Maximum number of active property listings allowed for this plan",
-      "activeListings": "Active Listings",
-      "listingsLimitHelp": "-1 = unlimited | Free: 3 | Pro: 20 | Agency: 500",
+      "listingsLimitHelp": "Free: 3 online | Pro monthly: 30 a month | Pro yearly: 500 a year | Agency: 5,000 a year, shared",
       "savedSearches": "Saved Searches",
       "unlimitedHelp": "-1 = unlimited",
       "promoCouponsPerMonth": "Promotion Coupons (per month)",
@@ -653,7 +649,12 @@
       "includedBuildings": "Buildings included per project",
       "includedBuildingsDesc": "Every project can have this many buildings; more are unlocked per project. Use {includedBuildings} in the features.",
       "residencesPerYear": "Free projects per subscription year",
-      "residencesPerYearDesc": "Agencies can publish this many projects for free each subscription year. Use {residencesPerYear} in the features."
+      "residencesPerYearDesc": "Agencies can publish this many projects for free each subscription year. Use {residencesPerYear} in the features.",
+      "agencyListings": "Adds to an agency",
+      "agencyListingsHelp": "Added to the shared total while somebody with this plan is in an agency",
+      "privateListings": "Private listings in an agency",
+      "privateListingsHelp": "A month, as a private seller",
+      "roomStylesPerMonth": "Room styles/mo"
     },
     "placeholders": {
       "title": "Available Placeholders",
@@ -727,7 +728,6 @@
     "featuredEverywhere": "Featured everywhere on platform",
     "sevenDays": "7 days",
     "thirtyDays": "30 days",
-    "ninetyDays": "90 days",
     "moreFeatures": "+{{count}} more features",
     "availability": "Availability",
     "weekly": "Weekly",
@@ -795,8 +795,6 @@
     "subscriptionSection": "Subscription",
     "status": "Status",
     "tier": "Tier",
-    "listingLimitOverride": "Listing Limit Override",
-    "listingLimitDesc": "(currently {{current}}/month · {{active}} active)",
     "listingsPerMonth": "listings / month",
     "apply": "Apply",
     "saving": "Saving…",
@@ -813,7 +811,6 @@
     "free": "Free",
     "yes": "Yes",
     "no": "No",
-    "monthlyListingCounter": "Monthly Listing Counter",
     "twoStep": {
       "title": "Two-step sign-in",
       "on": "Set up",
@@ -1672,7 +1669,6 @@
       "n7Days": "7 days",
       "n14Days": "14 days",
       "n28Days": "28 days",
-      "n90Days": "90 days",
       "eGFeatured": "e.g., Featured",
       "shortDescription": "Short description",
       "featured": "Featured",
@@ -1683,7 +1679,6 @@
       "n7Days2": "7 Days",
       "n14Days2": "14 Days",
       "n28Days2": "28 Days",
-      "n90Days2": "90 Days",
       "eGPopular": "e.g., Popular",
       "eGSpringSaleLimited": "e.g., Spring Sale, Limited Time",
       "eG15Was": "e.g., 1.5 = was 50% more"
@@ -1693,18 +1688,6 @@
       "expires": "Expires",
       "source": "Source",
       "productName": "Product Name",
-      "subListingslimit": "(sub.listingsLimit:",
-      "activelistingslimit": "· activeListingsLimit:",
-      "active": "active)",
-      "noChangesToSave": "No changes to save",
-      "saveChanges": "Save changes",
-      "listingsMonth": "listings/month",
-      "notifyUserOfLimitIncrease": "Notify user of limit increase",
-      "limitUpdatedSuccessfully": "✓ Limit updated successfully",
-      "current": "(current:",
-      "resetMonthresetdateToToday": "Reset monthResetDate to today",
-      "willUpdate": "Will update",
-      "counterUpdatedSuccessfully": "✓ Counter updated successfully",
       "active2": "Active",
       "inactive": "Inactive",
       "plan": "Plan",
@@ -2374,6 +2357,26 @@
       "expiryBeforeStart": "The expiration date must be after the start date.",
       "startInFuture": "The start date cannot be in the future.",
       "tooLong": "A plan can run for at most {{years}} years."
+    }
+  },
+  "listingAmount": {
+    "title": "Listings",
+    "add": "Listings to add",
+    "addHint": "Only for the month or year that runs now. A minus takes added ones back.",
+    "used": "Correct how many are used",
+    "usedHint": "Leave it empty to keep the number.",
+    "reason": "Reason (optional)",
+    "tell": "Tell them when listings are added",
+    "save": "Save change",
+    "saved": "Saved",
+    "loadFailed": "The listings could not be loaded.",
+    "retry": "Try again",
+    "freePlan": "Without a paid plan the number is fixed. Give this account a plan first.",
+    "planEnded": "The agency's plan has ended. Renew it first.",
+    "problem": {
+      "nothing": "Enter how many listings to add, or how many are used.",
+      "add": "Enter a whole number, at most 100,000.",
+      "used": "Enter a whole number from 0 to 100,000."
     }
   }
 }

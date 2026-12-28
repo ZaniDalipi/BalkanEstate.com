@@ -51,7 +51,7 @@ export function usePromotionPlansManager() {
     if (!editingPlan) return;
     if (!editingPlan.name.trim()) return;
     const hasAnyPrice = editingPlan.pricing.duration7 || editingPlan.pricing.duration14 ||
-      editingPlan.pricing.duration28 || editingPlan.pricing.duration30 || editingPlan.pricing.duration90;
+      editingPlan.pricing.duration28 || editingPlan.pricing.duration30;
     if (!hasAnyPrice) return;
 
     // Validate special offer date range
@@ -142,8 +142,8 @@ export function usePromotionPlansManager() {
       description: '',
       icon: isSpecialOffer ? '🔥' : (category === 'listing' ? '⭐' : (isAddOn ? '📍' : '🏢')),
       pricing: category === 'agency'
-        ? { duration7: 0, duration14: 0, duration28: 0, duration90: 0 }
-        : { duration7: 0, duration30: 0, duration90: 0 },
+        ? { duration7: 0, duration14: 0, duration28: 0 }
+        : { duration7: 0, duration30: 0 },
       features: [],
       displayOrder: plans.filter(p => p.category === category).length + 1,
       highlighted: isSpecialOffer,

@@ -221,9 +221,9 @@
       "cancel": "Odustani"
     },
     "removeAgent": "Jeste li sigurni da želite ukloniti {{name}} iz agencije {{agency}}?",
-    "removeAgentDetails": "This will:\n- Remove them from your agency\n- Clear their agency affiliation\n- Keep their properties and reviews intact",
+    "removeAgentDetails": "Ovo će:\n- Ukloniti agenta iz vaše agencije\n- Završiti plan koji je dobio kodom agencije. Pro koji sam plaća ostaje\n- Osloboditi mjesto koje je koristio\n- Zadržati njegove oglase i recenzije",
     "leaveAgency": "Jeste li sigurni da želite napustiti agenciju {{agency}}?",
-    "leaveAgencyDetails": "This will:\n- Remove you from this agency\n- Clear your agency affiliation\n- Keep your properties and reviews intact\n- Change your status to Independent Agent",
+    "leaveAgencyDetails": "Ovo će:\n- Ukloniti vas iz ove agencije\n- Završiti plan koji ste dobili kodom agencije. Pro koji sami plaćate ostaje\n- Učiniti vas neovisnim agentom\n- Zadržati vaše oglase i recenzije",
     "toggleAdmin": "Jeste li sigurni da želite {{action}} {{name}}?",
     "removeAdminRights": "ukloniti administratorska prava korisniku",
     "makeAdminRights": "postaviti za administratora korisnika",

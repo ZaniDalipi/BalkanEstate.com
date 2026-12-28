@@ -2,6 +2,7 @@
 // words they can act on, or a short confirmation that it worked. Pure, so each
 // server answer is tested without a server.
 
+import { isRefusalCode, REFUSAL_TEXTS } from '@/src/features/my-plan';
 import type { ListingActionId, TextRef } from './listingActions';
 
 /** Everything a listing card can be busy doing. */
@@ -13,6 +14,8 @@ export interface ApiFailure {
   offline: boolean;
   hoursRemaining?: number;
   minutesRemaining?: number;
+  /** The number of listings that is reached. */
+  limit?: number;
   /** When the server last saw this listing renewed (cooldown answers). */
   lastRenewed?: string;
 }
@@ -34,6 +37,7 @@ export const readApiFailure = (error: unknown, online = typeof navigator === 'un
     offline: online === false || neverSent,
     hoursRemaining: num(details.hoursRemaining),
     minutesRemaining: num(details.minutesRemaining),
+    limit: num(details.limit),
     lastRenewed: typeof details.lastRenewed === 'string' ? details.lastRenewed : undefined,
   };
 };
@@ -63,6 +67,7 @@ export const listingActionErrorText = (task: ListingTaskId, failure: ApiFailure)
       minutes: failure.minutesRemaining ?? 0,
     });
   }
+  if (isRefusalCode(failure.code)) return { key: `myPlan:refusal.${failure.code}.short`, defaultValue: REFUSAL_TEXTS[failure.code].short, values: { limit: failure.limit ?? 0 } };
   if (failure.code === 'AGENT_ROLE_REQUIRED') return text('actionError.agentRequired', 'Only registered agents can move a listing to an agency.');
   if (failure.code === 'EXTERNAL_LISTING_NOT_REASSIGNABLE') return text('actionError.external', "Imported listings can't be moved.");
   if (failure.code === 'INVALID_RENTED_UNTIL') return text('actionError.invalidDate', 'Choose a valid date.');

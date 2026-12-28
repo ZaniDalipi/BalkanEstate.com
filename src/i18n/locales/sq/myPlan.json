@@ -1,0 +1,164 @@
+{
+  "loadFailed": "Shpalljet tuaja nuk u ngarkuan. Kontrolloni lidhjen.",
+  "listings": {
+    "title": "Shpalljet që mund të publikoni",
+    "all": "Të gjitha shpalljet tuaja",
+    "private": "Si shitës privat",
+    "agency": "Për {{name}}, të përbashkëta për të gjithë",
+    "left": {
+      "month": "Të mbetura këtë muaj",
+      "year": "Të mbetura këtë vit",
+      "online": "Mund të shtoni ende"
+    },
+    "online": "{{used}} nga {{limit}} online",
+    "used": "{{used}} nga {{limit}} të përdorura",
+    "renews": "Të reja më {{date}}",
+    "paused": "Plani i agjencisë ka mbaruar. Askush nuk mund të publikojë për të derisa të rinovohet."
+  },
+  "actions": {
+    "get_pro": "Merrni Pro",
+    "pro": "Merrni Pro",
+    "request_more": "Kërkoni më shumë shpallje",
+    "post_private": "Publikoni si shitës privat",
+    "my_listings": "Shpalljet e mia",
+    "renew": "Rinovo tani"
+  },
+  "refusal": {
+    "kept": "Ajo që keni shkruar është ruajtur.",
+    "FREE_LISTING_LIMIT_REACHED": {
+      "title": "Keni tashmë {{limit}} shpallje online",
+      "text": "Merrni Pro për të publikuar më shumë, ose hiqni njërën më parë.",
+      "short": "Keni tashmë {{limit}} shpallje online. Merrni Pro, ose hiqni njërën më parë."
+    },
+    "MONTHLY_LISTING_LIMIT_REACHED": {
+      "title": "Të gjitha shpalljet tuaja për këtë muaj janë përdorur",
+      "text": "I keni përdorur të gjitha {{limit}}. Të rejat fillojnë më {{date}}. Një plan më i madh ju jep më shumë.",
+      "short": "I keni përdorur të gjitha {{limit}} shpalljet për këtë muaj."
+    },
+    "YEARLY_LISTING_LIMIT_REACHED": {
+      "title": "Të gjitha shpalljet tuaja për këtë vit janë përdorur",
+      "text": "I keni përdorur të gjitha {{limit}}. Të rejat fillojnë më {{date}}, ose mund të na kërkoni më shumë.",
+      "short": "I keni përdorur të gjitha {{limit}} shpalljet për këtë vit."
+    },
+    "AGENCY_LISTING_LIMIT_REACHED": {
+      "title": "Agjencia juaj i ka përdorur të gjitha shpalljet",
+      "text": "Të gjitha {{limit}} për këtë vit janë përdorur. Mund të publikoni ende si shitës privat.",
+      "short": "Agjencia juaj i ka përdorur të gjitha {{limit}} shpalljet për këtë vit."
+    },
+    "AGENCY_PLAN_ENDED": {
+      "title": "Plani i agjencisë suaj ka mbaruar",
+      "text": "Askush nuk mund të publikojë për agjencinë derisa plani të rinovohet. Mund të publikoni ende si shitës privat.",
+      "short": "Plani i agjencisë suaj ka mbaruar, prandaj askush nuk mund të publikojë për të tani."
+    }
+  },
+  "request": {
+    "intro": "Ekipi ynë mund të shtojë më shumë shpallje për këtë vit. Na tregoni sa ju duhen.",
+    "message": "Mesazhi juaj (opsional)",
+    "send": "Dërgo kërkesën",
+    "sending": "Duke dërguar…",
+    "sentTitle": "Kërkesa u dërgua",
+    "sentText": "Ekipi ynë do ta shohë dhe do t'ju shkruajë.",
+    "failedTitle": "Kërkesa nuk u dërgua",
+    "failedText": "Kontrolloni lidhjen dhe provoni përsëri."
+  },
+  "membership": {
+    "label": "Agjencia juaj",
+    "daysLeft": "Ditë të mbetura: {{days}}",
+    "paused": {
+      "title": "Plani i {{agency}} ka mbaruar",
+      "text": "Jeni ende në agjenci, por askush nuk mund të publikojë për të derisa plani të rinovohet."
+    },
+    "pausedOwner": {
+      "title": "Plani i {{agency}} ka mbaruar",
+      "text": "Askush nuk mund të publikojë për agjencinë derisa ta rinovoni. Agjentët tuaj qëndrojnë dhe ata me kod e marrin planin përsëri kur ta rinovoni."
+    },
+    "waiting": {
+      "title": "Merrni Pro për të qëndruar në {{agency}}",
+      "text": "Plani juaj Pro ka mbaruar dhe të gjitha vendet e agjencisë janë të zëna. Pa një plan, anëtarësimi juaj mbaron më {{date}}. Deri atëherë mund të publikoni për agjencinë."
+    },
+    "seat": {
+      "title": "Jeni në {{agency}} në një nga vendet e saj",
+      "text": "Publikoni nga shpalljet e agjencisë. Si shitës privat mund të keni {{limit}} shpallje online."
+    },
+    "code": {
+      "title": "Plani juaj i agjentit vjen nga {{agency}}",
+      "text": "Vlen për sa kohë jeni në agjenci dhe plani i saj është aktiv."
+    },
+    "pro": {
+      "title": "Jeni në {{agency}} me planin tuaj Pro",
+      "text": "Plani është i juaji: nuk ndryshon kur largoheni nga agjencia."
+    },
+    "owner": {
+      "title": "Ju drejtoni {{agency}}",
+      "text": "Ju dhe agjentët tuaj i ndani shpalljet e agjencisë."
+    }
+  },
+  "code": {
+    "enter": "Vendosni një kod agjenti",
+    "label": "Kodi i agjentit nga agjencia juaj",
+    "use": "Përdor këtë kod",
+    "errors": {
+      "empty": "Vendosni kodin që morët nga agjencia.",
+      "format": "Një kod duket kështu: ABC-12345678.",
+      "COUPON_ALREADY_USED": "Ky kod është përdorur tashmë. Kërkojini agjencisë një të ri.",
+      "COUPON_EXPIRED": "Ky kod nuk vlen më. Kërkojini agjencisë një të ri.",
+      "INVALID_COUPON": "Nuk e njohim këtë kod. Kontrollojeni dhe provoni përsëri.",
+      "NO_SEAT": "Të gjitha vendet e kësaj agjencie janë të zëna. Merrni Pro, ose kërkojini agjencisë të lirojë një vend.",
+      "AGENCY_SUBSCRIPTION_INACTIVE": "Plani i kësaj agjencie ka mbaruar, prandaj kodet e saj nuk vlejnë tani.",
+      "other": "Kodi nuk u përdor. Provoni përsëri pas pak."
+    }
+  },
+  "offer": {
+    "title": "Çfarë merrni me Pro",
+    "monthly": "Pro mujor",
+    "yearly": "Pro vjetor",
+    "perMonth": "Shpalljet tuaja çdo muaj: {{number}}",
+    "perYear": "Shpalljet tuaja çdo vit: {{number}}",
+    "agencyMonth": "Më shumë për agjencinë tuaj çdo muaj të paguar: {{number}}",
+    "agencyYear": "Më shumë për agjencinë tuaj për vitin: {{number}}"
+  },
+  "hiding": {
+    "title": "Vetëm {{limit}} shpallje mbeten online pas {{date}}",
+    "text": "Plani juaj ka mbaruar. Online tani: {{online}}. Do të fshihen nga pamja: {{toHide}}. Asgjë nuk humbet: kthehen kur të keni përsëri një plan.",
+    "privateOnly": "Shpalljet e agjencisë suaj mbeten online.",
+    "choose": "Zgjidhni çfarë mbetet online",
+    "change": "Ndrysho zgjedhjen",
+    "chosen": "{{chosen}} nga {{limit}} të zgjedhura",
+    "hint": "Mund të zgjidhni {{limit}}. Nëse nuk zgjidhni asnjë, mbeten online më të rejat.",
+    "saveFailed": "Zgjedhja juaj nuk u ruajt. Provoni përsëri.",
+    "hidden": "E fshehur sepse plani juaj mbaroi. Kthehet kur të keni përsëri një plan."
+  },
+  "team": {
+    "listings": "Shpalljet e agjencisë",
+    "added": "Nga agjentët me Pro: {{number}}",
+    "seats": "Vendet",
+    "seatsTaken": "{{taken}} nga {{total}} të zëna",
+    "unusedCodes": "Kode ende të papërdorura: {{number}}",
+    "seatsHint": "Për agjentët me kod dhe agjentët të cilëve u ka mbaruar Pro. Agjentët me Pro-n e tyre nuk kanë nevojë për vend.",
+    "plans": "Planet e ekipit",
+    "plan": {
+      "owner": "Pronar",
+      "pro": "Pro i vet",
+      "code": "Kod agjencie",
+      "seat": "Vend, pa plan",
+      "waiting": "Pa plan, pa vend"
+    },
+    "posted": "Publikuar për agjencinë: {{number}}",
+    "adds": "Shton: {{number}}",
+    "until": "Plan deri më {{date}}",
+    "leaves": "Largohet nga agjencia pa Pro ose kod. Ditë të mbetura: {{number}}",
+    "makeCodes": "Krijo kode të reja ({{number}})",
+    "makeCodesFailed": "Kodet nuk u krijuan. Kontrolloni lidhjen dhe provoni përsëri.",
+    "giveCode": "Jep kod",
+    "giveCodeQuestion": "{{name}} merr një plan agjenti deri sa të mbarojë plani i agjencisë suaj. Përdoret një nga vendet tuaja.",
+    "given": "{{name}} ka tani një plan agjenti.",
+    "loadFailed": "Vendet dhe shpalljet e agjencisë nuk u ngarkuan. Kontrolloni lidhjen.",
+    "errors": {
+      "NO_SEAT": "Të gjitha vendet janë të zëna. Një agjent duhet të largohet ose të blejë Pro më parë.",
+      "ALREADY_HAS_CODE": "Ky agjent ka tashmë një kod të agjencisë suaj.",
+      "HAS_OWN_PLAN": "Ky agjent ka Pro-n e vet dhe nuk ka nevojë për kod.",
+      "AGENCY_SUBSCRIPTION_INACTIVE": "Plani i agjencisë suaj ka mbaruar. Rinovojeni më parë.",
+      "other": "Kodi nuk u dha. Kontrolloni lidhjen dhe provoni përsëri."
+    }
+  }
+}

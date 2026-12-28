@@ -20,7 +20,12 @@ export interface Product {
   highlighted?: boolean;
   cardStyle?: 'default' | 'premium' | 'dark';
   durationDays?: number;
+  /** A month, or a year on yearly plans */
   listingsLimit?: number;
+  /** Private listings a month for a member of an agency */
+  privateListings?: number;
+  /** Added to the agency's total by a member who has this plan */
+  agencyListings?: number;
   promotionCoupons?: number;
   // Promotion coupon breakdown
   premiumCoupons?: number;
@@ -51,9 +56,9 @@ export interface PromotionPlan {
   pricing: {
     duration7?: number;
     duration14?: number;
+    duration15?: number;
     duration28?: number;
     duration30?: number;
-    duration90?: number;
   };
   visibilityMultiplier?: string;
   displayOrder?: number;

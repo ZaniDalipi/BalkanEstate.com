@@ -6,8 +6,9 @@
  */
 
 export interface ProductNumbers {
-  /** Monthly allowance on every paid plan, yearly ones included */
+  /** For the plan's own period: a month, or a year on yearly plans */
   listingsLimit?: number;
+  billingPeriod?: string;
   promotionCoupons?: number;
   premiumCoupons?: number;
   highlightedCoupons?: number;
@@ -18,10 +19,12 @@ export interface ProductNumbers {
 }
 
 // "250 listings", "Unlimited active listings", "400 Listings/Year"
-const LISTINGS = /(\d[\d,.]*|\bunlimited)(\s+(?:active\s+)?listings?\b)(\s*(?:per\s+|\/\s*)(?:month|year)\b)?/gi;
+const LISTINGS = /(\d[\d,.]*|\bunlimited)(\s+(?:active\s+|private\s+)?listings?\b)(\s*(?:per\s+|\/\s*)(?:month|year)\b)?/gi;
+
+type CountField = Exclude<keyof ProductNumbers, 'billingPeriod'>;
 
 // Field -> the number written in front of these words
-const COUNTS: Array<[keyof ProductNumbers, RegExp]> = [
+const COUNTS: Array<[CountField, RegExp]> = [
   ['promotionCoupons', /(\d+|\bunlimited)(\s+(?:promo|promotion|promoted)\s+coupons?\b)/gi],
   ['agentCoupons', /(\d+|\bunlimited)(\s+agent(?:\s+invitation)?\s+coupons?\b)/gi],
   ['teamMembersLimit', /(\d+|\bunlimited)(\s+team\s+members?\b)/gi],
@@ -31,10 +34,12 @@ const COUNTS: Array<[keyof ProductNumbers, RegExp]> = [
 // "(2 highlighted + 1 premium)"
 const BREAKDOWN = /\(\s*\d+\s+(?:premium|premier|highlighted|featured)(?:\s*\+\s*\d+\s+(?:premium|premier|highlighted|featured))*\s*\)/gi;
 
-const fieldFor = (word: string): keyof ProductNumbers =>
+const fieldFor = (word: string): CountField =>
   word === 'highlighted' ? 'highlightedCoupons' : word === 'featured' ? 'featuredCoupons' : 'premiumCoupons';
 
-const display = (value: number) => (value === -1 ? 'Unlimited' : String(value));
+const display = (value: number) => (value === -1 ? 'Unlimited' : value.toLocaleString('en-US'));
+
+const PERIODS: Record<string, string> = { yearly: ' per year', monthly: ' per month' };
 
 /** Rewrite each part of a coupon breakdown, dropping the kinds the product no longer includes. */
 function syncBreakdown(breakdown: string, product: ProductNumbers): string {
@@ -57,7 +62,7 @@ export function syncProductNumbers(text: string, product: ProductNumbers): strin
   // 0 or missing means the product doesn't sell the thing: leave its text alone
   if (listingsLimit) {
     result = result.replace(LISTINGS, (_match, _old, noun: string, period?: string) =>
-      `${display(listingsLimit)}${noun}${period ? ' per month' : ''}`,
+      `${display(listingsLimit)}${noun}${period ? PERIODS[product.billingPeriod ?? ''] ?? period : ''}`,
     );
   }
   for (const [field, pattern] of COUNTS) {

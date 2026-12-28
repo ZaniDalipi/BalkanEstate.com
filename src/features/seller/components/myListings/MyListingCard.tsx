@@ -38,7 +38,7 @@ const ICON_BUTTON = 'flex h-[44px] w-[44px] items-center justify-center rounded-
 export const MyListingCard: React.FC<MyListingCardProps> = ({
   property, canReassignToAgency, renewalStatus, pendingTask, feedback, onAction, onDelete, onDismissFeedback,
 }) => {
-  const { t } = useTranslation(['seller', 'account', 'property']);
+  const { t } = useTranslation(['seller', 'account', 'property', 'myPlan']);
   const [imageError, setImageError] = useState(false);
 
   const open = () => navigate(paths.property(property.id), { state: { property } });
@@ -108,6 +108,9 @@ export const MyListingCard: React.FC<MyListingCardProps> = ({
             )}
             <p className={`mt-0.5 font-bold text-primary ${property.title ? 'text-base' : 'text-lg @3xl:text-xl'}`}>{price}</p>
             <p className="line-clamp-2 break-words text-sm text-neutral-600">{place}</p>
+            {property.planHiddenAt && property.status === 'draft' && (
+              <p className="mt-1 text-sm font-medium text-amber-700">{t('myPlan:hiding.hidden', 'Hidden because your plan ended. It comes back when you have a plan again.')}</p>
+            )}
           </div>
           <div className="flex shrink-0 gap-1.5">
             <button type="button" onClick={edit} aria-label={t('account:ui.myListings.editListing', 'Edit listing')} className={`${ICON_BUTTON} bg-neutral-100 text-neutral-500 hover:bg-neutral-200 hover:text-neutral-800`}>

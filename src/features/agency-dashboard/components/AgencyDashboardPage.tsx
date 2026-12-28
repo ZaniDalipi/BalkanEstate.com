@@ -18,6 +18,8 @@ import AnalyticsReportsSection from './analytics/AnalyticsReportsSection';
 import FinancialBillingSection from './financial/FinancialBillingSection';
 import AgencyProfileSection from './profile/AgencyProfileSection';
 import TeamCommunicationSection from './team/TeamCommunicationSection';
+import EndedAgencyPlan from './EndedAgencyPlan';
+import { useMyPlan } from '@/src/features/my-plan';
 import { SellerOpportunitiesSection } from '@/src/features/valuation/SellerOpportunities.lazy';
 
 const AgencyDashboardPage: React.FC = () => {
@@ -26,6 +28,7 @@ const AgencyDashboardPage: React.FC = () => {
   const [isAuthorized, setIsAuthorized] = useState(false);
   const [agencyId, setAgencyId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const { plan } = useMyPlan(state.currentUser?.id);
 
   // The section is the URL's: /agency-dashboard/:section
   const { section } = useParams();
@@ -115,6 +118,10 @@ const AgencyDashboardPage: React.FC = () => {
   }
 
   const renderContent = () => {
+    // Everything but the agency's own page is closed until its plan is renewed
+    if (plan?.membership && !plan.membership.runs && activeSection !== 'profile') {
+      return <EndedAgencyPlan agencyId={agencyId} plan={plan} membership={plan.membership} />;
+    }
     switch (activeSection) {
       case 'overview':
         return <OverviewSection agencyId={agencyId} />;

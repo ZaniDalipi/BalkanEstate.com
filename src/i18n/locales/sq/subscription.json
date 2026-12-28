@@ -39,7 +39,7 @@
         "title": "I Veçantë",
         "description": "Prioritet në rezultatet e kërkimit",
         "price": "€1.99+",
-        "duration": "7-90 ditë",
+        "duration": "7-30 ditë",
         "benefits": {
           "topResults": "Në krye të rezultateve të kërkimit",
           "badge": "Distinktiv i veçantë",
@@ -50,7 +50,7 @@
         "title": "I Theksuar",
         "description": "Dallohuni me ngjyrë",
         "price": "€3.99+",
-        "duration": "7-90 ditë",
+        "duration": "7-30 ditë",
         "popular": "Popullor",
         "benefits": {
           "allFeatured": "Të gjitha përfitimet e Veçantë",
@@ -62,7 +62,7 @@
         "title": "Premium",
         "description": "Paraqitje në faqen kryesore",
         "price": "€7.99+",
-        "duration": "7-90 ditë",
+        "duration": "7-30 ditë",
         "benefits": {
           "allHighlight": "Të gjitha përfitimet e Theksuar",
           "carousel": "Karusel në faqen kryesore",
@@ -88,7 +88,6 @@
     "timeRemaining": "Koha e Mbetur",
     "dayLeft": "ditë e mbetur",
     "daysLeft": "ditë të mbetura",
-    "listingLimit": "Limiti i Listimeve",
     "listingUsage": "{{used}} nga {{limit}} këtë muaj",
     "remaining": "të mbetura",
     "couponSubscription": "Abonim me Kupon",
@@ -253,7 +252,7 @@
     "refreshesMonthly": "Rifreskohet çdo muaj",
     "lastRefresh": "Rifreskimi i fundit: {{date}}",
     "agentBenefits": "Përfitimet e agjentit:",
-    "agentBenefitsDesc": "Çdo agjent merr 30 shpallje aktive në muaj me kuponin e abonimit. Agjentët mund të përdorin fondin e promovimit të agjencisë për shpallje të veçuara.",
+    "agentBenefitsDesc": "Me një kod, agjenti publikon për agjencinë nga totali i përbashkët dhe merr {{count}} shpallje private në muaj. Agjentët i ndajnë kuponat promovues të agjencisë.",
     "couponTitle": "Abonim me kupon",
     "couponDescription": "Po e gëzoni këtë plan falas përmes një kodi kuponi. Kur të përfundojë periudha falas, mund të vazhdoni duke u abonuar në një plan me pagesë.",
     "couponValue": "Vlera e kuponit: FALAS",
@@ -269,16 +268,6 @@
     "expiresOn": "Skadon më {{date}}",
     "storePayment": "Pagesë {{store}}",
     "keepAccessUntil": "Do të keni qasje deri më {{date}}",
-    "enterpriseFeatures": {
-      "listings750": "750 shpallje aktive",
-      "createAgency": "Krijoni agjencinë tuaj",
-      "agentCoupons5": "5 kupona ftese për agjentë",
-      "unlimitedSearches": "Kërkime të ruajtura pa kufi",
-      "fullAnalytics": "Panel i plotë analitik",
-      "prioritySupport": "Mbështetje prioritare",
-      "promoCoupons10": "10 kupona promovimi në muaj",
-      "teamTools": "Mjete për menaxhimin e ekipit"
-    },
     "bestForAgencies": "Më e mira për agjencitë",
     "buildAgencyDesc": "Ndërtoni dhe menaxhoni agjencinë tuaj të pasurive të paluajtshme",
     "startYourAgency": "Nisni agjencinë tuaj",
@@ -296,7 +285,6 @@
       "cancelled": "ANULUAR",
       "free": "FALAS"
     },
-    "listingLimitYearly": "Shpallje vjetore",
     "listingUsageYearly": "{{used}} nga {{limit}} këtë vit",
     "perYearLabel": "Në vit",
     "cancelled": "Abonimi u anulua",
@@ -433,7 +421,7 @@
     "benefit1": "Më shumë shpallje çdo muaj",
     "benefit2": "3 kupona promovimi/muaj",
     "benefit3": "Bisedë AI pa kufi",
-    "benefit4": "20 analiza/muaj",
+    "benefit4": "30 analiza/muaj",
     "viewPlans": "Shiko planet dhe çmimet"
   },
   "errors": {
@@ -455,7 +443,8 @@
   "metrics": {
     "listingsMonth": "Listime/Muaj",
     "listings": "Shpallje",
-    "promoCoupons": "Kupona"
+    "promoCoupons": "Kupona",
+    "listingsYear": "Listime/Vit"
   },
   "common": {
     "more": "më shumë"
@@ -504,7 +493,6 @@
       "requestMoreListings": "Kërkoni më shumë shpallje",
       "note": "Shënim:",
       "requestMoreListings2": "Kërkoni më shumë shpallje",
-      "youReApproachingYourMonthly": "Po i afroheni kufirit mujor të shpalljeve. Na tregoni nëse doni ta rrisni dhe ekipi ynë do ta shqyrtojë kërkesën tuaj.",
       "requestSentSuccessfully": "✓ Kërkesa u dërgua me sukses!",
       "ourTeamWillReviewYour": "Ekipi ynë do ta shqyrtojë kërkesën tuaj dhe do t'ju kontaktojë së shpejti.",
       "tellUsWhyYouNeed": "Na tregoni pse ju nevojiten më shumë shpallje... (opsionale)",

@@ -292,7 +292,6 @@
     "whatsIncluded": "Τι περιλαμβάνεται",
     "securePayment": "Ασφαλής πληρωμή",
     "teamSupport": "Υποστήριξη ομάδας",
-    "unlimitedProperties": "750 αγγελίες",
     "fullAnalytics": "Πλήρη αναλυτικά στοιχεία",
     "payNow": "Πληρωμή",
     "processing": "Επεξεργασία...",
@@ -324,7 +323,6 @@
     "duration2weeks": "2 εβδομάδες",
     "duration4weeks": "4 εβδομάδες",
     "badgePopular": "ΔΗΜΟΦΙΛΕΣ",
-    "duration90days": "90 ημέρες",
     "badgeBestValue": "ΚΑΛΥΤΕΡΗ ΑΞΙΑ",
     "haveCouponCode": "Έχετε κωδικό κουπονιού;"
   },
@@ -339,7 +337,7 @@
     "switchToDifferent": "Μετάβαση σε Διαφορετικό Γραφείο",
     "currentlyWith": "Επί του παρόντος είστε στο {{name}}. Η αλλαγή θα σας αφαιρέσει από το τρέχον γραφείο.",
     "welcomeToAgency": "Καλωσορίσατε στο {{name}}!",
-    "proSubscriptionInfo": "Έχετε πλέον συνδρομή Pro με {{listings}} αγγελίες, έγκυρη έως {{date}}.",
+    "proSubscriptionInfo": "Έχετε πρόγραμμα μεσίτη έως {{date}}: ιδιωτικές αγγελίες τον μήνα: {{listings}}, και για το γραφείο δημοσιεύετε από τις κοινές αγγελίες του.",
     "viewAgency": "Προβολή Γραφείου",
     "done": "Ολοκληρώθηκε",
     "invitationCode": "Κωδικός Πρόσκλησης",
@@ -356,8 +354,8 @@
     "onlyAgentsCanRedeem": "Μόνο εγγεγραμμένοι πράκτορες μπορούν να εξαργυρώσουν κουπόνια γραφείου. Παρακαλώ εγγραφείτε πρώτα ως πράκτορας.",
     "agentCouponBenefits": "Οφέλη Κουπονιού Πράκτορα",
     "benefitInstantJoin": "Άμεση εγγραφή στο γραφείο (χωρίς ανάγκη έγκρισης)",
-    "benefitProSubscription": "Αποκτήστε συνδρομή Pro για 1 χρόνο",
-    "benefitListings": "Έως {{count}} ενεργές αγγελίες τον μήνα",
+    "benefitProSubscription": "Παίρνετε πρόγραμμα μεσίτη όσο ισχύει το πρόγραμμα του γραφείου",
+    "benefitListings": "{{count}} ιδιωτικές αγγελίες τον μήνα, συν τις κοινές αγγελίες του γραφείου",
     "benefitBranding": "Branding γραφείου στις αγγελίες σας",
     "agentCouponCode": "Κωδικός Κουπονιού Πράκτορα",
     "agentCouponCodePlaceholder": "π.χ., ABC-XXXXXXXX",
@@ -368,7 +366,7 @@
     "requestSentTitle": "Η Αίτηση Εστάλη!",
     "requestSentMessage": "Η αίτηση εγγραφής σας εστάλη στο {{name}}.\n\nΘα ειδοποιηθείτε όταν το γραφείο απαντήσει.",
     "couponRedeemedTitle": "Κουπόνι Εξαργυρώθηκε!",
-    "couponRedeemedMessage": "Εγγραφήκατε στο {{name}} με συνδρομή Pro!",
+    "couponRedeemedMessage": "Ενταχθήκατε στο {{name}} με πρόγραμμα μεσίτη!",
     "attributesSynced": "Το προφίλ του γραφείου ενημερώθηκε με τις γλώσσες, τις περιοχές εξυπηρέτησης και τις εξειδικεύσεις σας.",
     "attributesSyncedDetails": "Προστέθηκαν: {{languages}} γλώσσες, {{serviceAreas}} περιοχές εξυπηρέτησης, {{specializations}} εξειδικεύσεις, {{certifications}} πιστοποιήσεις.",
     "attributesRecalculated": "Τα χαρακτηριστικά του προφίλ του γραφείου επανυπολογίστηκαν.",
@@ -539,7 +537,7 @@
       "failedToSaveImagePosition": "Η αποθήκευση της θέσης εικόνας απέτυχε",
       "positionSaved": "Η θέση αποθηκεύτηκε",
       "failedToGenerateCode": "Η δημιουργία κωδικού απέτυχε",
-      "joinedWithPro": "Εντάχθηκατε στο {{name}} με συνδρομή Pro!"
+      "joinedWithPro": "Ενταχθήκατε στο {{name}} με πρόγραμμα μεσίτη!"
     },
     "agencyPaymentPage": {
       "agencyCreated": "Το γραφείο δημιουργήθηκε!",

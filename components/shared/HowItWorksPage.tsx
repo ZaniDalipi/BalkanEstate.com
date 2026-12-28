@@ -8,6 +8,7 @@ import { HowItWorksTab } from '../../types';
 import Footer from './Footer';
 import { API_URL } from '../../src/shared/api/config';
 import { useHowItWorksPrices } from '../../src/shared/query/hooks';
+import { replacePlaceholders } from '../../src/shared/utils/featurePlaceholders';
 import { SoftIcon, type SoftIconName } from '../../src/shared/illustrations';
 import PromotionWeeklyPrice from '../../src/features/pricing/components/PromotionWeeklyPrice';
 
@@ -19,18 +20,7 @@ const replacePlaceholdersInFeature = (feature: any, product: any): string => {
 
   if (!product) return feature;
 
-  let result = feature;
-  if (result.includes('{listingsLimit}') && product.listingsLimit) {
-    result = result.replace('{listingsLimit}', product.listingsLimit);
-  }
-  if (result.includes('{promotionCoupons}') && product.promotionCoupons) {
-    result = result.replace('{promotionCoupons}', product.promotionCoupons);
-  }
-  if (result.includes('{teamMembersLimit}') && product.teamMembersLimit) {
-    result = result.replace('{teamMembersLimit}', product.teamMembersLimit);
-  }
-
-  return result;
+  return replacePlaceholders(feature, product);
 };
 
 interface SiteVideo {

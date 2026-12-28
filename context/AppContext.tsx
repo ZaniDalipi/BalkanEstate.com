@@ -85,11 +85,9 @@ const initialState: AppState = {
   comparisonList: [],
   conversations: [],
   activeConversationId: null,
-  pendingProperty: null,
   pendingSubscription: null,
   pendingAgencyData: null,
   searchPageState: initialSearchPageState,
-  isListingLimitWarningOpen: false,
   isEnterpriseModalOpen: false,
   // FIX: Initialize allMunicipalities in the initial state.
   allMunicipalities: MUNICIPALITY_DATA,
@@ -290,8 +288,6 @@ const appReducer = (state: AppState, action: AppAction): AppState => {
             })
         };
     }
-    case 'SET_PENDING_PROPERTY':
-        return { ...state, pendingProperty: action.payload };
     case 'SET_PENDING_SUBSCRIPTION':
         return { ...state, pendingSubscription: action.payload };
     case 'SET_PENDING_AGENCY_DATA':
@@ -304,8 +300,6 @@ const appReducer = (state: AppState, action: AppAction): AppState => {
                 ...action.payload,
             },
         };
-    case 'TOGGLE_LISTING_LIMIT_WARNING':
-        return { ...state, isListingLimitWarningOpen: action.payload };
     case 'UPDATE_SAVED_SEARCH_ACCESS_TIME':
         return {
             ...state,

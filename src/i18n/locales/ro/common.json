@@ -641,7 +641,8 @@
     "selectDuration": "Selectați durata",
     "current": "Curent",
     "upgrade": "Upgrade",
-    "mostPopular": "Cel mai popular"
+    "mostPopular": "Cel mai popular",
+    "tooLong": "O promovare poate dura cel mult {{longest}} de zile de azi. Zile pe care le mai poți adăuga: {{possible}}."
   },
   "addToFavorites": "Adaugă la favorite",
   "guides": {

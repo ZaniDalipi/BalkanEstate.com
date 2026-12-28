@@ -3,13 +3,15 @@ import { syncProductNumbers } from './syncProductNumbers';
 import { replacePlaceholders, translateFeature } from './featurePlaceholders';
 
 describe('syncProductNumbers', () => {
-  it('replaces stale listing counts with the product limit, per month', () => {
-    const product = { listingsLimit: 400 };
-    expect(syncProductNumbers('Best deal for committed sellers - 250 listings per year!', product))
-      .toBe('Best deal for committed sellers - 400 listings per month!');
-    expect(syncProductNumbers('750 listings (expandable)', { listingsLimit: 1000 }))
-      .toBe('1000 listings (expandable)');
-    expect(syncProductNumbers('250 Listings/Year', product)).toBe('400 Listings per month');
+  it('replaces stale listing counts with the product limit, for the period the plan is sold for', () => {
+    const yearly = { listingsLimit: 500, billingPeriod: 'yearly' };
+    expect(syncProductNumbers('Best deal for committed sellers - 250 listings per year!', yearly))
+      .toBe('Best deal for committed sellers - 500 listings per year!');
+    expect(syncProductNumbers('250 Listings/Month', yearly)).toBe('500 Listings per year');
+    expect(syncProductNumbers('20 listings per year', { listingsLimit: 30, billingPeriod: 'monthly' })).toBe('30 listings per month');
+    expect(syncProductNumbers('750 listings (expandable)', { listingsLimit: 5000 }))
+      .toBe('5,000 listings (expandable)');
+    expect(syncProductNumbers('20 private listings per month', { listingsLimit: 30 })).toBe('30 private listings per month');
     expect(syncProductNumbers('30 active listings per month', { listingsLimit: -1 }))
       .toBe('Unlimited active listings per month');
   });
@@ -30,8 +32,17 @@ describe('syncProductNumbers', () => {
   });
 
   it('is applied wherever product placeholders are filled in', () => {
-    expect(replacePlaceholders('{listingsLimit} listings per year', { listingsLimit: 400 }))
-      .toBe('400 listings per month');
+    expect(replacePlaceholders('{listingsLimit} listings per year', { listingsLimit: 500, billingPeriod: 'yearly' }))
+      .toBe('500 listings per year');
+  });
+
+  it('translates the lines of the plans we sell', () => {
+    const t = (key: string, values?: Record<string, string>) => `${key.split('.').pop()} ${values?.count ?? ''}`.trim();
+    expect(translateFeature('5,000 listings per year, shared by the team (expandable)', t)).toBe('teamListingsPerYear 5,000');
+    expect(translateFeature('30 private listings per month', t)).toBe('privateListingsPerMonth 30');
+    expect(translateFeature('50 saved searches', t)).toBe('savedSearchesCount 50');
+    expect(translateFeature('30 insights per month', t)).toBe('limitedAiInsights 30');
+    expect(translateFeature('30 insights per month for each agent', t)).toBe('teamInsightsPerMonth 30');
   });
 
   it('still translates an unlimited insights line', () => {

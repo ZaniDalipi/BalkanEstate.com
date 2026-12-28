@@ -167,7 +167,11 @@
     "dateAll": "Cijelo vrijeme",
     "date7": "Posljednjih 7 dana",
     "date30": "Posljednjih 30 dana",
-    "date90": "Posljednjih 90 dana"
+    "date90": "Posljednjih 90 dana",
+    "putOnline": "Objavi",
+    "bulkDone": "Promijenjeno: {{number}}.",
+    "bulkRefused": "Nije promijenjeno: {{number}}.",
+    "bulkFailed": "Ništa nije promijenjeno. Provjerite internetsku vezu i pokušajte ponovno."
   },
   "leads": {
     "title": "Potencijalni klijenti i upiti",

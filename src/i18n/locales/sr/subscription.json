@@ -39,7 +39,7 @@
         "title": "Истакнуто",
         "description": "Приоритет у резултатима претраге",
         "price": "€1.99+",
-        "duration": "7-90 дана",
+        "duration": "7-30 дана",
         "benefits": {
           "topResults": "На врху резултата претраге",
           "badge": "Значка истакнутог",
@@ -50,7 +50,7 @@
         "title": "Истакнуто Бојом",
         "description": "Истакните се бојом",
         "price": "€3.99+",
-        "duration": "7-90 дана",
+        "duration": "7-30 дана",
         "popular": "Популарно",
         "benefits": {
           "allFeatured": "Све погодности Истакнутог",
@@ -62,7 +62,7 @@
         "title": "Премијум",
         "description": "Приказ на насловној страници",
         "price": "€7.99+",
-        "duration": "7-90 дана",
+        "duration": "7-30 дана",
         "benefits": {
           "allHighlight": "Све погодности Истакнутог Бојом",
           "carousel": "Каруел на насловној страници",
@@ -88,7 +88,6 @@
     "timeRemaining": "Преостало Време",
     "dayLeft": "дан преостао",
     "daysLeft": "дана преостало",
-    "listingLimit": "Лимит Огласа",
     "listingUsage": "{{used}} од {{limit}} овог месеца",
     "remaining": "преостало",
     "couponSubscription": "Претплата Купоном",
@@ -253,7 +252,7 @@
     "refreshesMonthly": "Обнавља се месечно",
     "lastRefresh": "Последње обнављање: {{date}}",
     "agentBenefits": "Погодности за агенте:",
-    "agentBenefitsDesc": "Сваки агент добија 30 активних огласа месечно уз купон за претплату. Агенти могу користити промотивни фонд агенције за истакнуте огласе.",
+    "agentBenefitsDesc": "Уз код агент објављује за агенцију из заједничког укупног броја и добија {{count}} приватних огласа месечно. Агенти деле промотивне купоне агенције.",
     "couponTitle": "Претплата уз купон",
     "couponDescription": "Овај план користите бесплатно уз код купона. Када бесплатни период истекне, можете наставити уз плаћени план.",
     "couponValue": "Вредност купона: БЕСПЛАТНО",
@@ -269,16 +268,6 @@
     "expiresOn": "Истиче {{date}}",
     "storePayment": "Плаћање преко {{store}}",
     "keepAccessUntil": "Имаћете приступ до {{date}}",
-    "enterpriseFeatures": {
-      "listings750": "750 активних огласа",
-      "createAgency": "Направите сопствену агенцију",
-      "agentCoupons5": "5 купона за позивање агената",
-      "unlimitedSearches": "Неограничене сачуване претраге",
-      "fullAnalytics": "Потпуна аналитичка табла",
-      "prioritySupport": "Приоритетна подршка",
-      "promoCoupons10": "10 месечних промотивних купона",
-      "teamTools": "Алати за управљање тимом"
-    },
     "bestForAgencies": "Најбоље за агенције",
     "buildAgencyDesc": "Изградите и водите своју агенцију за некретнине",
     "startYourAgency": "Покрените своју агенцију",
@@ -296,7 +285,6 @@
       "cancelled": "ОТКАЗАНА",
       "free": "БЕСПЛАТНО"
     },
-    "listingLimitYearly": "Годишњи огласи",
     "listingUsageYearly": "{{used}} од {{limit}} ове године",
     "perYearLabel": "Годишње",
     "cancelled": "Претплата је отказана",
@@ -433,7 +421,7 @@
     "benefit1": "Više oglasa svakog meseca",
     "benefit2": "3 промотивна купона/месечно",
     "benefit3": "Неограничено AI ћаскање",
-    "benefit4": "20 анализа/месечно",
+    "benefit4": "30 анализа/месечно",
     "viewPlans": "Погледај планове и цене"
   },
   "errors": {
@@ -455,7 +443,8 @@
   "metrics": {
     "listingsMonth": "Oglasi/Mesečno",
     "listings": "Огласи",
-    "promoCoupons": "Купони"
+    "promoCoupons": "Купони",
+    "listingsYear": "Oglasi/Godišnje"
   },
   "common": {
     "more": "више"
@@ -504,7 +493,6 @@
       "requestMoreListings": "Затражите више огласа",
       "note": "Напомена:",
       "requestMoreListings2": "Затражите више огласа",
-      "youReApproachingYourMonthly": "Приближавате се месечном ограничењу огласа. Јавите нам ако желите да га повећамо и наш тим ће размотрити захтев.",
       "requestSentSuccessfully": "✓ Захтев је успешно послат!",
       "ourTeamWillReviewYour": "Наш тим ће размотрити захтев и ускоро вас контактирати.",
       "tellUsWhyYouNeed": "Реците нам зашто вам треба више огласа... (опционо)",

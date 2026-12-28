@@ -9,6 +9,7 @@ import { hasPlanToJoinAgency } from '@/src/shared/utils/subscriptionHelpers';
 import { useAppContext } from '../../context/AppContext';
 import MyListings from './MyListings';
 import SubscriptionManagement from './SubscriptionManagement';
+import { MyPlanSection } from '@/src/features/my-plan';
 import ProfileStatistics from './ProfileStatistics';
 import MyPromotions from './MyPromotions';
 import MyMeasurements from './MyMeasurements';
@@ -2303,7 +2304,12 @@ const MyAccountPage: React.FC = () => {
             case 'performance':
                  return <ProfileStatistics key={performanceRefreshKey} user={state.currentUser!} />;
             case 'subscription':
-                 return <SubscriptionManagement userId={state.currentUser!.id} />;
+                 return (
+                    <>
+                        <MyPlanSection userId={state.currentUser!.id} />
+                        <SubscriptionManagement userId={state.currentUser!.id} />
+                    </>
+                 );
             case 'measurements':
                  return <MyMeasurements userId={state.currentUser!.id} />;
             case 'viewings':

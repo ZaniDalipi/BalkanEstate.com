@@ -292,7 +292,6 @@
     "whatsIncluded": "Какво е включено",
     "securePayment": "Сигурно плащане",
     "teamSupport": "Поддръжка за екипа",
-    "unlimitedProperties": "750 обяви",
     "fullAnalytics": "Пълни анализи",
     "payNow": "Плати",
     "processing": "Обработване...",
@@ -380,7 +379,6 @@
     "duration2weeks": "2 седмици",
     "duration4weeks": "4 седмици",
     "badgePopular": "ПОПУЛЯРНО",
-    "duration90days": "90 дни",
     "badgeBestValue": "НАЙ-ИЗГОДНО",
     "haveCouponCode": "Имате код на купон?"
   },
@@ -395,7 +393,7 @@
     "switchToDifferent": "Премини към Друга Агенция",
     "currentlyWith": "В момента сте в {{name}}. Смяната ще ви премахне от текущата агенция.",
     "welcomeToAgency": "Добре дошли в {{name}}!",
-    "proSubscriptionInfo": "Вече имате Про абонамент с {{listings}} обяви, валиден до {{date}}.",
+    "proSubscriptionInfo": "Имате план за агент до {{date}}: частни обяви месечно: {{listings}}, а за агенцията публикувате от общите ѝ обяви.",
     "viewAgency": "Виж Агенцията",
     "done": "Готово",
     "invitationCode": "Покана Код",
@@ -412,8 +410,8 @@
     "onlyAgentsCanRedeem": "Само регистрирани агенти могат да използват купони на агенция. Моля, първо се регистрирайте като агент.",
     "agentCouponBenefits": "Предимства на Купона за Агент",
     "benefitInstantJoin": "Незабавно се присъединете към агенцията (без нужда от одобрение)",
-    "benefitProSubscription": "Получете Про абонамент за 1 година",
-    "benefitListings": "До {{count}} активни обяви на месец",
+    "benefitProSubscription": "Получавате план за агент, докато е активен планът на агенцията",
+    "benefitListings": "{{count}} частни обяви месечно, плюс общите обяви на агенцията",
     "benefitBranding": "Брандиране на агенцията върху вашите обяви",
     "agentCouponCode": "Код на Купона за Агент",
     "agentCouponCodePlaceholder": "напр., ABC-XXXXXXXX",
@@ -424,7 +422,7 @@
     "requestSentTitle": "Заявката е Изпратена!",
     "requestSentMessage": "Вашата заявка за присъединяване е изпратена до {{name}}.\n\nЩе бъдете уведомени, когато агенцията отговори.",
     "couponRedeemedTitle": "Купонът е Използван!",
-    "couponRedeemedMessage": "Присъединихте се към {{name}} с Про абонамент!",
+    "couponRedeemedMessage": "Присъединихте се към {{name}} с план за агент!",
     "attributesSynced": "Профилът на агенцията е актуализиран с вашите езици, области на обслужване и специализации.",
     "attributesSyncedDetails": "Добавени: {{languages}} езика, {{serviceAreas}} области на обслужване, {{specializations}} специализации, {{certifications}} сертификата.",
     "attributesRecalculated": "Атрибутите на профила на агенцията са преизчислени.",
@@ -539,7 +537,7 @@
       "failedToSaveImagePosition": "Неуспешно запазване на позицията на изображението",
       "positionSaved": "Позицията е запазена",
       "failedToGenerateCode": "Неуспешно генериране на код",
-      "joinedWithPro": "Присъединихте се към {{name}} с Pro абонамент!"
+      "joinedWithPro": "Присъединихте се към {{name}} с план за агент!"
     },
     "agencyPaymentPage": {
       "agencyCreated": "Агенцията е създадена!",

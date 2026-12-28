@@ -66,7 +66,6 @@ const ConfirmChangeDialog = lazyWithRetry(() => import('./src/features/auth/conf
 const SessionExpiredModal = lazyWithRetry(() => import('./src/features/auth/components/SessionExpiredModal'));
 const SubscriptionExpiryModals = lazy(() => import('./src/features/subscription/SubscriptionExpiryModals.lazy'));
 const EnterpriseCreationForm = lazy(() => import('./src/features/seller/components/EnterpriseCreationForm'));
-const ListingLimitWarningModal = lazy(() => import('./components/shared/ListingLimitWarningModal'));
 const StickyAdBanner = lazy(() => import('./src/features/promo/components/StickyBar'));
 const HintsHost = lazy(() => import('./src/features/hints').then(m => ({ default: m.HintsHost })));
 const EventsAnnouncementDialog = lazy(() => import('./src/features/listing-events/announcement/EventsAnnouncementDialog'));
@@ -381,8 +380,6 @@ const MainLayout: React.FC = () => {
     goBack(parent);
   }, [isAgencyDetail, isAgentDetail, isBusinessDetail]);
 
-  const anyNonAuthModalOpen = state.isListingLimitWarningOpen;
-
   /*
    * Two different things used to be one flag.
    *
@@ -398,26 +395,11 @@ const MainLayout: React.FC = () => {
    * costs half as much, and the half that is gone is the half on the layer the
    * new page renders into.
    */
-  const isBlurredBehindModal = state.isAuthModalOpen || anyNonAuthModalOpen;
+  const isBlurredBehindModal = state.isAuthModalOpen;
 
   const isOverlayVisible =
     isBlurredBehindModal ||
     (isMobile && isSidebarOpen);
-
-
-  const navigateToPricing = () => navigate(paths.pricing());
-  
-  // Paid plans count listings per month, the free one counts active listings (same rule as propertyController)
-  const listingSubscription = state.currentUser?.subscription;
-  const listingTier = listingSubscription?.tier || 'free';
-  const isListingSubscriber = !!(
-    (state.currentUser?.subscriptionPlan || listingSubscription?.plan) &&
-    ['pro', 'agency_agent', 'agency_owner'].includes(listingTier)
-  );
-  const listingTierName = isListingSubscriber
-    ? (listingTier === 'pro' ? 'Pro' : 'Agency')
-    : 'Free';
-  const listingTierLimit = isListingSubscriber ? (listingSubscription?.listingsLimit || 20) : 3;
 
   return (
     <div className="min-h-screen bg-white font-sans overflow-x-hidden max-w-full" style={{ height: '100dvh', WebkitTapHighlightColor: 'transparent' }}>
@@ -552,22 +534,6 @@ const MainLayout: React.FC = () => {
 
         {/* Lazy loaded modals - only render when open */}
         <Suspense fallback={null}>
-          {state.isListingLimitWarningOpen && (
-            <ListingLimitWarningModal
-                isOpen={state.isListingLimitWarningOpen}
-                onClose={() => {
-                    dispatch({ type: 'SET_PENDING_PROPERTY', payload: null });
-                    dispatch({ type: 'TOGGLE_LISTING_LIMIT_WARNING', payload: false });
-                }}
-                tierName={listingTierName}
-                listingLimit={listingTierLimit}
-                isSubscriber={isListingSubscriber}
-                onViewPlans={() => {
-                    dispatch({ type: 'TOGGLE_LISTING_LIMIT_WARNING', payload: false });
-                    navigateToPricing();
-                }}
-            />
-          )}
           {state.isEnterpriseModalOpen && (
             <EnterpriseCreationForm
                 isOpen={state.isEnterpriseModalOpen}

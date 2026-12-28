@@ -1,0 +1,164 @@
+{
+  "loadFailed": "Anunțurile tale nu s-au încărcat. Verifică conexiunea.",
+  "listings": {
+    "title": "Anunțuri pe care le poți publica",
+    "all": "Toate anunțurile tale",
+    "private": "Ca vânzător privat",
+    "agency": "Pentru {{name}}, comune pentru toți",
+    "left": {
+      "month": "Rămase luna aceasta",
+      "year": "Rămase anul acesta",
+      "online": "Mai poți adăuga"
+    },
+    "online": "{{used}} din {{limit}} online",
+    "used": "{{used}} din {{limit}} folosite",
+    "renews": "Altele noi pe {{date}}",
+    "paused": "Planul agenției s-a încheiat. Nimeni nu poate publica pentru ea până nu este reînnoit."
+  },
+  "actions": {
+    "get_pro": "Obține Pro",
+    "pro": "Obține Pro",
+    "request_more": "Cere mai multe anunțuri",
+    "post_private": "Publică ca vânzător privat",
+    "my_listings": "Anunțurile mele",
+    "renew": "Reînnoiește acum"
+  },
+  "refusal": {
+    "kept": "Ce ai completat este păstrat.",
+    "FREE_LISTING_LIMIT_REACHED": {
+      "title": "Ai deja {{limit}} anunțuri online",
+      "text": "Obține Pro ca să publici mai multe sau scoate mai întâi unul.",
+      "short": "Ai deja {{limit}} anunțuri online. Obține Pro sau scoate mai întâi unul."
+    },
+    "MONTHLY_LISTING_LIMIT_REACHED": {
+      "title": "Ai folosit toate anunțurile din luna aceasta",
+      "text": "Le-ai folosit pe toate {{limit}}. Altele noi încep pe {{date}}. Un plan mai mare îți oferă mai multe.",
+      "short": "Ai folosit toate cele {{limit}} anunțuri din luna aceasta."
+    },
+    "YEARLY_LISTING_LIMIT_REACHED": {
+      "title": "Ai folosit toate anunțurile din anul acesta",
+      "text": "Le-ai folosit pe toate {{limit}}. Altele noi încep pe {{date}} sau ne poți cere mai multe.",
+      "short": "Ai folosit toate cele {{limit}} anunțuri din anul acesta."
+    },
+    "AGENCY_LISTING_LIMIT_REACHED": {
+      "title": "Agenția ta și-a folosit toate anunțurile",
+      "text": "Toate cele {{limit}} pentru anul acesta sunt folosite. Poți publica în continuare ca vânzător privat.",
+      "short": "Agenția ta a folosit toate cele {{limit}} anunțuri din anul acesta."
+    },
+    "AGENCY_PLAN_ENDED": {
+      "title": "Planul agenției tale s-a încheiat",
+      "text": "Nimeni nu poate publica pentru agenție până nu este reînnoit planul. Poți publica în continuare ca vânzător privat.",
+      "short": "Planul agenției tale s-a încheiat, așa că acum nimeni nu poate publica pentru ea."
+    }
+  },
+  "request": {
+    "intro": "Echipa noastră poate adăuga mai multe anunțuri pentru anul acesta. Spune-ne câte îți trebuie.",
+    "message": "Mesajul tău (opțional)",
+    "send": "Trimite cererea",
+    "sending": "Se trimite…",
+    "sentTitle": "Cererea a fost trimisă",
+    "sentText": "Echipa noastră o va analiza și îți va scrie.",
+    "failedTitle": "Cererea nu a fost trimisă",
+    "failedText": "Verifică conexiunea și încearcă din nou."
+  },
+  "membership": {
+    "label": "Agenția ta",
+    "daysLeft": "Zile rămase: {{days}}",
+    "paused": {
+      "title": "Planul {{agency}} s-a încheiat",
+      "text": "Ești în continuare în agenție, dar nimeni nu poate publica pentru ea până nu este reînnoit planul."
+    },
+    "pausedOwner": {
+      "title": "Planul {{agency}} s-a încheiat",
+      "text": "Nimeni nu poate publica pentru agenție până nu reînnoiești planul. Agenții tăi rămân, iar cei cu un cod își primesc planul înapoi când îl reînnoiești."
+    },
+    "waiting": {
+      "title": "Obține Pro ca să rămâi în {{agency}}",
+      "text": "Planul tău Pro s-a încheiat, iar toate locurile agenției sunt ocupate. Fără un plan, ieși din agenție pe {{date}}. Până atunci poți publica pentru agenție."
+    },
+    "seat": {
+      "title": "Ești în {{agency}} pe unul dintre locurile ei",
+      "text": "Publici din anunțurile agenției. Ca vânzător privat poți avea {{limit}} anunțuri online."
+    },
+    "code": {
+      "title": "Planul tău de agent vine de la {{agency}}",
+      "text": "Este valabil cât timp ești în agenție și planul ei este activ."
+    },
+    "pro": {
+      "title": "Ești în {{agency}} cu propriul tău Pro",
+      "text": "Planul este al tău: nu se schimbă când pleci din agenție."
+    },
+    "owner": {
+      "title": "Tu conduci {{agency}}",
+      "text": "Tu și agenții tăi împărțiți anunțurile agenției."
+    }
+  },
+  "code": {
+    "enter": "Introdu un cod de agent",
+    "label": "Codul de agent de la agenția ta",
+    "use": "Folosește codul",
+    "errors": {
+      "empty": "Introdu codul primit de la agenție.",
+      "format": "Un cod arată așa: ABC-12345678.",
+      "COUPON_ALREADY_USED": "Codul a fost deja folosit. Cere altul de la agenție.",
+      "COUPON_EXPIRED": "Codul nu mai este valabil. Cere altul de la agenție.",
+      "INVALID_COUPON": "Nu recunoaștem acest cod. Verifică-l și încearcă din nou.",
+      "NO_SEAT": "Toate locurile agenției sunt ocupate. Obține Pro sau cere agenției să elibereze un loc.",
+      "AGENCY_SUBSCRIPTION_INACTIVE": "Planul acestei agenții s-a încheiat, așa că acum codurile ei nu sunt valabile.",
+      "other": "Codul nu a putut fi folosit. Încearcă din nou în câteva clipe."
+    }
+  },
+  "offer": {
+    "title": "Ce primești cu Pro",
+    "monthly": "Pro lunar",
+    "yearly": "Pro anual",
+    "perMonth": "Anunțurile tale în fiecare lună: {{number}}",
+    "perYear": "Anunțurile tale în fiecare an: {{number}}",
+    "agencyMonth": "În plus pentru agenția ta în fiecare lună plătită: {{number}}",
+    "agencyYear": "În plus pentru agenția ta pentru un an: {{number}}"
+  },
+  "hiding": {
+    "title": "Doar {{limit}} anunțuri rămân online după {{date}}",
+    "text": "Planul tău s-a încheiat. Online acum: {{online}}. Vor fi ascunse: {{toHide}}. Nimic nu se șterge: revin când ai din nou un plan.",
+    "privateOnly": "Anunțurile agenției tale rămân online.",
+    "choose": "Alege ce rămâne online",
+    "change": "Schimbă alegerea",
+    "chosen": "{{chosen}} din {{limit}} alese",
+    "hint": "Poți alege {{limit}}. Dacă nu alegi niciunul, rămân online cele mai noi.",
+    "saveFailed": "Alegerea ta nu a fost salvată. Încearcă din nou.",
+    "hidden": "Ascuns pentru că planul tău s-a încheiat. Revine când ai din nou un plan."
+  },
+  "team": {
+    "listings": "Anunțurile agenției",
+    "added": "De la agenții cu Pro: {{number}}",
+    "seats": "Locuri",
+    "seatsTaken": "{{taken}} din {{total}} ocupate",
+    "unusedCodes": "Coduri încă nefolosite: {{number}}",
+    "seatsHint": "Pentru agenții cu cod și agenții cărora li s-a încheiat Pro. Agenții cu propriul Pro nu au nevoie de loc.",
+    "plans": "Planurile echipei",
+    "plan": {
+      "owner": "Proprietar",
+      "pro": "Pro propriu",
+      "code": "Cod de la agenție",
+      "seat": "Loc, fără plan",
+      "waiting": "Fără plan și fără loc"
+    },
+    "posted": "Publicate pentru agenție: {{number}}",
+    "adds": "Adaugă: {{number}}",
+    "until": "Plan până pe {{date}}",
+    "leaves": "Fără Pro sau un cod iese din agenție. Zile rămase: {{number}}",
+    "makeCodes": "Creează coduri noi ({{number}})",
+    "makeCodesFailed": "Codurile nu au fost create. Verifică conexiunea și încearcă din nou.",
+    "giveCode": "Oferă cod",
+    "giveCodeQuestion": "{{name}} primește un plan de agent până la încheierea planului agenției tale. Se folosește unul dintre locurile tale.",
+    "given": "{{name}} are acum un plan de agent.",
+    "loadFailed": "Locurile și anunțurile agenției nu s-au încărcat. Verifică conexiunea.",
+    "errors": {
+      "NO_SEAT": "Toate locurile sunt ocupate. Mai întâi un agent trebuie să plece sau să cumpere Pro.",
+      "ALREADY_HAS_CODE": "Acest agent are deja un cod de la agenția ta.",
+      "HAS_OWN_PLAN": "Acest agent are propriul Pro și nu are nevoie de cod.",
+      "AGENCY_SUBSCRIPTION_INACTIVE": "Planul agenției tale s-a încheiat. Reînnoiește-l mai întâi.",
+      "other": "Codul nu a fost oferit. Verifică conexiunea și încearcă din nou."
+    }
+  }
+}

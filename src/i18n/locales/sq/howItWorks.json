@@ -536,7 +536,7 @@
       "tagline": "Gjithçka që ju nevojitet për të drejtuar një agjenci të suksesshme",
       "whatsIncluded": "Çfarë Përfshihet",
       "features": {
-        "listings": "Kuotë mujore shpalljesh",
+        "listings": "Shpallje vjetore, të përbashkëta për ekipin",
         "teamMembers": "5 anëtarë ekipi të përfshirë",
         "promotions": "5 kupona promovimi/muaj",
         "branding": "Faqe e markës së agjencisë",
@@ -573,7 +573,7 @@
       },
       "subscriptionCoupons": {
         "title": "Kuponat e Abonimit të Agjentëve",
-        "desc": "Gjeneroni kode kuponash që u japin agjentëve një abonim FALAS vjetor Pro kur bashkohen me agjencinë tuaj."
+        "desc": "Gjeneroni kode kuponash që u japin agjentëve një plan agjenti FALAS për sa kohë janë në agjencinë tuaj dhe plani i saj vlen."
       }
     }
   },
@@ -590,7 +590,7 @@
         "listings": "Kuotë mujore shpalljesh",
         "promotions": "3 kupona promovimi/muaj",
         "profile": "Profil personal i agjentit",
-        "ai": "Chat & njohuri AI të pakufizuara",
+        "ai": "Chat AI i pakufizuar",
         "analytics": "Dashboard analitik i avancuar",
         "support": "Mbështetje me prioritet"
       }
@@ -753,8 +753,8 @@
       "features": {
         "listings": "Kuotë mujore shpalljesh",
         "promotions": "3 kupona promovimi/muaj",
-        "ai": "Chat & njohuri AI të pakufizuara",
-        "searches": "Kërkime të ruajtura të pakufizuara",
+        "ai": "Chat AI i pakufizuar",
+        "searches": "50 kërkime të ruajtura",
         "analytics": "Dashboard analitik i avancuar",
         "leads": "Mjete menaxhimi të klientëve potencialë",
         "support": "Mbështetje me prioritet"
@@ -839,7 +839,7 @@
     },
     "q2": {
       "question": "Si funksionojnë kodet e kuponave të agjencisë?",
-      "answer": "Pronarët e agjencive mund të gjenerojnë deri në 5 kode kuponash. Kur një agjent shpërblen një kod, ata marrin një abonim vjetor Pro falas dhe bashkohen me atë agjenci."
+      "answer": "Një agjenci ka 5 vende dhe mund të krijojë një kod kuponi për secilin. Agjenti që përdor një kod bashkohet me agjencinë me një plan agjenti falas. Ai vlen për sa kohë agjenti është në agjenci dhe plani i agjencisë është aktiv."
     },
     "q3": {
       "question": "A mund të kaloj nga agjent i pavarur në agjent të agjencisë?",

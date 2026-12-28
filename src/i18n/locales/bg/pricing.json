@@ -3,7 +3,6 @@
     "1week": "1 Седмица",
     "2weeks": "2 Седмици",
     "4weeks": "4 Седмици",
-    "90days": "90 Дни",
     "bestValue": "НАЙ-ДОБРА СТОЙНОСТ",
     "selectDuration": "Изберете продължителност:",
     "noPlansAvailable": "В момента няма налични планове за отличаване на агенция."
@@ -231,7 +230,11 @@
     "instantEmailNotification": "Незабавно известие по имейл",
     "aiMessages": "{{count}} AI съобщения",
     "generateInsights": "{{count}} Генериране на анализи",
-    "autoLabelingImages": "{{count}} Автоматично етикетиране на изображения при създаване на нова обява"
+    "autoLabelingImages": "{{count}} Автоматично етикетиране на изображения при създаване на нова обява",
+    "teamListingsPerYear": "{{count}} обяви годишно, общи за екипа (може да се разшири)",
+    "privateListingsPerMonth": "{{count}} частни обяви месечно",
+    "savedSearchesCount": "{{count}} запазени търсения",
+    "teamInsightsPerMonth": "{{count}} анализа месечно за всеки агент"
   },
   "agency": {
     "title": "Препоръчана Агенция",
@@ -290,8 +293,7 @@
   },
   "duration": {
     "7days": "7 дни",
-    "30days": "30 дни",
-    "90days": "90 дни"
+    "30days": "30 дни"
   },
   "coupon": {
     "title": "Имате ли купон от продавача?",

@@ -257,7 +257,6 @@
     "whatsIncluded": "What's Included",
     "securePayment": "Secure Payment",
     "teamSupport": "Team Support",
-    "unlimitedProperties": "750 Listings",
     "fullAnalytics": "Full Analytics",
     "payNow": "Pay",
     "processing": "Processing...",
@@ -345,7 +344,6 @@
     "duration2weeks": "2 Weeks",
     "duration4weeks": "4 Weeks",
     "badgePopular": "POPULAR",
-    "duration90days": "90 Days",
     "badgeBestValue": "BEST VALUE",
     "haveCouponCode": "Have a coupon code?"
   },
@@ -360,7 +358,7 @@
     "switchToDifferent": "Switch to a Different Agency",
     "currentlyWith": "You are currently with {{name}}. Switching will remove you from your current agency.",
     "welcomeToAgency": "Welcome to {{name}}!",
-    "proSubscriptionInfo": "You now have a Pro subscription with {{listings}} listings, valid until {{date}}.",
+    "proSubscriptionInfo": "You have an agent plan until {{date}}: private listings a month: {{listings}}, and you post for the agency from its shared listings.",
     "viewAgency": "View Agency",
     "done": "Done",
     "invitationCode": "Invitation Code",
@@ -377,8 +375,8 @@
     "onlyAgentsCanRedeem": "Only registered agents can redeem agency coupons. Please register as an agent first.",
     "agentCouponBenefits": "Agent Coupon Benefits",
     "benefitInstantJoin": "Instantly join the agency (no approval needed)",
-    "benefitProSubscription": "Get a Pro subscription for 1 year",
-    "benefitListings": "Up to {{count}} active listings per month",
+    "benefitProSubscription": "Get an agent plan for as long as the agency's plan runs",
+    "benefitListings": "{{count}} private listings a month, plus the shared listings of the agency",
     "benefitBranding": "Agency branding on your listings",
     "agentCouponCode": "Agent Coupon Code",
     "agentCouponCodePlaceholder": "e.g., ABC-XXXXXXXX",
@@ -389,7 +387,7 @@
     "requestSentTitle": "Request Sent!",
     "requestSentMessage": "Your join request has been sent to {{name}}.\n\nYou will be notified when the agency responds.",
     "couponRedeemedTitle": "Coupon Redeemed!",
-    "couponRedeemedMessage": "You've joined {{name}} with a Pro subscription!",
+    "couponRedeemedMessage": "You've joined {{name}} with an agent plan!",
     "attributesSynced": "Agency profile updated with your languages, service areas, and specializations.",
     "attributesSyncedDetails": "Added: {{languages}} languages, {{serviceAreas}} service areas, {{specializations}} specializations, {{certifications}} certifications.",
     "attributesRecalculated": "Agency profile attributes have been recalculated.",
@@ -505,7 +503,7 @@
       "failedToSaveImagePosition": "Failed to save image position",
       "positionSaved": "Position Saved",
       "failedToGenerateCode": "Failed to generate code",
-      "joinedWithPro": "You've joined {{name}} with a Pro subscription!"
+      "joinedWithPro": "You've joined {{name}} with an agent plan!"
     },
     "agencyPaymentPage": {
       "agencyCreated": "Agency Created!",

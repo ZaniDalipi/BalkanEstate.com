@@ -55,6 +55,7 @@ import enValuation from './locales/en/valuation.json';
 import enHowItWorks from './locales/en/howItWorks.json';
 import enRental from './locales/en/rental.json';
 import enAgencyDashboard from './locales/en/agencyDashboard.json';
+import enMyPlan from './locales/en/myPlan.json';
 import enDevelopments from './locales/en/developments.json';
 import enHome from './locales/en/home.json';
 import enBusinessDirectory from './locales/en/businessDirectory.json';
@@ -88,7 +89,7 @@ const NAMESPACES = [
   'seller', 'agents', 'modals', 'payment', 'saved', 'exploreCities',
   'analytics', 'subscription', 'agencies', 'agencyDetails', 'agentProfile',
   'newListing', 'valuation', 'howItWorks', 'rental', 'agencyDashboard', 'home', 'businessDirectory', 'villas',
-  'listingFeeds', 'blog', 'legal', 'contact', 'developments', 'marketPages',
+  'listingFeeds', 'blog', 'legal', 'contact', 'developments', 'marketPages', 'myPlan',
 ] as const;
 
 // English resources (always available as fallback)
@@ -131,6 +132,7 @@ const enResources = {
   contact: enContact,
   developments: enDevelopments,
   marketPages: enMarketPages,
+  myPlan: enMyPlan,
 };
 
 // Track which language bundles have been loaded

@@ -3,7 +3,6 @@
     "1week": "1 Javë",
     "2weeks": "2 Javë",
     "4weeks": "4 Javë",
-    "90days": "90 Ditë",
     "bestValue": "VLERA MË E MIRË",
     "selectDuration": "Zgjidhni kohëzgjatjen:",
     "noPlansAvailable": "Nuk ka plane të disponueshme për veçimin e agjencisë në këtë moment."
@@ -194,8 +193,7 @@
   },
   "duration": {
     "7days": "7 ditë",
-    "30days": "30 ditë",
-    "90days": "90 ditë"
+    "30days": "30 ditë"
   },
   "featureTranslations": {
     "listingsPerYear": "{{count}} listime në vit",
@@ -236,7 +234,11 @@
     "instantEmailNotification": "Njoftim i menjëhershëm me email",
     "aiMessages": "{{count}} mesazhe AI",
     "generateInsights": "{{count}} Gjenero Analiza",
-    "autoLabelingImages": "{{count}} Etiketim automatik i imazheve kur krijohet listim i ri"
+    "autoLabelingImages": "{{count}} Etiketim automatik i imazheve kur krijohet listim i ri",
+    "teamListingsPerYear": "{{count}} listime në vit, të përbashkëta për ekipin (mund të zgjerohen)",
+    "privateListingsPerMonth": "{{count}} listime private në muaj",
+    "savedSearchesCount": "{{count}} kërkime të ruajtura",
+    "teamInsightsPerMonth": "{{count}} analiza në muaj për çdo agjent"
   },
   "agency": {
     "title": "Agjenci e Veçantë",

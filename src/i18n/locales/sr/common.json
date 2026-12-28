@@ -641,7 +641,8 @@
     "selectDuration": "Изаберите трајање",
     "current": "Тренутно",
     "upgrade": "Унапреди",
-    "mostPopular": "Најпопуларније"
+    "mostPopular": "Најпопуларније",
+    "tooLong": "Промоција може трајати највише {{longest}} дана од данас. Дана које још можете додати: {{possible}}."
   },
   "addToFavorites": "Додај у омиљене",
   "guides": {

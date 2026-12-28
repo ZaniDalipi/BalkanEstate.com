@@ -174,7 +174,7 @@ export interface InquiryFilters {
 // --- Bulk Actions ---
 
 export interface BulkActionRequest {
-  action: 'promote' | 'deactivate';
+  action: 'activate' | 'deactivate';
   propertyIds: string[];
 }
 
@@ -209,7 +209,7 @@ export interface AssignInquiryPayload {
 }
 
 export interface BulkPropertyActionPayload {
-  action: 'promote' | 'deactivate';
+  action: 'activate' | 'deactivate';
   propertyIds: string[];
 }
 

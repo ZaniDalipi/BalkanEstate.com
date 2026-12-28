@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { ShieldCheckIcon, XMarkIcon, PlusIcon, TrashIcon, ChevronUpIcon, ChevronDownIcon } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { Product } from '../api/adminApi';
+import { PlanListingFields } from './PlanListingFields';
 import { ResidenceLimitsFields } from './ResidenceLimitsFields';
 import { availablePlaceholders, replacePlaceholders, hasPlaceholders } from '@/src/shared/utils/featurePlaceholders';
 
@@ -188,27 +189,7 @@ const PricingManagerForm: React.FC<PricingManagerFormProps> = ({
 
             <ResidenceLimitsFields product={editingProduct} onNumber={handleNumberChange} />
 
-            {/* Listings Limit - Most important for sellers/agents */}
-            <div className="bg-white border-2 border-green-300 rounded-lg p-4 mb-4">
-              <div className="flex items-center gap-2 mb-2">
-                <SoftIcon name="home" className="w-6 h-6 flex-shrink-0" />
-                <h5 className="font-semibold text-green-800">{t('admin:pricing.form.listingsLimit', 'Listings Limit')}</h5>
-              </div>
-              <p className="text-xs text-gray-600 mb-2">{t('admin:pricing.form.listingsLimitDesc', 'Maximum number of active property listings allowed for this plan')}</p>
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">{t('admin:pricing.form.activeListings', 'Active Listings')}</label>
-                  <input
-                    type="number"
-                    value={editingProduct.listingsLimit}
-                    onChange={(e) => handleNumberChange('listingsLimit', e.target.value, -1)}
-                    min="-1"
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent text-lg font-semibold"
-                  />
-                  <p className="text-xs text-gray-500 mt-1">{t('admin:pricing.form.listingsLimitHelp', '-1 = unlimited | Free: 3 | Pro: 20 | Agency: 500')}</p>
-                </div>
-              </div>
-            </div>
+            <PlanListingFields product={editingProduct} onNumber={handleNumberChange} />
 
             <div className="grid grid-cols-2 gap-4 mb-4">
               <div>
@@ -274,7 +255,7 @@ const PricingManagerForm: React.FC<PricingManagerFormProps> = ({
           <div className="bg-cyan-50 border border-cyan-200 rounded-lg p-4">
             <h4 className="font-semibold text-cyan-900 mb-3">{t('admin:pricing.form.aiSection', 'AI & Insights Limits')}</h4>
             <p className="text-xs text-cyan-700 mb-3">{t('admin:pricing.form.aiSectionHelp', 'Use -1 for unlimited')}</p>
-            <div className="grid grid-cols-3 gap-4">
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">{t('admin:pricing.form.aiMessagesPerMonth', 'AI Messages/mo')}</label>
                 <input
@@ -301,6 +282,17 @@ const PricingManagerForm: React.FC<PricingManagerFormProps> = ({
                   type="number"
                   value={editingProduct.imageDescriptionLimit ?? 0}
                   onChange={(e) => handleNumberChange('imageDescriptionLimit', e.target.value, -1)}
+                  min="-1"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
+                />
+              </div>
+              <div>
+                <label htmlFor="room-style-limit" className="block text-sm font-medium text-gray-700 mb-1">{t('admin:pricing.form.roomStylesPerMonth', 'Room styles/mo')}</label>
+                <input
+                  id="room-style-limit"
+                  type="number"
+                  value={editingProduct.roomStyleLimit ?? 0}
+                  onChange={(e) => handleNumberChange('roomStyleLimit', e.target.value, -1)}
                   min="-1"
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
                 />

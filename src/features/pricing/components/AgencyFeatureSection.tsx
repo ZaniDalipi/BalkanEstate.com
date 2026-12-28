@@ -1,4 +1,5 @@
 import React from 'react';
+import type { AgencyFeatureDays } from '@/src/features/promotions';
 import { Animated } from '@/src/components/ui/Animations';
 import { CheckIcon } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
@@ -12,8 +13,8 @@ interface AgencyFeatureSectionProps {
   agencyFeaturePlans: PromotionPlan[];
   loadingPlans: boolean;
   getAgencyPrice: (tier: string, duration: number) => number;
-  selectedAgencyDuration: 7 | 14 | 28 | 90;
-  setSelectedAgencyDuration: (d: 7 | 14 | 28 | 90) => void;
+  selectedAgencyDuration: AgencyFeatureDays;
+  setSelectedAgencyDuration: (d: AgencyFeatureDays) => void;
   onAgencyFeature: (tier: string) => void;
   enterpriseProduct: Product | undefined;
   onPlanSelection: (product: Product) => void;
@@ -21,11 +22,10 @@ interface AgencyFeatureSectionProps {
   isPlanDisabled: (productId: string) => boolean;
 }
 
-const getDurationOptions = (t: any): { value: 7 | 14 | 28 | 90; label: string }[] => [
+const getDurationOptions = (t: any): { value: AgencyFeatureDays; label: string }[] => [
   { value: 7, label: t('pricing:agencyDuration.1week', '1 Week') },
   { value: 14, label: t('pricing:agencyDuration.2weeks', '2 Weeks') },
   { value: 28, label: t('pricing:agencyDuration.4weeks', '4 Weeks') },
-  { value: 90, label: t('pricing:agencyDuration.90days', '90 Days') },
 ];
 
 // Color presets mapped from cardStyle.gradientFrom
@@ -270,11 +270,11 @@ const AgencyFeatureSection: React.FC<AgencyFeatureSectionProps> = ({
                   {/* Duration Selection */}
                   <div>
                     <p className="text-sm font-medium text-gray-700 mb-3">{t('pricing:agency.selectDuration', 'Select duration:')}</p>
-                    <div className="grid grid-cols-4 gap-2">
+                    <div className="grid grid-cols-3 gap-2">
                       {DURATION_OPTIONS.map((opt) => {
                         const optPrice = getAgencyPrice(plan.tier, opt.value);
                         const isSelected = selectedAgencyDuration === opt.value;
-                        const isBestValue = opt.value === 90;
+                        const isBestValue = opt.value === 28;
                         return (
                           <button
                             key={opt.value}

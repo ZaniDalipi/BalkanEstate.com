@@ -167,7 +167,11 @@
     "dateAll": "All Time",
     "date7": "Last 7 days",
     "date30": "Last 30 days",
-    "date90": "Last 90 days"
+    "date90": "Last 90 days",
+    "putOnline": "Put online",
+    "bulkDone": "Changed: {{number}}.",
+    "bulkRefused": "Not changed: {{number}}.",
+    "bulkFailed": "Nothing was changed. Check your connection and try again."
   },
   "leads": {
     "title": "Leads & Inquiries",

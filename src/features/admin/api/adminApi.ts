@@ -329,6 +329,12 @@ export interface Product {
   trialPeriodDays?: number;
   gracePeriodDays: number;
   listingsLimit: number;
+  /** What a member with this plan adds to their agency's shared total. */
+  agencyListings?: number;
+  /** Private listings a month for somebody in an agency. */
+  privateListings?: number;
+  /** AI room styles a month, -1 = unlimited. */
+  roomStyleLimit?: number;
   promotionCoupons: number;
   premiumCoupons: number;
   highlightedCoupons: number;
@@ -400,7 +406,6 @@ export interface PromotionPlan {
     duration14?: number;
     duration28?: number;
     duration30?: number;
-    duration90?: number;
     fixedPrice?: number;
     fixedDuration?: string;
   };

@@ -51,7 +51,7 @@
         "feature2": "Karusel na početnoj stranici",
         "feature3": "Naša najveća vidljivost"
       },
-      "duration": "7-90 dana",
+      "duration": "7-30 dana",
       "howItWorks": "Kako funkcioniše:",
       "howItWorksDescription": "Kliknite na nivo promocije iznad da započnete ili prvo napravite oglas.",
       "promotionGuide": {
@@ -64,16 +64,6 @@
       "viewSubscriptionPlans": "Pogledaj planove pretplate",
       "startCreatingListing": "Počni kreiranje oglasa"
     }
-  },
-  "listingLimit": {
-    "title": "Dostignut Limit Besplatnih Oglasa",
-    "message": "Iskoristili ste sve besplatne oglase! Za objavljivanje više oglasa, potrebna Vam je pretplata.",
-    "messageDynamic": "Dostigli ste ograničenje nivoa {{tierName}} od {{limit}} aktivnih oglasa.",
-    "draftSaved": "Bez brige! Vaš oglas je sačuvan kao nacrt.",
-    "maybeLater": "Možda kasnije",
-    "draftNote": "Vaš nacrt će vas čekati kada se vratite.",
-    "messageMonthly": "Iskoristili ste svih {{limit}} oglasa u planu {{tierName}} ovog mjeseca.",
-    "viewPlans": "Pogledaj planove"
   },
   "agentLicense": {
     "title": "Verifikacija Licence Agenta",
@@ -157,7 +147,7 @@
     "formatHintInvitation": "Format: AGY-XXXXXX-XXXXXX",
     "formatHintCoupon": "Format: IND-XXXXXXXX",
     "invitationCodeInfo": "Kod pozivnice vam omogućava da zatražite pridruživanje agenciji. Administrator će razmotriti vaš zahtjev.",
-    "couponCodeInfo": "Kupon za agenta vam odmah daje Pro pretplatu (30 oglasa/mjesečno) kao dio ove agencije.",
+    "couponCodeInfo": "Kupon za agenta vam odmah daje agentski plan: 30 privatnih oglasa mjesečno, a za agenciju objavljujete iz njenih zajedničkih oglasa.",
     "submitRequest": "Pošalji zahtjev",
     "redeemCoupon": "Iskoristi kupon",
     "proRequiredForInvite": "Kodovi pozivnice zahtijevaju Pro pretplatu. Koristite kod kupona dobijen od agencije da se pridružite i dobijete Pro automatski.",

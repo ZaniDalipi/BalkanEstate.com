@@ -13,7 +13,7 @@
   },
   "roleSelector": {
     "title": "Post Listing As",
-    "description": "Choose which role to use when creating this listing. Each role has separate listing limits and subscriptions.",
+    "description": "Choose how to post this listing. Private listings and listings for your agency are counted separately.",
     "agent": "Agent",
     "privateSeller": "Private Seller",
     "sharedLimit": "Shared Limit: {{used}}/{{limit}} total listings",
@@ -24,7 +24,6 @@
     "monthlyAvailable": "{{count}} listing(s) available this month",
     "monthlyLimitReached": "Monthly limit reached. Resets next month.",
     "limitReachedShared": "Shared limit reached across both roles.",
-    "limitReachedUpgrade": "Listing limit reached. Upgrade to Pro for 30 listings!",
     "remainingListings": "{{count}} listing(s) remaining",
     "availableListings": "{{count}} listing(s) available",
     "shared": "(shared)",
@@ -48,7 +47,7 @@
     },
     "becomeAgent": {
       "title": "Want to post as an agent?",
-      "description": "You can register as a real estate agent from your Profile Settings to unlock agent features and higher listing limits."
+      "description": "You can register as a real estate agent from your Profile Settings to unlock agent features."
     }
   },
   "createListing": {
@@ -885,17 +884,8 @@
     "deleteFailed": "Failed to delete listing",
     "uploadFailed": "Failed to upload photos",
     "invalidData": "Please check your input",
-    "listingLimitReached": "Listing Limit Reached",
-    "listingLimitMessage": "You've reached your {{tierName}} listing limit of {{limit}}.",
-    "freeListingLimitReached": "Free Listing Limit Reached",
-    "freeListingLimitMessage": "You have reached your free limit of 3 active listings. Subscribe to Pro for 30 active listings!",
-    "proListingLimitReached": "Pro Listing Limit Reached",
-    "proSubscriptionRequired": "Pro Subscription Required",
-    "agentProRequiredMessage": "Agents must have an active Pro subscription to post listings. Subscribe now to get 30 active listings!",
     "switchRoleRequired": "Switch Role Required",
     "buyerCannotCreateListing": "Buyers cannot create property listings. Please switch to Private Seller or Agent role to create listings.",
-    "monthlyLimitReached": "Monthly Listing Limit Reached",
-    "monthlyLimitMessage": "You've used all your listings this month. Resets at the start of next month.",
     "monthlyLimitMessageWithCount": "You've used {{used}} of {{limit}} listings this month. Resets at the start of next month.",
     "phoneRequired": "Phone number required",
     "phoneRequiredMessage": "Please add a mobile phone number in your Profile Settings before creating a listing."

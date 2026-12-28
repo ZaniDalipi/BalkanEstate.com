@@ -536,7 +536,7 @@
       "tagline": "Sve što vam je potrebno za vođenje uspješne agencije",
       "whatsIncluded": "Šta je uključeno",
       "features": {
-        "listings": "Mjesečna kvota oglasa",
+        "listings": "Godišnji oglasi, zajednički za tim",
         "teamMembers": "5 članova tima uključeno",
         "promotions": "5 promocijskih kupona/mjesečno",
         "branding": "Stranica za brending agencije",
@@ -573,7 +573,7 @@
       },
       "subscriptionCoupons": {
         "title": "Kuponi za pretplatu agenata",
-        "desc": "Generirajte kuponske kodove koji daju agentima BESPLATNU godišnju Pro pretplatu kada se pridruže vašoj agenciji."
+        "desc": "Generirajte kuponske kodove koji agentima daju BESPLATAN agentski plan dok su u vašoj agenciji i dok traje njen plan."
       }
     }
   },
@@ -590,7 +590,7 @@
         "listings": "Mjesečna kvota oglasa",
         "promotions": "3 promocijska kupona/mjesečno",
         "profile": "Lični profil agenta",
-        "ai": "Neograničen AI chat i uvidi",
+        "ai": "Neograničen AI chat",
         "analytics": "Napredna kontrolna tabla za analitiku",
         "support": "Prioritetna podrška"
       }
@@ -753,8 +753,8 @@
       "features": {
         "listings": "Mjesečna kvota oglasa",
         "promotions": "3 promocijska kupona/mjesečno",
-        "ai": "Neograničen AI chat i uvidi",
-        "searches": "Neograničene spremljene pretrage",
+        "ai": "Neograničen AI chat",
+        "searches": "50 spremljenih pretraga",
         "analytics": "Napredna kontrolna tabla za analitiku",
         "leads": "Alati za upravljanje potencijalnim kupcima",
         "support": "Prioritetna podrška"
@@ -839,7 +839,7 @@
     },
     "q2": {
       "question": "Kako funkcioniraju kuponski kodovi agencije?",
-      "answer": "Vlasnici agencije mogu generirati do 5 kuponskih kodova. Kada agent iskoristi kod, dobija besplatnu godišnju Pro pretplatu i pridružuje se toj agenciji."
+      "answer": "Agencija ima 5 mjesta i za svako može napraviti kuponski kod. Agent koji iskoristi kod pridružuje se agenciji uz besplatan agentski plan. On važi dok je agent u agenciji i dok traje plan agencije."
     },
     "q3": {
       "question": "Mogu li preći sa nezavisnog agenta na agenta agencije?",

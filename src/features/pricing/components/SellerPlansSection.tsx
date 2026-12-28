@@ -65,7 +65,7 @@ const SellerPlansSection: React.FC<SellerPlansSectionProps> = ({
           <div className="mt-6 grid grid-cols-2 gap-3">
             <div className="bg-white/80 rounded-xl p-3 text-center border border-emerald-100">
               <p className="text-2xl font-bold text-emerald-600">{formatLimit(proYearlyProduct.listingsLimit)}</p>
-              <p className="text-xs text-gray-600">{t('pricing:metrics.listingsMonth', 'Listings/Month')}</p>
+              <p className="text-xs text-gray-600">{t('pricing:metrics.listingsYear', 'Listings/Year')}</p>
             </div>
             <div className="bg-white/80 rounded-xl p-3 text-center border border-emerald-100">
               <p className="text-2xl font-bold text-emerald-600">{formatLimit(proYearlyProduct.promotionCoupons)}</p>
@@ -78,10 +78,10 @@ const SellerPlansSection: React.FC<SellerPlansSectionProps> = ({
             {(proYearlyProduct.features && proYearlyProduct.features.length > 0
               ? proYearlyProduct.features
               : [
-                  '{listingsLimit} listings per month',
+                  '{listingsLimit} listings per year',
                   '3 promo coupons/month',
                   'Unlimited AI chat',
-                  'Unlimited saved searches',
+                  '50 saved searches',
                   'Advanced analytics',
                   'Priority support',
                 ]
@@ -143,7 +143,7 @@ const SellerPlansSection: React.FC<SellerPlansSectionProps> = ({
                   '{listingsLimit} listings per month',
                   '3 promo coupons/month',
                   'Unlimited AI chat',
-                  'Unlimited saved searches',
+                  '50 saved searches',
                   'Basic analytics',
                 ]
             ).map((feature, index) => (

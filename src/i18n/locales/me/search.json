@@ -422,7 +422,7 @@
       "upgradeToSellerPro": "Nadogradite na Prodavac Pro za neograničene AI poruke:",
       "upgradeToBuyerPro": "Nadogradite na Kupac Pro za neograničene AI poruke:",
       "benefit1": "Neograničene poruke AI asistenta za nekretnine",
-      "sellerBenefit2": "Oglasite do 250 nekretnina godišnje",
+      "sellerBenefit2": "Oglasite do 500 nekretnina godišnje",
       "sellerBenefit3": "AI opisi i uvidi o nekretninama",
       "buyerBenefit2": "Trenutna obavještenja za nove oglase",
       "buyerBenefit3": "Napredni tržišni uvidi i sačuvane pretrage",
@@ -842,5 +842,9 @@
     "removeKeyword": "Ukloni {{keyword}}",
     "livingShort": "{{count}}+ dnevni",
     "kitchensShort": "{{count}}+ kuhinja"
+  },
+  "savedSearchLimit": {
+    "getPro": "Uz vaš plan možete sačuvati {{limit}} pretrage. Izbrišite jednu, ili uzmite Pro da sačuvate više.",
+    "deleteOne": "Možete sačuvati {{limit}} pretraga. Izbrišite jednu da sačuvate novu."
   }
 }

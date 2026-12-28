@@ -39,7 +39,7 @@
         "title": "Featured",
         "description": "Priority in search results",
         "price": "€1.99+",
-        "duration": "7-90 days",
+        "duration": "7-30 days",
         "benefits": {
           "topResults": "Top of search results",
           "badge": "Featured badge",
@@ -50,7 +50,7 @@
         "title": "Highlight",
         "description": "Stand out with color",
         "price": "€3.99+",
-        "duration": "7-90 days",
+        "duration": "7-30 days",
         "popular": "Popular",
         "benefits": {
           "allFeatured": "All Featured benefits",
@@ -62,7 +62,7 @@
         "title": "Premium",
         "description": "Homepage featuring",
         "price": "€7.99+",
-        "duration": "7-90 days",
+        "duration": "7-30 days",
         "benefits": {
           "allHighlight": "All Highlight benefits",
           "carousel": "Homepage carousel",
@@ -108,7 +108,6 @@
     "enabled": "Enabled",
     "disabled": "Disabled",
     "planIncludes": "Your plan includes:",
-    "listingLimit": "Listing Limit",
     "listingUsage": "{{used}} of {{limit}} this month",
     "perMonth": "per month",
     "perYear": "per year",
@@ -159,7 +158,7 @@
     "refreshesMonthly": "Refreshes monthly",
     "lastRefresh": "Last refresh: {{date}}",
     "agentBenefits": "Agent Benefits:",
-    "agentBenefitsDesc": "Each agent gets 30 active listings per month with their subscription coupon. Agents can use the agency promotion pool for featured listings.",
+    "agentBenefitsDesc": "With a code, an agent posts for the agency from its shared total and gets {{count}} private listings a month. They share the promotion coupons of the agency.",
     "couponTitle": "Coupon Subscription",
     "couponDescription": "You're enjoying this plan for free through a coupon code. When your free period ends, you can continue by subscribing to a paid plan.",
     "couponValue": "Coupon value: FREE",
@@ -184,16 +183,6 @@
     "keepAccessUntil": "You'll keep access until {{date}}",
     "cancelPlan": "Cancel Plan",
     "upgradePlan": "Upgrade Your Plan",
-    "enterpriseFeatures": {
-      "listings750": "750 Active Listings",
-      "createAgency": "Create Your Own Agency",
-      "agentCoupons5": "5 Agent Invitation Coupons",
-      "unlimitedSearches": "Unlimited Saved Searches",
-      "fullAnalytics": "Full Analytics Dashboard",
-      "prioritySupport": "Priority Support",
-      "promoCoupons10": "10 Monthly Promotion Coupons",
-      "teamTools": "Team Management Tools"
-    },
     "bestForAgencies": "Best for Agencies",
     "buildAgencyDesc": "Build and manage your real estate agency",
     "startYourAgency": "Start Your Agency",
@@ -295,7 +284,6 @@
       "enabled": "enabled",
       "disabled": "disabled"
     },
-    "listingLimitYearly": "Annual Listings",
     "listingUsageYearly": "{{used}} of {{limit}} this year",
     "perYearLabel": "Per year",
     "loadFailed": "Your plan could not be loaded. Please try again.",
@@ -431,7 +419,7 @@
     "benefit1": "More listings every month",
     "benefit2": "3 Promo Coupons/Month",
     "benefit3": "Unlimited AI Chat",
-    "benefit4": "20 Insights/Month",
+    "benefit4": "30 Insights/Month",
     "viewPlans": "View Plans & Pricing"
   },
   "errors": {
@@ -453,7 +441,8 @@
   "metrics": {
     "listingsMonth": "Listings/Month",
     "listings": "Listings",
-    "promoCoupons": "Coupons"
+    "promoCoupons": "Coupons",
+    "listingsYear": "Listings/Year"
   },
   "common": {
     "more": "more"
@@ -502,7 +491,6 @@
       "requestMoreListings": "Request More Listings",
       "note": "Note:",
       "requestMoreListings2": "Request More Listings",
-      "youReApproachingYourMonthly": "You're approaching your monthly listing limit. Let us know if you'd like to increase it, and our team will review your request.",
       "requestSentSuccessfully": "✓ Request sent successfully!",
       "ourTeamWillReviewYour": "Our team will review your request and contact you soon.",
       "tellUsWhyYouNeed": "Tell us why you need more listings... (optional)",

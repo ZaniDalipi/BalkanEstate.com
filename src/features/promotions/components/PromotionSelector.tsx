@@ -1,6 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { SoftIcon } from '@/src/shared/illustrations';
+import { choicesWithin } from '../domain/promotionDays';
 import { usePromotionSelector, extensionTierStyles } from './usePromotionSelector';
 import type { PromotionSelectorProps, PromotionTier } from './usePromotionSelector';
 import PromotionTierCard from './PromotionTierCard';
@@ -36,6 +37,7 @@ const PromotionSelector: React.FC<PromotionSelectorProps> = (props) => {
     validatingCoupon,
     showPaymentComingSoon,
     isPromotionExpired,
+    possibleDays,
     isProcessing,
     extStyle,
     setSelectedTier,
@@ -52,6 +54,8 @@ const PromotionSelector: React.FC<PromotionSelectorProps> = (props) => {
   } = usePromotionSelector(props);
 
   const { t } = useTranslation(['common']);
+  // A promotion that already runs as long as it may: there is nothing to buy
+  const canAddDays = choicesWithin(possibleDays).length > 0;
 
   if (loading) {
     return (
@@ -137,17 +141,21 @@ const PromotionSelector: React.FC<PromotionSelectorProps> = (props) => {
                 }) : 'N/A'}
               </p>
             </div>
-            <div className={`w-px h-10 ${extStyle.headerGradient}`}></div>
-            <div className="text-left">
-              <p className="text-xs text-gray-500 uppercase tracking-wide">{t('common:promotions.newEndDate')}</p>
-              <p className={`text-lg font-bold ${extStyle.text}`}>
-                {calculateNewEndDate().toLocaleDateString('en-US', {
-                  month: 'short',
-                  day: 'numeric',
-                  year: 'numeric'
-                })}
-              </p>
-            </div>
+            {canAddDays && (
+              <>
+                <div className={`w-px h-10 ${extStyle.headerGradient}`}></div>
+                <div className="text-left">
+                  <p className="text-xs text-gray-500 uppercase tracking-wide">{t('common:promotions.newEndDate')}</p>
+                  <p className={`text-lg font-bold ${extStyle.text}`}>
+                    {calculateNewEndDate().toLocaleDateString('en-US', {
+                      month: 'short',
+                      day: 'numeric',
+                      year: 'numeric'
+                    })}
+                  </p>
+                </div>
+              </>
+            )}
           </div>
         </div>
       ) : (
@@ -383,6 +391,7 @@ const PromotionSelector: React.FC<PromotionSelectorProps> = (props) => {
             pricing={tiersData.pricing}
             tierToUse={isExtension ? currentTier : selectedTier}
             isExtension={isExtension}
+            possibleDays={possibleDays}
             extStyle={extStyle}
           />
 
@@ -455,7 +464,7 @@ const PromotionSelector: React.FC<PromotionSelectorProps> = (props) => {
           )}
 
           {/* Coupon Code */}
-          {!useAgencyAllocation && (
+          {!useAgencyAllocation && canAddDays && (
             <div className="bg-white rounded-lg border border-neutral-200 p-5 mb-4">
               <h3 className="text-sm font-semibold text-neutral-800 mb-3">{t('common:promotions.couponCode')}</h3>
               <div className="flex gap-2">
@@ -493,22 +502,25 @@ const PromotionSelector: React.FC<PromotionSelectorProps> = (props) => {
           )}
 
           {/* Price Summary + Action Buttons */}
-          <PromotionSummary
-            priceInfo={priceInfo}
-            selectedDuration={selectedDuration}
-            isExtension={isExtension}
-            focusUrgent={focusUrgent}
-            extStyle={extStyle}
-            wantsTierUpgrade={wantsTierUpgrade}
-            useAgencyAllocation={useAgencyAllocation}
-            couponValidation={couponValidation}
-            isProcessing={isProcessing}
-            successMessage={successMessage}
-            hasPendingProperty={!!pendingPropertyData}
-            onBack={onBack}
-            onSkip={onSkip}
-            onPurchase={handlePurchase}
-          />
+          {canAddDays && (
+            <PromotionSummary
+              priceInfo={priceInfo}
+              selectedDuration={selectedDuration}
+              isExtension={isExtension}
+              focusUrgent={focusUrgent}
+              extStyle={extStyle}
+              wantsTierUpgrade={wantsTierUpgrade}
+              useAgencyAllocation={useAgencyAllocation}
+              couponValidation={couponValidation}
+              isProcessing={isProcessing}
+              isBlocked={!choicesWithin(possibleDays).includes(selectedDuration)}
+              successMessage={successMessage}
+              hasPendingProperty={!!pendingPropertyData}
+              onBack={onBack}
+              onSkip={onSkip}
+              onPurchase={handlePurchase}
+            />
+          )}
         </>
       )}
 

@@ -117,7 +117,7 @@ export const PlanCard: React.FC<{
             <div className="text-xs text-amber-600 font-medium">{t('admin:promotionPlans.perWeek', 'per week')}</div>
             <div className="text-3xl font-bold text-amber-600">&euro;{plan.pricing.duration7 || 0}</div>
             <div className="text-xs text-gray-500 mt-1">{t('admin:promotionPlans.featuredEverywhere', 'Featured everywhere on platform')}</div>
-          <div className="grid grid-cols-4 gap-1.5 mt-3">
+          <div className="grid grid-cols-3 gap-1.5 mt-3">
             <div className="text-center p-2 bg-amber-50 rounded-lg border border-amber-200">
               <div className="text-[10px] text-amber-600 font-medium">{t('admin:ui.promotionPlansManagerForm.n7Days', '7 days')}</div>
               <div className="font-bold text-amber-600 text-sm">&euro;{plan.pricing.duration7 || 0}</div>
@@ -130,14 +130,10 @@ export const PlanCard: React.FC<{
               <div className="text-[10px] text-amber-600 font-medium">{t('admin:ui.promotionPlansManagerForm.n28Days', '28 days')}</div>
               <div className="font-bold text-amber-600 text-sm">&euro;{plan.pricing.duration28 || 0}</div>
             </div>
-            <div className="text-center p-2 bg-amber-50 rounded-lg border border-amber-200">
-              <div className="text-[10px] text-amber-600 font-medium">{t('admin:ui.promotionPlansManagerForm.n90Days', '90 days')}</div>
-              <div className="font-bold text-amber-600 text-sm">&euro;{plan.pricing.duration90 || 0}</div>
-            </div>
           </div>
           </div>
         ) : (
-          <div className="grid grid-cols-3 gap-2 mt-3">
+          <div className="grid grid-cols-2 gap-2 mt-3">
             <div className="text-center p-2 bg-gray-50 rounded-lg">
               <div className="text-xs text-gray-500">{t('admin:promotionPlans.sevenDays', '7 days')}</div>
               <div className="font-bold text-gray-900">&euro;{plan.pricing.duration7 || 0}</div>
@@ -145,10 +141,6 @@ export const PlanCard: React.FC<{
             <div className="text-center p-2 bg-gray-50 rounded-lg">
               <div className="text-xs text-gray-500">{t('admin:promotionPlans.thirtyDays', '30 days')}</div>
               <div className="font-bold text-gray-900">&euro;{plan.pricing.duration30 || 0}</div>
-            </div>
-            <div className="text-center p-2 bg-gray-50 rounded-lg">
-              <div className="text-xs text-gray-500">{t('admin:promotionPlans.ninetyDays', '90 days')}</div>
-              <div className="font-bold text-gray-900">&euro;{plan.pricing.duration90 || 0}</div>
             </div>
           </div>
         )}
@@ -352,7 +344,7 @@ export const EditPlanModal: React.FC<{
                 </h4>
                 {/* Agency plans have 4 duration options */}
                 {plan.category === 'agency' ? (
-                  <div className="grid grid-cols-4 gap-3">
+                  <div className="grid grid-cols-3 gap-3">
                     <div>
                       <label className="block text-sm text-gray-700 mb-1">{t('admin:ui.promotionPlansManagerForm.n7Days2', '7 Days')}</label>
                       <input
@@ -398,24 +390,9 @@ export const EditPlanModal: React.FC<{
                         placeholder="24.99"
                       />
                     </div>
-                    <div>
-                      <label className="block text-sm text-gray-700 mb-1">{t('admin:ui.promotionPlansManagerForm.n90Days2', '90 Days')}</label>
-                      <input
-                        type="number"
-                        min="0"
-                        step="0.01"
-                        value={plan.pricing.duration90 || ''}
-                        onChange={(e) => onChange({
-                          ...plan,
-                          pricing: { ...plan.pricing, duration90: parseFloat(e.target.value) || 0 }
-                        })}
-                        className="w-full px-3 py-2 border rounded-lg"
-                        placeholder="49.99"
-                      />
-                    </div>
                   </div>
                 ) : (
-                  <div className="grid grid-cols-3 gap-4">
+                  <div className="grid grid-cols-2 gap-4">
                     <div>
                       <label className="block text-sm text-gray-700 mb-1">7 {t('admin:common.days', 'Days')}</label>
                       <input
@@ -441,21 +418,6 @@ export const EditPlanModal: React.FC<{
                         onChange={(e) => onChange({
                           ...plan,
                           pricing: { ...plan.pricing, duration30: parseFloat(e.target.value) || 0 }
-                        })}
-                        className="w-full px-3 py-2 border rounded-lg"
-                        placeholder="0"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm text-gray-700 mb-1">90 {t('admin:common.days', 'Days')}</label>
-                      <input
-                        type="number"
-                        min="0"
-                        step="0.01"
-                        value={plan.pricing.duration90 || ''}
-                        onChange={(e) => onChange({
-                          ...plan,
-                          pricing: { ...plan.pricing, duration90: parseFloat(e.target.value) || 0 }
                         })}
                         className="w-full px-3 py-2 border rounded-lg"
                         placeholder="0"

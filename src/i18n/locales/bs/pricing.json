@@ -3,7 +3,6 @@
     "1week": "1 Nedelja",
     "2weeks": "2 Nedelje",
     "4weeks": "4 Nedelje",
-    "90days": "90 Dana",
     "bestValue": "NAJBOLJA VREDNOST",
     "selectDuration": "Odaberite trajanje:",
     "noPlansAvailable": "Trenutno nema dostupnih planova za isticanje agencije."
@@ -231,7 +230,11 @@
     "instantEmailNotification": "Trenutna e-mail notifikacija",
     "aiMessages": "{{count}} AI poruka",
     "generateInsights": "{{count}} Generiši uvide",
-    "autoLabelingImages": "{{count}} Automatsko označavanje slika prilikom kreiranja novog oglasa"
+    "autoLabelingImages": "{{count}} Automatsko označavanje slika prilikom kreiranja novog oglasa",
+    "teamListingsPerYear": "{{count}} oglasa godišnje, zajednički za tim (može se proširiti)",
+    "privateListingsPerMonth": "{{count}} privatnih oglasa mjesečno",
+    "savedSearchesCount": "{{count}} spašenih pretraga",
+    "teamInsightsPerMonth": "{{count}} analiza mjesečno za svakog agenta"
   },
   "agency": {
     "title": "Istaknuta agencija",
@@ -290,8 +293,7 @@
   },
   "duration": {
     "7days": "7 dana",
-    "30days": "30 dana",
-    "90days": "90 dana"
+    "30days": "30 dana"
   },
   "coupon": {
     "title": "Imate li kupon od prodavca?",

@@ -15,6 +15,8 @@ export interface PromotionSummaryProps {
   useAgencyAllocation: boolean;
   couponValidation: { isValid: boolean } | null;
   isProcessing: boolean;
+  /** There is nothing left to choose, so there is nothing to buy. */
+  isBlocked?: boolean;
   successMessage: string | null;
   hasPendingProperty: boolean;
   onBack?: () => void;
@@ -34,6 +36,7 @@ const PromotionSummary: React.FC<PromotionSummaryProps> = ({
   useAgencyAllocation,
   couponValidation,
   isProcessing,
+  isBlocked = false,
   successMessage,
   hasPendingProperty,
   onBack,
@@ -125,7 +128,7 @@ const PromotionSummary: React.FC<PromotionSummaryProps> = ({
         </button>
         <button
           onClick={onPurchase}
-          disabled={isProcessing || successMessage !== null}
+          disabled={isProcessing || isBlocked || successMessage !== null}
           className={`flex-1 px-6 py-3.5 text-white rounded-xl text-sm font-bold hover:shadow-lg hover:scale-[1.01] transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-md ${
             focusUrgent
               ? 'bg-red-500'

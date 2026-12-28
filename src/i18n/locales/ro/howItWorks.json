@@ -536,7 +536,7 @@
       "tagline": "Tot ce ai nevoie pentru a conduce o agenție de succes",
       "whatsIncluded": "Ce este Inclus",
       "features": {
-        "listings": "Cotă lunară de anunțuri",
+        "listings": "Anunțuri anuale, comune pentru echipă",
         "teamMembers": "5 membri ai echipei incluși",
         "promotions": "5 cupoane de promovare/lună",
         "branding": "Pagină de branding pentru agenție",
@@ -573,7 +573,7 @@
       },
       "subscriptionCoupons": {
         "title": "Cupoane de Abonament pentru Agenți",
-        "desc": "Generează coduri de cupon care oferă agenților un abonament Pro anual GRATUIT când se alătură agenției tale."
+        "desc": "Generează coduri de cupon care oferă agenților un plan de agent GRATUIT cât timp sunt în agenția ta și planul ei este activ."
       }
     }
   },
@@ -590,7 +590,7 @@
         "listings": "Cotă lunară de anunțuri",
         "promotions": "3 cupoane de promovare/lună",
         "profile": "Profil personal de agent",
-        "ai": "Chat și informații AI nelimitate",
+        "ai": "Chat AI nelimitat",
         "analytics": "Tablou de bord analitice avansate",
         "support": "Suport prioritar"
       }
@@ -753,8 +753,8 @@
       "features": {
         "listings": "Cotă lunară de anunțuri",
         "promotions": "3 cupoane de promovare/lună",
-        "ai": "Chat și informații AI nelimitate",
-        "searches": "Căutări salvate nelimitate",
+        "ai": "Chat AI nelimitat",
+        "searches": "50 de căutări salvate",
         "analytics": "Tablou de bord analitice avansate",
         "leads": "Instrumente de gestionare a clienților potențiali",
         "support": "Suport prioritar"
@@ -839,7 +839,7 @@
     },
     "q2": {
       "question": "Cum funcționează codurile de cupon pentru agenții?",
-      "answer": "Proprietarii de agenții pot genera până la 5 coduri de cupon. Când un agent valorifică un cod, primește un abonament Pro anual gratuit și se alătură acelei agenții."
+      "answer": "O agenție are 5 locuri și poate crea un cod de cupon pentru fiecare. Agentul care folosește un cod intră în agenție cu un plan de agent gratuit. Acesta este valabil cât timp agentul este în agenție și planul agenției este activ."
     },
     "q3": {
       "question": "Pot trece de la agent independent la agent de agenție?",

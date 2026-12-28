@@ -3,7 +3,6 @@
     "1week": "1 Εβδομάδα",
     "2weeks": "2 Εβδομάδες",
     "4weeks": "4 Εβδομάδες",
-    "90days": "90 Ημέρες",
     "bestValue": "ΚΑΛΥΤΕΡΗ ΤΙΜΗ",
     "selectDuration": "Επιλέξτε διάρκεια:",
     "noPlansAvailable": "Δεν υπάρχουν διαθέσιμα πλάνα για την προβολή γραφείου αυτή τη στιγμή."
@@ -231,7 +230,11 @@
     "instantEmailNotification": "Άμεση ειδοποίηση μέσω email",
     "aiMessages": "{{count}} AI μηνύματα",
     "generateInsights": "{{count}} Δημιουργία αναλύσεων",
-    "autoLabelingImages": "{{count}} Αυτόματη επισήμανση εικόνων κατά τη δημιουργία νέας αγγελίας"
+    "autoLabelingImages": "{{count}} Αυτόματη επισήμανση εικόνων κατά τη δημιουργία νέας αγγελίας",
+    "teamListingsPerYear": "{{count}} αγγελίες ανά έτος, κοινές για την ομάδα (με δυνατότητα επέκτασης)",
+    "privateListingsPerMonth": "{{count}} ιδιωτικές αγγελίες ανά μήνα",
+    "savedSearchesCount": "{{count}} αποθηκευμένες αναζητήσεις",
+    "teamInsightsPerMonth": "{{count}} αναλύσεις ανά μήνα για κάθε μεσίτη"
   },
   "agency": {
     "title": "Προτεινόμενο Μεσιτικό",
@@ -290,8 +293,7 @@
   },
   "duration": {
     "7days": "7 ημέρες",
-    "30days": "30 ημέρες",
-    "90days": "90 ημέρες"
+    "30days": "30 ημέρες"
   },
   "coupon": {
     "title": "Έχετε κουπόνι από τον πωλητή;",

@@ -536,7 +536,7 @@
       "tagline": "Everything you need to run a successful agency",
       "whatsIncluded": "What's Included",
       "features": {
-        "listings": "Monthly listing allowance",
+        "listings": "Yearly listings, shared by the team",
         "teamMembers": "5 team members included",
         "promotions": "5 promotion coupons/month",
         "branding": "Agency branding page",
@@ -573,7 +573,7 @@
       },
       "subscriptionCoupons": {
         "title": "Agent Subscription Coupons",
-        "desc": "Generate coupon codes that give agents a FREE yearly Pro subscription when they join your agency."
+        "desc": "Generate coupon codes that give agents a FREE agent plan while they are in your agency and its plan runs."
       }
     }
   },
@@ -590,7 +590,7 @@
         "listings": "Monthly listing allowance",
         "promotions": "3 promotion coupons/month",
         "profile": "Personal agent profile",
-        "ai": "Unlimited AI chat & insights",
+        "ai": "Unlimited AI chat",
         "analytics": "Advanced analytics dashboard",
         "support": "Priority support"
       }
@@ -753,8 +753,8 @@
       "features": {
         "listings": "Monthly listing allowance",
         "promotions": "3 promotion coupons/month",
-        "ai": "Unlimited AI chat & insights",
-        "searches": "Unlimited saved searches",
+        "ai": "Unlimited AI chat",
+        "searches": "50 saved searches",
         "analytics": "Advanced analytics dashboard",
         "leads": "Lead management tools",
         "support": "Priority support"
@@ -839,7 +839,7 @@
     },
     "q2": {
       "question": "How do agency coupon codes work?",
-      "answer": "Agency owners can generate up to 5 coupon codes. When an agent redeems a code, they get a free yearly Pro subscription and join that agency."
+      "answer": "An agency has 5 seats and can make a coupon code for each. An agent who redeems a code joins the agency with a free agent plan. It runs while they are in the agency and the agency's plan runs."
     },
     "q3": {
       "question": "Can I switch from independent agent to agency agent?",

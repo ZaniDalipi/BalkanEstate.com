@@ -646,7 +646,7 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency, loaded }) =
         }
 
         setIsInvitationCodeModalOpen(false);
-        await success(t('agencies:ui.agencyDetailPage.couponRedeemed', 'Coupon Redeemed!'), t('agencies:ui.agencyDetailPage.joinedWithPro', { name: data.agency?.name || agency.name, defaultValue: "You've joined {{name}} with a Pro subscription!" }));
+        await success(t('agencies:ui.agencyDetailPage.couponRedeemed', 'Coupon Redeemed!'), t('agencies:ui.agencyDetailPage.joinedWithPro', { name: data.agency?.name || agency.name, defaultValue: "You've joined {{name}} with an agent plan!" }));
 
         // Silently refetch agency data so the new agent appears in the list immediately
         await fetchAgencyData(true);

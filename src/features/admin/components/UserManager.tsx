@@ -350,7 +350,6 @@ const UserManager: React.FC = () => {
         formatDate={formatDate}
         formatDateTime={formatDateTime}
         getRoleBadgeColor={getRoleBadgeColor}
-        onUserUpdated={refetch}
         editError={error}
       />
     </div>

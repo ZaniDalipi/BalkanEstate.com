@@ -52,6 +52,8 @@ function buildConfetti(): ConfettiPiece[] {
 interface ListingSuccessCelebrationProps {
     /** Edits get a quieter "updated" wording than a brand new listing. */
     isEdit: boolean;
+    /** The listing is hidden because the plan ended, so nothing here may say that buyers see it. */
+    isHidden?: boolean;
 }
 
 /**
@@ -60,14 +62,15 @@ interface ListingSuccessCelebrationProps {
  * dashboard. Purely presentational — the redirect itself is owned by
  * useListingForm, so nothing here can fail in a way that loses the listing.
  */
-const ListingSuccessCelebration: React.FC<ListingSuccessCelebrationProps> = ({ isEdit }) => {
-    const { t } = useTranslation(['newListing']);
+const ListingSuccessCelebration: React.FC<ListingSuccessCelebrationProps> = ({ isEdit, isHidden = false }) => {
+    const { t } = useTranslation(['newListing', 'myPlan']);
     const reducedMotion = useReducedMotion();
     const confetti = useMemo(() => (reducedMotion ? [] : buildConfetti()), [reducedMotion]);
 
     // Blank strings are dropped so a missing or empty translation can never
     // render an empty line in the rotation.
     const messages = useMemo(() => {
+        if (isHidden) return [t('myPlan:hiding.hidden', 'Hidden because your plan ended. It comes back when you have a plan again.')];
         const lines = isEdit
             ? [
                 t('newListing:success.encouragement.updatedLive', 'Your changes are already visible to buyers.'),
@@ -81,7 +84,7 @@ const ListingSuccessCelebration: React.FC<ListingSuccessCelebrationProps> = ({ i
                 t('newListing:success.encouragement.proud', "Nice work — that's one big step closer to closing the deal."),
             ];
         return lines.filter(line => typeof line === 'string' && line.trim().length > 0);
-    }, [isEdit, t]);
+    }, [isEdit, isHidden, t]);
 
     const [messageIndex, setMessageIndex] = useState(0);
 
@@ -103,11 +106,11 @@ const ListingSuccessCelebration: React.FC<ListingSuccessCelebrationProps> = ({ i
         ? t('newListing:success.updatedTitle', 'Listing updated')
         : t('newListing:success.publishedTitle', "Your listing is live");
 
-    const subtitle = isEdit
+    const subtitle = isHidden ? '' : isEdit
         ? t('newListing:success.updatedSubtitle', 'Your property page has been refreshed.')
         : t('newListing:success.publishedSubtitle', 'Your property is now on BalkanEstate.');
 
-    const chips: { key: string; icon: SoftIconName; label: string }[] = [
+    const chips: { key: string; icon: SoftIconName; label: string }[] = isHidden ? [] : [
         { key: 'visible', icon: 'eye', label: t('newListing:success.chips.visible', 'Visible in search') },
         { key: 'alerts', icon: 'bell', label: t('newListing:success.chips.alerts', 'Buyer alerts sent') },
         { key: 'messages', icon: 'chat', label: t('newListing:success.chips.messages', 'Ready for messages') },

@@ -422,7 +422,7 @@
       "upgradeToSellerPro": "Faceți upgrade la Vânzător Pro pentru mesaje AI nelimitate:",
       "upgradeToBuyerPro": "Faceți upgrade la Cumpărător Pro pentru mesaje AI nelimitate:",
       "benefit1": "Mesaje nelimitate cu asistentul AI pentru proprietăți",
-      "sellerBenefit2": "Publicați până la 250 de proprietăți pe an",
+      "sellerBenefit2": "Publicați până la 500 de proprietăți pe an",
       "sellerBenefit3": "Descrieri și analize AI pentru proprietăți",
       "buyerBenefit2": "Notificări instantanee pentru anunțuri noi",
       "buyerBenefit3": "Analize avansate de piață și căutări salvate",
@@ -842,5 +842,9 @@
     "removeKeyword": "Elimină {{keyword}}",
     "livingShort": "{{count}}+ living",
     "kitchensShort": "{{count}}+ bucătărie"
+  },
+  "savedSearchLimit": {
+    "getPro": "Cu planul tău poți salva {{limit}} căutări. Șterge una sau obține Pro ca să salvezi mai multe.",
+    "deleteOne": "Poți salva {{limit}} căutări. Șterge una ca să salvezi alta nouă."
   }
 }
