@@ -29,7 +29,8 @@ export interface ICityMarketData extends Document {
 
   // Data freshness
   lastUpdated: Date;
-  dataSource: 'gemini' | 'manual' | 'calculated';
+  /** 'gemini' only on rows from before December 2026. */
+  dataSource: 'ai' | 'gemini' | 'manual' | 'calculated';
 
   // Official data source attribution
   officialSourceName?: string;
@@ -134,8 +135,8 @@ const CityMarketDataSchema = new Schema<ICityMarketData>({
   },
   dataSource: {
     type: String,
-    enum: ['gemini', 'manual', 'calculated'],
-    default: 'gemini',
+    enum: ['ai', 'gemini', 'manual', 'calculated'],
+    default: 'ai',
   },
   officialSourceName: { type: String },
   officialSourceUrl: { type: String },

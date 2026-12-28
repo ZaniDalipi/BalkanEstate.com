@@ -45,6 +45,12 @@ describe('the monthly spend', () => {
     await expect(assertWithinBudget('other')).resolves.toBeUndefined();
   });
 
+  it('counts our own jobs once and holds them to the whole budget only', async () => {
+    await recordSpend({ ...call, account: WHOLE_SITE });
+    expect(await ClaudeSpend.find().lean()).toMatchObject([{ account: WHOLE_SITE, costUsd: 0.25, calls: 1 }]);
+    await expect(assertWithinBudget(WHOLE_SITE)).resolves.toBeUndefined();
+  });
+
   it('starts again in a new month', async () => {
     await ClaudeSpend.create(['a', WHOLE_SITE].map((account) => ({ month: '2020-01', account, costUsd: 500, calls: 1 })));
     await expect(assertWithinBudget('a')).resolves.toBeUndefined();

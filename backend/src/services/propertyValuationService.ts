@@ -13,8 +13,6 @@ import mongoose from 'mongoose';
 
 interface ValuationInput extends EstimateInput {
   userId?: string;
-  /** The address of a visitor without an account; their AI calls are counted by it. */
-  visitor?: string;
 }
 
 interface AIValuationResponse {
@@ -224,7 +222,7 @@ async function generateAIValuationInsights(
 
   const language = isAnswerLanguage(input.language) ? input.language : 'English';
 
-  const { userId, visitor, language: _language, ...property } = input;
+  const { userId, language: _language, ...property } = input;
   const facts = {
     property,
     market: {
@@ -238,7 +236,7 @@ async function generateAIValuationInsights(
   };
 
   try {
-    const opinion = await valuationOpinion(userId ?? `ip:${visitor ?? 'unknown'}`, language, totalValue, facts);
+    const opinion = await valuationOpinion(userId, language, totalValue, facts);
     return { ...opinion, breakdown: adjustments };
   } catch (error) {
     propertyLogger.warn(`AI valuation not available, using calculated values: ${error instanceof Error ? error.message : String(error)}`);

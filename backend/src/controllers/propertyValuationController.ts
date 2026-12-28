@@ -8,7 +8,6 @@ import {
   getValuationById,
   getCityValuationStats,
 } from '../services/propertyValuationService';
-import { clientIpOf } from '../infrastructure/security/clientIp';
 import { ESTIMATE_FIELDS } from '../modules/valuation';
 import { answerAppError } from '../shared/http';
 import { readFields } from '../shared/validation';
@@ -26,7 +25,6 @@ export const createValuationController = async (req: Request, res: Response): Pr
     const valuation = await createPropertyValuation({
       ...input,
       userId: req.user?._id ? String(req.user._id) : undefined,
-      visitor: clientIpOf(req),
     });
 
     res.status(201).json({

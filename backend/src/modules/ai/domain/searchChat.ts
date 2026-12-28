@@ -1,5 +1,5 @@
-import { Type, type Content } from '@google/genai';
-import { AI_SEARCH_QUERY_SCHEMA, sanitizeAiSearchQuery, type AiSearchQuery } from './searchQuery';
+import type Anthropic from '@anthropic-ai/sdk';
+import { sanitizeAiSearchQuery, type AiSearchQuery } from './searchQuery';
 
 /** The search assistant: what is read from the browser, what is sent, and what of the answer is believed. */
 export interface ChatMessage { sender: 'user' | 'ai'; text: string }
@@ -17,7 +17,7 @@ const LIST_FIELDS = ['amenities', 'specialFeatures'];
 const isRecord = (value: unknown): value is Record<string, unknown> => !!value && typeof value === 'object' && !Array.isArray(value);
 const line = (value: unknown, max: number): string => (typeof value === 'string' ? value.replace(/[\s\p{Cc}]+/gu, ' ').trim().slice(0, max) : '');
 
-/** The last messages of the talk, or null when it isn't one. */
+/** The last messages of the talk, or null when it isn't one or nobody asked anything last. */
 export const readHistory = (raw: unknown): ChatMessage[] | null => {
   if (!Array.isArray(raw) || raw.length === 0) return null;
   const messages = raw.slice(-MAX_MESSAGES).map((entry): ChatMessage | null => {
@@ -25,7 +25,7 @@ export const readHistory = (raw: unknown): ChatMessage[] | null => {
     if (entry.sender !== 'user' && entry.sender !== 'ai') return null;
     return { sender: entry.sender, text: entry.text.trim().slice(0, MAX_MESSAGE_LENGTH) };
   });
-  return messages.every((message) => message !== null) ? messages : null;
+  return messages.every((message) => message !== null) && messages[messages.length - 1]?.sender === 'user' ? messages : null;
 };
 
 /** The few facts of a listing the assistant needs; everything else the browser sends is left out. */
@@ -45,20 +45,10 @@ export const readListings = (raw: unknown): ListingBrief[] | null =>
   Array.isArray(raw) ? raw.slice(0, MAX_LISTINGS).map(briefOf).filter((brief) => Object.keys(brief).length > 0) : null;
 
 /** Listings and messages go in as separate turns, never into our instructions. */
-export const chatTurns = (history: ChatMessage[], listings: ListingBrief[]): Content[] => [
-  { role: 'user', parts: [{ text: `LISTINGS (data): ${JSON.stringify(listings)}` }] },
-  ...history.map(({ sender, text }) => ({ role: sender === 'user' ? 'user' : 'model', parts: [{ text }] })),
+export const chatTurns = (history: ChatMessage[], listings: ListingBrief[]): Anthropic.MessageParam[] => [
+  { role: 'user', content: `LISTINGS (data): ${JSON.stringify(listings)}` },
+  ...history.map(({ sender, text }): Anthropic.MessageParam => ({ role: sender === 'user' ? 'user' : 'assistant', content: text })),
 ];
-
-export const SEARCH_CHAT_SCHEMA = {
-  type: Type.OBJECT,
-  properties: {
-    responseMessage: { type: Type.STRING, description: 'Your friendly, natural language message to the user.' },
-    searchQuery: AI_SEARCH_QUERY_SCHEMA,
-    isFinalQuery: { type: Type.BOOLEAN, description: 'True if the searchQuery is ready to be executed.' },
-  },
-  required: ['responseMessage', 'searchQuery', 'isFinalQuery'],
-};
 
 const NOT_UNDERSTOOD: SearchChatReply = {
   responseMessage: "I'm having a little trouble understanding. Could you please rephrase your request, or try using the manual filters?",
@@ -69,7 +59,8 @@ const NOT_UNDERSTOOD: SearchChatReply = {
 /** Only a message, known criteria and the flag come through; anything else in the answer is dropped. */
 export const readChatReply = (answer: string): SearchChatReply => {
   let raw: unknown;
-  try { raw = JSON.parse(answer); } catch { return NOT_UNDERSTOOD; }
+  // Only the object: a model may still put a word or a code fence around it.
+  try { raw = JSON.parse(answer.slice(answer.indexOf('{'), answer.lastIndexOf('}') + 1)); } catch { return NOT_UNDERSTOOD; }
   if (!isRecord(raw) || typeof raw.responseMessage !== 'string' || !raw.responseMessage.trim()) return NOT_UNDERSTOOD;
   const isFinalQuery = raw.isFinalQuery === true;
   return {

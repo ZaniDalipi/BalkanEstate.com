@@ -14,6 +14,8 @@ const claudeModel = (): string => process.env.CLAUDE_TEXT_MODEL || DEFAULT_MODEL
 /** Ceiling for one answer, thinking included. Only tokens actually written are billed. */
 const MAX_TOKENS = 16_000;
 const TIMEOUT_MS = 120_000;
+/** For answers a person is looking at the screen for. */
+export const WAITING_TIMEOUT_MS = 45_000;
 
 export const isClaudeConfigured = (): boolean => !!process.env.ANTHROPIC_API_KEY;
 
@@ -30,11 +32,19 @@ export interface ClaudeRequest {
   feature: string;
   /** The user the request is made for; their spend is counted. */
   account: string;
-  content: string | Anthropic.ContentBlockParam[];
+  /** Our instructions, when `content` holds what people wrote. Never put text from a person or a listing in here. */
+  instructions?: string;
+  /** One message, or a talk that ends with the person's message. */
+  content: string | Anthropic.ContentBlockParam[] | { turns: Anthropic.MessageParam[] };
+  /** Shorter where somebody waits for the answer. */
+  timeoutMs?: number;
 }
 
+const messagesOf = (content: ClaudeRequest['content']): Anthropic.MessageParam[] =>
+  typeof content === 'object' && 'turns' in content ? content.turns : [{ role: 'user', content }];
+
 const ask = async (
-  { feature, account, content }: ClaudeRequest,
+  { feature, account, instructions, content, timeoutMs = TIMEOUT_MS }: ClaudeRequest,
   format?: Anthropic.JSONOutputFormat,
 ): Promise<string> => {
   const claude = getClient();
@@ -44,8 +54,9 @@ const ask = async (
     model,
     max_tokens: MAX_TOKENS,
     output_config: { effort: 'low', ...(format && { format }) },
-    messages: [{ role: 'user', content }],
-  });
+    ...(instructions && { system: instructions }),
+    messages: messagesOf(content),
+  }, { timeout: timeoutMs });
 
   // Before the stop reason is looked at: an unusable answer is billed as well.
   const { input_tokens, output_tokens } = response.usage;

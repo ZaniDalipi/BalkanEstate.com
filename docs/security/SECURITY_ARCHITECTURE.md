@@ -58,7 +58,7 @@ A module has `domain` (pure rules), `application` (use cases), `infrastructure` 
 - **A setting**: `config/environment/variables.ts`, then `npm run env:example`, then the table in
   [ENVIRONMENT_CONFIGURATION.md](ENVIRONMENT_CONFIGURATION.md).
 - **An upload**: `acceptFile(kind, field)`; a new kind goes into `uploadPolicies.ts`.
-- **An AI feature**: `askClaude…`/`askGemini` of `modules/ai`, never a provider package directly.
+- **An AI feature**: `askForText`/`askForJson` of `modules/ai`, never a provider package directly.
 - **A link or HTML from people**: `webAddressRule` on the model, `externalUrl` / `sanitize` on the page.
 
 ## Security events

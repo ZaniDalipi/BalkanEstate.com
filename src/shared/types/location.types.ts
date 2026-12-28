@@ -126,7 +126,7 @@ export interface CityMarketData {
   marketTrend: 'rising' | 'stable' | 'declining';
   highlights: string[];
   lastUpdated: string;
-  dataSource: 'gemini' | 'manual' | 'calculated';
+  dataSource: 'ai' | 'gemini' | 'manual' | 'calculated';
   officialSourceName?: string;
   officialSourceUrl?: string;
   /**

@@ -1,8 +1,8 @@
 /** Google AI is limited by calls a day: one site-wide ceiling per kind, and a share of it per account. */
-export type GeminiKind = 'text' | 'image';
+export type GeminiKind = 'image';
 
-const DEFAULT_CALLS: Record<GeminiKind, number> = { text: 5_000, image: 500 };
-const LIMIT_VARIABLE: Record<GeminiKind, string> = { text: 'GEMINI_DAILY_TEXT_CALLS', image: 'GEMINI_DAILY_IMAGE_CALLS' };
+const DEFAULT_CALLS: Record<GeminiKind, number> = { image: 500 };
+const LIMIT_VARIABLE: Record<GeminiKind, string> = { image: 'GEMINI_DAILY_IMAGE_CALLS' };
 /** No single account may use more than this part of a day's calls. */
 const ACCOUNT_SHARE = 0.1;
 

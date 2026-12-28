@@ -1,10 +1,9 @@
 import { nameableFilters, readName } from '../domain/searchName';
 import { NAME_FROM_FILTERS, NAME_FROM_PLACE } from '../domain/searchNamePrompt';
-import { askGemini } from '../infrastructure/geminiClient';
+import { askForText, WAITING_TIMEOUT_MS } from '../infrastructure/claudeClient';
 
-const MAX_TOKENS = 4_096;
 const ask = async (account: string, instructions: string, input: object): Promise<string> =>
-  readName(await askGemini({ account, instructions, input: JSON.stringify(input), maxOutputTokens: MAX_TOKENS }));
+  readName(await askForText({ feature: 'search name', account, instructions, content: JSON.stringify(input), timeoutMs: WAITING_TIMEOUT_MS }));
 
 /** A name for a saved search, from its filters. */
 export const nameSearch = (account: string, filters: Record<string, unknown>): Promise<string> => ask(account, NAME_FROM_FILTERS, nameableFilters(filters));

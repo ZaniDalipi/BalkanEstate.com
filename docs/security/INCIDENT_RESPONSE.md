@@ -13,7 +13,7 @@ Keep calm, write down times, and do not delete anything: logs and database rows 
 | Happening | First step |
 |---|---|
 | A key leaked | Revoke it at the provider ([CREDENTIAL_ROTATION.md](CREDENTIAL_ROTATION.md)) |
-| AI costs jump | `GEMINI_DAILY_TEXT_CALLS=0`, `GEMINI_DAILY_IMAGE_CALLS=0`, `CLAUDE_MONTHLY_BUDGET_USD=0`, restart |
+| AI costs jump | `GEMINI_DAILY_IMAGE_CALLS=0`, `CLAUDE_MONTHLY_BUDGET_USD=0`, restart |
 | One account taken over | Reset its password: every session ends. Look at its last actions |
 | An admin account taken over | A super admin takes the role away: it is signed out everywhere. Then read `admin.action` |
 | Sessions stolen at large | Replace `JWT_REFRESH_SECRET` **and** `JWT_SECRET`: everybody signs in again |

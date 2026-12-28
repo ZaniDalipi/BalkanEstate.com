@@ -4,7 +4,7 @@ import CityMarketData, { ICityMarketData } from '../models/CityMarketData';
 import Property from '../models/Property';
 import { FlattenMaps } from 'mongoose';
 import { apiLogger } from '../utils/logger';
-import { askGemini, isGeminiConfigured, readCityFigures, type CityFigures } from '../modules/ai';
+import { estimateCityFigures, isClaudeConfigured, type CityFigures } from '../modules/ai';
 import { fetchLiveCityPrice, getOfficialSourceInfo } from './officialPriceDataService';
 import { citedSourceUrl } from '../config/officialPriceSources';
 import { resolveCityPhotos, placeKey, ResolvedCityPhoto, CityPhotoSource } from './cityPhotoService';
@@ -334,7 +334,7 @@ async function getAuthoritativePrice(city: string, country: string): Promise<{
 }
 
 /**
- * Generate realistic fallback data when Gemini API is unavailable
+ * Generate realistic fallback data when Claude API is unavailable
  */
 function generateFallbackCityData(cityInfo: { city: string; country: string; countryCode: string }): CityFigures {
   const metadata = CITY_METADATA[cityInfo.city] || { type: 'regional', tier: 3, neighborhoods: ['Center', 'Downtown', 'Suburb'] };
@@ -416,16 +416,16 @@ function generateFallbackCityData(cityInfo: { city: string; country: string; cou
 }
 
 /**
- * Fetch market data from Gemini for a batch of cities
+ * Fetch market data from Claude for a batch of cities
  * Uses a single API call to process multiple cities efficiently
  * @param officialData - Optional map of "city,country" to official price data for use as anchors
  */
-async function fetchCityDataFromGemini(
+async function fetchCityDataFromAi(
   cities: Array<{ city: string; country: string; countryCode: string }>,
   officialData?: Record<string, { avgPricePerSqm: number; source: string }>,
 ): Promise<CityFigures[]> {
-  if (!isGeminiConfigured()) {
-    apiLogger.warn('⚠️ Gemini is off (development) or has no API key. Using fallback data generation.');
+  if (!isClaudeConfigured()) {
+    apiLogger.warn('⚠️ Claude has no API key. Using fallback data generation.');
     return cities.map(generateFallbackCityData);
   }
 
@@ -443,25 +443,7 @@ async function fetchCityDataFromGemini(
 
   const prompt = `You are a real estate market analyst. Provide current 2025 real estate SALE market data for these Balkan cities: ${citiesList}
 ${officialAnchors ? `\nIMPORTANT OFFICIAL DATA ANCHORS — use these as your primary price references:\n${officialAnchors}\n` : ''}
-For each city, provide realistic market data based on general economic trends, tourism, and typical Balkan real estate patterns. Return ONLY valid JSON array format with this structure:
-
-[
-  {
-    "city": "City Name",
-    "country": "Country Name",
-    "countryCode": "XX",
-    "avgPricePerSqm": <number in EUR, for-sale properties only — NOT rental prices>,
-    "medianPrice": <number in EUR for 70sqm apartment, for sale>,
-    "priceGrowthYoY": <percentage, can be negative>,
-    "averageDaysOnMarket": <number of days>,
-    "demandScore": <0-100, higher = more demand>,
-    "rentalYield": <percentage 3-8%>,
-    "investmentScore": <0-100, investment potential>,
-    "topNeighborhoods": ["Neighborhood1", "Neighborhood2", "Neighborhood3"],
-    "marketTrend": "rising|stable|declining",
-    "highlights": ["Highlight 1", "Highlight 2", "Highlight 3"]
-  }
-]
+For each city, provide realistic market data based on general economic trends, tourism, and typical Balkan real estate patterns. Use the city and country names exactly as given.
 
 Guidelines for avgPricePerSqm (for-sale prices only, NOT rental) — verified 2025 data:
 - Albania: Tirana €2,200-2,600/sqm; Sarande €1,600-1,800/sqm; Vlore €1,400-1,600/sqm; Durres €1,300-1,500/sqm; smaller cities €700-1,000/sqm
@@ -478,21 +460,15 @@ Guidelines for avgPricePerSqm (for-sale prices only, NOT rental) — verified 20
 - Stable markets have 2-7% YoY growth
 - Declining markets have -3% to 2% growth
 - Return realistic neighborhood names for each city
-- Highlights should mention key factors (tourism, economy, infrastructure, etc.)
-
-Return only the JSON array, no other text.`;
+- Highlights should mention key factors (tourism, economy, infrastructure, etc.)`;
 
   try {
-    const answer = await askGemini({ account: 'site', instructions: prompt, input: citiesList, maxOutputTokens: 32_768 });
-    const list = answer.match(/\[[\s\S]*\]/)?.[0];
-    if (!list) throw new Error('No list found in the answer');
-
-    const data = readCityFigures(list, cities);
-    apiLogger.info(`✅ Fetched market data for ${data.length} cities from Gemini`);
+    const data = await estimateCityFigures(prompt, cities);
+    apiLogger.info(`✅ Fetched market data for ${data.length} cities from Claude`);
 
     return data;
   } catch (error) {
-    apiLogger.error('❌ Error fetching city data from Gemini:', error);
+    apiLogger.error('❌ Error fetching city data from Claude:', error);
     apiLogger.warn('⚠️ Falling back to generated placeholder data for these cities');
     return cities.map(generateFallbackCityData);
   }
@@ -500,7 +476,7 @@ Return only the JSON array, no other text.`;
 
 /**
  * Calculate market data from actual properties in the database
- * Used as fallback or supplement to Gemini data
+ * Used as fallback or supplement to Claude data
  */
 async function calculateMarketDataFromProperties(city: string, country: string): Promise<Partial<ICityMarketData> | null> {
   try {
@@ -648,38 +624,38 @@ export async function updateAllCityMarketData(): Promise<void> {
     apiLogger.info(`📊 Processing batch ${Math.floor(i / BATCH_SIZE) + 1}/${Math.ceil(FEATURED_CITIES.length / BATCH_SIZE)}...`);
 
     try {
-      const geminiData = await fetchCityDataFromGemini(batch);
+      const aiData = await fetchCityDataFromAi(batch);
 
       for (let j = 0; j < batch.length; j++) {
         const cityInfo = batch[j];
         const cityIndex = i + j; // Actual index in FEATURED_CITIES array
 
         try {
-          const geminiCityData = geminiData.find(
+          const aiCityData = aiData.find(
             d => d.city === cityInfo.city && d.country === cityInfo.country
           );
 
           // Calculate actual market data from properties
           const calculatedData = await calculateMarketDataFromProperties(cityInfo.city, cityInfo.country);
 
-          if (!geminiCityData && !calculatedData) {
+          if (!aiCityData && !calculatedData) {
             apiLogger.warn(`⚠️ No data available for ${cityInfo.city}, ${cityInfo.country}`);
             failedCount++;
             continue;
           }
 
-          // Always override avgPricePerSqm with authoritative research/BIS data — never trust Gemini for prices
+          // Always override avgPricePerSqm with authoritative research/BIS data — never trust Claude for prices
           const { avgPricePerSqm, officialSourceName, officialSourceUrl, basis } =
             await getAuthoritativePrice(cityInfo.city, cityInfo.country);
 
-          // Merge: Gemini provides market-wide metrics; calculated provides live listing stats.
+          // Merge: Claude provides market-wide metrics; calculated provides live listing stats.
           // avgPricePerSqm is always overridden by official/research price.
           // listingAvgPricePerSqm comes from active platform listings (when enough exist).
           const marketData: Partial<ICityMarketData> = {
             city: cityInfo.city,
             country: cityInfo.country,
             countryCode: cityInfo.countryCode,
-            ...(geminiCityData || {}),
+            ...(aiCityData || {}),
             avgPricePerSqm,
             officialSourceName,
             officialSourceUrl,
@@ -694,7 +670,7 @@ export async function updateAllCityMarketData(): Promise<void> {
             lastUpdated: new Date(),
             featured: true,
             displayOrder: cityIndex,
-            dataSource: geminiCityData ? 'gemini' : 'calculated',
+            dataSource: aiCityData ? 'ai' : 'calculated',
           };
 
           await CityMarketData.findOneAndUpdate(

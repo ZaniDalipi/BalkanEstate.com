@@ -6,31 +6,29 @@ import { withMonthlyQuota } from '../../../utils/monthlyQuota';
 import { resolvePlanLimit } from '../../../utils/planLimits';
 import { replyToSearch } from '../application/searchChat';
 import { nameSearch, nameSearchArea } from '../application/searchName';
-import { AiDailyLimitError } from '../domain/dailyLimit';
-import { GEMINI_OFF_MESSAGE, isGeminiAllowed } from '../domain/geminiAccess';
 import { isCoordinates } from '../domain/requestText';
 import { readHistory, readListings } from '../domain/searchChat';
-import { isGeminiConfigured } from '../infrastructure/geminiClient';
+import { ClaudeAccountLimitError, ClaudeBudgetReachedError } from '../domain/spend';
+import { isClaudeConfigured } from '../infrastructure/claudeClient';
 
-const requireGemini = (): void => {
-  if (!isGeminiAllowed()) throw new AppError(503, 'AI_NOT_CONFIGURED', `${GEMINI_OFF_MESSAGE}.`);
-  if (!isGeminiConfigured()) throw new AppError(503, 'AI_NOT_CONFIGURED', 'AI service is not available.');
+const requireClaude = (): void => {
+  if (!isClaudeConfigured()) throw new AppError(503, 'AI_NOT_CONFIGURED', 'AI service is not available.');
 };
 
-/** A used-up day is a clear answer, not a server fault. */
+/** A used-up budget is a clear answer, not a server fault. */
 const withLimitAnswer = async <T>(work: () => Promise<T>): Promise<T> => {
   try {
     return await work();
   } catch (error) {
-    if (!(error instanceof AiDailyLimitError)) throw error;
-    if (error.scope === 'account') throw new AppError(429, 'AI_DAILY_LIMIT', 'You have reached the AI limit for today. Please try again tomorrow.');
-    throw new AppError(503, 'AI_BUDGET_REACHED', 'AI service is temporarily unavailable. Please try again later.');
+    if (error instanceof ClaudeAccountLimitError) throw new AppError(429, 'AI_ACCOUNT_LIMIT', 'You have reached the AI limit of your account for this month.');
+    if (error instanceof ClaudeBudgetReachedError) throw new AppError(503, 'AI_BUDGET_REACHED', 'AI service is temporarily unavailable. Please try again later.');
+    throw error;
   }
 };
 
 /** POST /api/ai/chat — the search assistant. */
 export const aiChat = handle(async (req: Request, res: Response) => {
-  requireGemini();
+  requireClaude();
   const history = readHistory(req.body?.history);
   if (!history) throw AppError.badRequest('INVALID_FIELD', 'history must be a list of messages with sender and text.', 'history');
   const listings = readListings(req.body?.properties);
@@ -54,7 +52,7 @@ export const aiChat = handle(async (req: Request, res: Response) => {
 
 /** POST /api/ai/generate-search-name — from filters, or from a point on the map. */
 export const generateSearchName = handle(async (req: Request, res: Response) => {
-  requireGemini();
+  requireClaude();
   const { filters, lat, lng } = req.body ?? {};
   if (!isPlainObject(filters)) throw AppError.badRequest('INVALID_FIELD', 'filters is required and must be an object.', 'filters');
   const account = String(req.user?._id);

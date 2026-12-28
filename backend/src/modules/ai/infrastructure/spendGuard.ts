@@ -22,12 +22,13 @@ export const assertWithinBudget = async (account: string): Promise<void> => {
   const spentBy = (who: string): number => rows.find((row) => row.account === who)?.costUsd ?? 0;
 
   if (spentBy(WHOLE_SITE) >= budget()) throw new ClaudeBudgetReachedError(spentBy(WHOLE_SITE), budget());
-  if (spentBy(account) >= accountLimitUsd(budget())) throw new ClaudeAccountLimitError(account, spentBy(account));
+  // Our own jobs run on the site's account: only the whole budget limits them.
+  if (account !== WHOLE_SITE && spentBy(account) >= accountLimitUsd(budget())) throw new ClaudeAccountLimitError(account, spentBy(account));
 };
 
 export interface CallUsage {
   feature: string;
-  /** The user the call was made for. */
+  /** The user the call was made for, VISITORS, or WHOLE_SITE for our own jobs. */
   account: string;
   model: string;
   inputTokens: number;
@@ -46,7 +47,7 @@ export const recordSpend = async ({ feature, account, model, inputTokens, output
   const cost = callCostUsd(model, inputTokens, outputTokens);
   const call = `Claude ${feature}: ${model}, ${inputTokens} tokens in, ${outputTokens} out, $${cost.toFixed(5)}`;
   try {
-    const [site] = await Promise.all([addTo(WHOLE_SITE, cost), addTo(account, cost)]);
+    const [site] = await Promise.all([addTo(WHOLE_SITE, cost), ...(account === WHOLE_SITE ? [] : [addTo(account, cost)])]);
     apiLogger.info(`${call} ($${(site?.costUsd ?? cost).toFixed(2)} of $${budget().toFixed(2)} this month)`);
   } catch (error) {
     apiLogger.error(`${call}, but the spend could not be saved: ${error instanceof Error ? error.message : String(error)}`);

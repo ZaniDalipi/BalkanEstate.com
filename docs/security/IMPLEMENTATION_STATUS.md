@@ -100,11 +100,11 @@ To know:
 
 ## Phase 4 — data and content
 
-- **AI.** Every call goes through `modules/ai` (`askGemini`): signed-in accounts only, our instructions apart from what
+- **AI.** Every call goes through `modules/ai` (`claudeClient.ts` for texts, `geminiClient.ts` for room pictures): signed-in accounts only, our instructions apart from what
   people or listings say, a fixed answer shape that is checked field by field, 45 seconds at most, and the approved
   Gemini models only. An answer fills in a search or a text; it never decides who may do what. Besides the quotas of
-  the plans there is a daily ceiling for the whole site and a tenth of it per account
-  (`GEMINI_DAILY_TEXT_CALLS`, `GEMINI_DAILY_IMAGE_CALLS`). The key stays on the server.
+  the plans there is a ceiling for the whole site and a tenth of it per account: dollars a month for texts
+  (`CLAUDE_MONTHLY_BUDGET_USD`), pictures a day for the room styler (`GEMINI_DAILY_IMAGE_CALLS`). The key stays on the server.
 - **Database.** Requests become plain values or are refused before they reach a query; inquiries, plans and site content
   take named fields only; queries and aggregations stop after `MONGODB_QUERY_TIMEOUT_MS`. Public agency, business and
   promotion pages no longer carry the owner's private email and phone, nor what a promotion cost.

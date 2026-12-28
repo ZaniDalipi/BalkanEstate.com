@@ -22,12 +22,33 @@ const BOUNDS: Record<NumberField, readonly [number, number]> = {
   demandScore: [0, 100], rentalYield: [0, 30], investmentScore: [0, 100],
 };
 const TRENDS = ['rising', 'stable', 'declining'] as const;
+
+const number = (description: string) => ({ type: 'number', description });
+const CITY_FIELDS = {
+  city: { type: 'string', description: 'The name exactly as asked.' },
+  country: { type: 'string', description: 'The name exactly as asked.' },
+  avgPricePerSqm: number('EUR per m², properties for sale only, not rental prices.'),
+  medianPrice: number('EUR, a 70 m² apartment for sale.'),
+  priceGrowthYoY: number('Percent, can be negative.'),
+  averageDaysOnMarket: number('Days.'),
+  demandScore: number('0-100, higher is more demand.'),
+  rentalYield: number('Percent, usually 3-8.'),
+  investmentScore: number('0-100, investment potential.'),
+  topNeighborhoods: { type: 'array', items: { type: 'string' }, description: 'Three real neighbourhoods.' },
+  marketTrend: { type: 'string', enum: [...TRENDS] },
+  highlights: { type: 'array', items: { type: 'string' }, description: 'Three key factors (tourism, economy, infrastructure, ...).' },
+};
+export const CITY_FIGURES_SCHEMA = {
+  type: 'object',
+  properties: { cities: { type: 'array', items: { type: 'object', properties: CITY_FIELDS, required: Object.keys(CITY_FIELDS), additionalProperties: false } } },
+  required: ['cities'],
+  additionalProperties: false,
+};
 const isRecord = (value: unknown): value is Record<string, unknown> => !!value && typeof value === 'object';
 const words = (value: unknown): string[] => (Array.isArray(value) ? value.filter((entry): entry is string => typeof entry === 'string').map((entry) => entry.trim().slice(0, 120)).filter(Boolean).slice(0, 5) : []);
 
 /** One row for each asked city that has a sound answer; made-up cities and impossible numbers are dropped. */
-export const readCityFigures = (answer: string, asked: CityRef[]): CityFigures[] => {
-  const raw: unknown = JSON.parse(answer);
+export const readCityFigures = (raw: unknown, asked: CityRef[]): CityFigures[] => {
   if (!Array.isArray(raw)) throw new Error('The city figures are not a list');
   return asked.flatMap((place) => {
     const row = raw.filter(isRecord).find(({ city, country }) => city === place.city && country === place.country);

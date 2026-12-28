@@ -1,7 +1,7 @@
 # AI
 
-Code: `backend/src/modules/ai`. Two providers: Claude (texts about listings and areas, valuations) and Google Gemini
-(search assistant, search names, room styler). **Keys are on the server only.** The website has no AI package and no AI
+Code: `backend/src/modules/ai`. Two providers: Claude (every text) and Google Gemini
+(room styler). **Keys are on the server only.** The website has no AI package and no AI
 key; the build check fails when a key appears in the built files.
 
 ## Every call
@@ -10,7 +10,7 @@ key; the build check fails when a key appears in the built files.
 2. Input cut to a fixed length; photos go through `modules/uploads`.
 3. Quota of the plan where there is one, then the ceilings below.
 4. Our instructions go into the provider's own field for them. What people wrote or a listing says is passed as data.
-5. A time limit (45 seconds for Gemini text, 120 for images and Claude) and few retries.
+5. A time limit (45 seconds for texts somebody waits for, 120 for the rest) and few retries.
 6. The answer has a fixed shape and is checked field by field; what does not fit is dropped.
 7. An answer fills in a search or a text that a person sees. It never decides who may do what, changes a price or runs
    as a query.
@@ -24,16 +24,16 @@ text a person typed.
 | Ceiling | Setting | Default | Per account |
 |---|---|---|---|
 | Claude, a month | `CLAUDE_MONTHLY_BUDGET_USD` | 10 US dollars | a tenth |
-| Gemini texts, a day | `GEMINI_DAILY_TEXT_CALLS` | 5,000 | a tenth |
 | Gemini pictures, a day | `GEMINI_DAILY_IMAGE_CALLS` | 500 | a tenth |
 
 `0` switches the kind off. A missing or unreadable value means the default, never "no limit". Uses are counted in
-MongoDB (`AiDailyUse`, `ClaudeSpend`) per account. Reaching a Gemini ceiling is recorded as `ai.quota_reached`.
+MongoDB (`AiDailyUse`, `ClaudeSpend`) per account; visitors without an account (valuations) share one
+account's part, and our own jobs only count for the site. Reaching a Gemini ceiling is recorded as `ai.quota_reached`.
 
 Prices of the Claude models are in `domain/spend.ts`. An unknown model is counted at a high price, so the budget ends
 early and never late. Update the table when prices or models change.
 
-Models: `GEMINI_TEXT_MODEL`, `GEMINI_IMAGE_MODEL`, `CLAUDE_TEXT_MODEL`. Only names that start with `gemini-` are taken
+Models: `GEMINI_IMAGE_MODEL`, `CLAUDE_TEXT_MODEL`. Only names that start with `gemini-` are taken
 for Google.
 
 ## At the providers

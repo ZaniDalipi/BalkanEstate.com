@@ -1,5 +1,4 @@
 import { recordSecurityEvent } from '../../../infrastructure/audit/securityEvents';
-import { apiLogger } from '../../../utils/logger';
 import { accountDailyCalls, AiDailyLimitError, dailyCalls, usageDay, type GeminiKind } from '../domain/dailyLimit';
 import AiDailyUse from './models/AiDailyUse';
 
@@ -30,12 +29,4 @@ export const takeGeminiCall = async (kind: GeminiKind, account: string): Promise
   };
   if (account !== SITE && !(await takeCall(kind, account, accountDailyCalls(site)))) refuse('account');
   if (!(await takeCall(kind, SITE, site))) refuse('site');
-};
-
-export const recordTokens = async (kind: GeminiKind, tokens: number): Promise<void> => {
-  try {
-    await AiDailyUse.updateOne({ day: usageDay(new Date()), kind, account: SITE }, { $inc: { tokens } });
-  } catch (error) {
-    apiLogger.warn(`Google AI tokens were not saved: ${error instanceof Error ? error.message : String(error)}`);
-  }
 };

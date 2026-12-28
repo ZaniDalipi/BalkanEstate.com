@@ -1675,14 +1675,14 @@ per m² (`GET /api/market-prices`, `services/marketPages/marketPriceTable.ts`).
 | Feature | Provider | Code |
 |---|---|---|
 | Neighbourhood insights, AI listing creator (photos → form), listing distances | Claude | `backend/src/modules/ai/` |
-| AI search chat, saved-search names, room styler (images) | Gemini | `backend/src/services/geminiService.ts` |
-| Property valuation, city market data | Gemini | `propertyValuationService.ts`, `cityMarketDataService.ts` |
+| AI search chat, saved-search names | Claude | `backend/src/modules/ai/` |
+| Property valuation, city market data | Claude | `propertyValuationService.ts`, `cityMarketDataService.ts` |
+| Room styler (images) | Gemini or Cloudflare | `backend/src/services/geminiService.ts` |
 
 - **Keys (backend env):** `ANTHROPIC_API_KEY` for Claude, `GOOGLE_AI_API_KEY` for Gemini. Without its key a
   feature answers 503; the others keep working.
 - **Never Gemini in development:** `isGeminiAllowed` (`modules/ai/domain/geminiAccess.ts`) lets only production and staging
-  call Google, whatever key is set. On a developer's machine the search chat answers 503, saved searches get a plain name,
-  valuations and city data use the calculated figures, and the room styler needs `ROOM_STYLER_PROVIDER=cloudflare`.
+  call Google, whatever key is set. On a developer's machine the room styler needs `ROOM_STYLER_PROVIDER=cloudflare`.
 - **Room styler provider:** Gemini by default. `ROOM_STYLER_PROVIDER=cloudflare` switches it to FLUX.2 klein on Cloudflare
   Workers AI (`services/roomStyler/cloudflareImages.ts`), which has a free daily allowance but only sees the photo below
   512x512. It needs `CLOUDFLARE_AI_TOKEN` (permission "Workers AI") and `CLOUDFLARE_ACCOUNT_ID` (or `R2_ACCOUNT_ID`).
@@ -1693,6 +1693,7 @@ per m² (`GET /api/market-prices`, `services/marketPages/marketPriceTable.ts`).
   budget is spent the endpoints answer 503 `AI_BUDGET_REACHED` and sellers fill the form in by hand. When
   `CLAUDE_TEXT_MODEL` names a new model, add its price in `domain/spend.ts`; an unlisted one is counted at a high price.
 - **One account's share:** no account, whatever its plan, may spend more than a tenth of that budget (429 `AI_ACCOUNT_LIMIT`).
+  Visitors without an account share one such part; the city data job counts for the site only.
 - **Limits per plan** (`subscriptionConstants.ts`, or the product in the admin panel): a free account has 3 insights,
   90 listing photos, 3 chat messages and 3 room styles a month. `withMonthlyQuota` (`utils/monthlyQuota.ts`) takes the
   use in one database step *before* the AI call and gives it back if the call fails, so requests sent at the same

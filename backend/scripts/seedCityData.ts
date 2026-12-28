@@ -29,10 +29,10 @@ async function seedCityData() {
     await mongoose.connect(mongoUri);
     log.info('✅ Connected to MongoDB');
 
-    // Check if Gemini API key is available
-    if (!process.env.GEMINI_API_KEY && !process.env.GOOGLE_AI_API_KEY) {
-      log.warn('⚠️ Warning: No Gemini API key found!');
-      log.warn('   Set GEMINI_API_KEY or GOOGLE_AI_API_KEY in .env file');
+    // Check if the Claude API key is available
+    if (!process.env.ANTHROPIC_API_KEY) {
+      log.warn('⚠️ Warning: No Claude API key found!');
+      log.warn('   Set ANTHROPIC_API_KEY in .env file');
       log.warn('   The seeder will create placeholder data for now.\n');
     }
 

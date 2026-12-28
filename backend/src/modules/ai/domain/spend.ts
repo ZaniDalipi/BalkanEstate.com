@@ -43,6 +43,10 @@ export const monthlyBudgetUsd = (value: string | undefined): number => {
  */
 const ACCOUNT_SHARE = 0.1;
 
+/** Visitors without an account share one account's part, so they can't use up the budget and no address is stored. */
+export const VISITORS = 'visitors';
+export const spendAccount = (userId: string | undefined): string => userId ?? VISITORS;
+
 export const accountLimitUsd = (budgetUsd: number): number => budgetUsd * ACCOUNT_SHARE;
 
 /** Spend is counted per calendar month in UTC, like Anthropic's own spend limits. */

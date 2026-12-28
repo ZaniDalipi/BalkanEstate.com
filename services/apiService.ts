@@ -2325,7 +2325,7 @@ export interface CityMarketData {
   marketTrend: 'rising' | 'stable' | 'declining';
   highlights: string[];
   lastUpdated: string;
-  dataSource: 'gemini' | 'manual' | 'calculated';
+  dataSource: 'ai' | 'gemini' | 'manual' | 'calculated';
   /**
    * Curated photo, resolved server-side across the three collections that can
    * hold one for the same place (see `backend/src/services/cityPhotoService.ts`).

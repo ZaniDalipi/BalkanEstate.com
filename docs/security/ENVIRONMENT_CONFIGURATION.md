@@ -115,15 +115,13 @@ it, and a test fails when the code reads a setting that is not on it or when thi
 
 | Name | Purpose | Secret | Needed |
 |---|---|---|---|
-| `ANTHROPIC_API_KEY` | Text features: insights, valuations, listing creator. | yes | advised |
+| `ANTHROPIC_API_KEY` | All AI texts: search assistant, search names, valuations, city figures, insights, listing creator. | yes | advised |
 | `ANTHROPIC_BASE_URL` | Other address for the Anthropic API. |  |  |
 | `CLAUDE_TEXT_MODEL` | Text model. |  |  |
 | `CLAUDE_MONTHLY_BUDGET_USD` | Monthly ceiling for text AI, in US dollars. |  |  |
-| `GOOGLE_AI_API_KEY` | Google AI: search assistant, search names, valuations, room styler. Server side only. | yes | advised |
+| `GOOGLE_AI_API_KEY` | Google AI: room styler, unless ROOM_STYLER_PROVIDER is cloudflare. Server side only. | yes | advised |
 | `GEMINI_API_KEY` | Older name of GOOGLE_AI_API_KEY; read when that one is missing. | yes |  |
-| `GEMINI_TEXT_MODEL` | Text model asked first. |  |  |
 | `GEMINI_IMAGE_MODEL` | Image model asked first. |  |  |
-| `GEMINI_DAILY_TEXT_CALLS` | Most Google text calls a day; an account gets a tenth. 0 switches them off. |  |  |
 | `GEMINI_DAILY_IMAGE_CALLS` | Most room restyles a day; an account gets a tenth. 0 switches them off. |  |  |
 | `CLOUDFLARE_ACCOUNT_ID` | Workers AI for the room styler. |  |  |
 | `CLOUDFLARE_AI_TOKEN` | Workers AI for the room styler. | yes |  |

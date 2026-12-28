@@ -1,4 +1,4 @@
-import { withModelFallback, isModelGone, GEMINI_TEXT_MODELS } from '../services/geminiModels';
+import { withModelFallback, isModelGone } from '../services/geminiModels';
 
 const gone = Object.assign(new Error('models/gemini-2.5-flash is no longer available'), { status: 404 });
 
@@ -30,12 +30,5 @@ describe('isModelGone', () => {
   it('recognises a retired model but not a quota error', () => {
     expect(isModelGone(gone)).toBe(true);
     expect(isModelGone(Object.assign(new Error('quota'), { status: 429 }))).toBe(false);
-  });
-});
-
-describe('GEMINI_TEXT_MODELS', () => {
-  it('does not lead with the retired gemini-2.5-flash', () => {
-    expect(GEMINI_TEXT_MODELS[0]).not.toBe('gemini-2.5-flash');
-    expect(new Set(GEMINI_TEXT_MODELS).size).toBe(GEMINI_TEXT_MODELS.length);
   });
 });
