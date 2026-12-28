@@ -7,11 +7,13 @@ import { resolvePlanLimit } from '../../../utils/planLimits';
 import { replyToSearch } from '../application/searchChat';
 import { nameSearch, nameSearchArea } from '../application/searchName';
 import { AiDailyLimitError } from '../domain/dailyLimit';
+import { GEMINI_OFF_MESSAGE, isGeminiAllowed } from '../domain/geminiAccess';
 import { isCoordinates } from '../domain/requestText';
 import { readHistory, readListings } from '../domain/searchChat';
 import { isGeminiConfigured } from '../infrastructure/geminiClient';
 
 const requireGemini = (): void => {
+  if (!isGeminiAllowed()) throw new AppError(503, 'AI_NOT_CONFIGURED', `${GEMINI_OFF_MESSAGE}.`);
   if (!isGeminiConfigured()) throw new AppError(503, 'AI_NOT_CONFIGURED', 'AI service is not available.');
 };
 

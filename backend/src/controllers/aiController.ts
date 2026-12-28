@@ -10,6 +10,8 @@ import {
   isAnswerLanguage,
   isClaudeConfigured,
   isCoordinates,
+  GEMINI_OFF_MESSAGE,
+  isGeminiAllowed,
   isGeminiConfigured,
   placeText,
   sendClaudeError,
@@ -212,7 +214,10 @@ const fetchOwnPhoto = async (originalUrl: string): Promise<OwnPhotoResult> => {
 export const restyleRoom = async (req: Request, res: Response): Promise<void> => {
   try {
     if (!isRoomStylerConfigured()) {
-      res.status(503).json({ message: 'AI service is not available. The room styler has no API key.' });
+      const message = !usesCloudflareImages() && !isGeminiAllowed()
+        ? `${GEMINI_OFF_MESSAGE}. Set ROOM_STYLER_PROVIDER=cloudflare to try the room styler.`
+        : 'AI service is not available. The room styler has no API key.';
+      res.status(503).json({ message });
       return;
     }
 

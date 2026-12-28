@@ -1,11 +1,13 @@
 import { GoogleGenAI, type Content, type Schema } from '@google/genai';
 import { withTextModel } from '../../../services/geminiModels';
+import { GEMINI_OFF_MESSAGE, isGeminiAllowed } from '../domain/geminiAccess';
 import { recordTokens, takeGeminiCall } from './geminiGuard';
 import { retryWithBackoff } from './geminiRetry';
 
 /** The key stays on the server. GEMINI_API_KEY is the older name of the same setting. */
 const geminiKey = (): string | undefined => process.env.GOOGLE_AI_API_KEY || process.env.GEMINI_API_KEY;
-export const isGeminiConfigured = (): boolean => !!geminiKey();
+/** False in development, key or not. */
+export const isGeminiConfigured = (): boolean => isGeminiAllowed() && !!geminiKey();
 
 const IMAGE_TIMEOUT_MS = 120_000;
 const TEXT_TIMEOUT_MS = 45_000;
@@ -13,6 +15,8 @@ const TEXT_RETRIES = 2;
 
 let client: GoogleGenAI | null = null;
 export const gemini = (): GoogleGenAI => {
+  // Every call to Google gets its client here, so nothing gets past this.
+  if (!isGeminiAllowed()) throw new Error(GEMINI_OFF_MESSAGE);
   const apiKey = geminiKey();
   if (!apiKey) throw new Error('GOOGLE_AI_API_KEY is not configured');
   // The Referer is what a key restricted to our website is checked against.

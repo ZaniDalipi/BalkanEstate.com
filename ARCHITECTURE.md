@@ -1680,6 +1680,9 @@ per m² (`GET /api/market-prices`, `services/marketPages/marketPriceTable.ts`).
 
 - **Keys (backend env):** `ANTHROPIC_API_KEY` for Claude, `GOOGLE_AI_API_KEY` for Gemini. Without its key a
   feature answers 503; the others keep working.
+- **Never Gemini in development:** `isGeminiAllowed` (`modules/ai/domain/geminiAccess.ts`) lets only production and staging
+  call Google, whatever key is set. On a developer's machine the search chat answers 503, saved searches get a plain name,
+  valuations and city data use the calculated figures, and the room styler needs `ROOM_STYLER_PROVIDER=cloudflare`.
 - **Room styler provider:** Gemini by default. `ROOM_STYLER_PROVIDER=cloudflare` switches it to FLUX.2 klein on Cloudflare
   Workers AI (`services/roomStyler/cloudflareImages.ts`), which has a free daily allowance but only sees the photo below
   512x512. It needs `CLOUDFLARE_AI_TOKEN` (permission "Workers AI") and `CLOUDFLARE_ACCOUNT_ID` (or `R2_ACCOUNT_ID`).

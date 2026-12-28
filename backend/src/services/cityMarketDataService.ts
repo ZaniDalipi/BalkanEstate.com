@@ -425,7 +425,7 @@ async function fetchCityDataFromGemini(
   officialData?: Record<string, { avgPricePerSqm: number; source: string }>,
 ): Promise<CityFigures[]> {
   if (!isGeminiConfigured()) {
-    apiLogger.warn('⚠️ Gemini API key not configured. Using fallback data generation.');
+    apiLogger.warn('⚠️ Gemini is off (development) or has no API key. Using fallback data generation.');
     return cities.map(generateFallbackCityData);
   }
 

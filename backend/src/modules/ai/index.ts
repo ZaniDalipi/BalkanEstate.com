@@ -12,6 +12,7 @@ export { valuationOpinion } from './application/valuationInsight';
 export { readHistory, readListings } from './domain/searchChat';
 export { readCityFigures, type CityFigures } from './domain/cityFigures';
 export { askGemini, gemini, isGeminiConfigured } from './infrastructure/geminiClient';
+export { GEMINI_OFF_MESSAGE, isGeminiAllowed } from './domain/geminiAccess';
 export { retryWithBackoff } from './infrastructure/geminiRetry';
 export { AiDailyLimitError } from './domain/dailyLimit';
 export { aiChat, generateSearchName } from './presentation/searchController';
