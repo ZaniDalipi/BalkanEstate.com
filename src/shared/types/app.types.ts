@@ -52,22 +52,11 @@ export type AuthModalView =
   | 'phoneCode'
   | 'phoneDetails';
 
-export interface ChatMessage {
-  sender: 'user' | 'ai';
-  text: string;
-}
-
-// One definition, shared with the root types: see `AiSearchQuery` there.
-export type { AiSearchQuery } from '../../../types';
-
 export interface SearchPageState {
   /** A place to show in the search box without searching for its name; read once. */
   searchBoxText?: string | null;
   mapBoundsJSON: string | null;
   mobileView: 'map' | 'list';
-  searchMode: 'manual' | 'ai';
-  aiChatHistory: ChatMessage[];
-  isAiChatModalOpen: boolean;
   isFiltersOpen: boolean;
   focusMapOnProperty: { lat: number; lng: number; address: string; zoom?: number } | null;
 }

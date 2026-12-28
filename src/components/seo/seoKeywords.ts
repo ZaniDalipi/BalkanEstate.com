@@ -45,7 +45,7 @@ export const COUNTRIES_SEO: CountrySEO[] = [
     isoCode: 'XK',
     title: 'Property for Sale in Kosovo - Houses, Apartments & Land',
     description:
-      'Find property for sale in Kosovo. Browse apartments, houses, villas, and land listings in Pristina, Prizren, and across Kosovo. AI-powered search on BalkanEstateAI.',
+      'Find property for sale in Kosovo. Browse apartments, houses, villas, and land listings in Pristina, Prizren, and across Kosovo. Search on BalkanEstateAI.',
     keywords: [
       'property for sale Kosovo',
       'buy property Kosovo',
@@ -62,7 +62,7 @@ export const COUNTRIES_SEO: CountrySEO[] = [
         slug: 'Pristina',
         title: 'Apartments & Houses for Sale in Pristina, Kosovo',
         description:
-          'Browse apartments and houses for sale in Pristina. Find affordable property in Kosovo\'s capital with AI-powered search. New builds, city center flats, and family homes.',
+          'Browse apartments and houses for sale in Pristina. Find affordable property in Kosovo\'s capital on BalkanEstateAI. New builds, city center flats, and family homes.',
         keywords: ['apartments for sale Pristina', 'buy apartment Pristina', 'houses for sale Pristina', 'property Pristina Kosovo'],
       },
       {
@@ -82,7 +82,7 @@ export const COUNTRIES_SEO: CountrySEO[] = [
     isoCode: 'MK',
     title: 'Real Estate North Macedonia - Property for Sale in Skopje & Ohrid',
     description:
-      'Find real estate in North Macedonia. Browse apartments, houses, and land for sale in Skopje, Ohrid, and across the country. AI-powered property search on BalkanEstateAI.',
+      'Find real estate in North Macedonia. Browse apartments, houses, and land for sale in Skopje, Ohrid, and across the country. Property search on BalkanEstateAI.',
     keywords: [
       'real estate North Macedonia',
       'buy property Skopje',
@@ -100,7 +100,7 @@ export const COUNTRIES_SEO: CountrySEO[] = [
         slug: 'Skopje',
         title: 'Buy Property in Skopje - Apartments & Houses for Sale',
         description:
-          'Buy property in Skopje, North Macedonia. Find apartments, houses, and new builds for sale in the capital. Affordable prices, AI-powered search on BalkanEstateAI.',
+          'Buy property in Skopje, North Macedonia. Find apartments, houses, and new builds for sale in the capital. Affordable prices on BalkanEstateAI.',
         keywords: ['buy property Skopje', 'apartments for sale Skopje', 'houses for sale Skopje', 'Skopje real estate'],
       },
       {
@@ -128,7 +128,7 @@ export const COUNTRIES_SEO: CountrySEO[] = [
     isoCode: 'AL',
     title: 'Buy Property in Albania - Apartments, Villas & Land for Sale',
     description:
-      'Buy property in Albania. Find apartments for sale in Tirana, villas on the Albanian Riviera, and land across the country. Low prices, high ROI. AI-powered search on BalkanEstateAI.',
+      'Buy property in Albania. Find apartments for sale in Tirana, villas on the Albanian Riviera, and land across the country. Low prices, high ROI. Search on BalkanEstateAI.',
     keywords: [
       'buy property Albania',
       'apartments for sale Tirana',
@@ -148,7 +148,7 @@ export const COUNTRIES_SEO: CountrySEO[] = [
         slug: 'Tirana',
         title: 'Apartments for Sale in Tirana - Buy Property in Albania\'s Capital',
         description:
-          'Find apartments for sale in Tirana, Albania. New builds, city center flats, and investment properties. Tirana apartment prices from €800/sqm. AI-powered search.',
+          'Find apartments for sale in Tirana, Albania. New builds, city center flats, and investment properties. Tirana apartment prices from €800/sqm.',
         keywords: [
           'apartments for sale Tirana',
           'buy property Tirana',
@@ -192,7 +192,7 @@ export const COUNTRIES_SEO: CountrySEO[] = [
     isoCode: 'ME',
     title: 'Property for Sale in Montenegro - Real Estate, Villas & Apartments',
     description:
-      'Find property for sale in Montenegro. Browse luxury villas in Budva, apartments in Kotor, land on the coast, and new builds in Tivat. AI-powered search with BalkanEstateAI.',
+      'Find property for sale in Montenegro. Browse luxury villas in Budva, apartments in Kotor, land on the coast, and new builds in Tivat. Search with BalkanEstateAI.',
     keywords: [
       'property for sale Montenegro',
       'buy property Montenegro',
@@ -277,7 +277,7 @@ export const COUNTRIES_SEO: CountrySEO[] = [
     isoCode: 'BA',
     title: 'Property for Sale in Bosnia and Herzegovina - Real Estate BiH',
     description:
-      'Find property for sale in Bosnia and Herzegovina. Browse apartments in Sarajevo, houses in Mostar, and affordable real estate across BiH. AI-powered search.',
+      'Find property for sale in Bosnia and Herzegovina. Browse apartments in Sarajevo, houses in Mostar, and affordable real estate across BiH.',
     keywords: [
       'property for sale Bosnia',
       'real estate Bosnia Herzegovina',
@@ -314,7 +314,7 @@ export const COUNTRIES_SEO: CountrySEO[] = [
     isoCode: 'RS',
     title: 'Real Estate Serbia - Property for Sale in Belgrade & Beyond',
     description:
-      'Find real estate in Serbia. Browse apartments for sale in Belgrade, houses across Serbia, and investment properties. AI-powered search on BalkanEstateAI.',
+      'Find real estate in Serbia. Browse apartments for sale in Belgrade, houses across Serbia, and investment properties. Search on BalkanEstateAI.',
     keywords: [
       'real estate Serbia',
       'apartments for sale Belgrade',
@@ -331,7 +331,7 @@ export const COUNTRIES_SEO: CountrySEO[] = [
         slug: 'Belgrade',
         title: 'Apartments for Sale in Belgrade - Serbia Real Estate',
         description:
-          'Find apartments for sale in Belgrade, Serbia. New Belgrade flats, city center apartments, and investment properties in Serbia\'s capital. AI-powered search.',
+          'Find apartments for sale in Belgrade, Serbia. New Belgrade flats, city center apartments, and investment properties in Serbia\'s capital.',
         keywords: ['apartments for sale Belgrade', 'prodaja stanova Beograd', 'Belgrade real estate', 'buy apartment Belgrade'],
       },
       {
@@ -359,7 +359,7 @@ export const COUNTRIES_SEO: CountrySEO[] = [
     isoCode: 'HR',
     title: 'Property for Sale in Croatia - Coastal Homes, Apartments & Villas',
     description:
-      'Find property for sale in Croatia. Browse seaside apartments in Split, houses on the Dalmatian coast, villas in Dubrovnik, and more. AI-powered search.',
+      'Find property for sale in Croatia. Browse seaside apartments in Split, houses on the Dalmatian coast, villas in Dubrovnik, and more.',
     keywords: [
       'property for sale Croatia',
       'buy house Croatia coast',
@@ -406,7 +406,7 @@ export const COUNTRIES_SEO: CountrySEO[] = [
     isoCode: 'BG',
     title: 'Real Estate Bulgaria - Property & Apartments for Sale',
     description:
-      'Find real estate in Bulgaria. Affordable apartments in Sofia, Black Sea coast properties, and ski resort homes. AI-powered search on BalkanEstateAI.',
+      'Find real estate in Bulgaria. Affordable apartments in Sofia, Black Sea coast properties, and ski resort homes. Search on BalkanEstateAI.',
     keywords: [
       'real estate Bulgaria',
       'Sofia apartments for sale',
@@ -441,7 +441,7 @@ export const COUNTRIES_SEO: CountrySEO[] = [
     isoCode: 'RO',
     title: 'Property for Sale in Romania - Bucharest & Cluj Real Estate',
     description:
-      'Find property for sale in Romania. Browse apartments in Bucharest, houses in Cluj-Napoca, and real estate across the country. AI-powered search.',
+      'Find property for sale in Romania. Browse apartments in Bucharest, houses in Cluj-Napoca, and real estate across the country.',
     keywords: [
       'property for sale Romania',
       'Bucharest real estate',
@@ -456,7 +456,7 @@ export const COUNTRIES_SEO: CountrySEO[] = [
         slug: 'Bucharest',
         title: 'Bucharest Real Estate - Apartments & Property for Sale',
         description:
-          'Find Bucharest real estate. Apartments for sale, new developments, and investment properties in Romania\'s capital. AI-powered search.',
+          'Find Bucharest real estate. Apartments for sale, new developments, and investment properties in Romania\'s capital.',
         keywords: ['Bucharest real estate', 'apartamente de vanzare Bucuresti', 'apartments Bucharest', 'property Bucharest'],
       },
       {
@@ -476,7 +476,7 @@ export const COUNTRIES_SEO: CountrySEO[] = [
     isoCode: 'GR',
     title: 'Property for Sale in Greece - Islands, Athens & Coastal Homes',
     description:
-      'Find property for sale in Greece. Browse Athens apartments, island homes, and coastal villas. Golden visa eligible. AI-powered search.',
+      'Find property for sale in Greece. Browse Athens apartments, island homes, and coastal villas. Golden visa eligible.',
     keywords: [
       'property for sale Greece',
       'Athens property investment',
@@ -692,7 +692,7 @@ export function generateSearchSEODescription(filters: {
     if (minPrice && maxPrice) desc += ' – ';
     if (maxPrice) desc += `€${maxPrice.toLocaleString()}`;
   }
-  desc += `. ${translate('search:seo.tagline', 'AI-powered property search on BalkanEstateAI — 10 countries, 10 languages.')}`;
+  desc += `. ${translate('search:seo.tagline', 'Property search on BalkanEstateAI — 10 countries, 10 languages.')}`;
   return desc;
 }
 

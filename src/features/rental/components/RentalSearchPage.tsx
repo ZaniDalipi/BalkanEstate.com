@@ -263,7 +263,6 @@ const RentalSearchPage: React.FC<RentalSearchPageProps> = ({ onToggleSidebar }) 
         onRecenter: handleRecenterOnUser,
         onResetView: handleResetView,
         isMobile,
-        searchMode: 'manual' as const,
         hoveredPropertyId,
     };
 

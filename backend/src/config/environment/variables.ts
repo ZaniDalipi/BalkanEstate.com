@@ -100,7 +100,7 @@ export const ENV_VARIABLES: readonly EnvVariable[] = [
     { name: 'STRIPE_WEBHOOK_SECRET', purpose: 'Not used by any route (older code).', secret: true },
   ]),
   ...group('AI', [
-    { name: 'ANTHROPIC_API_KEY', purpose: 'All AI texts: search assistant, search names, valuations, city figures, insights, listing creator.', secret: true, required: 'advised' },
+    { name: 'ANTHROPIC_API_KEY', purpose: 'All AI texts: search names, valuations, city figures, insights, listing creator.', secret: true, required: 'advised' },
     { name: 'ANTHROPIC_BASE_URL', purpose: 'Other address for the Anthropic API.' },
     { name: 'CLAUDE_TEXT_MODEL', purpose: 'Text model.' },
     { name: 'CLAUDE_MONTHLY_BUDGET_USD', purpose: 'Monthly ceiling for text AI, in US dollars.', format: /^\d+(\.\d+)?$/ },

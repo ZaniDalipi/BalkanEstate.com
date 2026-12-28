@@ -239,7 +239,6 @@ const MapComponent: React.FC<MapComponentProps> = (props) => {
     onRecenter,
     onResetView,
     isMobile,
-    searchMode,
     hoveredPropertyId,
     hideControls = false,
     onReady,
@@ -299,7 +298,6 @@ const MapComponent: React.FC<MapComponentProps> = (props) => {
           onRecenter={onRecenter}
           onResetView={onResetView}
           isMobile={isMobile}
-          searchMode={searchMode}
           hoveredPropertyId={hoveredPropertyId}
           hideControls={hideControls}
           onReady={onReady}
@@ -336,7 +334,7 @@ const MapComponent: React.FC<MapComponentProps> = (props) => {
           bounceAtZoomLimits={false}
         >
           <FlyToController target={flyToTarget} onComplete={onFlyComplete} />
-          <MapEvents onMove={hook.handleMapMoveWithCenter} mapBounds={mapBounds} searchMode={searchMode} />
+          <MapEvents onMove={hook.handleMapMoveWithCenter} mapBounds={mapBounds} />
           <ZoomTracker onZoomChange={hook.setCurrentZoom} />
           {/* <ZoomAdjuster mapType={hook.mapType} currentZoom={hook.currentZoom} /> */}
           <ZoomSnapAdjuster currentZoom={hook.currentZoom} />

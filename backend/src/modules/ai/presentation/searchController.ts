@@ -1,13 +1,8 @@
 import type { Request, Response } from 'express';
-import User from '../../../models/User';
 import { AppError, handle } from '../../../shared/http';
 import { isPlainObject } from '../../../shared/validation';
-import { withMonthlyQuota } from '../../../utils/monthlyQuota';
-import { resolvePlanLimit } from '../../../utils/planLimits';
-import { replyToSearch } from '../application/searchChat';
 import { nameSearch, nameSearchArea } from '../application/searchName';
 import { isCoordinates } from '../domain/requestText';
-import { readHistory, readListings } from '../domain/searchChat';
 import { ClaudeAccountLimitError, ClaudeBudgetReachedError } from '../domain/spend';
 import { isClaudeConfigured } from '../infrastructure/claudeClient';
 
@@ -25,30 +20,6 @@ const withLimitAnswer = async <T>(work: () => Promise<T>): Promise<T> => {
     throw error;
   }
 };
-
-/** POST /api/ai/chat — the search assistant. */
-export const aiChat = handle(async (req: Request, res: Response) => {
-  requireClaude();
-  const history = readHistory(req.body?.history);
-  if (!history) throw AppError.badRequest('INVALID_FIELD', 'history must be a list of messages with sender and text.', 'history');
-  const listings = readListings(req.body?.properties);
-  if (!listings) throw AppError.badRequest('INVALID_FIELD', 'properties is required and must be an array.', 'properties');
-
-  const user = await User.findById(req.user?._id);
-  if (!user) throw AppError.unauthorized();
-  const account = String(user._id);
-  const limit = await resolvePlanLimit(user, 'AI_MESSAGES');
-  const reply = await withLimitAnswer(() =>
-    withMonthlyQuota({ userId: account, field: 'aiMessagesUsage', limit }, () => replyToSearch(account, history, listings)));
-  if (reply.ok === false) {
-    res.status(429).json({
-      message: `AI message limit reached. You have used all ${limit} messages for this month.`,
-      limit, used: reply.used, remaining: 0, resetDate: reply.resetDate,
-    });
-    return;
-  }
-  res.json(reply.value);
-}, 'Failed to get AI chat response. Please try again later.');
 
 /** POST /api/ai/generate-search-name — from filters, or from a point on the map. */
 export const generateSearchName = handle(async (req: Request, res: Response) => {

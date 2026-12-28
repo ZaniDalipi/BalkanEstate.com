@@ -12,12 +12,11 @@ key; the build check fails when a key appears in the built files.
 4. Our instructions go into the provider's own field for them. What people wrote or a listing says is passed as data.
 5. A time limit (45 seconds for texts somebody waits for, 120 for the rest) and few retries.
 6. The answer has a fixed shape and is checked field by field; what does not fit is dropped.
-7. An answer fills in a search or a text that a person sees. It never decides who may do what, changes a price or runs
+7. An answer fills in a name, a number or a text that a person sees. It never decides who may do what, changes a price or runs
    as a query.
 
 Texts from an AI are shown as text, never as HTML. Instructions hidden in a listing can still change what an answer
-*says*; they cannot change what it *does*. The chat history comes from the browser, so it is treated like any other
-text a person typed.
+*says*; they cannot change what it *does*.
 
 ## What it may cost
 

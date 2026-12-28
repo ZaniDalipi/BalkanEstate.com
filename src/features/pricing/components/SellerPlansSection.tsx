@@ -80,7 +80,6 @@ const SellerPlansSection: React.FC<SellerPlansSectionProps> = ({
               : [
                   '{listingsLimit} listings per month',
                   '3 promo coupons/month',
-                  'Unlimited AI chat',
                   'Unlimited saved searches',
                   'Advanced analytics',
                   'Priority support',
@@ -142,7 +141,6 @@ const SellerPlansSection: React.FC<SellerPlansSectionProps> = ({
               : [
                   '{listingsLimit} listings per month',
                   '3 promo coupons/month',
-                  'Unlimited AI chat',
                   'Unlimited saved searches',
                   'Basic analytics',
                 ]

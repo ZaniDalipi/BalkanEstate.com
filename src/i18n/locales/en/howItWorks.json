@@ -246,18 +246,6 @@
   "premiumFeatures": {
     "title": "Unlock Premium Features",
     "subtitle": "Take your real estate experience to the next level with AI-powered tools and advanced features",
-    "aiSearch": {
-      "title": "AI-Powered Search",
-      "badge": "PRO",
-      "desc": "Describe your dream property in natural language and let AI find perfect matches",
-      "example": "Example: 'Find me a 3-bedroom apartment near the city center with parking, under €200,000'",
-      "features": {
-        "natural": "Natural language queries",
-        "smart": "Smart property matching",
-        "learn": "Learns your preferences",
-        "instant": "Instant results"
-      }
-    },
     "aiDescription": {
       "title": "AI Auto-Description Generator",
       "badge": "PRO",
@@ -590,7 +578,7 @@
         "listings": "Monthly listing allowance",
         "promotions": "3 promotion coupons/month",
         "profile": "Personal agent profile",
-        "ai": "Unlimited AI chat & insights",
+        "ai": "Unlimited insights",
         "analytics": "Advanced analytics dashboard",
         "support": "Priority support"
       }
@@ -737,7 +725,6 @@
       "features": {
         "listings": "3 active listings",
         "searches": "3 saved searches",
-        "ai": "3 AI chat messages",
         "photos": "Photo gallery (up to 10 images)",
         "messaging": "Direct messaging",
         "analytics": "Basic analytics"
@@ -753,7 +740,7 @@
       "features": {
         "listings": "Monthly listing allowance",
         "promotions": "3 promotion coupons/month",
-        "ai": "Unlimited AI chat & insights",
+        "ai": "Unlimited insights",
         "searches": "Unlimited saved searches",
         "analytics": "Advanced analytics dashboard",
         "leads": "Lead management tools",
@@ -869,8 +856,6 @@
   },
   "ui": {
     "howItWorksPage": {
-      "aiSearch": "AI Search",
-      "findMeA": "Find me a...",
       "features": "Features",
       "forever": "forever"
     }

@@ -3067,7 +3067,7 @@ class EmailService {
         <ul style="color:#78350f;font-size:14px;margin:0;padding-left:20px;line-height:1.9;">
           <li>Increased property listing limits</li>
           <li>Monthly promotion coupons</li>
-          <li>AI messages &amp; market insights</li>
+          <li>Market insights</li>
           <li>Priority property notifications</li>
         </ul>
       </div>
@@ -6253,6 +6253,7 @@ Questions? Contact us at support@balkanestateai.com
         billingPeriodLabel: 'month',
         totalCoupons:       String(params.promotionCoupons.total),
         couponBreakdown,
+        // Templates saved before the AI search was removed may still print it.
         aiMessagesLabel:    formatLimit(params.aiMessagesLimit),
         aiInsightsLabel:    formatLimit(params.aiInsightsLimit),
         expiresAt:          expiryStr,
@@ -6365,14 +6366,6 @@ Questions? Contact us at support@balkanestateai.com
             <td style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.08);">
               <span style="display: inline-block; width: 28px; height: 28px; background: #059669; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; color: white; vertical-align: middle;">✓</span>
               <span style="color: #e2e8f0; font-size: 14px; margin-left: 12px; vertical-align: middle;">
-                <strong style="color: #fbbf24;">${formatLimit(params.aiMessagesLimit)} AI messages</strong> — intelligent property assistant
-              </span>
-            </td>
-          </tr>
-          <tr>
-            <td style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.08);">
-              <span style="display: inline-block; width: 28px; height: 28px; background: #059669; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; color: white; vertical-align: middle;">✓</span>
-              <span style="color: #e2e8f0; font-size: 14px; margin-left: 12px; vertical-align: middle;">
                 <strong style="color: #fbbf24;">${formatLimit(params.aiInsightsLimit)} market insights/month</strong> — smart analytics
               </span>
             </td>
@@ -6452,7 +6445,7 @@ Questions? Contact us at support@balkanestateai.com
       to: params.email,
       subject: `🎉 Welcome to ${params.planName} — Your Benefits Are Ready!`,
       html,
-      text: `Hi ${params.userName},\n\nWelcome to ${params.planName}! Your subscription is now active.\n\n- ${params.listingsLimit} listings per month\n- ${params.promotionCoupons.total} promotion coupons/month (${couponBreakdown})\n- ${formatLimit(params.aiMessagesLimit)} AI messages\n- ${formatLimit(params.aiInsightsLimit)} insights/month\n- Unlimited saved searches\n${codesText}\nActive until: ${expiryStr}\nStart posting: ${frontendUrl}/sell\n\n© ${currentYear} BalkanEstateᴬᴵ`,
+      text: `Hi ${params.userName},\n\nWelcome to ${params.planName}! Your subscription is now active.\n\n- ${params.listingsLimit} listings per month\n- ${params.promotionCoupons.total} promotion coupons/month (${couponBreakdown})\n- ${formatLimit(params.aiInsightsLimit)} insights/month\n- Unlimited saved searches\n${codesText}\nActive until: ${expiryStr}\nStart posting: ${frontendUrl}/sell\n\n© ${currentYear} BalkanEstateᴬᴵ`,
       category: 'alerts',
     });
   }

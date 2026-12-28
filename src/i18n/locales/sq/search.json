@@ -369,69 +369,7 @@
     "delete": "Fshi Kërkimin",
     "noSavedSearches": "Nuk ka kërkime të ruajtura ende"
   },
-  "ai": {
-    "title": "Kërkim me AI",
-    "aiPropertySearch": "Kërkim Pronash me AI",
-    "placeholder": "Më trego çfarë po kërkoni...",
-    "example": "p.sh., Një banesë moderne me 3 dhoma gjumi pranë qendrës së qytetit me ballkon dhe parking",
-    "searching": "Duke kërkuar...",
-    "results": "AI gjeti {{count}} prona të përshtatshme",
-    "connectionError": "Na vjen keq, kam probleme me lidhjen tani. Ju lutemi provoni përsëri pas pak.",
-    "proceed": "Vazhdo",
-    "beds": "dhoma gjumi",
-    "baths": "banjo",
-    "living": "dhoma ndenjeje",
-    "noResults": "Asnjë pronë nuk përputhet me përshkrimin tuaj",
-    "tryDifferent": "Provoni të përshkruani ndryshe atë që kërkoni",
-    "suggestions": "Sugjerime",
-    "recentSearches": "Kërkimet e Fundit",
-    "clearHistory": "Pastro Historinë",
-    "voiceHint": "Provoni kërkimin me zë",
-    "listening": "Duke dëgjuar",
-    "foundProperties": "U gjetën {{count}} prona",
-    "suggestion1": "Apartament modern pranë qendrës së qytetit",
-    "suggestion2": "Shtëpi me kopsht nën €200 mijë",
-    "suggestion3": "Vilë me pamje nga deti në Mal të Zi",
-    "suggestion4": "Apartament me 2 dhoma gjumi me qira",
-    "assistantTitle": "Asistenti i pronave",
-    "assistantHint": "Më pyet çdo gjë për pronat — shkruaj ose përdor zërin",
-    "tapToSpeak": "Prekni për të folur",
-    "speakNow": "Fol tani...",
-    "stop": "Ndalo",
-    "speaking": "Duke folur...",
-    "stopSpeaking": "Ndalo",
-    "replay": "Riluaj",
-    "muteAssistant": "Hesht zërin",
-    "unmuteAssistant": "Aktivizo zërin",
-    "ready": "Gati për të ndihmuar",
-    "swipeDone": "{{count}} prona u ruajtën!",
-    "swipeNoneSaved": "Asnjë pronë e ruajtur",
-    "swipeCheckFavorites": "Kontrolloni të preferuarat për t'i krahasuar",
-    "swipeTryAgain": "Provoni një kërkim tjetër për të gjetur pronën e ëndrrave",
-    "goToFavorites": "Shko te të preferuarat",
-    "saved": "të ruajtura",
-    "swipeHint": "Rrëshqit djathtas për të ruajtur, majtas për të kaluar",
-    "backToChat": "Kthehu te biseda",
-    "swipeTitle": "Përputhjet tuaja",
-    "foundSwipe": "U gjetën {{count}} prona! Rrëshqit nëpër to.",
-    "viewMatches": "Shiko përputhjet",
-    "limitReached": {
-      "title": "Kufiri i Mesazheve AI u Arrit",
-      "message": "Keni përdorur të gjitha {{limit}} mesazhet falas të AI këtë muaj.",
-      "resetsOn": "Mesazhet tuaja falas rivendosen më {{date}}.",
-      "upgradeToSellerPro": "Përmirësohuni në Shitës Pro për mesazhe AI pa limit:",
-      "upgradeToBuyerPro": "Përmirësohuni në Blerës Pro për mesazhe AI pa limit:",
-      "benefit1": "Mesazhe pa limit me asistentin AI të pronave",
-      "sellerBenefit2": "Listoni deri në 250 prona në vit",
-      "sellerBenefit3": "Përshkrime dhe analiza pronash me AI",
-      "buyerBenefit2": "Njoftime të menjëhershme për listime të reja",
-      "buyerBenefit3": "Analiza të avancuara tregu dhe kërkime të ruajtura",
-      "viewSellerPlans": "Shiko Planet e Shitësit",
-      "viewBuyerPlans": "Shiko Planet e Blerësit",
-      "freeNote": "Plani falas përfshin {{limit}} mesazhe AI në muaj.",
-      "chatMessage": "Keni arritur kufirin mujor prej {{limit}} mesazheve falas AI. Përmirësoni planin tuaj për qasje pa limit."
-    }
-  },
+  "searching": "Duke kërkuar...",
   "energyRatings": {
     "any": "Çdo",
     "aPlus": "A+",
@@ -556,7 +494,7 @@
     "priceRange": "Diapazoni i çmimeve",
     "property": "Pronë",
     "queryTitle": "Prona për shitje në {{query}} - Listime pasurish të paluajtshme",
-    "tagline": "Kërkim pronash i fuqizuar nga IA në BalkanEstateAI — 10 shtete, 10 gjuhë.",
+    "tagline": "Kërkim pronash në BalkanEstateAI — 10 shtete, 10 gjuhë.",
     "typesForSale": "shtëpi, apartamente dhe vila për shitje",
     "in": "në"
   },
@@ -647,12 +585,6 @@
       "loadFailed": "Nuk mundëm t'i ngarkojmë shpalljet për këtë kërkim.",
       "tryAgain": "Provo përsëri"
     },
-    "aiSearch": {
-      "agent": "Agjent",
-      "private": "Privat",
-      "stopRecording": "Ndalo regjistrimin",
-      "startVoiceAssistant": "Nis asistentin zanor"
-    },
     "mapComponent": {
       "mapLoadingError": "Gabim në ngarkimin e hartës",
       "unableToLoadTheMap": "Harta nuk mund të ngarkohet. Mund të jetë një problem i përkohshëm.",
@@ -672,9 +604,7 @@
       "previousImage": "Fotoja e mëparshme",
       "nextImage": "Fotoja tjetër"
     },
-    "propertyList": {
-      "signInToAccessAi": "Hyni për të përdorur kërkimin me AI"
-    },
+    "propertyList": {},
     "virtualizedPropertyGrid": {
       "loadingMore": "Po ngarkohen më shumë..."
     },

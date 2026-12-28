@@ -34,14 +34,10 @@ export interface ClaudeRequest {
   account: string;
   /** Our instructions, when `content` holds what people wrote. Never put text from a person or a listing in here. */
   instructions?: string;
-  /** One message, or a talk that ends with the person's message. */
-  content: string | Anthropic.ContentBlockParam[] | { turns: Anthropic.MessageParam[] };
+  content: string | Anthropic.ContentBlockParam[];
   /** Shorter where somebody waits for the answer. */
   timeoutMs?: number;
 }
-
-const messagesOf = (content: ClaudeRequest['content']): Anthropic.MessageParam[] =>
-  typeof content === 'object' && 'turns' in content ? content.turns : [{ role: 'user', content }];
 
 const ask = async (
   { feature, account, instructions, content, timeoutMs = TIMEOUT_MS }: ClaudeRequest,
@@ -55,7 +51,7 @@ const ask = async (
     max_tokens: MAX_TOKENS,
     output_config: { effort: 'low', ...(format && { format }) },
     ...(instructions && { system: instructions }),
-    messages: messagesOf(content),
+    messages: [{ role: 'user', content }],
   }, { timeout: timeoutMs });
 
   // Before the stop reason is looked at: an unusable answer is billed as well.

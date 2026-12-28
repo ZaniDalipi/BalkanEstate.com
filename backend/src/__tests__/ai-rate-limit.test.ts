@@ -19,7 +19,7 @@ jest.mock('../models/User', () => ({
 jest.mock('../controllers/aiController', () => ({
   generateDescription: ok, calculateDistances: ok, restyleRoom: ok, getRoomStyleUsage: ok,
 }));
-jest.mock('../modules/ai/presentation/searchController', () => ({ aiChat: ok, generateSearchName: ok }));
+jest.mock('../modules/ai/presentation/searchController', () => ({ generateSearchName: ok }));
 jest.mock('../controllers/neighborhoodInsightsController', () => ({
   getNeighborhoodInsights: ok, getUsageStats: ok,
 }));
@@ -48,7 +48,7 @@ function loadApp() {
 type Caller = { user?: string; ip?: string };
 type Route = readonly ['get' | 'post', string];
 
-const CHAT: Route = ['post', '/api/ai/chat'];
+const NAMES: Route = ['post', '/api/ai/generate-search-name'];
 const INSIGHTS: Route = ['post', '/api/neighborhood-insights'];
 const VALUATION: Route = ['post', '/api/valuations'];
 
@@ -66,7 +66,7 @@ async function useUp(app: express.Express, route: Route, caller: Caller, times =
 }
 
 describe('AI rate limit', () => {
-  it.each([['chat', CHAT], ['neighbourhood insights', INSIGHTS], ['valuations', VALUATION]])(
+  it.each([['search names', NAMES], ['neighbourhood insights', INSIGHTS], ['valuations', VALUATION]])(
     '%s: one user using up the limit does not block another user on the same IP',
     async (_name, route) => {
       const app = loadApp();
@@ -78,10 +78,10 @@ describe('AI rate limit', () => {
 
   it('follows the user across IPs and across all AI endpoints', async () => {
     const app = loadApp();
-    await useUp(app, CHAT, { user: 'alice', ip: '203.0.113.1' }, 20);
+    await useUp(app, NAMES, { user: 'alice', ip: '203.0.113.1' }, 20);
     await useUp(app, INSIGHTS, { user: 'alice', ip: '203.0.113.2' }, 20);
     await useUp(app, VALUATION, { user: 'alice', ip: '203.0.113.3' }, 20);
-    for (const route of [CHAT, INSIGHTS, VALUATION]) {
+    for (const route of [NAMES, INSIGHTS, VALUATION]) {
       expect(await status(app, route, { user: 'alice', ip: '203.0.113.4' })).toBe(429);
     }
   });
@@ -108,8 +108,8 @@ describe('AI rate limit', () => {
 
   it('requests without a login cannot use up anyone else\'s allowance', async () => {
     const app = loadApp();
-    for (let i = 0; i <= LIMIT; i++) expect(await status(app, CHAT, {})).toBe(401);
-    expect(await status(app, CHAT, { user: 'alice' })).toBe(200);
+    for (let i = 0; i <= LIMIT; i++) expect(await status(app, NAMES, {})).toBe(401);
+    expect(await status(app, NAMES, { user: 'alice' })).toBe(200);
     expect(await status(app, ['get', '/api/valuations/user/history'], {})).toBe(401);
   });
 });

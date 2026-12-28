@@ -25,7 +25,6 @@ const NoSubscriptionView: React.FC<NoSubscriptionViewProps> = ({
   const defaultBenefits = [
     t('subscription:noSubscription.benefit1', 'More listings every month'),
     t('subscription:noSubscription.benefit2', '3 Promo Coupons/Month'),
-    t('subscription:noSubscription.benefit3', 'Unlimited AI Chat'),
     t('subscription:noSubscription.benefit4', '20 Insights/Month'),
   ];
 

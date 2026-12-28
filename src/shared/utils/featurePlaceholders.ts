@@ -25,7 +25,6 @@ export interface ProductValues {
   teamMembersLimit?: number;
 
   // AI limits
-  aiMessagesLimit?: number;
   aiInsightsLimit?: number;
   imageDescriptionLimit?: number;
 
@@ -53,7 +52,6 @@ export const availablePlaceholders = [
   { key: '{featuredCoupons}', label: 'Featured Coupons', description: 'Featured coupons per month', example: '1' },
   { key: '{agentCoupons}', label: 'Agent Coupons', description: 'Coupons for inviting agents', example: '5' },
   { key: '{teamMembersLimit}', label: 'Team Members', description: 'Maximum team members allowed', example: '10' },
-  { key: '{aiMessagesLimit}', label: 'AI Messages', description: 'AI chat messages per month (-1 = unlimited)', example: '100' },
   { key: '{aiInsightsLimit}', label: 'AI Insights', description: 'AI insights per month (-1 = unlimited)', example: '50' },
   { key: '{imageDescriptionLimit}', label: 'Image Descriptions', description: 'Auto image descriptions per month', example: '20' },
   { key: '{savedSearchesLimit}', label: 'Saved Searches', description: 'Saved searches limit (-1 = unlimited)', example: '10' },
@@ -100,7 +98,6 @@ export function replacePlaceholders(feature: string, product: ProductValues): st
   result = result.replace(/\{featuredCoupons\}/g, formatValue(product.featuredCoupons));
   result = result.replace(/\{agentCoupons\}/g, formatValue(product.agentCoupons));
   result = result.replace(/\{teamMembersLimit\}/g, formatValue(product.teamMembersLimit));
-  result = result.replace(/\{aiMessagesLimit\}/g, formatValue(product.aiMessagesLimit));
   result = result.replace(/\{aiInsightsLimit\}/g, formatValue(product.aiInsightsLimit));
   result = result.replace(/\{imageDescriptionLimit\}/g, formatValue(product.imageDescriptionLimit));
   result = result.replace(/\{savedSearchesLimit\}/g, formatValue(product.savedSearchesLimit));
@@ -187,13 +184,10 @@ const featurePatterns: Array<{ pattern: RegExp; key: string; extractValues?: (ma
   { pattern: /^(\d+)\s*promo\s*coupons?\/month$/i, key: 'promoCouponsPerMonth', extractValues: (m) => ({ count: m[1] }) },
 
   // AI features
-  { pattern: /^Unlimited AI messages? per month$/i, key: 'unlimitedAiMessages' },
-  { pattern: /^(\d+)\s*AI messages? per month$/i, key: 'limitedAiMessages', extractValues: (m) => ({ count: m[1] }) },
   { pattern: /^Unlimited (?:AI )?insights? per month$/i, key: 'unlimitedAiInsights' },
   { pattern: /^(\d+)\s*insights? per month$/i, key: 'limitedAiInsights', extractValues: (m) => ({ count: m[1] }) },
   { pattern: /^Unlimited AI image descriptions? per month$/i, key: 'unlimitedAiImageDescriptions' },
   { pattern: /^(\d+)\s*AI image descriptions? per month$/i, key: 'limitedAiImageDescriptions', extractValues: (m) => ({ count: m[1] }) },
-  { pattern: /^Unlimited AI chat$/i, key: 'unlimitedAiChat' },
   { pattern: /^Unlimited AI & insights$/i, key: 'unlimitedAiAndInsights' },
 
   // Saved searches
@@ -221,7 +215,6 @@ const featurePatterns: Array<{ pattern: RegExp; key: string; extractValues?: (ma
   { pattern: /^Early access to new listings$/i, key: 'earlyAccessNewListings' },
   { pattern: /^Advanced market insights$/i, key: 'advancedMarketInsights' },
   { pattern: /^Instant Email notification$/i, key: 'instantEmailNotification' },
-  { pattern: /^(\d+)\s*AI messages$/i, key: 'aiMessages', extractValues: (m) => ({ count: m[1] }) },
   { pattern: /^(\d+)\s*Generate Insights$/i, key: 'generateInsights', extractValues: (m) => ({ count: m[1] }) },
   { pattern: /^(\d+)\s*Auto labeling images when creating new listing$/i, key: 'autoLabelingImages', extractValues: (m) => ({ count: m[1] }) },
 ];

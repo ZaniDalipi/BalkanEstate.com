@@ -101,10 +101,6 @@ export class PropertyApiClient {
   async logPropertyView(propertyId: string): Promise<void> {
     await httpClient.post(`/properties/${propertyId}/view`, undefined, false);
   }
-
-  async searchWithAI(query: string): Promise<any> {
-    return await httpClient.post('/properties/ai-search', { query }, false);
-  }
 }
 
 export const propertyApiClient = new PropertyApiClient();

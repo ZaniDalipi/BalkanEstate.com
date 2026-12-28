@@ -430,7 +430,6 @@
     "subtitle": "Publish more listings, boost visibility, and grow your business",
     "benefit1": "More listings every month",
     "benefit2": "3 Promo Coupons/Month",
-    "benefit3": "Unlimited AI Chat",
     "benefit4": "20 Insights/Month",
     "viewPlans": "View Plans & Pricing"
   },
@@ -471,7 +470,7 @@
       "youLlLoseAccessTo": "You'll lose access to:",
       "increasedPropertyListingLimits": "Increased property listing limits",
       "monthlyPromotionCoupons": "Monthly promotion coupons",
-      "aiMessagesMarketInsights": "AI messages & market insights",
+      "marketInsights": "Market insights",
       "priorityNotifications": "Priority notifications",
       "remindMeLater": "Remind me later",
       "loading": "Loading…",

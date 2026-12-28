@@ -369,69 +369,7 @@
     "delete": "Obriši Pretragu",
     "noSavedSearches": "Još nema sačuvanih pretraga"
   },
-  "ai": {
-    "title": "AI Pretraga",
-    "aiPropertySearch": "AI Pretraga Nekretnina",
-    "placeholder": "Recite mi šta tražite...",
-    "example": "npr. Moderan stan sa 3 spavaće sobe blizu centra grada sa balkonom i parkingom",
-    "searching": "Pretraga...",
-    "results": "AI je pronašao {{count}} odgovarajućih nekretnina",
-    "connectionError": "Žao nam je, trenutno imam problema sa povezivanjem. Molimo pokušajte ponovo za trenutak.",
-    "proceed": "Nastavi",
-    "beds": "spavaće sobe",
-    "baths": "kupatila",
-    "living": "dnevna",
-    "noResults": "Nema nekretnina koje odgovaraju Vašem opisu",
-    "tryDifferent": "Pokušajte opisati šta tražite na drugačiji način",
-    "suggestions": "Prijedlozi",
-    "recentSearches": "Nedavne Pretrage",
-    "clearHistory": "Obriši Historiju",
-    "voiceHint": "Isprobajte glasovnu pretragu",
-    "listening": "Slušam",
-    "foundProperties": "Pronađeno {{count}} nekretnina",
-    "suggestion1": "Moderan stan blizu centra grada",
-    "suggestion2": "Kuća sa baštom ispod €200 hiljada",
-    "suggestion3": "Vila s pogledom na more u Crnoj Gori",
-    "suggestion4": "Dvosoban stan za najam",
-    "assistantTitle": "Asistent za nekretnine",
-    "assistantHint": "Pitajte me bilo šta o nekretninama — upišite ili koristite glas",
-    "tapToSpeak": "Dodirnite za govor",
-    "speakNow": "Govorite sada...",
-    "stop": "Zaustavi",
-    "speaking": "Govorim...",
-    "stopSpeaking": "Zaustavi",
-    "replay": "Ponovi",
-    "muteAssistant": "Isključi glas",
-    "unmuteAssistant": "Uključi glas",
-    "ready": "Spreman pomoći",
-    "swipeDone": "{{count}} nekretnina sačuvano!",
-    "swipeNoneSaved": "Nijedna nekretnina nije sačuvana",
-    "swipeCheckFavorites": "Provjerite omiljene kako biste ih uporedili",
-    "swipeTryAgain": "Pokušajte drugu pretragu kako biste pronašli nekretninu iz snova",
-    "goToFavorites": "Idi na omiljene",
-    "saved": "sačuvano",
-    "swipeHint": "Listajte desno za čuvanje, lijevo za preskakanje",
-    "backToChat": "Nazad na razgovor",
-    "swipeTitle": "Vaša podudaranja",
-    "foundSwipe": "Pronađeno {{count}} nekretnina! Listajte kroz njih.",
-    "viewMatches": "Prikaži podudaranja",
-    "limitReached": {
-      "title": "Dostignut limit AI poruka",
-      "message": "Iskoristili ste svih {{limit}} besplatnih AI poruka ovog mjeseca.",
-      "resetsOn": "Vaše besplatne poruke se obnavljaju {{date}}.",
-      "upgradeToSellerPro": "Nadogradite na Prodavac Pro za neograničene AI poruke:",
-      "upgradeToBuyerPro": "Nadogradite na Kupac Pro za neograničene AI poruke:",
-      "benefit1": "Neograničene poruke AI asistenta za nekretnine",
-      "sellerBenefit2": "Oglasite do 250 nekretnina godišnje",
-      "sellerBenefit3": "AI opisi i uvidi o nekretninama",
-      "buyerBenefit2": "Trenutna obavještenja za nove oglase",
-      "buyerBenefit3": "Napredni tržišni uvidi i sačuvane pretrage",
-      "viewSellerPlans": "Pogledajte planove za prodavce",
-      "viewBuyerPlans": "Pogledajte planove za kupce",
-      "freeNote": "Besplatni plan uključuje {{limit}} AI poruka mjesečno.",
-      "chatMessage": "Dostigli ste mjesečni limit od {{limit}} besplatnih AI poruka. Nadogradite plan za neograničen pristup."
-    }
-  },
+  "searching": "Pretraga...",
   "energyRatings": {
     "any": "Bilo Koji",
     "aPlus": "A+",
@@ -558,7 +496,7 @@
     "in": "u",
     "acrossBalkans": "širom Balkana",
     "priceRange": "Raspon cijena",
-    "tagline": "Pretraga nekretnina pokretana vještačkom inteligencijom na BalkanEstateAI — 10 zemalja, 10 jezika."
+    "tagline": "Pretraga nekretnina na BalkanEstateAI — 10 zemalja, 10 jezika."
   },
   "saving": "Čuvanje...",
   "saveSearch": "Sačuvaj pretragu",
@@ -647,12 +585,6 @@
       "loadFailed": "Nijesmo uspjeli da učitamo oglase za ovu pretragu.",
       "tryAgain": "Pokušaj ponovo"
     },
-    "aiSearch": {
-      "agent": "Agent",
-      "private": "Privatno",
-      "stopRecording": "Zaustavi snimanje",
-      "startVoiceAssistant": "Pokreni glasovnog asistenta"
-    },
     "mapComponent": {
       "mapLoadingError": "Greška pri učitavanju mape",
       "unableToLoadTheMap": "Mapu nije moguće učitati. Možda je u pitanju privremeni problem.",
@@ -672,9 +604,7 @@
       "previousImage": "Prethodna slika",
       "nextImage": "Sljedeća slika"
     },
-    "propertyList": {
-      "signInToAccessAi": "Prijavite se za pristup AI pretrazi"
-    },
+    "propertyList": {},
     "virtualizedPropertyGrid": {
       "loadingMore": "Učitava se još..."
     },

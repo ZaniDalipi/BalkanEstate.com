@@ -510,7 +510,7 @@
   },
   "splash": {
     "loading": "Duke ngarkuar Balkan Estate...",
-    "tagline": "Kërkim pronash i fuqizuar nga IA në të gjithë Ballkanin"
+    "tagline": "Kërkim pronash në të gjithë Ballkanin"
   },
   "notFound": {
     "pageTitle": "Faqja nuk u gjet | BalkanEstate",
@@ -736,7 +736,7 @@
   "goHome": "Shko në faqen kryesore",
   "myAccount": "Llogaria ime",
   "login": "Hyr",
-  "heroTagline": "Kërkim pronash me AI në 10 vende të Ballkanit",
+  "heroTagline": "Kërkim pronash në 10 vende të Ballkanit",
   "weekdays": {
     "mon": "Hën",
     "tue": "Mar",
@@ -954,7 +954,6 @@
       "saveSearch": "Ruani kërkimin dhe ne do t'ju njoftojmë kur të dalin njoftime të reja që përputhen.",
       "mapOptions": "Opsionet e hartës kalojnë në pamje satelitore ose rrugore dhe mund të tregojnë rreziqe klimatike si përmbytjet ose nxehtësia.",
       "listFold": "Përdorni skedën në anë të hartës për të palosur listën dhe për të parë gjithë hartën.",
-      "aiSwipe": "Pyesni Kërkimin me AI me fjalët tuaja. Te përputhjet, rrëshqitni djathtas për të ruajtur një shtëpi dhe majtas për ta kaluar.",
       "swipeBack": "Rrëshqitni nga skaji i majtë i ekranit për t'u kthyer mbrapa.",
       "submitShortcut": "Në formularët e mesazheve dhe kontaktit, shtypni Ctrl + Enter (⌘ + Enter në Mac) për të dërguar.",
       "findTips": "Të gjitha këshillat janë në menu te Këshilla, sa herë t'i doni."

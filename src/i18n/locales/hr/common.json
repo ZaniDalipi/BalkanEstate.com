@@ -510,7 +510,7 @@
   },
   "splash": {
     "loading": "Učitavanje Balkan Estate...",
-    "tagline": "Pretraga nekretnina pokretana umjetnom inteligencijom diljem Balkana"
+    "tagline": "Pretraga nekretnina diljem Balkana"
   },
   "notFound": {
     "pageTitle": "Stranica nije pronađena | BalkanEstate",
@@ -736,7 +736,7 @@
   "goHome": "Idi na početnu",
   "myAccount": "Moj račun",
   "login": "Prijava",
-  "heroTagline": "Pretraživanje nekretnina uz AI u 10 balkanskih zemalja",
+  "heroTagline": "Pretraživanje nekretnina u 10 balkanskih zemalja",
   "weekdays": {
     "mon": "Pon",
     "tue": "Uto",
@@ -954,7 +954,6 @@
       "saveSearch": "Spremite pretragu i javit ćemo vam kad se pojave novi odgovarajući oglasi.",
       "mapOptions": "Opcije karte prebacuju na satelitski ili ulični prikaz i mogu prikazati klimatske rizike poput poplava ili vrućine.",
       "listFold": "Karticom na rubu karte sklopite popis i vidite cijelu kartu.",
-      "aiSwipe": "Pitajte AI pretragu svojim riječima. U rezultatima povucite desno da spremite dom, a lijevo da ga preskočite.",
       "swipeBack": "Povucite od lijevog ruba zaslona da se vratite natrag.",
       "submitShortcut": "U obrascima za poruke i kontakt pritisnite Ctrl + Enter (⌘ + Enter na Macu) za slanje.",
       "findTips": "Svi savjeti su u izborniku pod Savjeti, kad god vam zatrebaju."

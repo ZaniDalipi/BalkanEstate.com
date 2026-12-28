@@ -45,8 +45,7 @@ export const FlyToController: React.FC<{
 export const MapEvents: React.FC<{
   onMove: (bounds: L.LatLngBounds, center: L.LatLng, zoom: number) => void;
   mapBounds: L.LatLngBounds | null;
-  searchMode: 'manual' | 'ai';
-}> = ({ onMove, mapBounds, searchMode }) => {
+}> = ({ onMove, mapBounds }) => {
   const map = useMap();
   const hasInitialized = useRef(false);
 
@@ -146,22 +145,6 @@ export const MapEvents: React.FC<{
       return () => clearTimeout(timer);
     }
   }, [map, mapBounds]);
-
-  useEffect(() => {
-    // When the search mode changes (e.g., from manual to AI), the left panel's content
-    // might change, causing a layout shift. We need to tell the map to re-check
-    // its container size to fill the space correctly.
-    const timer = setTimeout(() => {
-      try {
-        if (map && map.getContainer()) {
-          map.invalidateSize();
-        }
-      } catch (e) {
-        // Map not ready yet, ignore
-      }
-    }, 50); // A small delay to let layout settle
-    return () => clearTimeout(timer);
-  }, [map, searchMode]);
 
   useMapEvents({
     load: () => {

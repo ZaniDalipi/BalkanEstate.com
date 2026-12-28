@@ -246,18 +246,6 @@
   "premiumFeatures": {
     "title": "Otključajte Premium Značajke",
     "subtitle": "Podignite svoje iskustvo s nekretninama na višu razinu s AI alatima i naprednim značajkama",
-    "aiSearch": {
-      "title": "AI Pretraživanje",
-      "badge": "PRO",
-      "desc": "Opišite svoju nekretninu iz snova prirodnim jezikom i pustite AI da pronađe savršena poklapanja",
-      "example": "Primjer: 'Pronađi mi stan s 3 spavaće sobe blizu centra grada s parkingom, ispod 200.000 €'",
-      "features": {
-        "natural": "Prirodni jezični upiti",
-        "smart": "Pametno poklapanje nekretnina",
-        "learn": "Uči vaše preference",
-        "instant": "Trenutni rezultati"
-      }
-    },
     "aiDescription": {
       "title": "AI Generator Automatskih Opisa",
       "badge": "PRO",
@@ -590,7 +578,7 @@
         "listings": "Mjesečna kvota oglasa",
         "promotions": "3 promotivna kupona/mjesec",
         "profile": "Osobni profil agenta",
-        "ai": "Neograničeni AI razgovor i uvidi",
+        "ai": "Neograničeni uvidi",
         "analytics": "Napredna kontrolna ploča analitike",
         "support": "Prioritetna podrška"
       }
@@ -737,7 +725,6 @@
       "features": {
         "listings": "3 aktivna oglasa",
         "searches": "3 spremljena pretraživanja",
-        "ai": "3 AI poruke u razgovoru",
         "photos": "Galerija fotografija (do 10 slika)",
         "messaging": "Izravno slanje poruka",
         "analytics": "Osnovna analitika"
@@ -753,7 +740,7 @@
       "features": {
         "listings": "Mjesečna kvota oglasa",
         "promotions": "3 promotivna kupona/mjesec",
-        "ai": "Neograničeni AI razgovor i uvidi",
+        "ai": "Neograničeni uvidi",
         "searches": "Neograničena spremljena pretraživanja",
         "analytics": "Napredna kontrolna ploča analitike",
         "leads": "Alati za upravljanje potencijalnim klijentima",
@@ -869,8 +856,6 @@
   },
   "ui": {
     "howItWorksPage": {
-      "aiSearch": "AI pretraživanje",
-      "findMeA": "Pronađi mi...",
       "features": "Značajke",
       "forever": "zauvijek"
     }

@@ -276,16 +276,6 @@ const PricingManagerForm: React.FC<PricingManagerFormProps> = ({
             <p className="text-xs text-cyan-700 mb-3">{t('admin:pricing.form.aiSectionHelp', 'Use -1 for unlimited')}</p>
             <div className="grid grid-cols-3 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">{t('admin:pricing.form.aiMessagesPerMonth', 'AI Messages/mo')}</label>
-                <input
-                  type="number"
-                  value={editingProduct.aiMessagesLimit ?? 0}
-                  onChange={(e) => handleNumberChange('aiMessagesLimit', e.target.value, -1)}
-                  min="-1"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
-                />
-              </div>
-              <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">{t('admin:pricing.form.insightsPerMonth', 'Insights/mo')}</label>
                 <input
                   type="number"

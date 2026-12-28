@@ -33,7 +33,6 @@ Property search in the Balkans is split up: one portal per country, a different 
 |---|---|
 | 🌍 **10 countries** | Serbia · Montenegro · Croatia · Bosnia & Herzegovina · North Macedonia · Albania · Kosovo · Bulgaria · Romania · Greece |
 | 🗣️ **10 languages** | English, Albanian, Serbian, Bulgarian, Croatian, Bosnian, Macedonian, Montenegrin, Romanian, Greek, each with its own URL prefix (`/en/…`, `/sq/…`) |
-| 🤖 **AI search** | Describe the home you want in plain words (*"sea-view 2-bed in Budva under €200k"*) and get results |
 | 🗺️ **Map first** | Clustered markers, heatmaps, cadastre layers and neighbourhood insights |
 
 ## ✨ Features

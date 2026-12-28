@@ -3,9 +3,8 @@ import { useTranslation } from 'react-i18next';
 import L from 'leaflet';
 import { useAppContext } from '@/context/AppContext';
 import type { CountryData } from '@/src/shared/geo/countries';
-import { initialFilters, type ChatMessage, type Filters } from '@/types';
+import { initialFilters, type Filters } from '@/types';
 import { serializeBounds } from '../mapBounds';
-import { useAiFilters } from './useAiFilters';
 import { useFilterActions } from './useFilterActions';
 import { useFilterSheet } from './useFilterSheet';
 import { useMapHint } from './useMapHint';
@@ -29,7 +28,7 @@ interface Toast {
 export function useSearchPage() {
     const { t } = useTranslation(['search', 'common']);
     const { state, dispatch, updateSearchPageState } = useAppContext();
-    const { mapBoundsJSON, mobileView, searchMode, aiChatHistory, isAiChatModalOpen, isFiltersOpen, searchBoxText } = state.searchPageState;
+    const { mapBoundsJSON, mobileView, isFiltersOpen, searchBoxText } = state.searchPageState;
 
     const { isMobile, isTablet } = useSearchScreen();
     const [toast, setToast] = useState<Toast>({ show: false, message: '', type: 'success' });
@@ -77,7 +76,6 @@ export function useSearchPage() {
     });
     const { localFilters, setLocalFilters, handleLocalFilterChange } = useFilterSheet(isFiltersOpen, filters);
     const { isSaving, handleSaveSearch } = useSaveSearch({ criteria, mapBounds, drawnBounds, showToast });
-    const handleApplyAiFilters = useAiFilters({ applyFilters, flyTo, setDrawnArea });
     const { seoTitle, seoDescription } = useSearchSeo(filters);
 
     const handleResetFilters = useCallback(() => {
@@ -115,20 +113,18 @@ export function useSearchPage() {
 
     const handleResetView = useCallback(() => flyTo({ center: [42.5, 20.5], zoom: 6 }), [flyTo]);
     const handleSearchClick = useCallback(() => handleSearch(), [handleSearch]);
-    const handleSearchModeChange = useCallback((mode: 'manual' | 'ai') => updateSearchPageState({ searchMode: mode }), [updateSearchPageState]);
-    const handleAiChatHistoryChange = useCallback((history: ChatMessage[]) => updateSearchPageState({ aiChatHistory: history }), [updateSearchPageState]);
 
     return {
         t, dispatch, updateSearchPageState,
         isAuthenticated: state.isAuthenticated, currentUser: state.currentUser,
-        filters, mobileView, searchMode, aiChatHistory, isAiChatModalOpen, isFiltersOpen,
+        filters, mobileView, isFiltersOpen,
         isMobile, isTablet, toast, setToast, isSaving, isDrawing, flyToTarget, localFilters, searchWrapperRef,
         isSearchingLocation, hoveredPropertyId, setHoveredPropertyId, showMapHint, setShowMapHint, showDrawHint, setShowDrawHint,
         mapBounds, mapCentre, drawnBounds, userLocation, seoTitle, seoDescription,
         ...results, isLoadingProperties, isSearchError, retrySearch,
         handleSelectSuggestion, toggleDrawing, handleDrawComplete, handleFilterChange, handleFiltersPatch, handleSearch,
         handleLocalFilterChange, handleResetFilters, handleSortChange, handleSaveSearch,
-        handleSearchClick, handleSearchModeChange, handleAiChatHistoryChange, handleMapMove,
-        handleRecenterOnUser, handleResetView, handleApplyAiFilters, handleApplyFiltersFromModal, onFlyComplete,
+        handleSearchClick, handleMapMove,
+        handleRecenterOnUser, handleResetView, handleApplyFiltersFromModal, onFlyComplete,
     };
 }

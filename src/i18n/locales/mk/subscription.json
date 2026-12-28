@@ -432,7 +432,6 @@
     "subtitle": "Објавувајте повеќе огласи, зголемете ја видливоста и развијте го бизнисот",
     "benefit1": "Повеќе огласи секој месец",
     "benefit2": "3 промотивни купони/месец",
-    "benefit3": "Неограничен AI разговор",
     "benefit4": "20 анализи/месец",
     "viewPlans": "Види планови и цени"
   },
@@ -473,7 +472,7 @@
       "youLlLoseAccessTo": "Ќе изгубите пристап до:",
       "increasedPropertyListingLimits": "Зголемени лимити на огласи",
       "monthlyPromotionCoupons": "Месечни промотивни купони",
-      "aiMessagesMarketInsights": "AI пораки и пазарни анализи",
+      "marketInsights": "Пазарни анализи",
       "priorityNotifications": "Приоритетни известувања",
       "remindMeLater": "Потсети ме подоцна",
       "loading": "Се вчитува…",

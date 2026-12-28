@@ -1675,7 +1675,7 @@ per m² (`GET /api/market-prices`, `services/marketPages/marketPriceTable.ts`).
 | Feature | Provider | Code |
 |---|---|---|
 | Neighbourhood insights, AI listing creator (photos → form), listing distances | Claude | `backend/src/modules/ai/` |
-| AI search chat, saved-search names | Claude | `backend/src/modules/ai/` |
+| Saved-search names | Claude | `backend/src/modules/ai/` |
 | Property valuation, city market data | Claude | `propertyValuationService.ts`, `cityMarketDataService.ts` |
 | Room styler (images) | Gemini or Cloudflare | `backend/src/services/geminiService.ts` |
 

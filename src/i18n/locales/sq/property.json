@@ -911,17 +911,6 @@
     "beds": "Dhoma gjumi",
     "baths": "Banjo"
   },
-  "ai": {
-    "swipeDone": "{{count}} prona u ruajtën!",
-    "swipeNoneSaved": "Nuk u ruajt asnjë pronë",
-    "swipeCheckFavorites": "Shikoni të preferuarat tuaja për t'i krahasuar",
-    "swipeTryAgain": "Provoni një kërkim tjetër për të gjetur pronën e ëndrrave",
-    "goToFavorites": "Shko te të preferuarat",
-    "backToChat": "Kthehu te biseda",
-    "swipeTitle": "Përputhjet tuaja",
-    "saved": "u ruajt",
-    "swipeHint": "Rrëshqit djathtas për ta ruajtur, majtas për ta kaluar"
-  },
   "priceDrop": "ULJE ÇMIMI",
   "priceUp": "RRITJE ÇMIMI",
   "errors": {

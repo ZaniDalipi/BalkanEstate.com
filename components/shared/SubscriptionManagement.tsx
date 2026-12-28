@@ -74,7 +74,6 @@ interface ProductData {
   agentCoupons?: number;
   teamMembersLimit?: number;
   savedSearchesLimit?: number;
-  aiMessagesLimit?: number;
   aiInsightsLimit?: number;
   imageDescriptionLimit?: number;
   durationDays?: number;
@@ -97,7 +96,6 @@ interface Plan {
   // Dynamic feature limits
   savedSearchesLimit?: number | 'unlimited';
   promotionCouponsMonthly?: number | 'shared';
-  aiMessagesLimit?: number | 'unlimited';
   analyticsLevel?: 'basic' | 'advanced' | 'full';
   supportType?: 'email' | 'priority' | 'agency';
 }
@@ -115,7 +113,6 @@ const FREE_PLAN: Plan = {
   tier: 0,
   savedSearchesLimit: 3,
   promotionCouponsMonthly: 0,
-  aiMessagesLimit: 3,
   analyticsLevel: 'basic',
   supportType: 'email',
 };
@@ -128,7 +125,7 @@ const AGENCY_AGENT_PLAN: Plan = {
   price: 0,
   period: 'month',
   periodMonths: 1,
-  features: ['30 active listings per month', 'Unlimited saved searches', 'Unlimited AI chat', 'Full analytics', 'Agency team support'],
+  features: ['30 active listings per month', 'Unlimited saved searches', 'Full analytics', 'Agency team support'],
   listingLimit: 30,
   color: '#0d9488',
   tier: 2,
@@ -136,7 +133,6 @@ const AGENCY_AGENT_PLAN: Plan = {
   badgeColor: 'emerald',
   savedSearchesLimit: 'unlimited',
   promotionCouponsMonthly: 'shared',
-  aiMessagesLimit: 'unlimited',
   analyticsLevel: 'full',
   supportType: 'agency',
 };
@@ -327,7 +323,6 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
     // Use actual product values from DB, with fallbacks only for missing data
     const savedSearches = product.savedSearchesLimit;
     const promoCoupons = product.promotionCoupons;
-    const aiMessages = product.aiMessagesLimit;
 
     return {
       id: product.productId,
@@ -346,7 +341,6 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
       // Use actual DB values - (-1 means unlimited)
       savedSearchesLimit: savedSearches === -1 ? 'unlimited' : (savedSearches ?? 3),
       promotionCouponsMonthly: promoCoupons ?? 0,
-      aiMessagesLimit: aiMessages === -1 ? 'unlimited' : (aiMessages ?? 3),
       // These are tier-based features (not stored in DB)
       analyticsLevel: isEnterprise ? 'full' : isPro ? 'advanced' : 'basic',
       supportType: isEnterprise ? 'priority' : isPro ? 'priority' : 'email',
@@ -678,7 +672,6 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
       agentCoupons: product.agentCoupons,
       teamMembersLimit: product.teamMembersLimit,
       savedSearchesLimit: product.savedSearchesLimit,
-      aiMessagesLimit: product.aiMessagesLimit,
       aiInsightsLimit: product.aiInsightsLimit,
       imageDescriptionLimit: product.imageDescriptionLimit,
       price: product.price,
@@ -1100,7 +1093,7 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
     const rawBenefits: string[] = featuredProduct?.features?.slice(0, 4) ?? (
       isBuyerRole
         ? ['Instant Property Alerts', 'Unlimited Saved Searches', 'Early Access to Listings', 'Advanced Market Insights']
-        : ['{listingsLimit} listings per month', '3 Promo Coupons/Month', 'Unlimited AI Chat', '20 Insights/Month']
+        : ['{listingsLimit} listings per month', '3 Promo Coupons/Month', '20 Insights/Month']
     );
     // Replace {listingsLimit} and other placeholders with actual product values
     const noBenefits = featuredProduct

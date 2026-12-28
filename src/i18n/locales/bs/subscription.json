@@ -432,7 +432,6 @@
     "subtitle": "Objavljujte više oglasa, povećajte vidljivost i razvijte posao",
     "benefit1": "Više oglasa svakog mjeseca",
     "benefit2": "3 promotivna kupona/mjesečno",
-    "benefit3": "Neograničen AI chat",
     "benefit4": "20 analiza/mjesečno",
     "viewPlans": "Pogledaj planove i cijene"
   },
@@ -473,7 +472,7 @@
       "youLlLoseAccessTo": "Izgubit ćete pristup:",
       "increasedPropertyListingLimits": "Povećana ograničenja oglasa",
       "monthlyPromotionCoupons": "Mjesečni promotivni kuponi",
-      "aiMessagesMarketInsights": "AI poruke i analize tržišta",
+      "marketInsights": "Analize tržišta",
       "priorityNotifications": "Prioritetna obavještenja",
       "remindMeLater": "Podsjeti me kasnije",
       "loading": "Učitavanje…",

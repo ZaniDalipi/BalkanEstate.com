@@ -432,7 +432,6 @@
     "subtitle": "Publikoni më shumë shpallje, rritni dukshmërinë dhe zhvilloni biznesin tuaj",
     "benefit1": "Më shumë shpallje çdo muaj",
     "benefit2": "3 kupona promovimi/muaj",
-    "benefit3": "Bisedë AI pa kufi",
     "benefit4": "20 analiza/muaj",
     "viewPlans": "Shiko planet dhe çmimet"
   },
@@ -473,7 +472,7 @@
       "youLlLoseAccessTo": "Do të humbni qasjen në:",
       "increasedPropertyListingLimits": "Kufij më të lartë shpalljesh",
       "monthlyPromotionCoupons": "Kupona mujorë promovimi",
-      "aiMessagesMarketInsights": "Mesazhe AI dhe analiza tregu",
+      "marketInsights": "Analiza tregu",
       "priorityNotifications": "Njoftime prioritare",
       "remindMeLater": "Më kujto më vonë",
       "loading": "Duke u ngarkuar…",

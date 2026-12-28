@@ -912,17 +912,6 @@
     "beds": "Dormitoare",
     "baths": "Băi"
   },
-  "ai": {
-    "swipeDone": "{{count}} proprietăți salvate!",
-    "swipeNoneSaved": "Nicio proprietate salvată",
-    "swipeCheckFavorites": "Verifică favoritele pentru a le compara",
-    "swipeTryAgain": "Încearcă o altă căutare pentru a găsi proprietatea visurilor tale",
-    "goToFavorites": "Mergi la favorite",
-    "backToChat": "Înapoi la chat",
-    "swipeTitle": "Potrivirile tale",
-    "saved": "salvate",
-    "swipeHint": "Glisează la dreapta pentru a salva, la stânga pentru a sări"
-  },
   "priceDrop": "PREȚ REDUS",
   "priceUp": "PREȚ CRESCUT",
   "errors": {

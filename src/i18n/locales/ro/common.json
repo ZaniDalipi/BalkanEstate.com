@@ -510,7 +510,7 @@
   },
   "splash": {
     "loading": "Se încarcă Balkan Estate...",
-    "tagline": "Căutare de proprietăți bazată pe inteligență artificială în Balcani"
+    "tagline": "Căutare de proprietăți în Balcani"
   },
   "notFound": {
     "pageTitle": "Pagina nu a fost găsită | BalkanEstate",
@@ -736,7 +736,7 @@
   "goHome": "Mergi la pagina principală",
   "myAccount": "Contul meu",
   "login": "Autentificare",
-  "heroTagline": "Căutare de proprietăți cu AI în 10 țări din Balcani",
+  "heroTagline": "Căutare de proprietăți în 10 țări din Balcani",
   "weekdays": {
     "mon": "Lun",
     "tue": "Mar",
@@ -954,7 +954,6 @@
       "saveSearch": "Salvați căutarea și vă anunțăm când apar anunțuri noi potrivite.",
       "mapOptions": "Opțiunile hărții trec la vedere din satelit sau stradală și pot arăta riscuri climatice precum inundații sau caniculă.",
       "listFold": "Folosiți fila de la marginea hărții pentru a plia lista și a vedea toată harta.",
-      "aiSwipe": "Întrebați Căutarea AI cu propriile cuvinte. În potriviri, glisați la dreapta pentru a salva o casă și la stânga pentru a trece peste ea.",
       "swipeBack": "Glisați de la marginea din stânga a ecranului pentru a reveni.",
       "submitShortcut": "În formularele de mesaje și contact, apăsați Ctrl + Enter (⌘ + Enter pe Mac) pentru a trimite.",
       "findTips": "Toate sfaturile sunt în meniu, la Sfaturi, oricând le doriți."

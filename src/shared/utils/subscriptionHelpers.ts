@@ -647,7 +647,7 @@ export function getUpgradeOptions(
         '20 active listings per month (vs 3)',
         '3 promotion coupons per month (2 highlighted + 1 premium)',
         '20 insights per month',
-        'Unlimited AI chat & saved searches',
+        'Unlimited saved searches',
         'Unlimited auto-generate image descriptions',
       ],
     });
@@ -659,7 +659,7 @@ export function getUpgradeOptions(
         '3 promotion coupons per month (2 highlighted + 1 premium)',
         '14-day promotions (vs 7-day)',
         '20 insights per month',
-        'Unlimited AI chat & saved searches',
+        'Unlimited saved searches',
         'Save over 30% vs monthly',
       ],
     });

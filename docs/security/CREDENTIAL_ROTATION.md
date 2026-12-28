@@ -9,8 +9,8 @@ screenshot.**
 A Google AI key was exposed before. Whoever copied it can use it until it is revoked; taking it out of the code or
 making the repository private does not help.
 
-- [ ] **Google AI key.** Google Cloud → APIs & Services → Credentials. Make a new key in a project of its own, restricted
-      to the *Generative Language API*. Put it into Railway as `GOOGLE_AI_API_KEY`, restart, try the search assistant.
+- [ ] **Google AI key** (only if the room styler runs on Gemini; otherwise just delete it). Google Cloud → APIs & Services → Credentials. Make a new key in a project of its own, restricted
+      to the *Generative Language API*. Put it into Railway as `GOOGLE_AI_API_KEY`, restart, try the room styler.
       Then **delete** the old key and remove `GEMINI_API_KEY` from Railway.
 - [ ] Look for any `VITE_GEMINI…`, `VITE_GOOGLE_AI…` or similar in GitHub's secrets, Cloudflare Pages and Railway, and delete it.
 - [ ] **Google Maps key.** It is public by design. Restrict it to our websites and to the Maps JavaScript and Places APIs. If it

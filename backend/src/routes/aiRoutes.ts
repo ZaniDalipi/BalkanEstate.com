@@ -9,7 +9,7 @@ import {
   restyleRoom,
   getRoomStyleUsage,
 } from '../controllers/aiController';
-import { aiChat, generateSearchName } from '../modules/ai/presentation/searchController';
+import { generateSearchName } from '../modules/ai/presentation/searchController';
 
 const router = express.Router();
 
@@ -28,9 +28,6 @@ router.post(
 
 // POST /api/ai/calculate-distances - Calculate distances to key amenities
 router.post('/calculate-distances', calculateDistances);
-
-// POST /api/ai/chat - AI real estate assistant chat
-router.post('/chat', aiChat);
 
 // POST /api/ai/generate-search-name - Generate human-readable search name
 router.post('/generate-search-name', generateSearchName);

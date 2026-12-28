@@ -9,7 +9,7 @@ import { sniffVideo } from '../utils/sniffVideo';
  * public `/api/site-content/showcase-demo` route already serves it.
  */
 export const SHOWCASE_SECTION = 'showcase-demo';
-export const SHOWCASE_FEATURES = ['aiSearch', '3dMap', 'messaging', 'valuation', 'calculators', 'promotions', 'languages', 'profiles'] as const;
+export const SHOWCASE_FEATURES = ['3dMap', 'messaging', 'valuation', 'calculators', 'promotions', 'languages', 'profiles'] as const;
 export type ShowcaseFeature = (typeof SHOWCASE_FEATURES)[number];
 
 export const MAX_IMAGE_BYTES = 10 * 1024 * 1024;

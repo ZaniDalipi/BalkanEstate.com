@@ -911,17 +911,6 @@
     "beds": "Beds",
     "baths": "Baths"
   },
-  "ai": {
-    "swipeDone": "{{count}} properties saved!",
-    "swipeNoneSaved": "No properties saved",
-    "swipeCheckFavorites": "Check your favorites to compare them",
-    "swipeTryAgain": "Try a different search to find your dream property",
-    "goToFavorites": "Go to Favorites",
-    "backToChat": "Back to Chat",
-    "swipeTitle": "Your Matches",
-    "saved": "saved",
-    "swipeHint": "Swipe right to save, left to skip"
-  },
   "priceDrop": "PRICE DROP",
   "priceUp": "PRICE UP",
   "errors": {

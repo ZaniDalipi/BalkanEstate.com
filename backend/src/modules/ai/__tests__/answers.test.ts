@@ -1,7 +1,6 @@
 process.env.SKIP_TEST_DB = 'true';
 import { readCityFigures } from '../domain/cityFigures';
 import { accountDailyCalls, dailyCalls } from '../domain/dailyLimit';
-import { readChatReply } from '../domain/searchChat';
 import { readValuationOpinion } from '../domain/valuationInsight';
 import { isPassingError } from '../infrastructure/geminiRetry';
 
@@ -15,17 +14,6 @@ describe('what is believed of an answer', () => {
     for (const bad of ['', null, [], { ...opinion, estimatedValue: 'a lot' }, { ...opinion, aiInsights: {} }]) {
       expect(readValuationOpinion(bad, 100_000)).toBeNull();
     }
-  });
-
-  it('a chat reply without the right shape asks to say it again', () => {
-    for (const bad of ['', 'oops', '[]', '{"responseMessage":5}']) expect(readChatReply(bad)).toMatchObject({ searchQuery: null, isFinalQuery: false });
-    expect(readChatReply('{"responseMessage":"ok","isFinalQuery":"true"}')).toEqual({ responseMessage: 'ok', searchQuery: null, isFinalQuery: false });
-    expect(readChatReply(JSON.stringify({ responseMessage: 'x'.repeat(9_999), isFinalQuery: true })).responseMessage).toHaveLength(2_000);
-  });
-
-  it('a chat reply is found inside a code fence or behind a word too', () => {
-    const reply = { responseMessage: 'Kuća u {Nišu}', searchQuery: { location: 'Nis' }, isFinalQuery: true };
-    expect(readChatReply(`Here you go:\n\`\`\`json\n${JSON.stringify(reply)}\n\`\`\``)).toEqual(reply);
   });
 
   it('city figures are for the cities asked, with possible numbers', () => {

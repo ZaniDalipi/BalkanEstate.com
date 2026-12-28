@@ -19,7 +19,6 @@ export interface Plan {
   highlighted?: boolean;
   savedSearchesLimit?: number | 'unlimited';
   promotionCouponsMonthly?: number | 'shared';
-  aiMessagesLimit?: number | 'unlimited';
   analyticsLevel?: 'basic' | 'advanced' | 'full';
   supportType?: 'email' | 'priority' | 'agency';
 }
@@ -37,7 +36,6 @@ export const FREE_PLAN: Plan = {
   tier: 0,
   savedSearchesLimit: 3,
   promotionCouponsMonthly: 0,
-  aiMessagesLimit: 3,
   analyticsLevel: 'basic',
   supportType: 'email',
 };
@@ -51,7 +49,7 @@ export const AGENCY_AGENT_PLAN: Plan = {
   price: 0,
   period: 'month',
   periodMonths: 1,
-  features: ['30 active listings per month', 'Unlimited saved searches', 'Unlimited AI chat', 'Full analytics', 'Agency team support'],
+  features: ['30 active listings per month', 'Unlimited saved searches', 'Full analytics', 'Agency team support'],
   listingLimit: 30, // Fallback — overridden by DB Product.listingsLimit when available
   color: 'bg-emerald-500',
   tier: 2,
@@ -59,7 +57,6 @@ export const AGENCY_AGENT_PLAN: Plan = {
   badgeColor: 'emerald',
   savedSearchesLimit: 'unlimited',
   promotionCouponsMonthly: 'shared',
-  aiMessagesLimit: 'unlimited',
   analyticsLevel: 'full',
   supportType: 'agency',
 };

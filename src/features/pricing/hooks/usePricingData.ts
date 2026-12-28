@@ -33,7 +33,6 @@ export interface Product {
   residencesPerYear?: number;
   // AI & Insights
   savedSearchesLimit?: number;
-  aiMessagesLimit?: number;
   aiInsightsLimit?: number;
   imageDescriptionLimit?: number;
   // Other

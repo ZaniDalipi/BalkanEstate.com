@@ -432,7 +432,6 @@
     "subtitle": "Publică mai multe anunțuri, crește vizibilitatea și dezvoltă-ți afacerea",
     "benefit1": "Mai multe anunțuri în fiecare lună",
     "benefit2": "3 cupoane promoționale/lună",
-    "benefit3": "Chat AI nelimitat",
     "benefit4": "20 analize/lună",
     "viewPlans": "Vezi planurile și prețurile"
   },
@@ -473,7 +472,7 @@
       "youLlLoseAccessTo": "Vei pierde accesul la:",
       "increasedPropertyListingLimits": "Limite mai mari de anunțuri",
       "monthlyPromotionCoupons": "Cupoane lunare de promovare",
-      "aiMessagesMarketInsights": "Mesaje AI și analize de piață",
+      "marketInsights": "Analize de piață",
       "priorityNotifications": "Notificări prioritare",
       "remindMeLater": "Amintește-mi mai târziu",
       "loading": "Se încarcă…",

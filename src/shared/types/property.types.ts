@@ -413,11 +413,11 @@ export interface Filters {
   constructionStatus?: 'any' | ConstructionStatus;
   /** Minimum number of kitchens. Unset in filters saved before it existed. */
   minKitchens?: number | null;
-  /** Leave out listings whose distance is unknown when a distance filter is set. Set by AI search. */
+  /** Leave out listings whose distance is unknown when a distance filter is set. Older links and saved searches carry it. */
   requireKnownDistances?: boolean;
   /** Direction the property faces. Unset in filters saved before it existed; read as 'any'. */
   orientation?: Orientation;
-  /** Most bedrooms; equal to `beds` for an exact count. Set by AI search; cleared when bedrooms are picked by hand. */
+  /** Most bedrooms; equal to `beds` for an exact count. Cleared when bedrooms are picked by hand. */
   maxBeds?: number | null;
 }
 

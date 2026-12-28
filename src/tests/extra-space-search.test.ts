@@ -1,11 +1,10 @@
 import { describe, it, expect } from 'vitest';
-import type { Property, Filters, AiSearchQuery } from '@/types';
+import type { Property, Filters } from '@/types';
 import { initialFilters } from '@/types';
 import { filterProperties } from '@/utils/propertyUtils';
 import { featureMatchRequest } from '@/utils/featureMatchRequest';
 import { parseSearchQuery } from '@/shared/search';
 import { applyQueryToFilters } from '@/src/features/search/universal/queryToFilters';
-import { aiQueryToFilters } from '@/src/features/search/ai/aiQueryToFilters';
 import {
   listingHasBalcony,
   listingHasTerrace,
@@ -155,17 +154,5 @@ describe('typing a search', () => {
     expect(filters).toMatchObject({ propertyType: 'house', hasTerrace: true, hasBasement: true });
     const garageSearch = applyQueryToFilters(initialFilters, 'garage Durres').filters;
     expect(garageSearch).toMatchObject({ propertyType: 'parking', minParking: null });
-  });
-});
-
-describe('the AI assistant', () => {
-  it('sets terraces and basements on their own filters', () => {
-    const filters = aiQueryToFilters({ hasTerrace: true, hasBasement: true } as AiSearchQuery);
-    expect(filters).toMatchObject({ hasTerrace: true, hasBasement: true });
-  });
-
-  it('moves terrace and cellar amenity words onto their filters', () => {
-    const filters = aiQueryToFilters({ amenities: ['terrace', 'cellar'] } as AiSearchQuery);
-    expect(filters).toMatchObject({ hasTerrace: true, hasBasement: true, hasBalcony: null });
   });
 });

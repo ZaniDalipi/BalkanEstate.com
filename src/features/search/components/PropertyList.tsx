@@ -1,13 +1,12 @@
 import React, { useState, useRef, useEffect, memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Property, ChatMessage, AiSearchQuery, Filters, SellerType, FurnishingStatus, HeatingType, PropertyCondition, ViewType, EnergyRating, Orientation } from '@/types';
+import { Property, Filters, SellerType, FurnishingStatus, HeatingType, PropertyCondition, ViewType, EnergyRating, Orientation } from '@/types';
 import { amenityAlternatives, amenityLabel } from '@/utils/amenityMatch';
 import { bedroomOptionLabel } from '@/utils/bedroomFilter';
 import { ORIENTATION_OPTIONS } from '../filters/orientationOptions';
 import PropertyCard from '@/src/features/property-details/components/PropertyCard';
 import HighlightedPropertiesSection from '@/src/features/property-details/components/HighlightedPropertiesSection';
 import { SearchIcon, XMarkIcon, BellIcon, ChevronUpIcon, ChevronDownIcon, PencilIcon, XCircleIcon, MapPinIcon, SpinnerIcon } from '@/constants';
-import AiSearch from './AiSearch';
 import OutOfAreaBanner from '@/src/components/search/OutOfAreaBanner';
 import type { OutOfAreaKind } from '../outOfArea';
 import MoreMatchesNote from './MoreMatchesNote';
@@ -36,12 +35,7 @@ interface PropertyListProps {
   isMobile: boolean;
   showFilters: boolean;
   showList: boolean;
-  searchMode: 'manual' | 'ai';
-  onSearchModeChange: (mode: 'manual' | 'ai') => void;
-  onApplyAiFilters: (query: AiSearchQuery) => void;
   isAreaDrawn: boolean;
-  aiChatHistory: ChatMessage[];
-  onAiChatHistoryChange: (history: ChatMessage[]) => void;
   onDrawStart: () => void;
   isDrawing: boolean;
   isSearchingLocation: boolean;
@@ -61,8 +55,6 @@ interface PropertyListProps {
   // Passed from parent to avoid subscribing to full AppContext
   // (prevents re-render cascade when savedHomes changes)
   isLoadingProperties?: boolean;
-  isAuthenticated?: boolean;
-  onOpenAuthModal?: () => void;
   /** Cards to page in at first: a list brought back after being released keeps its depth. */
   initialVisibleCount?: number;
   /** Told how many cards are paged in, so a released list can come back as deep. */
@@ -158,7 +150,7 @@ const FilterButtonGroup = <T extends string | number | null>({
 
 const ToggleSwitch = AmenityToggle;
 
-const FilterControls: React.FC<Omit<PropertyListProps, 'properties' | 'showList' | 'aiChatHistory' | 'onAiChatHistoryChange'>> = ({
+const FilterControls: React.FC<Omit<PropertyListProps, 'properties' | 'showList'>> = ({
     filters, onFilterChange, onSearchClick, onResetFilters, onSaveSearch, isSaving, isMobile, isAreaDrawn, onDrawStart, isDrawing, onSelectSuggestion
 }) => {
     const { t } = useTranslation(['search', 'common']);
@@ -818,7 +810,7 @@ const PropertyList = memo<PropertyListProps>((props) => {
 
     // Use props instead of useAppContext() to avoid re-rendering the
     // entire property list when unrelated context state changes (e.g. savedHomes).
-    const { properties, matchCount = properties.length, filters, onSortChange, isMobile, showFilters, showList, searchMode, onSearchModeChange, onApplyAiFilters, aiChatHistory, onAiChatHistoryChange, onPropertyHover, onResetFilters, onSearchClick, onSaveSearch, isSaving, isSearchingLocation, fallbackLocation = null, isTextRelaxed = false, outOfArea = null, isQueryUnmatched = false, isLoadingProperties = false, isAuthenticated = false, onOpenAuthModal, initialVisibleCount, onVisibleCountChange } = props;
+    const { properties, matchCount = properties.length, filters, onSortChange, isMobile, showFilters, showList, onPropertyHover, onResetFilters, onSearchClick, onSaveSearch, isSaving, isSearchingLocation, fallbackLocation = null, isTextRelaxed = false, outOfArea = null, isQueryUnmatched = false, isLoadingProperties = false, initialVisibleCount, onVisibleCountChange } = props;
 
     const [visibleCount, setVisibleCount] = useState(initialVisibleCount ?? ITEMS_PER_PAGE);
     const loadMoreRef = useRef(null);
@@ -845,7 +837,7 @@ const PropertyList = memo<PropertyListProps>((props) => {
         if (top <= 8 || delta < -6) setAreControlsTucked(false);
         else if (delta > 2) setAreControlsTucked(true);
     };
-    const tuckControls = isShortLandscape && areControlsTucked && searchMode === 'manual';
+    const tuckControls = isShortLandscape && areControlsTucked;
 
     // Count active basic filters (shown in collapse toggle badge)
     const activeBasicFilterCount = [
@@ -960,121 +952,90 @@ const PropertyList = memo<PropertyListProps>((props) => {
             <div className="flex flex-col h-full bg-transparent">
                 {/* TOP CONTROLS SECTION */}
                 {/* On a phone held sideways the manual-search controls become one
-                    toolbar row — mode switch, Filters, Search, Reset, Save — with the
+                    toolbar row — Filters, Search, Reset, Save — with the
                     filter panel opening as a full-width row underneath (flex order). */}
-                <div className={`${tuckControls ? 'hidden' : searchMode === 'ai' ? 'flex flex-col' : 'flex-shrink-0 landscape:flex landscape:flex-wrap landscape:items-center landscape:gap-x-1.5 landscape:gap-y-1 landscape:px-2 landscape:py-1'} border-b border-neutral-200`} style={searchMode === 'ai' ? { flex: '1 1 50%', minHeight: 0 } : undefined}>
-                    <div className={`p-4 pb-2 flex-shrink-0 ${searchMode === 'manual' ? 'landscape:order-1 landscape:p-0' : 'landscape:px-3 landscape:pt-2 landscape:pb-1'}`}>
-                        <div className="bg-neutral-100 p-1 landscape:p-0.5 rounded-full flex items-center space-x-1 border border-neutral-200 shadow-sm max-w-sm mx-auto landscape:mx-0">
-                            <button onClick={() => onSearchModeChange('manual')} className={`w-1/2 landscape:w-auto px-4 py-2 landscape:px-2.5 landscape:py-1 rounded-full text-sm landscape:text-[0.6875rem] whitespace-nowrap font-semibold transition-all duration-300 flex items-center justify-center gap-2 ${searchMode === 'manual' ? 'bg-white text-primary shadow' : 'text-neutral-600 hover:bg-neutral-200'}`}>{t('search:title')}</button>
-                            {isAuthenticated ? (
-                                <button onClick={() => onSearchModeChange('ai')} className={`w-1/2 landscape:w-auto px-4 py-2 landscape:px-2.5 landscape:py-1 rounded-full text-sm landscape:text-[0.6875rem] whitespace-nowrap font-semibold transition-all duration-300 flex items-center justify-center gap-2 ${searchMode === 'ai' ? 'bg-white text-primary shadow' : 'text-neutral-600 hover:bg-neutral-200'}`}> {t('search:ai.title')}</button>
-                            ) : (
-                                <button onClick={() => onOpenAuthModal?.()} className="w-1/2 landscape:w-auto px-4 py-2 landscape:px-2.5 landscape:py-1 rounded-full text-sm landscape:text-[0.6875rem] whitespace-nowrap font-semibold transition-all duration-300 flex items-center justify-center gap-2 text-neutral-600 hover:bg-neutral-200" title={t('search:ui.propertyList.signInToAccessAi', 'Sign in to access AI search')}>
-                                     {t('search:ai.title')}
-                                </button>
-                            )}
+                <div className={`${tuckControls ? 'hidden' : 'flex-shrink-0 landscape:flex landscape:flex-wrap landscape:items-center landscape:gap-x-1.5 landscape:gap-y-1 landscape:px-2 landscape:py-1'} border-b border-neutral-200`}>
+                    <div className="px-4 pt-2 pb-1 flex-shrink-0 landscape:order-2 landscape:flex-1 landscape:min-w-[6.5rem] landscape:p-0">
+                        <button
+                            type="button"
+                            onClick={() => setIsFiltersCollapsed(!isFiltersCollapsed)}
+                            className="w-full flex items-center justify-between px-3 py-2 landscape:px-2 landscape:py-1 rounded-lg bg-neutral-50 border border-neutral-200 hover:bg-neutral-100 transition-colors"
+                            aria-expanded={!isFiltersCollapsed}
+                            aria-controls="desktop-filter-panel"
+                        >
+                            <div className="flex items-center gap-2">
+                                <SoftIcon name="sliders" className="w-5 h-5 landscape:w-4 landscape:h-4" />
+                                <span className="text-sm landscape:text-[0.6875rem] font-semibold text-neutral-700">{t('search:filters.filters', 'Filters')}</span>
+                                {isFiltersCollapsed && activeBasicFilterCount > 0 && (
+                                    <span className="inline-flex items-center justify-center w-5 h-5 text-[10px] font-bold text-white bg-primary rounded-full">
+                                        {activeBasicFilterCount}
+                                    </span>
+                                )}
+                            </div>
+                            <ChevronDownIcon className={`w-4 h-4 text-neutral-500 transition-transform duration-[600ms] ${isFiltersCollapsed ? '' : 'rotate-180'}`} />
+                        </button>
+                    </div>
+
+                    <div
+                        id="desktop-filter-panel"
+                        className="relative z-[60] overflow-hidden transition-[max-height,opacity] duration-[600ms] ease-in-out landscape:order-4 landscape:basis-full"
+                        style={isFiltersCollapsed
+                            ? { maxHeight: 0, opacity: 0 }
+                            : { maxHeight: '50vh', opacity: 1 }
+                        }
+                    >
+                        <div className="px-4 pb-4 landscape:px-1 landscape:pb-2 overflow-y-auto" style={{ maxHeight: '50vh' }}>
+                            <FilterControls {...props} />
                         </div>
                     </div>
 
-                    {searchMode === 'manual' && (
-                        <div className="px-4 pt-2 pb-1 flex-shrink-0 landscape:order-2 landscape:flex-1 landscape:min-w-[6.5rem] landscape:p-0">
-                            <button
-                                type="button"
-                                onClick={() => setIsFiltersCollapsed(!isFiltersCollapsed)}
-                                className="w-full flex items-center justify-between px-3 py-2 landscape:px-2 landscape:py-1 rounded-lg bg-neutral-50 border border-neutral-200 hover:bg-neutral-100 transition-colors"
-                                aria-expanded={!isFiltersCollapsed}
-                                aria-controls="desktop-filter-panel"
-                            >
-                                <div className="flex items-center gap-2">
-                                    <SoftIcon name="sliders" className="w-5 h-5 landscape:w-4 landscape:h-4" />
-                                    <span className="text-sm landscape:text-[0.6875rem] font-semibold text-neutral-700">{t('search:filters.filters', 'Filters')}</span>
-                                    {isFiltersCollapsed && activeBasicFilterCount > 0 && (
-                                        <span className="inline-flex items-center justify-center w-5 h-5 text-[10px] font-bold text-white bg-primary rounded-full">
-                                            {activeBasicFilterCount}
-                                        </span>
-                                    )}
-                                </div>
-                                <ChevronDownIcon className={`w-4 h-4 text-neutral-500 transition-transform duration-[600ms] ${isFiltersCollapsed ? '' : 'rotate-180'}`} />
-                            </button>
-                        </div>
-                    )}
-
-                    {searchMode === 'manual' ? (
-                        <div
-                            id="desktop-filter-panel"
-                            className="relative z-[60] overflow-hidden transition-[max-height,opacity] duration-[600ms] ease-in-out landscape:order-4 landscape:basis-full"
-                            style={isFiltersCollapsed
-                                ? { maxHeight: 0, opacity: 0 }
-                                : { maxHeight: '50vh', opacity: 1 }
-                            }
-                        >
-                            <div className="px-4 pb-4 landscape:px-1 landscape:pb-2 overflow-y-auto" style={{ maxHeight: '50vh' }}>
-                                <FilterControls {...props} />
-                            </div>
-                        </div>
-                    ) : (
-                        <div className="relative z-[60] flex-grow min-h-0">
-                            <div className="px-4 pb-4 h-full">
-                                <AiSearch
-                                    properties={properties}
-                                    onApplyFilters={onApplyAiFilters}
-                                    isMobile={isMobile}
-                                    history={aiChatHistory}
-                                    onHistoryChange={onAiChatHistoryChange}
-                                />
-                            </div>
-                        </div>
-                    )}
-
                     {/* Action buttons - always visible outside collapsible panel */}
-                    {searchMode === 'manual' && (
-                        <div className="px-4 py-2 flex-shrink-0 space-y-2 landscape:space-y-0 landscape:order-3 landscape:p-0 landscape:flex landscape:items-center landscape:gap-1.5">
+                    <div className="px-4 py-2 flex-shrink-0 space-y-2 landscape:space-y-0 landscape:order-3 landscape:p-0 landscape:flex landscape:items-center landscape:gap-1.5">
+                        <button
+                            onClick={onSearchClick}
+                            disabled={isSearchingLocation}
+                            className="w-full landscape:w-auto py-2.5 landscape:py-1 px-4 landscape:px-3 landscape:text-[0.6875rem] whitespace-nowrap bg-primary text-white font-bold rounded-lg shadow-md hover:bg-primary-dark transition-colors disabled:opacity-50 disabled:cursor-wait flex items-center justify-center gap-2"
+                        >
+                            {isSearchingLocation ? (
+                                <>
+                                    <SpinnerIcon className="w-5 h-5" />
+                                    <span>{t('search:searching')}</span>
+                                </>
+                            ) : (
+                                t('search:searchButton')
+                            )}
+                        </button>
+                        <div className="flex items-center gap-2 landscape:gap-1.5">
                             <button
-                                onClick={onSearchClick}
-                                disabled={isSearchingLocation}
-                                className="w-full landscape:w-auto py-2.5 landscape:py-1 px-4 landscape:px-3 landscape:text-[0.6875rem] whitespace-nowrap bg-primary text-white font-bold rounded-lg shadow-md hover:bg-primary-dark transition-colors disabled:opacity-50 disabled:cursor-wait flex items-center justify-center gap-2"
+                                onClick={onResetFilters}
+                                className="flex-1 landscape:flex-none py-2 px-4 landscape:py-1 landscape:px-2.5 border border-neutral-300 text-neutral-600 rounded-lg text-sm landscape:text-[0.6875rem] whitespace-nowrap font-bold bg-white hover:bg-neutral-100 transition-colors"
+                                aria-label={t('search:filters.resetFilters')}
                             >
-                                {isSearchingLocation ? (
+                                {t('search:filters.resetFilters')}
+                            </button>
+                            <button
+                                onClick={onSaveSearch}
+                                disabled={isSaving}
+                                className="flex-1 landscape:flex-none py-2 px-4 landscape:py-1 landscape:px-2.5 border border-primary text-primary rounded-lg text-sm landscape:text-[0.6875rem] whitespace-nowrap font-bold bg-white hover:bg-primary-light disabled:opacity-50 disabled:cursor-wait flex items-center justify-center gap-2 transition-colors"
+                            >
+                                {isSaving ? (
                                     <>
-                                        <SpinnerIcon className="w-5 h-5" />
-                                        <span>{t('search:ai.searching')}</span>
+                                        <svg className="animate-spin h-4 w-4 text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                                            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                        </svg>
+                                        {t('search:searching')}
                                     </>
                                 ) : (
-                                    t('search:searchButton')
+                                    t('search:savedSearch.saveSearch')
                                 )}
                             </button>
-                            <div className="flex items-center gap-2 landscape:gap-1.5">
-                                <button
-                                    onClick={onResetFilters}
-                                    className="flex-1 landscape:flex-none py-2 px-4 landscape:py-1 landscape:px-2.5 border border-neutral-300 text-neutral-600 rounded-lg text-sm landscape:text-[0.6875rem] whitespace-nowrap font-bold bg-white hover:bg-neutral-100 transition-colors"
-                                    aria-label={t('search:filters.resetFilters')}
-                                >
-                                    {t('search:filters.resetFilters')}
-                                </button>
-                                <button
-                                    onClick={onSaveSearch}
-                                    disabled={isSaving}
-                                    className="flex-1 landscape:flex-none py-2 px-4 landscape:py-1 landscape:px-2.5 border border-primary text-primary rounded-lg text-sm landscape:text-[0.6875rem] whitespace-nowrap font-bold bg-white hover:bg-primary-light disabled:opacity-50 disabled:cursor-wait flex items-center justify-center gap-2 transition-colors"
-                                >
-                                    {isSaving ? (
-                                        <>
-                                            <svg className="animate-spin h-4 w-4 text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                                                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                                            </svg>
-                                            {t('search:ai.searching')}
-                                        </>
-                                    ) : (
-                                        t('search:savedSearch.saveSearch')
-                                    )}
-                                </button>
-                            </div>
                         </div>
-                    )}
+                    </div>
                 </div>
 
                 {/* PROPERTY LIST SECTION */}
-                <div className="overflow-hidden relative z-0" style={{ flex: searchMode === 'ai' ? '1 1 50%' : '1 1 auto', minHeight: searchMode === 'ai' ? '40%' : 0 }}>
+                <div className="overflow-hidden relative z-0" style={{ flex: '1 1 auto', minHeight: 0 }}>
                     {/* data-scroll-container: results scroll in here rather than
                         in the document, so this is the element navigation has to
                         reset on a push and restore on a back. */}
@@ -1204,155 +1165,128 @@ const PropertyList = memo<PropertyListProps>((props) => {
         // the filter sheet (no list) there is no such bar, only the sheet's own header.
         <div className="flex flex-col bg-white h-full" style={showList ? { paddingTop: 'calc(env(safe-area-inset-top, 0px) + 70px)' } : undefined}>
             {showFilters && (
-                 <div className="p-4 landscape:px-3 landscape:py-1.5 flex-shrink-0">
-                    <div className="bg-neutral-100 p-1 rounded-full flex items-center space-x-1 border border-neutral-200 shadow-sm max-w-sm mx-auto">
-                        <button onClick={() => onSearchModeChange('manual')} className={`w-1/2 px-4 py-2 landscape:py-1 rounded-full text-sm landscape:text-xs font-semibold transition-all duration-300 flex items-center justify-center gap-2 ${searchMode === 'manual' ? 'bg-white text-primary shadow' : 'text-neutral-600 hover:bg-neutral-200'}`}>{t('search:title')}</button>
-                        {isAuthenticated ? (
-                            <button onClick={() => onSearchModeChange('ai')} className={`w-1/2 px-4 py-2 landscape:py-1 rounded-full text-sm landscape:text-xs font-semibold transition-all duration-300 flex items-center justify-center gap-2 ${searchMode === 'ai' ? 'bg-white text-primary shadow' : 'text-neutral-600 hover:bg-neutral-200'}`}> {t('search:ai.title')}</button>
-                        ) : (
-                            <button onClick={() => onOpenAuthModal?.()} className="w-1/2 px-4 py-2 landscape:py-1 rounded-full text-sm landscape:text-xs font-semibold transition-all duration-300 flex items-center justify-center gap-2 text-neutral-600 hover:bg-neutral-200" title={t('search:ui.propertyList.signInToAccessAi', 'Sign in to access AI search')}> {t('search:ai.title')}</button>
-                        )}
-                    </div>
+                <div className="p-4 flex-shrink-0 relative z-[60]">
+                    <FilterControls {...props} />
                 </div>
             )}
 
-            {searchMode === 'ai' && showFilters ? (
-                <div className="flex-grow min-h-0">
-                    <AiSearch
-                        properties={properties}
-                        onApplyFilters={onApplyAiFilters}
-                        isMobile={isMobile}
-                        history={aiChatHistory}
-                        onHistoryChange={onAiChatHistoryChange}
-                    />
-                </div>
-            ) : (
-                <>
-                    {showFilters && (
-                        <div className="p-4 flex-shrink-0 relative z-[60]">
-                            <FilterControls {...props} />
+            {showList && (
+                <div className="flex-grow min-h-0 overflow-y-auto relative z-0" data-scroll-container>
+                    <div className="px-4 py-2.5 border-b border-neutral-200 flex items-center justify-between gap-2 sticky top-0 bg-white z-[100]">
+                        <div className="min-w-0">
+                            <p className="text-xs text-neutral-500 font-semibold whitespace-nowrap">{t('search:resultsFound', { count: matchCount })}</p>
+                            {!outOfArea && <SearchScopeNote query={filters.query} isTextRelaxed={isTextRelaxed} />}
                         </div>
-                    )}
-
-                    {showList && (
-                        <div className="flex-grow min-h-0 overflow-y-auto relative z-0" data-scroll-container>
-                            <div className="px-4 py-2.5 border-b border-neutral-200 flex items-center justify-between gap-2 sticky top-0 bg-white z-[100]">
-                                <div className="min-w-0">
-                                    <p className="text-xs text-neutral-500 font-semibold whitespace-nowrap">{t('search:resultsFound', { count: matchCount })}</p>
-                                    {!outOfArea && <SearchScopeNote query={filters.query} isTextRelaxed={isTextRelaxed} />}
-                                </div>
-                                <div className="relative z-[101]">
-                                    <select
-                                        id="sortBy"
-                                        name="sortBy"
-                                        value={filters.sortBy}
-                                        onChange={(e) => onSortChange(e.target.value)}
-                                        className={`${inputBaseClasses} max-w-[9.5rem] truncate appearance-none pr-8 text-xs !py-1.5`}
-                                    >
-                                        {filters.query.trim() && (
-                                            <option value="relevance">{t('search:sort.relevance')}</option>
-                                        )}
-                                        <option value="newest">{t('search:sort.newest')}</option>
-                                        <option value="oldest">{t('search:sort.oldest')}</option>
-                                        <option value="price_asc">{t('search:sort.priceAsc')}</option>
-                                        <option value="price_desc">{t('search:sort.priceDesc')}</option>
-                                        <option value="beds_desc">{t('search:sort.bedsDesc')}</option>
-                                        <option value="baths_desc">{t('search:sort.bathsDesc')}</option>
-                                        <option value="sqft_desc">{t('search:sort.areaDesc')}</option>
-                                        <option value="sqft_asc">{t('search:sort.areaAsc')}</option>
-                                        <option value="year_built_desc">{t('search:sort.yearBuiltDesc')}</option>
-                                        <option value="featured">{t('search:sort.featured')}</option>
-                                        <option value="price_reduced">{t('search:sort.priceReduced')}</option>
-                                        <option value="events_soonest">{t('search:sort.eventsSoonest', 'Soonest open house / auction')}</option>
-                                    </select>
-                                    <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-neutral-500">
-                                        <svg className="fill-current h-3 w-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div className="p-4 md:p-3 relative z-0">
-                                <PropertyListStyles />
-                                {outOfArea && !isLoadingProperties && (
-                                    <OutOfAreaBanner
-                                        kind={outOfArea}
-                                        query={filters.query}
-                                        isQueryUnmatched={isQueryUnmatched}
-                                        location={fallbackLocation}
-                                        onResetFilters={onResetFilters}
-                                    />
+                        <div className="relative z-[101]">
+                            <select
+                                id="sortBy"
+                                name="sortBy"
+                                value={filters.sortBy}
+                                onChange={(e) => onSortChange(e.target.value)}
+                                className={`${inputBaseClasses} max-w-[9.5rem] truncate appearance-none pr-8 text-xs !py-1.5`}
+                            >
+                                {filters.query.trim() && (
+                                    <option value="relevance">{t('search:sort.relevance')}</option>
                                 )}
-                                {isLoadingProperties ? (
-                                    <div className="grid grid-cols-1 gap-6">
-                                        {Array.from({ length: 4 }).map((_, index) => (
-                                            <PropertyCardSkeleton key={index} index={index} />
-                                        ))}
-                                    </div>
-                                ) : properties.length > 0 ? (
-                                    <>
-                                        {outOfArea !== 'promoted' && <HighlightedPropertiesSection properties={properties} />}
-                                        <div className="grid grid-cols-1 gap-6 property-grid-transition">
-                                            {interleaveInFeedAds(
-                                                properties.slice(0, visibleCount).map((prop, index) => (
-                                                    <AnimatedPropertyCard
-                                                        key={prop.id || `prop-${index}`}
-                                                        property={prop}
-                                                        index={index}
-                                                        onHover={onPropertyHover}
-                                                        animateEntrance={animateCards || animateFilteredCards}
-                                                    />
-                                                )),
-                                                'search',
-                                            )}
-                                        </div>
-                                        {visibleCount < properties.length && (
-                                            <div ref={loadMoreRef}>
-                                                {isLoadingMore && (
-                                                    <div className="grid grid-cols-1 gap-6 mt-4 px-4">
-                                                        {Array.from({ length: Math.min(ITEMS_PER_PAGE, properties.length - visibleCount) }).map((_, i) => (
-                                                            <PropertyCardSkeleton key={i} index={i} />
-                                                        ))}
-                                                    </div>
-                                                )}
+                                <option value="newest">{t('search:sort.newest')}</option>
+                                <option value="oldest">{t('search:sort.oldest')}</option>
+                                <option value="price_asc">{t('search:sort.priceAsc')}</option>
+                                <option value="price_desc">{t('search:sort.priceDesc')}</option>
+                                <option value="beds_desc">{t('search:sort.bedsDesc')}</option>
+                                <option value="baths_desc">{t('search:sort.bathsDesc')}</option>
+                                <option value="sqft_desc">{t('search:sort.areaDesc')}</option>
+                                <option value="sqft_asc">{t('search:sort.areaAsc')}</option>
+                                <option value="year_built_desc">{t('search:sort.yearBuiltDesc')}</option>
+                                <option value="featured">{t('search:sort.featured')}</option>
+                                <option value="price_reduced">{t('search:sort.priceReduced')}</option>
+                                <option value="events_soonest">{t('search:sort.eventsSoonest', 'Soonest open house / auction')}</option>
+                            </select>
+                            <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-neutral-500">
+                                <svg className="fill-current h-3 w-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="p-4 md:p-3 relative z-0">
+                        <PropertyListStyles />
+                        {outOfArea && !isLoadingProperties && (
+                            <OutOfAreaBanner
+                                kind={outOfArea}
+                                query={filters.query}
+                                isQueryUnmatched={isQueryUnmatched}
+                                location={fallbackLocation}
+                                onResetFilters={onResetFilters}
+                            />
+                        )}
+                        {isLoadingProperties ? (
+                            <div className="grid grid-cols-1 gap-6">
+                                {Array.from({ length: 4 }).map((_, index) => (
+                                    <PropertyCardSkeleton key={index} index={index} />
+                                ))}
+                            </div>
+                        ) : properties.length > 0 ? (
+                            <>
+                                {outOfArea !== 'promoted' && <HighlightedPropertiesSection properties={properties} />}
+                                <div className="grid grid-cols-1 gap-6 property-grid-transition">
+                                    {interleaveInFeedAds(
+                                        properties.slice(0, visibleCount).map((prop, index) => (
+                                            <AnimatedPropertyCard
+                                                key={prop.id || `prop-${index}`}
+                                                property={prop}
+                                                index={index}
+                                                onHover={onPropertyHover}
+                                                animateEntrance={animateCards || animateFilteredCards}
+                                            />
+                                        )),
+                                        'search',
+                                    )}
+                                </div>
+                                {visibleCount < properties.length && (
+                                    <div ref={loadMoreRef}>
+                                        {isLoadingMore && (
+                                            <div className="grid grid-cols-1 gap-6 mt-4 px-4">
+                                                {Array.from({ length: Math.min(ITEMS_PER_PAGE, properties.length - visibleCount) }).map((_, i) => (
+                                                    <PropertyCardSkeleton key={i} index={i} />
+                                                ))}
                                             </div>
                                         )}
-                                    </>
-                                ) : (
-                                    <div
-                                        className="text-center py-8 px-5 rounded-2xl relative overflow-hidden"
-                                        style={{
-                                            background: 'rgba(255, 255, 255, 0.7)',
-                                            backdropFilter: 'blur(20px)',
-                                            WebkitBackdropFilter: 'blur(20px)',
-                                            boxShadow: '0 8px 32px rgba(31, 38, 135, 0.12), inset 0 0 60px rgba(255, 255, 255, 0.3), -6px 0 20px rgba(31, 38, 135, 0.06), 6px 0 20px rgba(31, 38, 135, 0.06)',
-                                        }}
-                                    >
-                                        <div className="absolute inset-0 bg-white/30 pointer-events-none" />
-                                        <div className="relative z-10">
-                                            <SoftIcon name="landmark" className="w-10 h-10 mx-auto mb-2 opacity-70" />
-                                            <h3 className="text-base font-semibold text-neutral-800">{t('search:results.noResults')}</h3>
-                                            <p className="text-sm text-neutral-500 mt-1 mb-4">{t('search:results.tryDifferent')}</p>
-                                            <button
-                                                onClick={onResetFilters}
-                                                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm bg-primary text-white rounded-xl font-semibold hover:bg-primary-dark active:bg-primary-dark transition-all shadow-lg shadow-primary/30 hover:shadow-md hover:shadow-primary/40 touch-manipulation"
-                                            >
-                                                <XCircleIcon className="w-5 h-5" />
-                                                {t('search:filters.resetFilters', 'Reset Filters')}
-                                            </button>
-                                            <p className="text-xs text-neutral-400 mt-3">{t('search:results.resetHint', 'Reset filters to see all properties in this area')}</p>
-                                        </div>
                                     </div>
                                 )}
-
-                                {!isLoadingProperties && visibleCount >= properties.length && <MoreMatchesNote shown={properties.length} total={matchCount} />}
-                                {/* Footer - Integrated at bottom of property list */}
-                                <div className="mt-8 overflow-x-hidden">
-                                    <Footer contained />
+                            </>
+                        ) : (
+                            <div
+                                className="text-center py-8 px-5 rounded-2xl relative overflow-hidden"
+                                style={{
+                                    background: 'rgba(255, 255, 255, 0.7)',
+                                    backdropFilter: 'blur(20px)',
+                                    WebkitBackdropFilter: 'blur(20px)',
+                                    boxShadow: '0 8px 32px rgba(31, 38, 135, 0.12), inset 0 0 60px rgba(255, 255, 255, 0.3), -6px 0 20px rgba(31, 38, 135, 0.06), 6px 0 20px rgba(31, 38, 135, 0.06)',
+                                }}
+                            >
+                                <div className="absolute inset-0 bg-white/30 pointer-events-none" />
+                                <div className="relative z-10">
+                                    <SoftIcon name="landmark" className="w-10 h-10 mx-auto mb-2 opacity-70" />
+                                    <h3 className="text-base font-semibold text-neutral-800">{t('search:results.noResults')}</h3>
+                                    <p className="text-sm text-neutral-500 mt-1 mb-4">{t('search:results.tryDifferent')}</p>
+                                    <button
+                                        onClick={onResetFilters}
+                                        className="inline-flex items-center gap-2 px-5 py-2.5 text-sm bg-primary text-white rounded-xl font-semibold hover:bg-primary-dark active:bg-primary-dark transition-all shadow-lg shadow-primary/30 hover:shadow-md hover:shadow-primary/40 touch-manipulation"
+                                    >
+                                        <XCircleIcon className="w-5 h-5" />
+                                        {t('search:filters.resetFilters', 'Reset Filters')}
+                                    </button>
+                                    <p className="text-xs text-neutral-400 mt-3">{t('search:results.resetHint', 'Reset filters to see all properties in this area')}</p>
                                 </div>
                             </div>
+                        )}
+
+                        {!isLoadingProperties && visibleCount >= properties.length && <MoreMatchesNote shown={properties.length} total={matchCount} />}
+                        {/* Footer - Integrated at bottom of property list */}
+                        <div className="mt-8 overflow-x-hidden">
+                            <Footer contained />
                         </div>
-                    )}
-                </>
+                    </div>
+                </div>
             )}
         </div>
     );

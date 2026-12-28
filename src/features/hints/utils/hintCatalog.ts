@@ -54,7 +54,6 @@ export const HINTS: readonly HintDef[] = [
   hint('saveSearch', 'search', 'any', "Save your search and we'll tell you when new listings match it."),
   hint('mapOptions', 'search', 'any', 'Map options switch to satellite or street view and can show climate risks such as flood or heat.'),
   hint('listFold', 'search', 'pointer', "Use the tab on the map's edge to fold the list away and see the whole map."),
-  hint('aiSwipe', 'search', 'any', 'Ask AI Search in your own words. In your matches, swipe right to save a home and left to skip it.'),
   // Everywhere
   hint('findTips', 'global', 'any', 'All tips are in the menu under Tips, whenever you want them.'),
   hint('swipeBack', 'global', 'installed', 'Swipe in from the left edge of the screen to go back.'),

@@ -246,18 +246,6 @@
   "premiumFeatures": {
     "title": "Zhbllokoni Veçoritë Premium",
     "subtitle": "Çoni përvojën tuaj të pasurive të paluajtshme në nivel të ri me mjete AI dhe veçori të avancuara",
-    "aiSearch": {
-      "title": "Kërkimi me AI",
-      "badge": "PRO",
-      "desc": "Përshkruani pronën tuaj të ëndrrave në gjuhë natyrale dhe lëreni AI të gjejë përputhje perfekte",
-      "example": "Shembull: 'Gjej një apartament me 3 dhoma gjumi afër qendrës së qytetit me parkim, nën 200,000€'",
-      "features": {
-        "natural": "Pyetje në gjuhë natyrale",
-        "smart": "Përputhje inteligjente pronash",
-        "learn": "Mëson preferencat tuaja",
-        "instant": "Rezultate të menjëhershme"
-      }
-    },
     "aiDescription": {
       "title": "Gjeneruesi Automatik i Përshkrimeve me AI",
       "badge": "PRO",
@@ -590,7 +578,7 @@
         "listings": "Kuotë mujore shpalljesh",
         "promotions": "3 kupona promovimi/muaj",
         "profile": "Profil personal i agjentit",
-        "ai": "Chat & njohuri AI të pakufizuara",
+        "ai": "Njohuri të pakufizuara",
         "analytics": "Dashboard analitik i avancuar",
         "support": "Mbështetje me prioritet"
       }
@@ -737,7 +725,6 @@
       "features": {
         "listings": "3 listime aktive",
         "searches": "3 kërkime të ruajtura",
-        "ai": "3 mesazhe chat AI",
         "photos": "Galeri fotosh (deri në 10 imazhe)",
         "messaging": "Mesazhe të drejtpërdrejta",
         "analytics": "Analitikë bazë"
@@ -753,7 +740,7 @@
       "features": {
         "listings": "Kuotë mujore shpalljesh",
         "promotions": "3 kupona promovimi/muaj",
-        "ai": "Chat & njohuri AI të pakufizuara",
+        "ai": "Njohuri të pakufizuara",
         "searches": "Kërkime të ruajtura të pakufizuara",
         "analytics": "Dashboard analitik i avancuar",
         "leads": "Mjete menaxhimi të klientëve potencialë",
@@ -869,8 +856,6 @@
   },
   "ui": {
     "howItWorksPage": {
-      "aiSearch": "Kërkim me AI",
-      "findMeA": "Më gjej një...",
       "features": "Veçoritë",
       "forever": "përgjithmonë"
     }

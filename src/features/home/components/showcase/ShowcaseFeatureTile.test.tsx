@@ -7,8 +7,8 @@ vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (_k: string, fallb
 describe('ShowcaseFeatureTile', () => {
   it('is a straight button that opens its feature', () => {
     const open = vi.fn();
-    render(<ShowcaseFeatureTile icon="sparkles" tone="blue" title="AI-Powered Search" description="Describe it" onOpen={open} />);
-    const tile = screen.getByRole('button', { name: /AI-Powered Search/ });
+    render(<ShowcaseFeatureTile icon="mapGrid" tone="blue" title="3D Maps" description="Describe it" onOpen={open} />);
+    const tile = screen.getByRole('button', { name: /3D Maps/ });
     expect(tile.className).not.toMatch(/rotate-/);
     fireEvent.click(tile);
     expect(open).toHaveBeenCalledTimes(1);

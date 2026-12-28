@@ -246,18 +246,6 @@
   "premiumFeatures": {
     "title": "Otključajte premium funkcije",
     "subtitle": "Podignite svoje iskustvo sa nekretninama na viši nivo uz AI alate i napredne funkcije",
-    "aiSearch": {
-      "title": "AI pretraga",
-      "badge": "PRO",
-      "desc": "Opišite svoju nekretninu iz snova prirodnim jezikom i pustite AI da pronađe savršena poklapanja",
-      "example": "Primjer: 'Pronađi mi stan sa 3 spavaće sobe blizu centra grada sa parkingom, ispod 200.000 €'",
-      "features": {
-        "natural": "Upiti prirodnim jezikom",
-        "smart": "Pametno poklapanje nekretnina",
-        "learn": "Uči vaše preferencije",
-        "instant": "Trenutni rezultati"
-      }
-    },
     "aiDescription": {
       "title": "AI generator automatskih opisa",
       "badge": "PRO",
@@ -590,7 +578,7 @@
         "listings": "Mjesečna kvota oglasa",
         "promotions": "3 promocijska kupona/mjesečno",
         "profile": "Lični profil agenta",
-        "ai": "Neograničen AI chat i uvidi",
+        "ai": "Neograničeni uvidi",
         "analytics": "Napredna kontrolna tabla za analitiku",
         "support": "Prioritetna podrška"
       }
@@ -737,7 +725,6 @@
       "features": {
         "listings": "3 aktivna oglasa",
         "searches": "3 spremljene pretrage",
-        "ai": "3 AI chat poruke",
         "photos": "Galerija fotografija (do 10 slika)",
         "messaging": "Direktne poruke",
         "analytics": "Osnovna analitika"
@@ -753,7 +740,7 @@
       "features": {
         "listings": "Mjesečna kvota oglasa",
         "promotions": "3 promocijska kupona/mjesečno",
-        "ai": "Neograničen AI chat i uvidi",
+        "ai": "Neograničeni uvidi",
         "searches": "Neograničene spremljene pretrage",
         "analytics": "Napredna kontrolna tabla za analitiku",
         "leads": "Alati za upravljanje potencijalnim kupcima",
@@ -869,8 +856,6 @@
   },
   "ui": {
     "howItWorksPage": {
-      "aiSearch": "AI pretraga",
-      "findMeA": "Pronađi mi...",
       "features": "Funkcije",
       "forever": "zauvijek"
     }

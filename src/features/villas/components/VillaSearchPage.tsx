@@ -657,7 +657,6 @@ const VillaSearchPage: React.FC<VillaSearchPageProps> = ({ onToggleSidebar }) =>
         onRecenter: handleRecenterOnUser,
         onResetView: handleResetView,
         isMobile,
-        searchMode: 'manual' as const,
         hoveredPropertyId,
     };
 

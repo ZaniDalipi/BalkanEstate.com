@@ -44,9 +44,6 @@ const initialSearchPageState: SearchPageState = {
     // Mobile/tablet defaults to the map view so the first thing users see is the
     // map (e.g. when navigating in from the sidebar). They can toggle to List.
     mobileView: 'map',
-    searchMode: 'manual',
-    aiChatHistory: [{ sender: 'ai', text: "Hello! Welcome to Balkan Estate. How can I help you find a property today?" }],
-    isAiChatModalOpen: false,
     isFiltersOpen: false,
     focusMapOnProperty: null,
 };

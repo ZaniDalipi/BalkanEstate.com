@@ -1,3 +1,4 @@
+import { currentPlanFeatures } from '../utils/planFeatures';
 import express, { Request, Response } from 'express';
 import Product from '../models/Product';
 import { protect } from '../middleware/auth';
@@ -72,7 +73,7 @@ router.get('/', async (req: Request, res: Response): Promise<void> => {
         currency: product.currency,
         billingPeriod: product.billingPeriod,
         trialPeriodDays: product.trialPeriodDays,
-        features: product.features,
+        features: currentPlanFeatures(product.features),
         targetRole: product.targetRole,
         displayOrder: product.displayOrder,
         badge: product.badge,
@@ -379,7 +380,7 @@ router.get('/:id', async (req: Request, res: Response): Promise<void> => {
         billingPeriod: product.billingPeriod,
         trialPeriodDays: product.trialPeriodDays,
         gracePeriodDays: product.gracePeriodDays,
-        features: product.features,
+        features: currentPlanFeatures(product.features),
         targetRole: product.targetRole,
         displayOrder: product.displayOrder,
         badge: product.badge,

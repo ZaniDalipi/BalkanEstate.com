@@ -28,7 +28,6 @@ const SavedSearchMap: React.FC<{ drawnBoundsJSON: string | null; listings: Prope
         onFlyComplete={() => setFlyToTarget(null)}
         onRecenter={nothing}
         isMobile={false}
-        searchMode="manual"
         hideControls
       />
     </div>

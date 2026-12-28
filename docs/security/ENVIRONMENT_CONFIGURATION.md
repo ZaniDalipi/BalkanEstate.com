@@ -115,7 +115,7 @@ it, and a test fails when the code reads a setting that is not on it or when thi
 
 | Name | Purpose | Secret | Needed |
 |---|---|---|---|
-| `ANTHROPIC_API_KEY` | All AI texts: search assistant, search names, valuations, city figures, insights, listing creator. | yes | advised |
+| `ANTHROPIC_API_KEY` | All AI texts: search names, valuations, city figures, insights, listing creator. | yes | advised |
 | `ANTHROPIC_BASE_URL` | Other address for the Anthropic API. |  |  |
 | `CLAUDE_TEXT_MODEL` | Text model. |  |  |
 | `CLAUDE_MONTHLY_BUDGET_USD` | Monthly ceiling for text AI, in US dollars. |  |  |

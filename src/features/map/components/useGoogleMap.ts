@@ -139,7 +139,6 @@ export interface GoogleMapComponentProps {
   onRecenter: () => void;
   onResetView?: () => void;
   isMobile: boolean;
-  searchMode: 'manual' | 'ai';
   hoveredPropertyId?: string | null;
   /** Hide all map controls (for saved searches view) */
   hideControls?: boolean;

@@ -11,7 +11,8 @@ server from the same push. So everything under *Before* comes before the merge.
   - [ ] `NODE_ENV=production`
   - [ ] Node 22: the images bring it. If Railway builds without them, set `NIXPACKS_NODE_VERSION`/`RAILPACK_NODE_VERSION` to 22
   - [ ] every setting marked *always* or *in production* is there; the server does not start without them
-  - [ ] `GOOGLE_AI_API_KEY` (or still `GEMINI_API_KEY`), `R2_PRIVATE_BUCKET`, `REDIS_URL`
+  - [ ] `ANTHROPIC_API_KEY`, `R2_PRIVATE_BUCKET`, `REDIS_URL`
+  - [ ] room styler: `ROOM_STYLER_PROVIDER=cloudflare` with `CLOUDFLARE_AI_TOKEN`; `GOOGLE_AI_API_KEY` only if it runs on Gemini
   - [ ] `GOOGLE_PLAY_PUBSUB_AUDIENCE` and `GOOGLE_PLAY_PUBSUB_SERVICE_ACCOUNT`, if Android purchases are used
   - [ ] `ALLOWED_ORIGINS`, if any website besides `balkanestateai.com` calls the API
   - [ ] no `VITE_` copy of a secret: the server refuses to start with one

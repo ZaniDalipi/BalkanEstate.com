@@ -1,7 +1,7 @@
 // AI Service - Routes all AI calls through the backend API
 // This ensures API keys are never exposed in the browser bundle
 
-import { Property, PropertyImageTag, ChatMessage, AiSearchQuery, Filters } from '../types';
+import { PropertyImageTag, Filters } from '../types';
 import { apiRequest, uploadRequest } from '@/src/shared/api';
 import type { LatLngBounds } from 'leaflet';
 import { photoOwnerBody, type PhotoOwner } from '@/src/features/room-styler/types/photoOwner';
@@ -39,12 +39,6 @@ export interface DistanceCalculationResult {
     distanceToSea: number; // in km
     distanceToSchool: number; // in km
     distanceToHospital: number; // in km
-}
-
-export interface AiChatResponse {
-    responseMessage: string;
-    searchQuery: AiSearchQuery | null;
-    isFinalQuery: boolean;
 }
 
 export const generateDescriptionFromImages = async (
@@ -115,18 +109,6 @@ export const calculatePropertyDistances = async (
     return apiRequest<DistanceCalculationResult>('/ai/calculate-distances', {
         method: 'POST',
         body: { address, city, country, lat, lng },
-        requiresAuth: true,
-    });
-};
-
-/** The facts the assistant talks about; the server ignores everything else (and keeps the same limits). */
-const listingBrief = ({ id, city, country, propertyType, price, beds, baths, livingRooms, sqft, floorNumber, amenities, specialFeatures }: Property) =>
-    ({ id, city, country, propertyType, price, beds, baths, livingRooms, sqft, floorNumber, amenities, specialFeatures });
-
-export const getAiChatResponse = async (history: ChatMessage[], properties: Property[]): Promise<AiChatResponse> => {
-    return apiRequest<AiChatResponse>('/ai/chat', {
-        method: 'POST',
-        body: { history: history.slice(-20), properties: properties.slice(0, 15).map(listingBrief) },
         requiresAuth: true,
     });
 };

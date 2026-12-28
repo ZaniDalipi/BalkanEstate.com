@@ -40,7 +40,7 @@ const ExpiringSoonDialog: React.FC<Props> = ({ expiryInfo, expiryStr, loadingPro
             <ul className="space-y-1 list-disc list-inside">
               <li>{t('subscription:ui.subscriptionExpiryModals.increasedPropertyListingLimits', 'Increased property listing limits')}</li>
               <li>{t('subscription:ui.subscriptionExpiryModals.monthlyPromotionCoupons', 'Monthly promotion coupons')}</li>
-              <li>{t('subscription:ui.subscriptionExpiryModals.aiMessagesMarketInsights', 'AI messages & market insights')}</li>
+              <li>{t('subscription:ui.subscriptionExpiryModals.marketInsights', 'Market insights')}</li>
               <li>{t('subscription:ui.subscriptionExpiryModals.priorityNotifications', 'Priority notifications')}</li>
             </ul>
           </div>

@@ -2,7 +2,7 @@ import User from '../models/User';
 import { apiLogger } from './logger';
 
 /** The user fields that count what an account used of an AI feature this month. */
-export type QuotaField = 'neighborhoodInsights' | 'aiMessagesUsage' | 'imageDescriptionUsage' | 'roomStyleUsage';
+export type QuotaField = 'neighborhoodInsights' | 'imageDescriptionUsage' | 'roomStyleUsage';
 
 export const UNLIMITED = -1;
 

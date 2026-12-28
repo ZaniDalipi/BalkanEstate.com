@@ -369,69 +369,7 @@
     "delete": "Șterge Căutarea",
     "noSavedSearches": "Nu există căutări salvate"
   },
-  "ai": {
-    "title": "Căutare AI",
-    "aiPropertySearch": "Căutare Proprietăți cu AI",
-    "placeholder": "Spuneți-mi ce căutați...",
-    "example": "ex., Un apartament modern cu 3 dormitoare lângă centru cu balcon și parcare",
-    "searching": "Se caută...",
-    "results": "AI a găsit {{count}} proprietăți potrivite",
-    "connectionError": "Îmi pare rău, am probleme de conectare. Încercați din nou în câteva momente.",
-    "proceed": "Continuă",
-    "beds": "dormitoare",
-    "baths": "băi",
-    "living": "camere",
-    "noResults": "Nicio proprietate nu se potrivește descrierii dvs.",
-    "tryDifferent": "Încercați să descrieți diferit ce căutați",
-    "suggestions": "Sugestii",
-    "recentSearches": "Căutări Recente",
-    "clearHistory": "Șterge Istoricul",
-    "voiceHint": "Încercați căutarea vocală",
-    "listening": "Ascult",
-    "foundProperties": "{{count}} proprietăți găsite",
-    "suggestion1": "Apartament modern lângă centrul orașului",
-    "suggestion2": "Casă cu grădină sub €200 mii",
-    "suggestion3": "Vilă cu vedere la mare în Muntenegru",
-    "suggestion4": "Apartament cu 2 camere de închiriat",
-    "assistantTitle": "Asistent pentru proprietăți",
-    "assistantHint": "Întrebați-mă orice despre proprietăți — scrieți sau folosiți vocea",
-    "tapToSpeak": "Atingeți pentru a vorbi",
-    "speakNow": "Vorbiți acum...",
-    "stop": "Oprește",
-    "speaking": "Vorbesc...",
-    "stopSpeaking": "Oprește",
-    "replay": "Redă din nou",
-    "muteAssistant": "Dezactivează vocea",
-    "unmuteAssistant": "Activează vocea",
-    "ready": "Gata să ajut",
-    "swipeDone": "{{count}} proprietăți salvate!",
-    "swipeNoneSaved": "Nicio proprietate salvată",
-    "swipeCheckFavorites": "Verificați favoritele pentru a le compara",
-    "swipeTryAgain": "Încercați o altă căutare pentru a găsi proprietatea visurilor",
-    "goToFavorites": "Mergi la favorite",
-    "saved": "salvate",
-    "swipeHint": "Glisați la dreapta pentru a salva, la stânga pentru a sări",
-    "backToChat": "Înapoi la conversație",
-    "swipeTitle": "Potrivirile dvs.",
-    "foundSwipe": "{{count}} proprietăți găsite! Glisați prin ele.",
-    "viewMatches": "Vezi potrivirile",
-    "limitReached": {
-      "title": "Limita de mesaje AI atinsă",
-      "message": "Ați utilizat toate cele {{limit}} mesaje AI gratuite în această lună.",
-      "resetsOn": "Mesajele gratuite se resetează pe {{date}}.",
-      "upgradeToSellerPro": "Faceți upgrade la Vânzător Pro pentru mesaje AI nelimitate:",
-      "upgradeToBuyerPro": "Faceți upgrade la Cumpărător Pro pentru mesaje AI nelimitate:",
-      "benefit1": "Mesaje nelimitate cu asistentul AI pentru proprietăți",
-      "sellerBenefit2": "Publicați până la 250 de proprietăți pe an",
-      "sellerBenefit3": "Descrieri și analize AI pentru proprietăți",
-      "buyerBenefit2": "Notificări instantanee pentru anunțuri noi",
-      "buyerBenefit3": "Analize avansate de piață și căutări salvate",
-      "viewSellerPlans": "Vezi planurile pentru vânzători",
-      "viewBuyerPlans": "Vezi planurile pentru cumpărători",
-      "freeNote": "Planul gratuit include {{limit}} mesaje AI pe lună.",
-      "chatMessage": "Ați atins limita lunară de {{limit}} mesaje AI gratuite. Faceți upgrade la plan pentru acces nelimitat."
-    }
-  },
+  "searching": "Se caută...",
   "energyRatings": {
     "any": "Oricare",
     "aPlus": "A+",
@@ -556,7 +494,7 @@
     "priceRange": "Interval de preț",
     "property": "Proprietate",
     "queryTitle": "Proprietăți de vânzare în {{query}} - Anunțuri imobiliare",
-    "tagline": "Căutare de proprietăți bazată pe inteligență artificială pe BalkanEstateAI — 10 țări, 10 limbi.",
+    "tagline": "Căutare de proprietăți pe BalkanEstateAI — 10 țări, 10 limbi.",
     "typesForSale": "case, apartamente și vile de vânzare",
     "in": "în"
   },
@@ -647,12 +585,6 @@
       "loadFailed": "Nu am putut încărca anunțurile pentru această căutare.",
       "tryAgain": "Încearcă din nou"
     },
-    "aiSearch": {
-      "agent": "Agent",
-      "private": "Persoană fizică",
-      "stopRecording": "Oprește înregistrarea",
-      "startVoiceAssistant": "Pornește asistentul vocal"
-    },
     "mapComponent": {
       "mapLoadingError": "Eroare la încărcarea hărții",
       "unableToLoadTheMap": "Harta nu a putut fi încărcată. Poate fi o problemă temporară.",
@@ -672,9 +604,7 @@
       "previousImage": "Imaginea anterioară",
       "nextImage": "Imaginea următoare"
     },
-    "propertyList": {
-      "signInToAccessAi": "Autentifică-te pentru căutarea cu AI"
-    },
+    "propertyList": {},
     "virtualizedPropertyGrid": {
       "loadingMore": "Se încarcă mai multe..."
     },

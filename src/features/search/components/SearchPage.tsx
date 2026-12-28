@@ -3,12 +3,10 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import MapComponent, { useWarmMap } from '@/src/features/map/components/LazyMap';
 import PropertyList from './PropertyList';
-import { Property, ChatMessage, AiSearchQuery } from '@/types';
+import { Property } from '@/types';
 import { Bars3Icon, UserCircleIcon, AdjustmentsHorizontalIcon, Squares2x2Icon, XMarkIcon, MapIcon } from '@/constants';
 import DefaultAvatar from '@/components/shared/DefaultAvatar';
 import { LiquidGlassSwitch } from '@/src/components/ui/LiquidGlassSwitch';
-import AiSearch from './AiSearch';
-import Modal from '@/components/shared/Modal';
 import Toast from '@/components/shared/Toast';
 import { Helmet } from 'react-helmet-async';
 import { SEO } from '@/src/components/seo';
@@ -41,24 +39,6 @@ const PANEL_SLIDE_MS = 450;
 /** After the leaving panel is torn down, before the arriving one is built: lets that commit paint. */
 const PANEL_GAP_MS = 120;
 
-const AiChatModal: React.FC<{
-    isOpen: boolean;
-    onClose: () => void;
-    properties: Property[];
-    onApplyFilters: (query: AiSearchQuery) => void;
-    history: ChatMessage[];
-    onHistoryChange: (history: ChatMessage[]) => void;
-}> = ({ isOpen, onClose, ...aiSearchProps }) => {
-    const { t } = useTranslation(['search']);
-    return (
-    <Modal isOpen={isOpen} onClose={onClose} size="lg" title={t('search:ai.title', 'AI Property Search')}>
-        <div className="h-[70vh] flex flex-col">
-            <AiSearch {...aiSearchProps} isMobile={true} />
-        </div>
-    </Modal>
-    );
-};
-
 interface SearchPageProps {
     onToggleSidebar: () => void;
 }
@@ -77,9 +57,6 @@ const SearchPage: React.FC<SearchPageProps> = ({ onToggleSidebar }) => {
         // Search page state (from context)
         filters,
         mobileView,
-        searchMode,
-        aiChatHistory,
-        isAiChatModalOpen,
         isFiltersOpen,
         // Local state
         isMobile,
@@ -126,21 +103,14 @@ const SearchPage: React.FC<SearchPageProps> = ({ onToggleSidebar }) => {
         handleSortChange,
         handleSaveSearch,
         handleSearchClick,
-        handleSearchModeChange,
-        handleAiChatHistoryChange,
         handleMapMove,
         handleRecenterOnUser,
         handleResetView,
-        handleApplyAiFilters,
         handleApplyFiltersFromModal,
         onFlyComplete,
         userLocation,
     } = useSearchPage();
 
-    // Stable callback for opening auth modal - avoids passing dispatch to PropertyList
-    const handleOpenAuthModal = React.useCallback(() => {
-        dispatch({ type: 'TOGGLE_AUTH_MODAL', payload: { isOpen: true, view: 'login' } });
-    }, [dispatch]);
 
     // Zillow-style layout: split view only at lg+ (1024px), full-width with toggle on md tablets
     const showSplitView = !isMobile && !isTablet;
@@ -205,7 +175,6 @@ const SearchPage: React.FC<SearchPageProps> = ({ onToggleSidebar }) => {
         onRecenter: handleRecenterOnUser,
         onResetView: handleResetView,
         isMobile: isMobile,
-        searchMode: searchMode,
         hoveredPropertyId: hoveredPropertyId,
     };
 
@@ -222,12 +191,7 @@ const SearchPage: React.FC<SearchPageProps> = ({ onToggleSidebar }) => {
         isMobile: isMobile,
         showFilters: !isMobile,
         showList: true,
-        searchMode: searchMode,
-        onSearchModeChange: handleSearchModeChange,
-        onApplyAiFilters: handleApplyAiFilters,
         isAreaDrawn: !!drawnBounds,
-        aiChatHistory: aiChatHistory,
-        onAiChatHistoryChange: handleAiChatHistoryChange,
         onDrawStart: toggleDrawing,
         isDrawing: isDrawing,
         isSearchingLocation: isSearchingLocation,
@@ -240,7 +204,6 @@ const SearchPage: React.FC<SearchPageProps> = ({ onToggleSidebar }) => {
         // Passed directly to avoid PropertyList subscribing to AppContext
         isLoadingProperties: isLoadingProperties,
         isAuthenticated: isAuthenticated,
-        onOpenAuthModal: handleOpenAuthModal,
         initialVisibleCount: listMemory.initialVisibleCount,
         onVisibleCountChange: listMemory.onVisibleCountChange,
     };
@@ -345,15 +308,6 @@ const SearchPage: React.FC<SearchPageProps> = ({ onToggleSidebar }) => {
 
              <div className="absolute inset-0 z-0 bg-neutral-50"></div>
             <Toast show={toast.show} message={toast.message} type={toast.type} onClose={() => setToast({ ...toast, show: false })} />
-            <AiChatModal
-                isOpen={isAiChatModalOpen}
-                onClose={() => updateSearchPageState({ isAiChatModalOpen: false })}
-                properties={properties}
-                onApplyFilters={handleApplyAiFilters}
-                history={aiChatHistory}
-                onHistoryChange={(newHistory: ChatMessage[]) => updateSearchPageState({ aiChatHistory: newHistory })}
-            />
-
             {/* Main Content Wrapper */}
             <div className={`flex h-full w-full flex-col lg:flex-row transition-all duration-300 relative ${(isMobile || isTablet) && isFiltersOpen ? 'blur-sm pointer-events-none' : ''}`}>
                 {/* --- Left Panel: List & Filters --- */}
@@ -363,7 +317,6 @@ const SearchPage: React.FC<SearchPageProps> = ({ onToggleSidebar }) => {
                     data-settled={listReleased}>
                     {mountList && (
                         <PanelFadeIn>
-                            {searchMode !== 'ai' && (
                                 <SearchHeader
                                     t={t as any}
                                     filters={filters}
@@ -373,7 +326,6 @@ const SearchPage: React.FC<SearchPageProps> = ({ onToggleSidebar }) => {
                                     onSearch={handleSearch}
                                     onSelectSuggestion={handleSelectSuggestion}
                                 />
-                            )}
                             {isSearchError && <SearchErrorNotice onRetry={retrySearch} />}
                             <PropertyList {...propertyListProps} />
                         </PanelFadeIn>
@@ -569,7 +521,6 @@ const SearchPage: React.FC<SearchPageProps> = ({ onToggleSidebar }) => {
                                 onSave={handleSaveSearch}
                                 isSaving={isSaving}
                                 onApply={handleApplyFiltersFromModal}
-                                searchMode={searchMode}
                                 t={t}
                             />
                         </div>

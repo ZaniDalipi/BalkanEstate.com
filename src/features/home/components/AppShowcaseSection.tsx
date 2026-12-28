@@ -162,7 +162,7 @@ const AppShowcaseSection: React.FC<AppShowcaseSectionProps> = ({ onNavigate }) =
     : content.filter((item) => item.subsection === activeTab);
 
   const { updateSearchPageState } = useAppContext();
-  // Opens the page that has the feature, set up to show it (AI search open, the map showing).
+  // Opens the page that has the feature, set up to show it (the map showing).
   const handleFeatureClick = useCallback((action: Extract<ShowcaseAction, { kind: 'page' }>) => {
     if (action.search) updateSearchPageState(action.search);
     onNavigate(action.path);

@@ -912,17 +912,6 @@
     "beds": "Spavaće sobe",
     "baths": "Kupaonice"
   },
-  "ai": {
-    "swipeDone": "Spremljeno nekretnina: {{count}}!",
-    "swipeNoneSaved": "Nijedna nekretnina nije spremljena",
-    "swipeCheckFavorites": "Pogledajte favorite kako biste ih usporedili",
-    "swipeTryAgain": "Pokušajte drugu pretragu kako biste pronašli nekretninu iz snova",
-    "goToFavorites": "Idi na favorite",
-    "backToChat": "Natrag na razgovor",
-    "swipeTitle": "Vaša podudaranja",
-    "saved": "spremljeno",
-    "swipeHint": "Povucite udesno za spremanje, ulijevo za preskakanje"
-  },
   "priceDrop": "SNIŽENJE CIJENE",
   "priceUp": "POVEĆANJE CIJENE",
   "errors": {

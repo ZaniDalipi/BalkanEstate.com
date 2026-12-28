@@ -513,7 +513,7 @@
   },
   "splash": {
     "loading": "Loading Balkan Estate...",
-    "tagline": "AI-powered property search across the Balkans"
+    "tagline": "Property search across the Balkans"
   },
   "notFound": {
     "pageTitle": "Page Not Found | BalkanEstate",
@@ -741,7 +741,7 @@
   "goHome": "Go Home",
   "myAccount": "My Account",
   "login": "Login",
-  "heroTagline": "AI-powered property search across 10 Balkan countries",
+  "heroTagline": "Property search across 10 Balkan countries",
   "weekdays": {
     "mon": "Mon",
     "tue": "Tue",
@@ -974,7 +974,6 @@
       "saveSearch": "Save your search and we'll tell you when new listings match it.",
       "mapOptions": "Map options switch to satellite or street view and can show climate risks such as flood or heat.",
       "listFold": "Use the tab on the map's edge to fold the list away and see the whole map.",
-      "aiSwipe": "Ask AI Search in your own words. In your matches, swipe right to save a home and left to skip it.",
       "swipeBack": "Swipe in from the left edge of the screen to go back.",
       "submitShortcut": "In message and contact forms, press Ctrl + Enter (⌘ + Enter on a Mac) to send.",
       "findTips": "All tips are in the menu under Tips, whenever you want them."
