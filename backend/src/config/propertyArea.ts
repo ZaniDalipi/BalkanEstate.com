@@ -49,3 +49,25 @@ export function resolveTotalArea(
 
   return isUsableArea(input.sqft) ? input.sqft : 0;
 }
+
+/** Sold by the plot or by the space, so a price per m² says nothing about homes. */
+const NOT_BUILT: ReadonlySet<unknown> = new Set(['land', 'parking']);
+
+/**
+ * The floor area a price per m² is worked out on, or 0 when it isn't known.
+ *
+ * `resolveTotalArea` is the listing's one size, and for a house on its own
+ * plot that is the plot: €200,000 for 120 m² built on 1,100 m² would read as
+ * €180 per m². Here only what is built counts, and plots of land and parking
+ * have no such area at all.
+ */
+export function resolveBuiltArea(
+  propertyType: unknown,
+  input: { sqft?: unknown } & Partial<Record<TypeAttribute, unknown>>,
+): number {
+  if (NOT_BUILT.has(propertyType)) return 0;
+  const built = resolveTotalArea(propertyType, { ...input, landArea: undefined, sqft: undefined });
+  if (built > 0) return built;
+  // A stored total equal to the plot was filled in from the plot.
+  return isUsableArea(input.sqft) && input.sqft !== input.landArea ? input.sqft : 0;
+}

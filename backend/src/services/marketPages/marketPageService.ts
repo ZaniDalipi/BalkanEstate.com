@@ -9,7 +9,7 @@
  */
 import Property from '../../models/Property';
 import { MEASURED_ATTRIBUTES, type TypeAttribute } from '../../config/typeAttributes';
-import { resolveTotalArea } from '../../config/propertyArea';
+import { resolveBuiltArea } from '../../config/propertyArea';
 import { sanitizeProperty } from '../../utils/responseSanitizer';
 import { INDEXABLE_LISTING_EXPR, INDEXABLE_LISTING_FILTER } from '../../utils/indexableListing';
 import {
@@ -198,7 +198,7 @@ async function loadStatsRows(filter: Record<string, unknown>): Promise<MarketSta
 
   return rows.map((row) => ({
     price: typeof row.price === 'number' ? row.price : null,
-    area: resolveTotalArea(row.propertyType, row),
+    area: resolveBuiltArea(row.propertyType, row),
     propertyType: typeof row.propertyType === 'string' ? row.propertyType : null,
     rentPeriod: typeof row.rentPeriod === 'string' ? row.rentPeriod : null,
     isNegotiable: row.isNegotiable === true,

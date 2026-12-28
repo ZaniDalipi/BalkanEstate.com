@@ -6,7 +6,7 @@
  */
 import Property from '../../models/Property';
 import { MEASURED_ATTRIBUTES, type TypeAttribute } from '../../config/typeAttributes';
-import { resolveTotalArea } from '../../config/propertyArea';
+import { resolveBuiltArea } from '../../config/propertyArea';
 import { createPromiseCache } from '../../utils/promiseCache';
 import { MARKET_COUNTRIES, countrySpellings } from './marketPlaces';
 import { dealFilter } from './marketPageService';
@@ -56,7 +56,7 @@ async function loadPriceRows(): Promise<PriceRow[]> {
       country: row.country as string,
       city: typeof row.city === 'string' ? row.city : '',
       price: typeof row.price === 'number' ? row.price : null,
-      area: resolveTotalArea(row.propertyType, row),
+      area: resolveBuiltArea(row.propertyType, row),
       propertyType: typeof row.propertyType === 'string' ? row.propertyType : null,
       rentPeriod: typeof row.rentPeriod === 'string' ? row.rentPeriod : null,
       isNegotiable: row.isNegotiable === true,

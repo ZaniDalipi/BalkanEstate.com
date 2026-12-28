@@ -11,7 +11,7 @@ process.env.SKIP_TEST_DB = 'true';
  * hook calls this on every write; these tests pin what it should compute.
  */
 
-import { resolveTotalArea } from '../config/propertyArea';
+import { resolveBuiltArea, resolveTotalArea } from '../config/propertyArea';
 
 describe('resolveTotalArea', () => {
   it('prefers the breakdown over a stored total that disagrees with it', () => {
@@ -53,5 +53,25 @@ describe('resolveTotalArea', () => {
   it('ignores a negative or non-numeric breakdown value', () => {
     expect(resolveTotalArea('apartment', { sqft: 0, grossArea: -5 })).toBe(0);
     expect(resolveTotalArea('apartment', { sqft: 0, grossArea: 'a lot' })).toBe(0);
+  });
+});
+
+describe('resolveBuiltArea (what a price per m² is worked out on)', () => {
+  it('has none for a plot of land or a parking space', () => {
+    expect(resolveBuiltArea('land', { sqft: 600 })).toBe(0);
+    expect(resolveBuiltArea('parking', { sqft: 18 })).toBe(0);
+  });
+
+  it('measures a house without its plot', () => {
+    expect(resolveBuiltArea('house', { sqft: 1100, landArea: 1100, buildingArea: 120 })).toBe(120);
+    // Only the plot is known: the stored total was filled in from it.
+    expect(resolveBuiltArea('house', { sqft: 1100, landArea: 1100 })).toBe(0);
+    expect(resolveBuiltArea('house', { sqft: 120, landArea: 1100 })).toBe(120);
+  });
+
+  it('is the total area for everything else', () => {
+    expect(resolveBuiltArea('apartment', { sqft: 60, grossArea: 70, netArea: 60 })).toBe(70);
+    expect(resolveBuiltArea('house', { sqft: 95 })).toBe(95);
+    expect(resolveBuiltArea('apartment', {})).toBe(0);
   });
 });

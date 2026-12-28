@@ -60,7 +60,7 @@ export const priceHeadText = (t: Translate, lang: string, generatedAt: string): 
 export const priceMethod = (t: Translate, minSample: number): string[] => [
   t('marketPages:prices.method1', { defaultValue: 'Asking prices of the listings live on BalkanEstateAI on the date above — not completed sales, valuations or official statistics.' }),
   t('marketPages:prices.method2', { defaultValue: 'Each figure is a median: half of the listings ask more, half ask less.' }),
-  t('marketPages:prices.method3', { defaultValue: 'Price per m² uses listings that state an area of at least 15 m². Weekly rents are converted to monthly; nightly stays are left out.' }),
+  t('marketPages:prices.method3', { defaultValue: 'Price per m² uses listings that state an area of at least 15 m². Only what is built counts: plots of land and parking are left out, and a house is measured without its plot. Weekly rents are converted to monthly; nightly stays are left out.' }),
   t('marketPages:prices.method4', { min: minSample, defaultValue: 'A figure is shown only when at least {{min}} listings back it.' }),
 ];
 

@@ -95,7 +95,7 @@
     "methodTitle": "Kako se izračunavaju podaci",
     "method1": "Tražene cijene oglasa aktivnih na BalkanEstateAI na navedeni dan — ne ostvarene prodaje, procjene ni službena statistika.",
     "method2": "Svaki je podatak medijan: polovica oglasa traži više, polovica manje.",
-    "method3": "Cijena po m² temelji se na oglasima s navedenom površinom od najmanje 15 m². Tjedne najamnine preračunavaju se u mjesečne; noćenja nisu uključena.",
+    "method3": "Cijena po m² temelji se na oglasima s navedenom površinom od najmanje 15 m². Računa se samo ono što je izgrađeno: zemljišta i parkirna mjesta nisu uključena, a kuća se mjeri bez okućnice. Tjedne najamnine preračunavaju se u mjesečne; noćenja nisu uključena.",
     "method4": "Podatak se prikazuje samo kada ga podupire najmanje {{min}} oglasa.",
     "citeTitle": "Korištenje ovih podataka",
     "cite": "Slobodno ih citirajte. Navedite „BalkanEstateAI, Cijene nekretnina na Balkanu, {{date}}” uz poveznicu na ovu stranicu.",

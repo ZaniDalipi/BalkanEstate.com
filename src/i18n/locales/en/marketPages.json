@@ -95,7 +95,7 @@
     "methodTitle": "How the figures are calculated",
     "method1": "Asking prices of the listings live on BalkanEstateAI on the date above — not completed sales, valuations or official statistics.",
     "method2": "Each figure is a median: half of the listings ask more, half ask less.",
-    "method3": "Price per m² uses listings that state an area of at least 15 m². Weekly rents are converted to monthly; nightly stays are left out.",
+    "method3": "Price per m² uses listings that state an area of at least 15 m². Only what is built counts: plots of land and parking are left out, and a house is measured without its plot. Weekly rents are converted to monthly; nightly stays are left out.",
     "method4": "A figure is shown only when at least {{min}} listings back it.",
     "citeTitle": "Using these figures",
     "cite": "You are welcome to quote them. Please cite “BalkanEstateAI, Property prices in the Balkans, {{date}}” with a link to this page.",

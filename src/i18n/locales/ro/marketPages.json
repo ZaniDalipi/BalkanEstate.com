@@ -95,7 +95,7 @@
     "methodTitle": "Cum se calculează cifrele",
     "method1": "Prețurile cerute în anunțurile active pe BalkanEstateAI la data de mai sus — nu vânzări încheiate, evaluări sau statistici oficiale.",
     "method2": "Fiecare cifră este o mediană: jumătate dintre anunțuri cer mai mult, jumătate mai puțin.",
-    "method3": "Prețul pe m² folosește anunțurile care declară o suprafață de cel puțin 15 m². Chiriile săptămânale sunt transformate în lunare; închirierile pe noapte sunt excluse.",
+    "method3": "Prețul pe m² folosește anunțurile care declară o suprafață de cel puțin 15 m². Se ia în calcul doar ce este construit: terenurile și locurile de parcare sunt excluse, iar o casă se măsoară fără terenul ei. Chiriile săptămânale sunt transformate în lunare; închirierile pe noapte sunt excluse.",
     "method4": "O cifră este afișată doar când o susțin cel puțin {{min}} anunțuri.",
     "citeTitle": "Folosirea acestor cifre",
     "cite": "Le puteți cita liber. Vă rugăm să menționați „BalkanEstateAI, Prețurile proprietăților în Balcani, {{date}}”, cu un link către această pagină.",

@@ -95,7 +95,7 @@
     "methodTitle": "Si llogariten shifrat",
     "method1": "Çmimet e kërkuara të njoftimeve aktive në BalkanEstateAI në datën e mësipërme — jo shitje të përfunduara, vlerësime apo statistika zyrtare.",
     "method2": "Çdo shifër është mediana: gjysma e njoftimeve kërkojnë më shumë, gjysma më pak.",
-    "method3": "Çmimi për m² përdor njoftimet që japin një sipërfaqe prej të paktën 15 m². Qiratë javore kthehen në mujore; qëndrimet për netë nuk përfshihen.",
+    "method3": "Çmimi për m² përdor njoftimet që japin një sipërfaqe prej të paktën 15 m². Llogaritet vetëm ajo që është ndërtuar: trojet dhe parkimet nuk përfshihen, dhe një shtëpi matet pa truallin e saj. Qiratë javore kthehen në mujore; qëndrimet për netë nuk përfshihen.",
     "method4": "Një shifër shfaqet vetëm kur e mbështesin të paktën {{min}} njoftime.",
     "citeTitle": "Përdorimi i këtyre shifrave",
     "cite": "Mund t'i citoni lirisht. Ju lutemi shënoni “BalkanEstateAI, Çmimet e pronave në Ballkan, {{date}}” me një lidhje te kjo faqe.",

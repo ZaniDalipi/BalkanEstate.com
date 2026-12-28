@@ -25,7 +25,7 @@ export const MIN_AREA_SQM = 15;
 
 export interface MarketStatsRow {
   price?: number | null;
-  /** Total area in m², already resolved from the type's breakdown. */
+  /** Built area in m² (`resolveBuiltArea`); 0 for land and parking, which have no price per m² of a home. */
   area?: number | null;
   propertyType?: string | null;
   rentPeriod?: string | null;
