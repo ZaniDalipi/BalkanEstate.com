@@ -465,28 +465,13 @@
     "noUnitsHere": "În această clădire nu sunt încă apartamente publicate.",
     "tour": {
       "badgeTitle": "Are tur virtual 360°",
-      "open": "Deschide turul 360°",
       "newTab": "(se deschide într-o filă nouă)",
       "fromListing": "Din anunțul acestui apartament.",
       "label": "Tur 360°",
       "onListing": "În anunț",
       "homes": "Locuințe: {{n}}",
       "chip": "360° ×{{n}}",
-      "chipLong": "Locuințe cu tur 360°: {{n}}",
-      "back": "Înapoi",
-      "rooms": "Încăperi",
-      "roomCount": "Încăperi: {{n}}",
-      "roomNumber": "Încăperea {{n}}",
-      "goTo": "Mergi la: {{room}}",
-      "loadingRoom": "Mergem la: {{room}}…",
-      "look": "{{room}}. Trageți sau folosiți săgețile pentru a privi în jur.",
-      "hint": "Trageți pentru a privi în jur",
-      "plan": "Planul apartamentului",
-      "showPlan": "Arată planul",
-      "hidePlan": "Ascunde planul",
-      "failed": "Imaginea la 360° pentru „{{room}}” nu s-a încărcat. Încercați din nou sau mergeți în altă încăpere.",
-      "flat": "Acest browser nu poate afișa încăperea la 360°. Glisați de-a lungul imaginii.",
-      "openElsewhere": "Deschide turul pe alt site"
+      "chipLong": "Locuințe cu tur 360°: {{n}}"
     },
     "showcase": {
       "back": "Înapoi la clădire",
@@ -987,27 +972,8 @@
       "help": "Lipiți linkul de partajare al turului (Matterport, Kuula, Z360 sau alt vizualizator 360°). Cumpărătorii văd un semn 360° pe această unitate și pot deschide turul."
     },
     "tourRooms": {
-      "title": "Încăperi la 360°",
-      "count": "{{n}} din {{max}}",
       "help": "Încărcați câte o imagine la 360° pentru fiecare încăpere, de la o cameră 360°, dintr-o aplicație de telefon sau dintr-o randare (de două ori mai lată decât înaltă). Cumpărătorii se plimbă prin apartament pe acest site. Puteți folosi un link de tur, aceste imagini sau ambele.",
-      "add": "Adaugă imagini la 360°",
-      "uploading": "Se încarcă {{at}} din {{of}}…",
-      "badType": "Folosiți imagini JPG, PNG sau WebP.",
-      "unreadable": "Această imagine nu a putut fi deschisă.",
-      "onPlan": "Pe plan",
-      "kind": "Ce încăpere: {{room}}",
-      "name": "Nume propriu pentru: {{room}}",
-      "namePlaceholder": "Nume propriu (opțional)",
-      "up": "Mută în sus: {{room}}",
-      "down": "Mută în jos: {{room}}",
-      "remove": "Elimină: {{room}}",
-      "removeTitle": "Eliminați această încăpere?",
-      "removeMessage": "„{{room}}” este scoasă din turul la 360°, iar imaginea ei este ștearsă.",
-      "removeConfirm": "Elimină încăperea",
-      "placeTitle": "Lăsați vizitatorii să meargă din încăpere în încăpere",
-      "placeHelp": "Puneți fiecare imagine acolo unde a stat camera și îndreptați-o spre unde privește mijlocul imaginii. Vizitatorii văd atunci planul în colț și drumul spre celelalte încăperi.",
-      "needsPlan": "Adăugați mai întâi, mai sus, planul acestei unități, apoi puneți încăperile pe el.",
-      "place": "Încăperi pe plan: {{placed}} din {{total}}"
+      "needsPlan": "Adăugați mai întâi, mai sus, planul acestei unități, apoi puneți încăperile pe el."
     }
   },
   "manage": {

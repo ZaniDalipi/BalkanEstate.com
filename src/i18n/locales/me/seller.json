@@ -290,7 +290,13 @@
       "label": "360° Tura URL",
       "placeholder": "https://z360-virtual-tour.vercel.app/tour/... ili drugi 360 tura URL",
       "hint": "Zalijepite embed ili share URL od Vašeg 360 tura dobavljača. Tura će biti prikazana kao interaktivni iframe na Vašem oglasu.",
-      "z360Hint": "Kreirajte Vašu turu na z360-virtual-tour.vercel.app i zalijepite link ovdje"
+      "z360Hint": "Kreirajte Vašu turu na z360-virtual-tour.vercel.app i zalijepite link ovdje",
+      "rooms": {
+        "help": "Učitajte jednu sliku od 360° po prostoriji, s kamere od 360°, iz aplikacije na telefonu ili iz vizualizacije (dvostruko šira nego viša). Kupci zatim prolaze kroz nekretninu na ovoj stranici. Možete koristiti link, ove slike ili oboje.",
+        "needsPlan": "Dodajte tlocrt iznad i moći ćete na njega postaviti prostorije.",
+        "uploading": "Slike od 360° se još učitavaju. Sačekajte trenutak, pa objavite.",
+        "refused": "Slike od 360° se ne mogu sačuvati ovakve. Uklonite posljednje, dodajte ih ponovo, pa objavite."
+      }
     },
     "promotion": {
       "title": "Promovirajte Vaš Oglas",

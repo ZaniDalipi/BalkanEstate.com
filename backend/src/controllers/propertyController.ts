@@ -41,6 +41,7 @@ import { invalidateCache } from '../middleware/cache';
 import { currentSubscriptionOf } from '../modules/billing';
 import { isDraftListingKey } from '../services/media/mediaKeys';
 import { listingNumberProblems, mayView, PRICE, type Viewer } from '../modules/properties';
+import { dropRemovedRooms, listingTourFrom, type TourRoom } from '../modules/virtualTours';
 import { getObjectIdParam, getParam } from '../utils/validateParams';
 import { renewListing, reassignListingRole, isListingRole, RENEW_COOLDOWN_HOURS } from '../services/listingQuickActionsService';
 import { respondIfValidationError } from '../middleware/propertyValidation';
@@ -269,6 +270,11 @@ export const createProperty = async (
     const spaceItemsInput = parseSpaceItems(req.body.spaceItems);
     if (spaceItemsInput.ok === false) {
       res.status(400).json({ message: 'Validation failed', errors: [{ field: 'spaceItems', message: spaceItemsInput.error }] });
+      return;
+    }
+    const tourInput = await listingTourFrom(req.body.tourRooms, { ownerId: String((req.user as IUser)._id), floors: floorCount(req.body) });
+    if (tourInput.ok === false) {
+      res.status(400).json({ message: 'Validation failed', errors: [{ field: 'tourRooms', message: tourInput.error }] });
       return;
     }
 
@@ -595,6 +601,11 @@ export const createProperty = async (
       Object.assign(sanitizedBody, spaceItemTotals(spaceItemsInput.value));
     }
 
+    if (tourInput.value?.length) {
+      sanitizedBody.tourRooms = tourInput.value;
+      sanitizedBody.hasVirtualTour360 = true;
+    }
+
     const propertyData = {
       ...sanitizedBody,
       sellerId: String(currentUser._id),
@@ -680,7 +691,8 @@ export const createProperty = async (
       }
 
       // Standalone floorplan (stored separately from images[]) — relocate too.
-      if (property.floorplanPublicId) {
+      // With a plan per floor it is the first of those, which are filed below.
+      if (property.floorplanPublicId && !property.floorplans?.length) {
         const [organizedFloorplan] = await organizeListingMedia(
           [{ url: property.floorplanUrl ?? '', publicId: property.floorplanPublicId, tag: 'floorplan' }],
           String(property.sellerId),
@@ -775,6 +787,15 @@ export const createProperty = async (
   }
 };
 
+type PlanFields = { floorplans?: unknown; floorplanUrl?: unknown };
+
+/** How many floor plans the listing has once `body` is saved over `stored`. */
+const floorCount = (body: PlanFields, stored: PlanFields = {}): number => {
+  const plans = body.floorplans ?? stored.floorplans;
+  if (Array.isArray(plans) && plans.length) return plans.length;
+  return body.floorplanUrl || stored.floorplanUrl ? 1 : 0;
+};
+
 /** A photo uploaded from the listing form before it was attached to a listing. */
 const isUnfiledListingMedia = (publicId?: string): publicId is string =>
   !!publicId && (isDraftListingKey(publicId) || publicId.includes('/listings/temp'));
@@ -795,6 +816,7 @@ const fileDraftListingMedia = async (property: InstanceType<typeof Property>): P
   add(property.imageUrl, property.imagePublicId, 'other');
   (property.floorplans || []).forEach((plan: any) => add(plan.url, plan.publicId, 'floorplan'));
   add(property.floorplanUrl, property.floorplanPublicId, 'floorplan');
+  (property.tourRooms || []).forEach((room) => add(room.url, room.publicId, 'tour'));
   if (refs.size === 0) return false;
 
   try {
@@ -811,6 +833,7 @@ const fileDraftListingMedia = async (property: InstanceType<typeof Property>): P
     };
     (property.images || []).forEach(swap);
     (property.floorplans || []).forEach((plan: any) => swap(plan));
+    (property.tourRooms || []).forEach(swap);
     const main = swap({ url: property.imageUrl, publicId: property.imagePublicId });
     property.imageUrl = main.url as string;
     property.imagePublicId = main.publicId;
@@ -819,6 +842,7 @@ const fileDraftListingMedia = async (property: InstanceType<typeof Property>): P
     property.floorplanPublicId = plan.publicId;
     property.markModified('images');
     property.markModified('floorplans');
+    property.markModified('tourRooms');
     return true;
   } catch (error) {
     propertyLogger.error('Failed to file draft listing media (non-fatal):', error);
@@ -871,6 +895,12 @@ export const updateProperty = async (
     const spaceItemsInput = parseSpaceItems(req.body.spaceItems);
     if (spaceItemsInput.ok === false) {
       res.status(400).json({ message: 'Validation failed', errors: [{ field: 'spaceItems', message: spaceItemsInput.error }] });
+      return;
+    }
+    const toursBefore = (property.toObject().tourRooms ?? []) as TourRoom[];
+    const tourInput = await listingTourFrom(req.body.tourRooms, { ownerId: String((req.user as IUser)._id), floors: floorCount(req.body, property), listingId: String(property._id), current: toursBefore });
+    if (tourInput.ok === false) {
+      res.status(400).json({ message: 'Validation failed', errors: [{ field: 'tourRooms', message: tourInput.error }] });
       return;
     }
     if (auctionInput.value === null) {
@@ -938,6 +968,11 @@ export const updateProperty = async (
       updatedFields.push('spaceItems', ...Object.keys(totals));
     }
 
+    if (tourInput.value !== undefined) {
+      property.set('tourRooms', tourInput.value);
+      updatedFields.push('tourRooms');
+    }
+
     // A property edited into a luxury villa needs a curation status too.
     // Without this it stays absent, and because the public villa filter uses
     // $nin (which matches missing fields) the villa would go live having never
@@ -970,6 +1005,7 @@ export const updateProperty = async (
     await fileDraftListingMedia(property);
 
     await property.save();
+    if (tourInput.value !== undefined) await dropRemovedRooms(toursBefore, property.tourRooms ?? []);
 
     if (auctionInput.value !== undefined) {
       await refreshEventDates(property._id);
@@ -1133,6 +1169,7 @@ export const deleteProperty = async (
         property.floorplanPublicId,
         ...(property.images || []).map((img) => img.publicId),
         ...(property.floorplans || []).map((plan) => plan.publicId),
+        ...(property.tourRooms || []).map((room) => room.publicId),
       ].filter((id): id is string => Boolean(id));
 
       await deleteListingMedia(String(property.sellerId), String(property._id), {

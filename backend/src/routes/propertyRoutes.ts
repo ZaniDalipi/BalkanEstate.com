@@ -23,7 +23,8 @@ import { optionalAuth, protect } from '../middleware/auth';
 import { visibleListing } from '../modules/properties';
 import { getMapClusters, getProperties, listingQuery } from '../modules/properties';
 import { getFeatureMatches } from '../controllers/featureMatchController';
-import { acceptFiles } from '../modules/uploads';
+import { acceptFile, acceptFiles } from '../modules/uploads';
+import { uploadListingTourRoom } from '../modules/virtualTours';
 import { validatePropertyId } from '../middleware/propertyValidation';
 import { MAX_PROPERTY_IMAGES } from '../config/uploadLimits';
 import { indexNowOnSuccess } from '../middleware/indexNowOnSuccess';
@@ -212,6 +213,8 @@ router.get('/my/listings', protect, getMyListings);
 const propertyImagesUpload = acceptFiles('photo', 'images', MAX_PROPERTY_IMAGES);
 router.post('/upload-images', protect, limiterFor('write'), propertyImagesUpload, uploadImages);
 router.post('/:propertyId/upload-images', protect, limiterFor('write'), propertyImagesUpload, uploadImages);
+// One 360° picture for the listing form; it joins a listing when that is saved with it in `tourRooms`.
+router.post('/tour-rooms', protect, limiterFor('write'), acceptFile('panorama', 'panorama'), uploadListingTourRoom);
 router.patch('/:id/mark-sold', protect, limiterFor('write'), indexNowOnSuccess(), markAsSold);
 router.patch('/:id/mark-rented', protect, limiterFor('write'), indexNowOnSuccess(), markAsRented);
 router.patch('/:id/mark-available', protect, limiterFor('write'), indexNowOnSuccess(), markAsAvailable);

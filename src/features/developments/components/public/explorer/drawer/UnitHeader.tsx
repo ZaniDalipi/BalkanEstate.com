@@ -6,7 +6,7 @@ import { unitArea } from '../../../../utils/unitFilters';
 import { AvailabilityBadge } from '../../../shared/Badges';
 import { TourBadge } from '../../../shared/TourBadge';
 import { useUnitText } from '../useUnitText';
-import { hasTour } from '../../../../virtual-tour/domain/tourRooms';
+import { hasTour } from '@/src/features/virtual-tour';
 
 interface UnitHeaderProps {
   unit: PublicUnit;

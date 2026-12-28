@@ -12,6 +12,7 @@ import RoleSelector from './RoleSelector';
 import { BALKAN_LOCATIONS } from '@/utils/balkanLocations';
 import { PROPERTY_TYPE_OPTIONS } from '@/shared/constants/propertyTypes';
 import { isPropertyType } from '@/shared/types/property.types';
+import { ListingTourSection } from '../presentation/components/ListingTourSection';
 import { useListingForm, type ListingPrefill } from './useListingForm';
 import ListingFormFields from './ListingFormFields';
 import ListingPropertyFeatures from './ListingPropertyFeatures';
@@ -53,6 +54,7 @@ const GeminiDescriptionGenerator: React.FC<{
         images,
         setPhotoSpots,
         floorplans, removeFloorplan, renameFloorplan, replaceFloorplan,
+        tour,
         listingData, setListingData,
         language, setLanguage,
         aiPropertyType, setAiPropertyType,
@@ -828,33 +830,13 @@ const GeminiDescriptionGenerator: React.FC<{
                         setPhotoSpots={setPhotoSpots}
                     />
 
-                    {/* 360 Virtual Tour URL */}
-                    <fieldset className="space-y-4 glass-fieldset border-purple-200">
-                        <div className="flex items-center gap-2 mb-2">
-                            <SoftIcon name="tour360" className="w-7 h-7" />
-                            <h3 className="text-base font-semibold text-purple-600">{t('seller:createListing.virtualTour.title')}</h3>
-                        </div>
-                        <p className="text-sm text-purple-500/70 mb-3">
-                            {t('seller:createListing.virtualTour.description')}
-                        </p>
-                        <div>
-                            <label htmlFor="virtualTour360Url" className={`${labelClasses} !text-purple-500`}>
-                                {t('seller:createListing.virtualTour.label')}
-                            </label>
-                            <input
-                                type="url"
-                                id="virtualTour360Url"
-                                name="virtualTour360Url"
-                                value={listingData.virtualTour360Url}
-                                onChange={handleInputChange}
-                                placeholder={t('seller:createListing.virtualTour.placeholder')}
-                                className={inputBaseClasses}
-                            />
-                        </div>
-                        <p className="text-xs text-purple-600">
-                            {t('seller:createListing.virtualTour.hint')}
-                        </p>
-                    </fieldset>
+                    <ListingTourSection
+                        link={listingData.virtualTour360Url}
+                        onLinkChange={handleInputChange}
+                        tour={tour}
+                        floors={floorplans.map((f, i) => ({ url: f.previewUrl, label: f.label || t('seller:createListing.floors.defaultLabel', 'Floor {{n}}', { n: i + 1 }) }))}
+                        error={fieldErrors.tourRooms}
+                    />
 
                     {/* Property Video URL */}
                     <fieldset className="space-y-4 glass-fieldset border-red-200">

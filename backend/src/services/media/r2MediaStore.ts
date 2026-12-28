@@ -51,6 +51,7 @@ const OBJECT_ID = /^[a-f0-9]{24}$/i;
 const NAMED_FOLDER_KINDS: ReadonlySet<MediaAssetKind> = new Set([
   'property',
   'floorplan',
+  'property-tour',
   'avatar',
   'license',
   'credential',

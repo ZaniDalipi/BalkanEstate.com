@@ -77,7 +77,24 @@ export interface FloorplanSpot {
 /** One floor's plan (Floor 1, Floor 2, Attic…). */
 export interface FloorplanLevel {
   url: string;
+  /** Storage key of an uploaded plan; the server needs it to know the file is in use. */
+  publicId?: string;
   label?: string;
+}
+
+/** One uploaded 360° picture (a whole sphere, twice as wide as high) of a home. */
+export interface TourRoom {
+  id: string;
+  kind: PropertyImageTag;
+  /** The owner's own name for it; else the kind's name is shown. */
+  name?: string;
+  url: string;
+  /** Storage key; only the owner's forms need it. */
+  publicId?: string;
+  width: number;
+  height: number;
+  /** Where the camera stood on a floor plan; `angle` is where the middle of the picture faces. */
+  spot?: FloorplanSpot;
 }
 
 export interface PropertyImage {
@@ -206,7 +223,10 @@ export interface Property {
   amenities: string[];
   tourUrl?: string;
   virtualTour360Url?: string;
+  /** A link or uploaded rooms (the server works it out). */
   hasVirtualTour360?: boolean;
+  /** The home's own 360° rooms; only on the listing's page and in its editor. */
+  tourRooms?: TourRoom[];
   videoUrl?: string; // URL for embedded video (YouTube, TikTok, Instagram, Vimeo, etc.)
   // Generated video fields (auto-generated property showcase video)
   generatedVideoUrl?: string; // URL for the auto-generated property video

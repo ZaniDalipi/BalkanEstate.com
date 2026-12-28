@@ -17,22 +17,7 @@ export const checkImageFile = (file: Pick<File, 'type' | 'size'>): ImageFileErro
   return null;
 };
 
-/** Natural pixel size of an image file, or null if the browser cannot decode it. */
-export const readImageDimensions = (file: File): Promise<{ width: number; height: number } | null> =>
-  new Promise((resolve) => {
-    if (typeof URL === 'undefined' || typeof Image === 'undefined') return resolve(null);
-    const url = URL.createObjectURL(file);
-    const img = new Image();
-    img.onload = () => {
-      resolve({ width: img.naturalWidth, height: img.naturalHeight });
-      URL.revokeObjectURL(url);
-    };
-    img.onerror = () => {
-      resolve(null);
-      URL.revokeObjectURL(url);
-    };
-    img.src = url;
-  });
+export { readImageDimensions } from '@/src/shared/utils/imageDimensions';
 
 const CYRILLIC: Record<string, string> = {
   а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', ѓ: 'gj', ђ: 'dj', е: 'e', ж: 'zh', з: 'z', ѕ: 'dz', и: 'i', ј: 'j',

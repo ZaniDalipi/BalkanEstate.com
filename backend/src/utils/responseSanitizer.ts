@@ -22,6 +22,7 @@ const PROPERTY_DETAIL_ONLY_FIELDS = [
   'rentalHistory',        // Only shown in RentalHistorySection (detail page)
   'tenantRequirements',   // Only shown in RentalTermsSection (detail page)
   'visitAvailability',    // Only shown in PropertyInfo (detail page)
+  'tourRooms',            // 360° rooms (detail page); cards only need hasVirtualTour360
   'imagePublicId',        // Internal storage key — never exposed to client
   'floorplanPublicId',    // Internal storage key
   'generatedVideoPublicId', // Internal storage key

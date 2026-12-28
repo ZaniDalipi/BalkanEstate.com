@@ -52,7 +52,7 @@ export const userFolder = (ctx: Pick<MediaKeyContext, 'userId' | 'userName'>): s
 /** Listing photos/floor plans folder — the user's drafts folder while there's no listing yet. */
 export const listingMediaFolder = (
   ctx: Pick<MediaKeyContext, 'userId' | 'userName' | 'propertyId' | 'propertyTitle' | 'propertyRef'>,
-  sub: 'photos' | 'floorplans'
+  sub: 'photos' | 'floorplans' | 'tours'
 ): string => {
   const root = `${userFolder(ctx)}/listings`;
   if (!ctx.propertyId) return `${root}/${DRAFTS_SEGMENT}/${sub}`;
@@ -69,6 +69,8 @@ export const mediaFolder = (kind: MediaAssetKind, ctx: MediaKeyContext): string 
       return listingMediaFolder(ctx, 'photos');
     case 'floorplan':
       return listingMediaFolder(ctx, 'floorplans');
+    case 'property-tour':
+      return listingMediaFolder(ctx, 'tours');
     case 'avatar':
       return `${user}/avatar`;
     case 'license':

@@ -64,6 +64,7 @@ import enVillas from './locales/en/villas.json';
 import enLegal from './locales/en/legal.json';
 import enContact from './locales/en/contact.json';
 import enMarketPages from './locales/en/marketPages.json';
+import enVirtualTour from './locales/en/virtualTour.json';
 
 // Language configuration
 export const languages = [
@@ -88,7 +89,7 @@ const NAMESPACES = [
   'seller', 'agents', 'modals', 'payment', 'saved', 'exploreCities',
   'analytics', 'subscription', 'agencies', 'agencyDetails', 'agentProfile',
   'newListing', 'valuation', 'howItWorks', 'rental', 'agencyDashboard', 'home', 'businessDirectory', 'villas',
-  'listingFeeds', 'blog', 'legal', 'contact', 'developments', 'marketPages',
+  'listingFeeds', 'blog', 'legal', 'contact', 'developments', 'marketPages', 'virtualTour',
 ] as const;
 
 // English resources (always available as fallback)
@@ -131,6 +132,7 @@ const enResources = {
   contact: enContact,
   developments: enDevelopments,
   marketPages: enMarketPages,
+  virtualTour: enVirtualTour,
 };
 
 // Track which language bundles have been loaded

@@ -1,6 +1,6 @@
 import { useState, useCallback, useMemo, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FloorplanSpot, Property, PropertyImage, PropertyImageTag, UserRole } from '@/types';
+import { FloorplanLevel, FloorplanSpot, Property, PropertyImage, PropertyImageTag, UserRole } from '@/types';
 import { sanitizeFloorplanSpot, MAX_FLOORPLANS, MAX_FLOORPLAN_LABEL } from '@/shared/utils/validation';
 import { getFloorPlans, spotFloor } from '@/shared/utils/floorplans';
 import type { PropertyType } from '@/shared/types/property.types';
@@ -28,6 +28,8 @@ import { buildConstructionFields, normalizeConstructionStatus } from '@/shared/p
 import { stripAttributesForType } from '@/shared/property/typeAttributes';
 import { resolveTotalArea } from '@/shared/property/area';
 import { FILE_LIMITS } from '@/src/shared/constants/app.constants';
+import type { TourRoom } from '@/src/features/virtual-tour';
+import { useListingTour } from '../presentation/hooks/useListingTour';
 import type { OpenHouseDraft } from '@/src/features/open-houses/types';
 import type { ListingAuction } from '@/src/shared/types/property.types';
 import { auctionToForm, draftAuction, type AuctionError, type AuctionFormValues } from '@/src/features/auctions/utils/auctionDraft';
@@ -75,6 +77,7 @@ export function buildPreviewProperty(
     listingData: ListingData,
     images: ImageData[],
     floorplans: FloorPlanDraft[],
+    tourRooms: TourRoom[],
     selectedCountry: string,
     selectedCity: string,
     selectedRole: UserRole,
@@ -134,7 +137,8 @@ export function buildPreviewProperty(
         amenities: listingData.amenities,
         tourUrl: listingData.tourUrl,
         virtualTour360Url: listingData.virtualTour360Url || undefined,
-        hasVirtualTour360: !!listingData.virtualTour360Url,
+        tourRooms,
+        hasVirtualTour360: !!listingData.virtualTour360Url || tourRooms.length > 0,
         // No stock photo stand-in: persisting one would make a listing without
         // photos indistinguishable from one that has them. The UI has its own
         // placeholder for the empty case.
@@ -227,6 +231,9 @@ export const useListingForm = (
     const [images, setImages] = useState<ImageData[]>([]);
     // One entry per floor (Floor 1, Floor 2, Attic…), in order.
     const [floorplans, setFloorplans] = useState<FloorPlanDraft[]>([]);
+    // The listing's own 360° rooms (their pictures are already uploaded).
+    const tour = useListingTour();
+    const { setRooms: setTourRooms, remapFloors: remapTourFloors } = tour;
     // Optional open houses for a new listing — empty unless the seller adds one.
     const [openHouseDrafts, setOpenHouseDrafts] = useState<OpenHouseDraft[]>([]);
     // Optional auction — null unless the seller switches it on (or the listing has one).
@@ -265,8 +272,10 @@ export const useListingForm = (
 
     const removeFloorplan = useCallback((index: number) => {
         setFloorplans(prev => prev.filter((_, i) => i !== index));
-        remapPhotoSpots(floor => (floor === index ? null : floor > index ? floor - 1 : floor));
-    }, [remapPhotoSpots]);
+        const floorAfter = (floor: number) => (floor === index ? null : floor > index ? floor - 1 : floor);
+        remapPhotoSpots(floorAfter);
+        remapTourFloors(floorAfter);
+    }, [remapPhotoSpots, remapTourFloors]);
 
     const renameFloorplan = useCallback((index: number, label: string) => {
         setFloorplans(prev => prev.map((f, i) => (i === index ? { ...f, label: label.slice(0, MAX_FLOORPLAN_LABEL) } : f)));
@@ -494,8 +503,11 @@ export const useListingForm = (
             setFloorplans(getFloorPlans(seed).map((f, i) => ({
                 file: null,
                 previewUrl: f.url,
+                publicId: propertyToEdit ? f.publicId : undefined,
                 label: f.label || t('seller:createListing.floors.defaultLabel', 'Floor {{n}}', { n: i + 1 }),
             })));
+            // A listing started from another one can't use that one's pictures.
+            setTourRooms(propertyToEdit?.tourRooms ?? []);
         }
     }, [seed]);
 
@@ -768,12 +780,14 @@ export const useListingForm = (
         try {
             const ready = await prepareFloorplanFile(file);
             if (!ready) return;
-            setFloorplans(prev => prev.map((f, i) => (i === index ? { ...f, file: ready, previewUrl: URL.createObjectURL(ready) } : f)));
-            remapPhotoSpots(floor => (floor === index ? null : floor));
+            setFloorplans(prev => prev.map((f, i) => (i === index ? { ...f, file: ready, publicId: undefined, previewUrl: URL.createObjectURL(ready) } : f)));
+            const floorAfter = (floor: number) => (floor === index ? null : floor);
+            remapPhotoSpots(floorAfter);
+            remapTourFloors(floorAfter);
         } finally {
             setIsCompressing(false);
         }
-    }, [prepareFloorplanFile, remapPhotoSpots]);
+    }, [prepareFloorplanFile, remapPhotoSpots, remapTourFloors]);
 
     const handleListingTypeChange = useCallback((val: string) => {
         setListingData(prev => ({
@@ -880,6 +894,7 @@ export const useListingForm = (
                 setListingData({ ...initialListingData, ...draft.listingData });
                 setImages(draft.images.map(fromStoredImage));
                 setFloorplans(draft.floorplans.map(fromStoredFloorplan));
+                setTourRooms(draft.tourRooms ?? []);
                 setSelectedCountry(draft.selectedCountry || '');
                 setSelectedCity(draft.selectedCity || '');
                 const country = BALKAN_LOCATIONS.find(c => c.name === draft.selectedCountry);
@@ -901,6 +916,7 @@ export const useListingForm = (
         floorplans: floorplans
             .map(fp => { const stored = toStoredImage(fp); return stored ? { ...stored, label: fp.label } : null; })
             .filter((f): f is StoredImage & { label: string } => f !== null),
+        tourRooms: tour.rooms,
         selectedCountry,
         selectedCity,
         selectedRole,
@@ -926,7 +942,7 @@ export const useListingForm = (
         if (step !== 'init' && step !== 'form' && step !== 'preview') return;
         const timeout = window.setTimeout(persistDraft, 800);
         return () => window.clearTimeout(timeout);
-    }, [draftStorageKey, draftReady, persistDraft, step, listingData, images, floorplans, selectedCountry, selectedCity, selectedRole, mode]);
+    }, [draftStorageKey, draftReady, persistDraft, step, listingData, images, floorplans, tour.rooms, selectedCountry, selectedCity, selectedRole, mode]);
 
     // Save right away when leaving the form (back button, navigation, closing the tab)
     useEffect(() => {
@@ -952,6 +968,7 @@ export const useListingForm = (
         setListingData({ ...initialListingData, listingType: initialListingType as ListingData['listingType'] });
         setImages([]);
         setFloorplans([]);
+        setTourRooms([]);
         setSelectedCountry('');
         setSelectedCity('');
         setAvailableCities([]);
@@ -1092,10 +1109,14 @@ export const useListingForm = (
      * Collects every missing/invalid required field so they can all be
      * highlighted in red at once instead of one alert at a time.
      */
-    const validateForm = useCallback((): FieldErrors => validateListing(
-        { listingData, imageCount: images.length, selectedCountry, selectedCity },
-        (key, fallback) => t(key, fallback ?? key),
-    ), [selectedCountry, selectedCity, listingData, images.length, t]);
+    const validateForm = useCallback((): FieldErrors => ({
+        ...validateListing(
+            { listingData, imageCount: images.length, selectedCountry, selectedCity },
+            (key, fallback) => t(key, fallback ?? key),
+        ),
+        // Rooms still on their way would be missing from the listing.
+        ...(tour.uploading ? { tourRooms: t('seller:createListing.virtualTour.rooms.uploading', 'Your 360° pictures are still uploading. Wait a moment, then publish.') } : {}),
+    }), [selectedCountry, selectedCity, listingData, images.length, tour.uploading, t]);
 
     // Drop the red highlight from a field as soon as the user fixes it. Only
     // fields already flagged are re-checked, so nothing turns red while typing.
@@ -1160,14 +1181,14 @@ export const useListingForm = (
 
         // Build a temporary Property object from the form data for preview display
         const preview = buildPreviewProperty(
-            listingData, images, floorplans,
+            listingData, images, floorplans, tour.rooms,
             selectedCountry, selectedCity, selectedRole,
             currentUser, propertyToEdit,
         );
         setPreviewProperty(preview);
         setStep('preview');
         scrollPageToTop();
-    }, [runValidation, listingData, images, floorplans, selectedCountry, selectedCity, selectedRole, currentUser, propertyToEdit]);
+    }, [runValidation, listingData, images, floorplans, tour.rooms, selectedCountry, selectedCity, selectedRole, currentUser, propertyToEdit]);
 
     const handleBackToForm = useCallback(() => {
         setStep('form');
@@ -1312,14 +1333,14 @@ export const useListingForm = (
             }
 
             // Step 2: Upload any new floor plans to R2 (one request, in order)
-            let floorplanLevels: { url: string; label: string }[] = [];
+            let floorplanLevels: FloorplanLevel[] = [];
             try {
                 const newFiles = floorplans.filter(f => f.file).map(f => f.file!);
                 const uploaded = newFiles.length > 0 ? await api.uploadPropertyImages(newFiles) : [];
                 let next = 0;
                 floorplanLevels = floorplans
                     .map((f, i) => ({
-                        url: f.file ? uploaded[next++]?.url ?? '' : f.previewUrl,
+                        ...(f.file ? { url: uploaded[next]?.url ?? '', publicId: uploaded[next++]?.publicId } : { url: f.previewUrl, publicId: f.publicId }),
                         label: f.label.trim() || t('seller:createListing.floors.defaultLabel', 'Floor {{n}}', { n: i + 1 }),
                     }))
                     // A blob: preview that never uploaded must not be saved.
@@ -1443,8 +1464,10 @@ export const useListingForm = (
                     materials: listingData.materials,
                     amenities: listingData.amenities,
                     tourUrl: listingData.tourUrl,
-                    virtualTour360Url: listingData.virtualTour360Url || undefined,
-                    hasVirtualTour360: !!listingData.virtualTour360Url,
+                    // Sent when empty too, so a link that was taken out goes.
+                    virtualTour360Url: listingData.virtualTour360Url.trim(),
+                    tourRooms: tour.rooms,
+                    hasVirtualTour360: !!listingData.virtualTour360Url.trim() || tour.rooms.length > 0,
                     imageUrl: imageUrls.length > 0 ? imageUrls[0].url : '',
                     images: imageUrls,
                     lat: lat,
@@ -1614,9 +1637,11 @@ export const useListingForm = (
                     openHouses: t('property:openHouse.errors.checkDates', "One of the open house dates can't be used. Change or remove it, then publish again."),
                 }));
             }
+            const tourRefused = t('seller:createListing.virtualTour.rooms.refused', 'The 360° pictures can’t be saved as they are. Remove the last ones, add them again, then publish.');
+            if (fieldFailures.some(f => f.field === 'tourRooms')) setFieldErrors(prev => ({ ...prev, tourRooms: tourRefused }));
             const errorMessage = fieldFailures.length > 0
                 ? fieldFailures
-                    .map(({ field, message }) => (field ? `${field}: ${message}` : message))
+                    .map(({ field, message }) => (field === 'tourRooms' ? tourRefused : field ? `${field}: ${message}` : message))
                     .filter(Boolean)
                     .join('\n')
                 : err.message || "Failed to submit listing.";
@@ -1878,6 +1903,7 @@ export const useListingForm = (
         images, setImages,
         setPhotoSpots,
         floorplans, removeFloorplan, renameFloorplan, replaceFloorplan,
+        tour,
         openHouseDrafts, setOpenHouseDrafts,
         auctionForm, setAuctionForm, auctionError,
         listingData, setListingData,

@@ -290,7 +290,13 @@
       "label": "URL Tur 360°",
       "placeholder": "https://my.matterport.com/show/?m=... sau https://kuula.co/share/...",
       "hint": "Lipește URL-ul de încorporare sau partajare de la furnizorul tău de tururi 360. Turul va fi afișat ca un iframe interactiv în anunțul tău.",
-      "z360Hint": "Creează-ți turul pe z360-virtual-tour.vercel.app și lipește linkul aici"
+      "z360Hint": "Creează-ți turul pe z360-virtual-tour.vercel.app și lipește linkul aici",
+      "rooms": {
+        "help": "Încărcați câte o imagine la 360° pentru fiecare încăpere, de la o cameră 360°, dintr-o aplicație de telefon sau dintr-o randare (de două ori mai lată decât înaltă). Cumpărătorii se plimbă apoi prin proprietate pe acest site. Puteți folosi linkul, aceste imagini sau ambele.",
+        "needsPlan": "Adăugați mai sus un plan și veți putea pune încăperile pe el.",
+        "uploading": "Imaginile la 360° încă se încarcă. Așteptați puțin, apoi publicați.",
+        "refused": "Imaginile la 360° nu pot fi salvate așa cum sunt. Eliminați-le pe ultimele, adăugați-le din nou, apoi publicați."
+      }
     },
     "promotion": {
       "title": "Promovează-ți Anunțul",

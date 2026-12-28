@@ -7,7 +7,7 @@ import { useUnitText } from './useUnitText';
 import { isExtraUnit } from '../../../utils/unitCompanions';
 import { CompanionNote } from './CompanionNote';
 import { TourBadge } from '../../shared/TourBadge';
-import { hasTour } from '../../../virtual-tour/domain/tourRooms';
+import { hasTour } from '@/src/features/virtual-tour';
 
 export interface Fact {
   label: string;

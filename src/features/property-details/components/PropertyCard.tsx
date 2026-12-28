@@ -540,7 +540,7 @@ const PropertyCardInner = memo<PropertyCardInnerProps>(({
             )}
 
             {/* iOS-style 360° Tour Badge */}
-            {property.virtualTour360Url && (
+            {(property.virtualTour360Url || property.hasVirtualTour360) && (
               <div className="bg-purple-500/85 backdrop-blur-sm text-white text-[10px] font-semibold px-2 py-[3px] rounded-full flex items-center gap-1">
                 <span>360°</span>
               </div>

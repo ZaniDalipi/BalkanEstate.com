@@ -63,7 +63,7 @@ import {
 import { attachListing } from '../controllers/developmentSuggestionController';
 import { deleteBuilderImage, linkBuilderBusinessHandler, uploadBuilderImage } from '../controllers/developmentBuilderController';
 import { changeMainLight, deleteLightImage, uploadLightImage } from '../modules/sceneLights';
-import { deleteTourRoom, updateTourRooms, uploadTourRoom } from '../modules/unitTours';
+import { deleteTourRoom, updateTourRooms, uploadTourRoom } from '../modules/virtualTours';
 import { deleteGalleryPhoto, reorderGalleryPhotos, uploadGalleryPhotos } from '../controllers/developmentGalleryController';
 
 const router = express.Router();

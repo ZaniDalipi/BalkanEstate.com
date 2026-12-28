@@ -268,6 +268,7 @@ export const PropertyGallery: React.FC<PropertyGalleryProps> = ({
   }, []);
 
   // Use tourUrl first, fall back to videoUrl for external video detection
+  const hasTour = !!property.virtualTour360Url || !!property.tourRooms?.length;
   const externalVideoUrl = property.tourUrl || property.videoUrl || '';
   const videoPlatform = useMemo(() => getVideoPlatform(externalVideoUrl), [externalVideoUrl, getVideoPlatform]);
 
@@ -1012,9 +1013,9 @@ export const PropertyGallery: React.FC<PropertyGalleryProps> = ({
             )}
 
             {/* Top-left badge stack: 3D Tour + 3D Map */}
-            {((videoEnded && property.virtualTour360Url) || onView3DMap) && (
+            {((videoEnded && hasTour) || onView3DMap) && (
               <div className="absolute top-3 left-3 z-10 flex flex-col items-start gap-2">
-                {videoEnded && property.virtualTour360Url && (
+                {videoEnded && hasTour && (
                   <button
                     onClick={(e) => { e.stopPropagation(); onNavigateTo3DTour?.(); }}
                     className="flex items-center gap-1.5 bg-primary text-white text-xs font-semibold rounded-full px-3 py-1.5 shadow-lg active:scale-95 transition-all  hover:animate-none"

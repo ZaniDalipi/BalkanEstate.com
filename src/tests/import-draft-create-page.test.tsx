@@ -6,6 +6,7 @@ import { describe, it, expect, vi } from 'vitest';
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { ConfirmationProvider } from '@/src/shared/hooks/useConfirmation';
 
 vi.mock('react-i18next', () => ({
     useTranslation: () => ({ t: (key: string, fallback?: unknown) => (typeof fallback === 'string' ? fallback : key), i18n: { language: 'en', changeLanguage: vi.fn() } }),
@@ -59,7 +60,7 @@ describe('editing an imported draft', () => {
     it('opens the create-listing form filled with the draft', async () => {
         // The route hands the draft to the page (see ListingEditorRoute).
         const importDraft = { draftId: 'draft-1', property: draftProperty };
-        render(<QueryClientProvider client={new QueryClient()}><CreateListingPage importDraft={importDraft} /></QueryClientProvider>);
+        render(<QueryClientProvider client={new QueryClient()}><ConfirmationProvider><CreateListingPage importDraft={importDraft} /></ConfirmationProvider></QueryClientProvider>);
         expect(await screen.findByDisplayValue('Luksuzan stan s privatnim vrtom')).toBeInTheDocument();
         expect(screen.getByDisplayValue('Diklovac')).toBeInTheDocument();
         expect(screen.getByText('listingFeeds:review.formTitle')).toBeInTheDocument();

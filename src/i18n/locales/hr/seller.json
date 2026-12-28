@@ -290,7 +290,13 @@
       "label": "URL 360° ture",
       "placeholder": "https://my.matterport.com/show/?m=... or https://kuula.co/share/...",
       "hint": "Zalijepite URL za ugradnju ili dijeljenje od svog pružatelja 360° tura. Tura će se prikazati kao interaktivni iframe u vašem oglasu.",
-      "z360Hint": "Izradite svoju turu na z360-virtual-tour.vercel.app i ovdje zalijepite poveznicu"
+      "z360Hint": "Izradite svoju turu na z360-virtual-tour.vercel.app i ovdje zalijepite poveznicu",
+      "rooms": {
+        "help": "Učitajte jednu sliku od 360° po prostoriji, s kamere od 360°, iz aplikacije na telefonu ili iz vizualizacije (dvostruko šira nego viša). Kupci zatim prolaze kroz nekretninu na ovoj stranici. Možete koristiti poveznicu, ove slike ili oboje.",
+        "needsPlan": "Dodajte tlocrt iznad i moći ćete na njega postaviti prostorije.",
+        "uploading": "Slike od 360° još se učitavaju. Pričekajte trenutak, pa objavite.",
+        "refused": "Slike od 360° ne mogu se spremiti ovakve. Uklonite posljednje, dodajte ih ponovno, pa objavite."
+      }
     },
     "promotion": {
       "title": "Promovirajte svoj oglas",

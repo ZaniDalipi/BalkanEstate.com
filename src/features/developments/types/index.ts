@@ -6,7 +6,7 @@
  * stay decoupled from transport details.
  */
 import type { SceneLight } from '../time-of-day/domain/timeOfDay';
-import type { TourRoom } from '../virtual-tour/domain/tourRooms';
+import type { TourRoom } from '@/src/features/virtual-tour';
 
 export const DEVELOPMENT_CATEGORIES = [
   'apartment_building',

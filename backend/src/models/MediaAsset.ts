@@ -37,6 +37,7 @@ import mongoose, { Document, Schema } from 'mongoose';
 export const MEDIA_ASSET_KINDS = [
   'property',
   'floorplan',
+  'property-tour',
   'avatar',
   'license',
   'credential',

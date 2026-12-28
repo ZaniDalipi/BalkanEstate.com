@@ -463,28 +463,13 @@
     "noUnitsHere": "Asnjë apartament nuk është publikuar ende në këtë ndërtesë.",
     "tour": {
       "badgeTitle": "Ka tur virtual 360°",
-      "open": "Hap turin 360°",
       "newTab": "(hapet në një skedë të re)",
       "fromListing": "Nga njoftimi i kësaj banese.",
       "label": "Tur 360°",
       "onListing": "Te njoftimi",
       "homes": "Banesa: {{n}}",
       "chip": "360° ×{{n}}",
-      "chipLong": "Banesa me tur 360°: {{n}}",
-      "back": "Kthehu",
-      "rooms": "Dhomat",
-      "roomCount": "Dhoma: {{n}}",
-      "roomNumber": "Dhoma {{n}}",
-      "goTo": "Shko te: {{room}}",
-      "loadingRoom": "Po shkojmë te: {{room}}…",
-      "look": "{{room}}. Tërhiqni ose përdorni shigjetat për të parë përreth.",
-      "hint": "Tërhiqni për të parë përreth",
-      "plan": "Planimetria",
-      "showPlan": "Shfaq planimetrinë",
-      "hidePlan": "Fshih planimetrinë",
-      "failed": "Fotoja 360° e “{{room}}” nuk u ngarkua. Provoni përsëri ose shkoni në një dhomë tjetër.",
-      "flat": "Ky shfletues nuk mund ta shfaqë dhomën në 360°. Rrëshqitni përgjatë fotos.",
-      "openElsewhere": "Hap turin në një faqe tjetër"
+      "chipLong": "Banesa me tur 360°: {{n}}"
     },
     "showcase": {
       "back": "Kthehu te ndërtesa",
@@ -980,27 +965,8 @@
       "help": "Ngjitni lidhjen e ndarjes së turit (Matterport, Kuula, Z360 ose një shikues tjetër 360°). Blerësit shohin një shenjë 360° në këtë njësi dhe mund ta hapin turin."
     },
     "tourRooms": {
-      "title": "Dhomat 360°",
-      "count": "{{n}} nga {{max}}",
       "help": "Ngarkoni një foto 360° për çdo dhomë, nga një kamerë 360°, një aplikacion telefoni ose një vizualizim (dy herë më e gjerë se e lartë). Blerësit ecin nëpër apartament në këtë faqe. Mund të përdorni një lidhje turi, këto foto ose të dyja.",
-      "add": "Shto foto 360°",
-      "uploading": "Po ngarkohet {{at}} nga {{of}}…",
-      "badType": "Përdorni foto JPG, PNG ose WebP.",
-      "unreadable": "Kjo foto nuk u hap.",
-      "onPlan": "Në planimetri",
-      "kind": "Cila dhomë: {{room}}",
-      "name": "Emër i vetin për: {{room}}",
-      "namePlaceholder": "Emër i vetin (opsional)",
-      "up": "Lëviz lart: {{room}}",
-      "down": "Lëviz poshtë: {{room}}",
-      "remove": "Hiq: {{room}}",
-      "removeTitle": "Të hiqet kjo dhomë?",
-      "removeMessage": "“{{room}}” hiqet nga turi 360° dhe fotoja e saj fshihet.",
-      "removeConfirm": "Hiq dhomën",
-      "placeTitle": "Lërini vizitorët të ecin nga dhoma në dhomë",
-      "placeHelp": "Vendosni çdo foto aty ku ishte kamera dhe drejtojeni nga shikon mesi i fotos. Vizitorët pastaj shohin planimetrinë në cep dhe rrugën për te dhomat e tjera.",
-      "needsPlan": "Shtoni më parë lart planimetrinë e kësaj njësie, pastaj vendosni dhomat në të.",
-      "place": "Dhoma në planimetri: {{placed}} nga {{total}}"
+      "needsPlan": "Shtoni më parë lart planimetrinë e kësaj njësie, pastaj vendosni dhomat në të."
     }
   },
   "manage": {

@@ -38,7 +38,7 @@ import type { Filters } from './src/shared/types/property.types';
 import type { SavedSearch } from './src/shared/types/saved.types';
 import type { SearchPageState } from './src/shared/types/app.types';
 export type { Filters, SavedSearch, SearchPageState };
-import type { PropertyImageTag, SaleStatusFilter, ListingAuction } from './src/shared/types/property.types';
+import type { PropertyImageTag, SaleStatusFilter, ListingAuction, TourRoom } from './src/shared/types/property.types';
 export type { ListingAuction } from './src/shared/types/property.types';
 export type { SaleStatusFilter } from './src/shared/types/property.types';
 
@@ -319,6 +319,8 @@ export interface FloorplanSpot {
 /** One floor's plan (Floor 1, Floor 2, Attic…). */
 export interface FloorplanLevel {
     url: string;
+    /** Storage key of an uploaded plan; the server needs it to know the file is in use. */
+    publicId?: string;
     label?: string;
 }
 
@@ -388,6 +390,7 @@ export interface Property {
     tourUrl?: string;
     virtualTour360Url?: string; // URL for 360 virtual tour
     hasVirtualTour360?: boolean; // Flag indicating if 360 virtual tour is available
+    tourRooms?: TourRoom[]; // The listing's own 360° rooms, uploaded one picture per room
     videoUrl?: string; // URL for embedded video (YouTube, TikTok, Instagram, Vimeo, or generated)
     generatedVideoUrl?: string; // URL for auto-generated property video
     generatedVideoPublicId?: string; // storage id of the generated video

@@ -4,7 +4,7 @@ import { useEntranceKindLabel } from '../../shared/entranceKind';
 import { formatArea, formatPrice } from '../../../utils/format';
 import type { Fact } from './RegionCardFacts';
 import { companionsOf, isExtraUnit } from '../../../utils/unitCompanions';
-import { hasTour } from '../../../virtual-tour/domain/tourRooms';
+import { hasTour } from '@/src/features/virtual-tour';
 
 /** Per-building figures for the building card (computed once per explorer). */
 export interface BuildingFacts {

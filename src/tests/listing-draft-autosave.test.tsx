@@ -77,6 +77,16 @@ const fillForm = async () => {
 };
 
 describe('unfinished listing drafts', { timeout: 30000 }, () => {
+    it('keeps the 360° rooms, whose pictures are already uploaded', async () => {
+        const room = { id: 'k', publicId: 'k', kind: 'kitchen' as const, url: 'https://x.test/k.jpg', width: 4096, height: 2048 };
+        const first = await fillForm();
+        act(() => first.result.current.tour.setRooms([room]));
+        first.unmount();
+        await waitFor(async () => expect((await storage.loadListingDraft(key))?.tourRooms).toEqual([room]));
+        const { result } = renderHook(() => useListingForm(null, null), { wrapper });
+        await waitFor(() => expect(result.current.tour.rooms).toEqual([room]));
+    });
+
     it('restores what was entered after leaving the form', async () => {
         const first = await fillForm();
         act(() => first.result.current.setListingData((prev: any) => ({ ...prev, title: 'Sunny flat, sea view' })));

@@ -465,28 +465,13 @@
     "noUnitsHere": "U ovoj zgradi još nema objavljenih stanova.",
     "tour": {
       "badgeTitle": "Ima virtuelnu turu 360°",
-      "open": "Otvori 360° turu",
       "newTab": "(otvara se u novoj kartici)",
       "fromListing": "Iz oglasa ovog stana.",
       "label": "360° tura",
       "onListing": "Na oglasu",
       "homes": "Stanova: {{n}}",
       "chip": "360° ×{{n}}",
-      "chipLong": "Stanova sa 360° turom: {{n}}",
-      "back": "Nazad",
-      "rooms": "Prostorije",
-      "roomCount": "Prostorija: {{n}}",
-      "roomNumber": "Prostorija {{n}}",
-      "goTo": "Idi u: {{room}}",
-      "loadingRoom": "Idemo u: {{room}}…",
-      "look": "{{room}}. Povucite ili koristite strelice da pogledate okolo.",
-      "hint": "Povucite da pogledate okolo",
-      "plan": "Tlocrt",
-      "showPlan": "Prikaži tlocrt",
-      "hidePlan": "Sakrij tlocrt",
-      "failed": "Slika od 360° za “{{room}}” nije učitana. Pokušajte ponovo ili idite u drugu prostoriju.",
-      "flat": "Ovaj preglednik ne može prikazati prostoriju u 360°. Pomičite se duž slike.",
-      "openElsewhere": "Otvori turu na drugoj stranici"
+      "chipLong": "Stanova sa 360° turom: {{n}}"
     },
     "showcase": {
       "back": "Nazad na zgradu",
@@ -987,27 +972,8 @@
       "help": "Zalijepite link za dijeljenje ture (Matterport, Kuula, Z360 ili drugi 360° preglednik). Kupci vide oznaku 360° na ovoj jedinici i mogu otvoriti turu."
     },
     "tourRooms": {
-      "title": "Prostorije u 360°",
-      "count": "{{n}} od {{max}}",
       "help": "Učitajte jednu sliku od 360° po prostoriji, s kamere od 360°, iz aplikacije na telefonu ili iz vizualizacije (dvostruko šira nego viša). Kupci prolaze kroz stan na ovoj stranici. Možete koristiti link ture, ove slike ili oboje.",
-      "add": "Dodaj slike od 360°",
-      "uploading": "Učitavanje {{at}} od {{of}}…",
-      "badType": "Koristite slike JPG, PNG ili WebP.",
-      "unreadable": "Ova slika se ne može otvoriti.",
-      "onPlan": "Na tlocrtu",
-      "kind": "Koja prostorija: {{room}}",
-      "name": "Vlastiti naziv za: {{room}}",
-      "namePlaceholder": "Vlastiti naziv (opcionalno)",
-      "up": "Pomjeri gore: {{room}}",
-      "down": "Pomjeri dolje: {{room}}",
-      "remove": "Ukloni: {{room}}",
-      "removeTitle": "Ukloniti ovu prostoriju?",
-      "removeMessage": "“{{room}}” se uklanja iz ture od 360°, a slika se briše.",
-      "removeConfirm": "Ukloni prostoriju",
-      "placeTitle": "Omogućite posjetiocima da idu iz prostorije u prostoriju",
-      "placeHelp": "Postavite svaku sliku tamo gdje je stajala kamera i usmjerite je kamo gleda sredina slike. Posjetioci tada vide tlocrt u uglu i put do drugih prostorija.",
-      "needsPlan": "Prvo gore dodajte tlocrt ove jedinice, zatim na njega postavite prostorije.",
-      "place": "Prostorije na tlocrtu: {{placed}} od {{total}}"
+      "needsPlan": "Prvo gore dodajte tlocrt ove jedinice, zatim na njega postavite prostorije."
     }
   },
   "manage": {

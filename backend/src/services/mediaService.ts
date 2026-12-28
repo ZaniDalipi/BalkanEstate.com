@@ -43,6 +43,7 @@ export type UploadType = Extract<
   MediaAssetKind,
   | 'property'
   | 'floorplan'
+  | 'property-tour'
   | 'avatar'
   | 'license'
   | 'credential'
@@ -183,6 +184,15 @@ export const uploadClip = async (
   return { url: stored.url, publicId: stored.key, bytes: stored.bytes };
 };
 
+/** What the listing form uploads before there is a listing. */
+const LISTING_KINDS: ReadonlySet<UploadType> = new Set(['property', 'floorplan', 'property-tour']);
+
+/** How a listing's picture is filed, by its tag; anything else is a photo. */
+const FILED_AS: Record<string, { type: 'floorplan' | 'property-tour'; folder: 'floorplans' | 'tours' }> = {
+  floorplan: { type: 'floorplan', folder: 'floorplans' },
+  tour: { type: 'property-tour', folder: 'tours' },
+};
+
 /**
  * Upload an image: generates every size, stores it in R2 and registers the
  * owner in FileRecord (access control).
@@ -197,7 +207,7 @@ export const uploadImage = async (fileBuffer: Buffer, options: UploadOptions): P
     master: { maxWidth, maxHeight, preserveQuality },
     // Listing-form uploads arrive before the listing exists; they are drafts
     // until organizeListingMedia files them under the listing.
-    status: (type === 'property' || type === 'floorplan') && !propertyId ? 'draft' : 'active',
+    status: LISTING_KINDS.has(type) && !propertyId ? 'draft' : 'active',
   });
 
   if (!options.skipRegistration) {
@@ -361,14 +371,14 @@ export const deleteFolder = async (folderPath: string, keep: ReadonlySet<string>
 export interface ListingImageRef {
   url: string;
   publicId?: string;
-  tag?: 'main' | 'floorplan' | 'other' | string;
+  tag?: 'main' | 'floorplan' | 'tour' | 'other' | string;
 }
 
 /**
  * File a listing's draft photos under the listing once it exists:
  *
  *   users/{userId}/listings/drafts/photos/{id}
- *   →  users/{userId}/listings/{propertyId}/photos|floorplans/{id}
+ *   →  users/{userId}/listings/{propertyId}/photos|floorplans|tours/{id}
  *
  * External URLs (no publicId) are left as they are. Each move is
  * best-effort — on failure the original ref is kept (and still linked to the
@@ -399,10 +409,9 @@ export const organizeListingMedia = async (
       continue;
     }
 
-    const isFloorplan = img.tag === 'floorplan';
-    const fileType = isFloorplan ? 'floorplan' : 'property';
+    const { type: fileType, folder: sub } = FILED_AS[img.tag ?? ''] ?? { type: 'property' as const, folder: 'photos' as const };
     try {
-      const folder = listingMediaFolder(names, isFloorplan ? 'floorplans' : 'photos');
+      const folder = listingMediaFolder(names, sub);
       const stored = await moveAsset(asset, folder, {
         status: 'active',
         kind: fileType,
@@ -499,22 +508,32 @@ const unreferencedByListings = async (candidates: string[]): Promise<{ orphans: 
   const inUse = new Set<string>();
   for (let i = 0; i < candidates.length; i += 100) {
     const batch = candidates.slice(i, i + 100);
+    // Listings saved before floor plans kept their key name the file by its address only.
+    const keyOfUrl = new Map(batch.map((key) => [storedUrlFor(key, 'public'), key]));
     const docs = await Property.find({
       $or: [
+        { floorplanUrl: { $in: [...keyOfUrl.keys()] } },
         { 'images.publicId': { $in: batch } },
         { 'floorplans.publicId': { $in: batch } },
+        { 'tourRooms.publicId': { $in: batch } },
         { imagePublicId: { $in: batch } },
         { floorplanPublicId: { $in: batch } },
       ],
-    }).select('images.publicId floorplans.publicId imagePublicId floorplanPublicId').lean();
+    }).select('images.publicId floorplans.publicId tourRooms.publicId imagePublicId floorplanPublicId floorplanUrl').lean();
     for (const d of docs as any[]) {
-      [d.imagePublicId, d.floorplanPublicId, ...(d.images || []).map((x: any) => x.publicId), ...(d.floorplans || []).map((x: any) => x.publicId)]
+      [keyOfUrl.get(d.floorplanUrl), d.imagePublicId, d.floorplanPublicId, ...(d.images || []).map((x: any) => x.publicId), ...(d.floorplans || []).map((x: any) => x.publicId), ...(d.tourRooms || []).map((x: any) => x.publicId)]
         .filter(Boolean)
         .forEach((id: string) => inUse.add(id));
     }
   }
   return { orphans: candidates.filter((id) => !inUse.has(id)), inUse: [...inUse] };
 };
+
+/**
+ * 360° pictures wait longer: an unfinished listing keeps their addresses on the
+ * owner's device for three days (LISTING_DRAFT_TTL_MS), while photos are kept there as files.
+ */
+const TOUR_DRAFT_EXTRA_HOURS = 48;
 
 /**
  * Sweep listing photos that were uploaded but never attached to a listing.
@@ -527,7 +546,14 @@ const unreferencedByListings = async (candidates: string[]): Promise<{ orphans: 
  */
 export const cleanupOrphanedTempImages = async (maxAgeHours = 48): Promise<number> => {
   const cutoff = new Date(Date.now() - maxAgeHours * 60 * 60 * 1000);
-  const drafts = await MediaAsset.find({ status: 'draft', createdAt: { $lt: cutoff } }).select('key').lean();
+  const tourCutoff = new Date(cutoff.getTime() - TOUR_DRAFT_EXTRA_HOURS * 60 * 60 * 1000);
+  const drafts = await MediaAsset.find({
+    status: 'draft',
+    $or: [
+      { kind: { $ne: 'property-tour' }, createdAt: { $lt: cutoff } },
+      { kind: 'property-tour', createdAt: { $lt: tourCutoff } },
+    ],
+  }).select('key').lean();
   if (drafts.length === 0) return 0;
 
   const { orphans, inUse } = await unreferencedByListings(drafts.map((d) => d.key));

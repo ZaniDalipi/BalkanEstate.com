@@ -294,7 +294,13 @@
       "label": "360° Tour URL",
       "placeholder": "https://z360-virtual-tour.vercel.app/tour/... or other 360 tour URL",
       "hint": "Paste the embed or share URL from your 360 tour provider. The tour will be displayed as an interactive iframe on your listing.",
-      "z360Hint": "Create your tour at z360-virtual-tour.vercel.app and paste the link here"
+      "z360Hint": "Create your tour at z360-virtual-tour.vercel.app and paste the link here",
+      "rooms": {
+        "help": "Upload one 360° picture per room, from a 360° camera, a phone app or a rendering (twice as wide as high). Buyers then walk through the property on this site. You can use the link, these pictures, or both.",
+        "needsPlan": "Add a floor plan above, and you can put the rooms on it.",
+        "uploading": "Your 360° pictures are still uploading. Wait a moment, then publish.",
+        "refused": "The 360° pictures can’t be saved as they are. Remove the last ones, add them again, then publish."
+      }
     },
     "video": {
       "title": "Property Video (Optional)",

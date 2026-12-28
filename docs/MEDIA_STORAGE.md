@@ -23,10 +23,11 @@ users/
     ├── documents/credentials/{credentialId}/{photoId}/         (private bucket)
     ├── documents/achievements/…                                (private bucket; also under agencies/, opened by visitors through /api/achievements/document/…)
     └── listings/
-        ├── drafts/photos|floorplans/{photoId}/                 uploaded before the listing was saved
+        ├── drafts/photos|floorplans|tours/{photoId}/           uploaded before the listing was saved
         ├── house-in-split-ab-123_6a65fc9e711eab833395ac47/     {title}-{your listing reference}_{id}
         │   ├── photos/{photoId}/
-        │   └── floorplans/{photoId}/
+        │   ├── floorplans/{photoId}/
+        │   └── tours/{photoId}/                             360° rooms
         └── …
 agencies/kranje-agency_69a45be5…/logo|cover/{photoId}/
 businesses/{name}_{id}/logo|banner/{photoId}/
@@ -78,7 +79,7 @@ R2 can't search or tag files, so every stored photo has a `MediaAsset` document 
 |---|---|
 | `key` | The photo folder. It is also the `publicId` stored on listings, users, etc. |
 | `bucket` | `public` / `private` |
-| `kind` | `property`, `floorplan`, `avatar`, `license`, `credential`, `agency-logo`, `city`, `destination`, … |
+| `kind` | `property`, `floorplan`, `property-tour`, `avatar`, `license`, `credential`, `agency-logo`, `city`, `destination`, … |
 | `status` | `draft` (listing-form upload, listing not saved yet) / `active` |
 | `ownerId`, `propertyId`, `agencyId`, `businessListingId`, `conversationId`, `credentialId` | Who the photo belongs to |
 | `files`, `width`, `height`, `bytes`, `totalBytes`, `contentHash` | What is stored |
@@ -96,7 +97,7 @@ db.mediaassets.aggregate([{ $group: { _id: '$ownerId', photos: { $sum: 1 }, byte
 
 | Case | Flow |
 |---|---|
-| Listing photos / floor plans | The form uploads them before the listing exists, so they go to `listings/drafts/` as `draft`. When the listing is created, or when photos are added while editing, they move to `listings/{title}-{ref}_{id}/photos|floorplans/` (an R2 server-side copy) and become `active`. Watermarks are applied before storing |
+| Listing photos / floor plans / 360° rooms | The form uploads them before the listing exists, so they go to `listings/drafts/` as `draft`. When the listing is created, or when photos are added while editing, they move to `listings/{title}-{ref}_{id}/photos|floorplans|tours/` (an R2 server-side copy) and become `active`. Watermarks are applied before storing |
 | Abandoned drafts | A cron deletes drafts older than 48h that no listing references |
 | Listing deleted / sold-retention purge | Deletes every photo of the listing (by its ID). The archive thumbnail is kept |
 | Avatar, agency logo/cover, business logo/banner, ad banners, site logos | Stored under the owner. The old file is deleted when it's replaced |

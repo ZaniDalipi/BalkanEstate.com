@@ -1,6 +1,7 @@
 // Properties API module
 // Handles all property-related API calls
 
+import { tourRoomsPayload } from '@/src/shared/utils/tourRooms';
 import { apiRequest, tokenService, uploadRequest } from '@/src/shared/api';
 import { BALKAN_COUNTRIES } from '@/constants/countries';
 import type { MapCluster } from '@/src/shared/geo/mapCluster';
@@ -52,6 +53,7 @@ export function transformBackendProperty(backendProp: any): Property {
     tourUrl: backendProp.tourUrl,
     virtualTour360Url: backendProp.virtualTour360Url,
     hasVirtualTour360: backendProp.hasVirtualTour360 || false,
+    tourRooms: backendProp.tourRooms,
     videoUrl: backendProp.videoUrl,
     imageUrl: backendProp.imageUrl,
     images: backendProp.images || [],
@@ -72,6 +74,7 @@ export function transformBackendProperty(backendProp: any): Property {
     propertyId: backendProp.propertyId,
     propertyType: backendProp.propertyType,
     floorplanUrl: backendProp.floorplanUrl,
+    floorplans: backendProp.floorplans,
     createdAt: new Date(backendProp.createdAt).getTime(),
     lastRenewed: new Date(backendProp.lastRenewed).getTime(),
     views: backendProp.views || 0,
@@ -204,12 +207,14 @@ export function transformToBackendProperty(frontendProp: Property): any {
 
   // URL fields
   if (frontendProp.tourUrl) result.tourUrl = frontendProp.tourUrl;
-  if (frontendProp.virtualTour360Url) {
-    result.virtualTour360Url = frontendProp.virtualTour360Url;
-    result.hasVirtualTour360 = true;
-  }
+  if (frontendProp.virtualTour360Url !== undefined) result.virtualTour360Url = frontendProp.virtualTour360Url;
+  if (frontendProp.virtualTour360Url || frontendProp.tourRooms?.length) result.hasVirtualTour360 = true;
+  // Absent leaves the saved rooms as they are.
+  if (frontendProp.tourRooms) result.tourRooms = tourRoomsPayload(frontendProp.tourRooms);
   if (frontendProp.videoUrl) result.videoUrl = frontendProp.videoUrl;
   if (frontendProp.floorplanUrl) result.floorplanUrl = frontendProp.floorplanUrl;
+  // Every floor's plan; an empty list removes them.
+  if (frontendProp.floorplans) result.floorplans = frontendProp.floorplans.map(({ url, label, publicId }) => ({ url, label, publicId }));
 
   // Floor info is carried by `copyTypeAttributes` above, which keeps a ground
   // floor's honest 0 rather than dropping it as this block used to.

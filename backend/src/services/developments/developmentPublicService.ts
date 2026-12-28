@@ -24,7 +24,7 @@ import { toObjectId } from './developmentRefs';
 import { resolveEffectiveAvailability } from './unitAvailability';
 import { publicResidenceFilter } from './billing/publicResidenceFilter';
 import { effectiveTour } from './unitTour';
-import { publicTourRooms } from '../../modules/unitTours/domain/tourRooms';
+import { publicTourRooms } from '../../modules/virtualTours/domain/tourRooms';
 import { listingCover, listingPhotoSpot, listingPlans, listingUnitFacts, type ListingFactsSource, type ListingMediaSource } from './unitListingMedia';
 import { isPropertyImageTag } from '../../config/propertyImageTags';
 import { loadOwnerAgency, resolveCompany } from './residenceCompany';

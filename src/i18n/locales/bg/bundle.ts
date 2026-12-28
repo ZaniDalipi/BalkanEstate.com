@@ -37,6 +37,7 @@ import legal from './legal.json';
 import contact from './contact.json';
 import developments from './developments.json';
 import marketPages from './marketPages.json';
+import virtualTour from './virtualTour.json';
 
 export default {
   common, nav, property, auth, search, messages, footer, newsletter,
@@ -47,4 +48,5 @@ export default {
   villas, legal, contact,
   developments,
   marketPages,
+  virtualTour,
 };

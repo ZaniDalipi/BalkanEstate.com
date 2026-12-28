@@ -6,7 +6,7 @@ import type { DevelopmentFloor, PublicUnit } from '../../../types';
 import { AVAILABILITY_META, rgba } from '../../../utils/availability';
 import { useUnitText } from './useUnitText';
 import { bundleIds } from '../../../utils/unitCompanions';
-import { hasTour } from '../../../virtual-tour/domain/tourRooms';
+import { hasTour } from '@/src/features/virtual-tour';
 
 interface StackingPlanProps {
   floors: DevelopmentFloor[];

@@ -761,9 +761,17 @@ second button to the tour elsewhere; a linked listing's tour is not added to the
   neighbouring rooms; the room list; the floor plan with the position and a cone for the
   direction. A listing linked to the apartment gets a "Walk through it in 360°" link.
   Rooms that are not on the plan are reached from the list.
-- **Code:** `src/features/developments/virtual-tour` (`domain/sphere.ts` and
-  `walking.ts` hold the maths, `presentation/webgl` draws) and
-  `backend/src/modules/unitTours`. No 3D library. The pictures are WebGL textures, so
+- **Ordinary listings have it too:** the listing form's *360° Virtual Tour* takes a link, one
+  360° picture per room, or both. Pictures are uploaded as they are picked
+  (`POST /api/properties/tour-rooms`) and join the listing when it is saved, as
+  `tourRooms: [{ publicId, kind, name?, spot? }]`: left out keeps the rooms, `[]` removes
+  them. The server takes address and size from its own record of the upload and accepts only
+  the owner's pictures that are on no other listing. A room's `spot.floor` says which floor plan.
+- **Code:** `src/features/virtual-tour` is the tour itself, for listings and residences
+  (`domain/sphere.ts` and `walking.ts` hold the maths, `presentation/webgl` draws; import
+  from its `index.ts`, or `editor.ts` in forms). `src/features/developments/unit-tour` and
+  `src/features/seller/presentation` add it to an apartment and to a listing.
+  Backend: `backend/src/modules/virtualTours`. No 3D library. The pictures are WebGL textures, so
   the media bucket must send CORS headers for the site's origins; without WebGL the
   picture is shown flat, and one that can't be loaded offers *Try again*.
 - **API:** `POST | PATCH /api/dashboard/developments/:id/units/:unitId/tour-rooms`,

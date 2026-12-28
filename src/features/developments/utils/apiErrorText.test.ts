@@ -36,7 +36,7 @@ function serverCodes(): Set<string> {
   const backend = join(ROOT, 'backend/src');
   const files = [
     ...readdirSync(join(backend, 'services/developments'), { recursive: true }).map((f) => join(backend, 'services/developments', String(f))),
-    ...['sceneLights', 'unitTours'].flatMap((m) =>
+    ...['sceneLights', 'virtualTours'].flatMap((m) =>
       readdirSync(join(backend, 'modules', m), { recursive: true })
         .map((f) => join(backend, 'modules', m, String(f)))
         .filter((f) => !f.includes('__tests__'))

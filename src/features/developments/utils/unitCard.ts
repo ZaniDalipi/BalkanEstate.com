@@ -1,7 +1,7 @@
 import type { PublicUnit } from '../types';
 import { UNIT_FLAGS, unitHasFlag } from './unitFilters';
 import { isHome } from './residenceStory';
-import { hasTour } from '../virtual-tour/domain/tourRooms';
+import { hasTour } from '@/src/features/virtual-tour';
 
 /** A short highlight on a unit card, as an i18n key with its English default. */
 export interface UnitHighlight {

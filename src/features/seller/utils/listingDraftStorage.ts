@@ -9,6 +9,7 @@
  * convenience, never a reason for the form to fail.
  */
 
+import type { TourRoom } from '@/src/features/virtual-tour';
 import type { ListingData, ImageData, FloorPlanDraft, Mode } from '../components/ListingFormHelpers';
 
 /** How long an unfinished listing is kept */
@@ -34,6 +35,8 @@ export interface ListingDraft {
     listingData: ListingData;
     images: StoredImage[];
     floorplans: (StoredImage & { label: string })[];
+    /** 360° rooms; their pictures are already uploaded. Missing in older drafts. */
+    tourRooms?: TourRoom[];
     selectedCountry: string;
     selectedCity: string;
     selectedRole: string;
@@ -91,9 +94,10 @@ const isExpired = (draft: ListingDraft, now = Date.now()) =>
     !draft?.savedAt || now - draft.savedAt > LISTING_DRAFT_TTL_MS;
 
 /** Whether the form holds anything worth keeping */
-export const draftHasContent = (d: Pick<ListingDraft, 'listingData' | 'images' | 'floorplans'>) =>
+export const draftHasContent = (d: Pick<ListingDraft, 'listingData' | 'images' | 'floorplans' | 'tourRooms'>) =>
     d.images.length > 0 ||
     d.floorplans.length > 0 ||
+    !!d.tourRooms?.length ||
     !!d.listingData.title?.trim() ||
     !!d.listingData.description?.trim() ||
     !!d.listingData.streetAddress?.trim() ||

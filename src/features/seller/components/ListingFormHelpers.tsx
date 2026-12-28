@@ -132,6 +132,8 @@ export interface ImageData {
 /** A floor plan in the listing form: one per floor (Floor 1, Floor 2, Attic…). */
 export interface FloorPlanDraft extends ImageData {
     label: string;
+    /** Storage key of a saved plan. */
+    publicId?: string;
 }
 
 export const initialListingData: ListingData = {
@@ -259,7 +261,7 @@ export const FIELD_ERROR_ORDER = [
     'totalFloors', 'floorNumber', 'hasElevator',
     'expectedCompletionYear',
     'checkInTime', 'checkOutTime', 'visitAvailability',
-    'description', 'images',
+    'description', 'images', 'tourRooms',
 ] as const;
 
 /**

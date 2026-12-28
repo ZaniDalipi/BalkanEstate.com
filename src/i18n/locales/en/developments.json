@@ -439,28 +439,13 @@
     "noUnitsHere": "No apartments are published in this building yet.",
     "tour": {
       "badgeTitle": "Has a 360° virtual tour",
-      "open": "Open the 360° tour",
       "newTab": "(opens in a new tab)",
       "fromListing": "From this apartment’s listing.",
       "label": "360° tour",
       "onListing": "On the listing",
       "homes": "Homes: {{n}}",
       "chip": "360° ×{{n}}",
-      "chipLong": "Homes with a 360° tour: {{n}}",
-      "back": "Back",
-      "rooms": "Rooms",
-      "roomCount": "Rooms: {{n}}",
-      "roomNumber": "Room {{n}}",
-      "goTo": "Go to: {{room}}",
-      "loadingRoom": "Going to: {{room}}…",
-      "look": "{{room}}. Drag, or use the arrow keys, to look around.",
-      "hint": "Drag to look around",
-      "plan": "Floor plan",
-      "showPlan": "Show the plan",
-      "hidePlan": "Hide the plan",
-      "failed": "The 360° picture of “{{room}}” could not be loaded. Try again, or go to another room.",
-      "flat": "This browser can’t show the room in 360°. Slide along the picture instead.",
-      "openElsewhere": "Open the tour on another site"
+      "chipLong": "Homes with a 360° tour: {{n}}"
     },
     "showcase": {
       "back": "Back to building",
@@ -980,27 +965,8 @@
       "help": "Paste the share link of the tour (Matterport, Kuula, Z360 or another 360° viewer). Buyers see a 360° badge on this unit and can open the tour."
     },
     "tourRooms": {
-      "title": "360° rooms",
-      "count": "{{n}} of {{max}}",
       "help": "Upload one 360° picture per room, from a 360° camera, a phone app or a rendering (twice as wide as high). Buyers walk through the apartment on this site. You can use a tour link, these pictures, or both.",
-      "add": "Add 360° pictures",
-      "uploading": "Uploading {{at}} of {{of}}…",
-      "badType": "Use JPG, PNG or WebP pictures.",
-      "unreadable": "This picture could not be opened.",
-      "onPlan": "On the floor plan",
-      "kind": "Which room: {{room}}",
-      "name": "Own name for: {{room}}",
-      "namePlaceholder": "Own name (optional)",
-      "up": "Move up: {{room}}",
-      "down": "Move down: {{room}}",
-      "remove": "Remove: {{room}}",
-      "removeTitle": "Remove this room?",
-      "removeMessage": "“{{room}}” is taken out of the 360° tour and its picture is deleted.",
-      "removeConfirm": "Remove room",
-      "placeTitle": "Let visitors walk from room to room",
-      "placeHelp": "Put each picture where the camera stood, and aim it to where the middle of the picture looks. Visitors then see the plan in the corner and the way to the other rooms.",
-      "needsPlan": "Add this unit’s floor plan above first, then put the rooms on it.",
-      "place": "Rooms on the plan: {{placed}} of {{total}}"
+      "needsPlan": "Add this unit’s floor plan above first, then put the rooms on it."
     }
   },
   "manage": {

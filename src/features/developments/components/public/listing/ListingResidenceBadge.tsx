@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Building2, ChevronRight, Rotate3d } from 'lucide-react';
 import { localizePath, navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
-import { TOUR_PARAM } from '../../../virtual-tour/presentation/hooks/useTourParam';
+import { TOUR_PARAM } from '@/src/features/virtual-tour';
 import { useListingResidence } from '../../../hooks/useListingResidence';
 
 interface ListingResidenceBadgeProps {

@@ -3,7 +3,7 @@ import type { DashboardUnit } from '../../../types';
 import { useUnitAdmin } from '../../../hooks/useUnitAdmin';
 import { FloorplanUpload } from './FloorplanUpload';
 import { UnitGallerySection } from './UnitGallerySection';
-import { UnitTourRoomsSection } from '../../../virtual-tour/editor';
+import { UnitTourRoomsSection } from '../../../unit-tour';
 import { roleCan } from './permissions';
 
 interface UnitMediaSectionsProps {

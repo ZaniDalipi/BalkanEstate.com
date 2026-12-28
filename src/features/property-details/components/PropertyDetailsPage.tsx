@@ -64,6 +64,8 @@ import { paths, withQuery } from '@/src/app/router/paths';
 import { AppLink } from '@/src/app/router/AppLink';
 import { navigate, goBack } from '@/src/app/router/navigation';
 import { ListingResidenceBadge } from '@/src/features/developments/components/public/listing/ListingResidenceBadge';
+import { useTourParam } from '@/src/features/virtual-tour';
+import { ListingTour } from './ListingTour';
 import { openExternal } from '@/src/shared/utils/externalUrl';
 
 /**
@@ -87,7 +89,7 @@ const PropertyDetailsPage: React.FC<{ property: Property }> = ({ property: cache
 
   // Fetch fresh property data to ensure we have latest fields (e.g., generated video)
   // This fixes the issue where video doesn't show when opening from search (stale cache)
-  const { property: freshProperty } = useProperty(cachedProperty?.id, {
+  const { property: freshProperty, isLoading: isLoadingFresh } = useProperty(cachedProperty?.id, {
     enablePolling: false, // Don't poll, just fetch once on mount
   });
 
@@ -440,8 +442,13 @@ const PropertyDetailsPage: React.FC<{ property: Property }> = ({ property: cache
     navigate(destination.path);
   }, [property, dispatch]);
 
-  // Navigate to 3D tour - scroll to map section and open 360 tour
+  // Navigate to 3D tour - the listing's own 360° rooms, else scroll to map section and open 360 tour
+  const { open: openRoomsTour } = useTourParam();
   const handleNavigateTo3DTour = () => {
+    if (property.tourRooms?.length) {
+      openRoomsTour();
+      return;
+    }
     // Scroll to map section
     const mapSection = document.getElementById('property-map-section');
     if (mapSection) {
@@ -1113,6 +1120,9 @@ const PropertyDetailsPage: React.FC<{ property: Property }> = ({ property: cache
 
             {/* "Part of <residence>": links to the apartment in the residence explorer */}
             <ListingResidenceBadge listingId={property.id} className="mx-4 lg:mx-0" />
+
+            {/* 360° tour: the listing's own rooms, a link to a tour elsewhere, or both */}
+            <ListingTour property={property} loading={isLoadingFresh} />
 
             {/* Open house / auction with a countdown — nothing when there is neither */}
             <ListingEventBanner property={property} />

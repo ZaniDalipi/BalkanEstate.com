@@ -34,12 +34,14 @@ const collectListingPublicIds = (property: {
   floorplanPublicId?: string;
   images?: Array<{ publicId?: string }>;
   floorplans?: Array<{ publicId?: string }>;
+  tourRooms?: Array<{ publicId?: string }>;
 }): string[] =>
   [
     property.imagePublicId,
     property.floorplanPublicId,
     ...(property.images || []).map((img) => img.publicId),
     ...(property.floorplans || []).map((plan) => plan.publicId),
+    ...(property.tourRooms || []).map((room) => room.publicId),
   ].filter((id): id is string => typeof id === 'string' && id.length > 0);
 
 /** Remove the archive thumbnails of listings deleted more than `years` ago. */
@@ -79,7 +81,7 @@ export const purgeSoldListingMedia = async (
     soldAt: { $lt: retentionCutoff(years) },
     mediaPurgedAt: { $exists: false },
   })
-    .select('_id imagePublicId floorplanPublicId images floorplans generatedVideoPublicId generatedVideoUrl videoUrl')
+    .select('_id imagePublicId floorplanPublicId images floorplans tourRooms virtualTour360Url generatedVideoPublicId generatedVideoUrl videoUrl')
     .limit(batchSize)
     .lean();
 
@@ -108,12 +110,14 @@ export const purgeSoldListingMedia = async (
             imageUrl: PURGED_MEDIA_PLACEHOLDER,
             images: [],
             hasGeneratedVideo: false,
+            hasVirtualTour360: !!listing.virtualTour360Url,
           },
           $unset: {
             imagePublicId: '',
             floorplanUrl: '',
             floorplanPublicId: '',
             floorplans: '',
+            tourRooms: '',
             generatedVideoUrl: '',
             generatedVideoPublicId: '',
             ...(videoIsOurs ? { videoUrl: '' } : {}),

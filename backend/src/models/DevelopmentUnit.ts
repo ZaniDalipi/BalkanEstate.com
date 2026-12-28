@@ -1,5 +1,5 @@
 import mongoose, { Document, Schema } from 'mongoose';
-import { MAX_ROOM_NAME, MAX_TOUR_ROOMS, TOUR_ROOM_KINDS, type TourRoom } from '../modules/unitTours/domain/tourRooms';
+import { MAX_ROOM_NAME, MAX_TOUR_ROOMS, TOUR_ROOM_KINDS, type TourRoom } from '../modules/virtualTours/domain/tourRooms';
 import { encodeRefsOnJSON } from '../utils/encodeRefsOnJSON';
 import {
   UNIT_AVAILABILITY_STATES,

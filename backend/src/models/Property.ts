@@ -19,6 +19,7 @@ import {
 } from '../utils/constructionStatus';
 import { registerListingDevelopmentCleanup } from './hooks/listingDevelopmentCleanup';
 import { registerSurroundingsWarmup } from './hooks/surroundingsWarmup';
+import { MAX_ROOM_NAME, MAX_TOUR_ROOMS, TOUR_ROOM_KINDS, type TourRoom } from '../modules/virtualTours/domain/tourRooms';
 import { webAddressRule } from '../shared/validation';
 
 /**
@@ -70,6 +71,20 @@ const FloorplanSpotSchema = new Schema<IFloorplanSpot>(
     floor: { type: Number, min: 0, max: MAX_FLOORPLANS - 1 },
   },
   { _id: false }
+);
+
+const TourRoomSchema = new Schema<TourRoom>(
+  {
+    id: { type: String, required: true },
+    kind: { type: String, enum: TOUR_ROOM_KINDS, required: true },
+    name: { type: String, trim: true, maxlength: MAX_ROOM_NAME },
+    url: { type: String, required: true, maxlength: 2048 },
+    publicId: { type: String },
+    width: { type: Number, required: true, min: 1 },
+    height: { type: Number, required: true, min: 1 },
+    spot: { type: FloorplanSpotSchema, default: undefined },
+  },
+  { _id: false, id: false }
 );
 
 const FloorplanLevelSchema = new Schema<IFloorplanLevel>(
@@ -195,6 +210,8 @@ export interface IProperty extends Document {
   floorplanUrl?: string;
   /** Every floor's plan, in order. floorplanUrl mirrors the first. */
   floorplans?: IFloorplanLevel[];
+  /** The home's own 360° tour, one uploaded panorama per room (may stand beside virtualTour360Url). */
+  tourRooms?: TourRoom[];
   floorplanPublicId?: string; // storage key for floorplan
   lastRenewed: Date;
   views: number;
@@ -660,6 +677,14 @@ const PropertySchema: Schema = new Schema(
     floorplanPublicId: {
       type: String,
     },
+    tourRooms: {
+      type: [TourRoomSchema],
+      default: undefined,
+      validate: {
+        validator: (v: TourRoom[] | undefined) => !v || v.length <= MAX_TOUR_ROOMS,
+        message: `A tour holds at most ${MAX_TOUR_ROOMS} rooms`,
+      },
+    },
     lastRenewed: {
       type: Date,
       default: Date.now,
@@ -971,6 +996,15 @@ PropertySchema.pre('validate', function (next) {
     const first = document.floorplans[0];
     document.floorplanUrl = first?.url;
     document.floorplanPublicId = first?.publicId;
+  }
+  next();
+});
+
+// The "360° tour" search filter and badge read one flag: a link or rooms of its own.
+PropertySchema.pre('validate', function (next) {
+  const document = this as unknown as mongoose.Document & IProperty;
+  if (['tourRooms', 'virtualTour360Url', 'hasVirtualTour360'].some((field) => document.isModified(field)) && (document.tourRooms?.length || document.isModified('tourRooms'))) {
+    document.hasVirtualTour360 = !!document.virtualTour360Url || !!document.tourRooms?.length;
   }
   next();
 });

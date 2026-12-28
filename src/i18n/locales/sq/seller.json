@@ -290,7 +290,13 @@
       "label": "URL e Turit 360°",
       "placeholder": "https://my.matterport.com/show/?m=... ose https://kuula.co/share/...",
       "hint": "Ngjisni URL-në e embed ose share nga ofruesi juaj i turit 360. Turi do të shfaqet si një iframe interaktive në listimin tuaj.",
-      "z360Hint": "Krijoni turin tuaj në z360-virtual-tour.vercel.app dhe ngjitni lidhjen këtu"
+      "z360Hint": "Krijoni turin tuaj në z360-virtual-tour.vercel.app dhe ngjitni lidhjen këtu",
+      "rooms": {
+        "help": "Ngarkoni një foto 360° për çdo dhomë, nga një kamerë 360°, një aplikacion telefoni ose një vizualizim (dy herë më e gjerë se e lartë). Blerësit më pas ecin nëpër pronë në këtë faqe. Mund të përdorni lidhjen, këto foto ose të dyja.",
+        "needsPlan": "Shtoni një planimetri më lart dhe mund t’i vendosni dhomat në të.",
+        "uploading": "Fotot 360° po ngarkohen ende. Prisni pak, pastaj publikojeni.",
+        "refused": "Fotot 360° nuk mund të ruhen siç janë. Hiqni të fundit, shtojini përsëri dhe pastaj publikojeni."
+      }
     },
     "video": {
       "title": "Video e Pronës (Opsionale)",

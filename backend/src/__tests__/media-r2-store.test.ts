@@ -107,6 +107,13 @@ describe('R2 media store', () => {
     expect(filed.publicId).toMatch(new RegExp(`^users/${USER}/listings/${LISTING}/floorplans/`));
   });
 
+  it("files a listing's 360° rooms in its tours folder", async () => {
+    const uploaded = await uploadImage(await photo(), { userId: USER, type: 'property-tour' });
+    expect(uploaded.publicId).toContain(`users/${USER}/listings/drafts/`);
+    const [filed] = await organizeListingMedia([{ url: uploaded.url, publicId: uploaded.publicId, tag: 'tour' }], USER, LISTING);
+    expect(filed.publicId).toMatch(new RegExp(`^users/${USER}/listings/${LISTING}/tours/`));
+  });
+
   it('deletes every photo of a listing, keeping the archive thumbnail', async () => {
     const a = await uploadImage(await photo(), { userId: USER, propertyId: LISTING, type: 'property' });
     const b = await uploadImage(await photo(), { userId: USER, propertyId: LISTING, type: 'property' });
@@ -143,6 +150,14 @@ describe('R2 media store', () => {
     expect(await MediaAsset.exists({ key: abandoned.publicId })).toBeNull();
     expect(await MediaAsset.findOne({ key: used.publicId }).lean()).toMatchObject({ status: 'active' });
     expect(await MediaAsset.findOne({ key: fresh.publicId }).lean()).toMatchObject({ status: 'draft' });
+  });
+
+  it('spares a floor plan that a listing knows by its address only', async () => {
+    const plan = await uploadImage(await photo(), { userId: USER, type: 'property' });
+    await MediaAsset.collection.updateMany({}, { $set: { createdAt: new Date(Date.now() - 72 * 60 * 60 * 1000) } });
+    await Property.collection.insertOne({ sellerId: new mongoose.Types.ObjectId(USER), floorplanUrl: plan.url });
+    expect(await cleanupOrphanedTempImages(48)).toBe(0);
+    expect(await MediaAsset.findOne({ key: plan.publicId }).lean()).toMatchObject({ status: 'active' });
   });
 
   it('keeps licences in the private bucket and hands out expiring links only to the owner', async () => {
