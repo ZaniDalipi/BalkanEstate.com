@@ -198,6 +198,17 @@
     "resetHint": "Resetează filtrele pentru a vedea toate proprietățile din această zonă"
   },
   "map": {
+    "camera": {
+      "title": "Unghiul hărții",
+      "hint": "Ține apăsat Shift și trage, sau folosește două degete, ca să rotești și să înclini harta",
+      "tiltMore": "Înclină mai mult",
+      "tiltLess": "Înclină mai puțin",
+      "turnLeft": "Rotește la stânga",
+      "turnRight": "Rotește la dreapta",
+      "faceNorth": "Nordul în sus",
+      "reset": "Îndreaptă harta: nordul sus, văzută de sus",
+      "north": "Nord"
+    },
     "showMap": "Hartă",
     "hideMap": "Ascunde Harta",
     "showList": "Listă",

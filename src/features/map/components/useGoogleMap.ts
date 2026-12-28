@@ -53,6 +53,7 @@ import {
   createUserLocationMarkerElement,
   userLocationScaleForZoom,
 } from '../utils/userLocationMarker';
+import { handMoves, mapIdOptions, NORTH_AND_FLAT } from '../camera/mapCamera';
 import { readMapView, saveMapView, clearOpenedProperty, rememberOpenedProperty } from '../mapViewMemory';
 import {
   createClusterActivation,
@@ -394,10 +395,14 @@ export function useGoogleMap(props: GoogleMapComponentProps) {
     if (!mapDiv) return;
     if (isDrawing) {
       mapDiv.style.cursor = 'crosshair';
-      map.setOptions({ draggable: false, scrollwheel: false });
+      // An area is a north-up rectangle, and `pixelToLatLng` reads the screen as
+      // a level map, so straighten the map first and keep it so while drawing.
+      setShow3DBuildings(false);
+      map.moveCamera(NORTH_AND_FLAT);
+      map.setOptions({ draggable: false, scrollwheel: false, ...handMoves(false) });
     } else {
       mapDiv.style.cursor = '';
-      map.setOptions({ draggable: true, scrollwheel: true });
+      map.setOptions({ draggable: true, scrollwheel: true, ...handMoves(true) });
       // Clear drawing state if cancelled
       if (isDrawingDragRef.current) {
         isDrawingDragRef.current = false;
@@ -2125,10 +2130,7 @@ export function useGoogleMap(props: GoogleMapComponentProps) {
       heading: 0,
     };
     // Only set mapId if a valid one is configured (invalid mapId breaks AdvancedMarkerElement)
-    if (GOOGLE_MAPS_MAP_ID) {
-      opts.mapId = GOOGLE_MAPS_MAP_ID;
-    }
-    return opts;
+    return { ...opts, ...mapIdOptions(GOOGLE_MAPS_MAP_ID) };
   }, [isLoaded]);
 
   // Convert Leaflet bounds to Google bounds for drawn rectangle

@@ -690,6 +690,11 @@ Key decisions:
   smooth-and-efficient zoom interpolation — the curve behind Mapbox's `flyTo`.
   It arcs the camera out mid-journey and eases it down onto the target in a
   single rAF-driven move, instead of pan → wait → step the zoom.
+- **Turning and tilting is switched on in code** (`src/features/map/camera/`),
+  not by the map ID's "Tilt" and "Rotation" boxes in Google Cloud, which are off
+  for a new map ID. It needs a map ID (`VITE_GOOGLE_MAPS_MAP_ID`): only the vector
+  map can turn. `MapCameraBar` (desktop) and `MobileCompassButton` (phones, once
+  turned) hide on a raster map. Drawing an area levels the map first.
 - **Fractional zoom only where it renders.** Vector maps get the continuous
   path; raster maps quantise each frame and aim at an integer zoom from the
   start, so the final frame never snaps sideways.

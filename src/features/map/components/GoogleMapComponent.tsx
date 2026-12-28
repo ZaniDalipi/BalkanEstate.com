@@ -242,6 +242,7 @@ const GoogleMapComponent: React.FC<GoogleMapComponentProps> = (props) => {
 
         {/* Map Controls (desktop + mobile, legend, layers, climate, drawing actions) */}
         <GoogleMapControls
+          map={hook.map}
           isMobile={isMobile}
           hideControls={hideControls}
           handleRecenter={hook.handleRecenter}

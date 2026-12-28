@@ -20,7 +20,7 @@ vi.mock('@sentry/react', () => {
 });
 
 const props = (isMobile: boolean): GoogleMapControlsProps => ({
-  isMobile, hideControls: false, handleRecenter: vi.fn(), mapStyle: 'street', setMapStyle: vi.fn(),
+  map: null, isMobile, hideControls: false, handleRecenter: vi.fn(), mapStyle: 'street', setMapStyle: vi.fn(),
   isDrawing: false, onDrawStart: vi.fn(), drawnBounds: null, onDrawComplete: vi.fn(), onSaveSearch: vi.fn(),
   isSaving: false, isAuthenticated: true, selectedClimateRisk: 'fire', setSelectedClimateRisk: vi.fn(),
   isClimateMenuOpen: false, setIsClimateMenuOpen: vi.fn(), showOnlyPromoted: false, setShowOnlyPromoted: vi.fn(),

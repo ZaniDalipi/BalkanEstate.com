@@ -12,6 +12,8 @@ import DesktopMapControls from './desktop-controls/DesktopMapControls';
 import MobileMapControls from './mobile-controls/MobileMapControls';
 
 export interface GoogleMapControlsProps {
+  /** The map itself, for the buttons that turn and tilt it. */
+  map: google.maps.Map | null;
   isMobile: boolean;
   hideControls: boolean;
 

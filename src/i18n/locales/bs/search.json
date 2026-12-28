@@ -198,6 +198,17 @@
     "resetHint": "Resetujte filtere da vidite sve nekretnine u ovom području"
   },
   "map": {
+    "camera": {
+      "title": "Ugao karte",
+      "hint": "Drži Shift i povuci, ili koristi dva prsta, da okreneš i nagneš kartu",
+      "tiltMore": "Nagni više",
+      "tiltLess": "Nagni manje",
+      "turnLeft": "Okreni lijevo",
+      "turnRight": "Okreni desno",
+      "faceNorth": "Sjever prema gore",
+      "reset": "Ispravi kartu: sjever gore, pogled odozgo",
+      "north": "Sjever"
+    },
     "showMap": "Mapa",
     "hideMap": "Sakrij mapu",
     "showList": "Lista",
