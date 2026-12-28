@@ -27,7 +27,8 @@ import { useConfirmation } from '../src/shared/hooks/useConfirmation';
 import { useNotification } from '../src/shared/hooks/useNotification';
 import Footer from './shared/Footer';
 import { AchievementsSection } from '../src/features/achievements';
-import { managesAgency } from '../src/features/agencies/utils/managesAgency';
+import { hasPlanToJoinAgency } from '../src/shared/utils/subscriptionHelpers';
+import { isAdminOf, managesAgency, withoutAdmin } from '../src/features/agencies/utils/managesAgency';
 import EditAgencyDialog from '../src/features/agencies/components/edit/EditAgencyDialog';
 import { API_URL } from '../src/shared/api/config';
 import { csrfHeaders as _csrfHeaders, ensureCsrfToken as _ensureCsrf } from '../src/shared/api/httpClient';
@@ -219,8 +220,7 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency, loaded }) =
   );
 
   // Check if agent has an active Pro subscription (required to join an agency)
-  const hasProSubscription = currentUser?.subscription?.tier === 'pro' &&
-    (currentUser?.subscription?.status === 'active' || currentUser?.subscription?.status === 'trial');
+  const hasProSubscription = hasPlanToJoinAgency(currentUser?.subscription);
 
   // Can request to join if: authenticated, is agent, not owner/admin, not already in ANY agency, and not already a member of THIS agency
   // Non-Pro agents can still join via coupon codes (which grant Pro), so we don't require Pro here
@@ -690,7 +690,7 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency, loaded }) =
         await removeAgencyAdmin(agencyData._id, agentId);
         setAgencyData(prev => ({
           ...prev,
-          admins: prev.admins?.filter(id => id !== agentId) || []
+          admins: withoutAdmin(prev.admins, agentId)
         }));
         await success(t('messages.adminRemovedTitle', 'Admin Removed'), t('messages.adminRemoved', { name: agentName }));
       } else {
@@ -2495,9 +2495,7 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency, loaded }) =
               {(showAllMembers ? rankedAgents : rankedAgents.slice(0, 3)).map((agent, index) => {
                 const rank = getRankBadge(index);
                 const agentId = agent.id || agent._id || '';
-                const isAgentAdmin = agentId && agencyData.admins && agencyData.admins.some(adminId =>
-                  String(adminId) === String(agentId)
-                );
+                const isAgentAdmin = isAdminOf(agencyData.admins, String(agentId));
                 const isAgentOwner = agentId && agencyOwnerId && String(agentId) === String(agencyOwnerId);
 
                 return (

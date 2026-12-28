@@ -15,11 +15,11 @@ interface InvitationCodeModalProps {
 type CodeType = 'invitation' | 'coupon';
 
 // Validation patterns — must match backend generateSecureAgencyCouponCode output
-const INVITATION_CODE_PATTERN = /^AGY-[A-Z0-9]{6}-[A-Z0-9]{6}$/;
+const INVITATION_CODE_PATTERN = /^AGY-[A-Z0-9]{0,6}-[A-Z0-9]{6}$/; // the middle is shorter for an agency with a short name
 const COUPON_CODE_PATTERN = /^[A-Z0-9]{2,6}-[A-Z0-9]{8}$/;
 
 // Code lengths derived from the patterns so they stay in sync
-const INVITATION_CODE_MIN_LENGTH = 18; // AGY-XXXXXX-XXXXXX
+const INVITATION_CODE_MIN_LENGTH = 17; // AGY-XXXXXX-XXXXXX
 const COUPON_CODE_MIN_LENGTH = 12;     // XXX-XXXXXXXX
 
 const InvitationCodeModal: React.FC<InvitationCodeModalProps> = ({
@@ -66,7 +66,7 @@ const InvitationCodeModal: React.FC<InvitationCodeModalProps> = ({
     const upperCode = inputCode.toUpperCase();
 
     if (type === 'invitation') {
-      if (upperCode.length > 0 && upperCode.length < INVITATION_CODE_MIN_LENGTH) {
+      if (upperCode.length < INVITATION_CODE_MIN_LENGTH && !INVITATION_CODE_PATTERN.test(upperCode)) {
         return { valid: false, message: t('agencies:ui.invitationCodeModal.keepTypingAgyXxxxxxXxxxxx', 'Keep typing... (AGY-XXXXXX-XXXXXX)'), status: 'typing' };
       }
       if (upperCode.length >= INVITATION_CODE_MIN_LENGTH && !INVITATION_CODE_PATTERN.test(upperCode)) {
@@ -76,7 +76,7 @@ const InvitationCodeModal: React.FC<InvitationCodeModalProps> = ({
         return { valid: true, message: t('invitationCode.validInvitationFormat'), status: 'valid' };
       }
     } else {
-      if (upperCode.length > 0 && upperCode.length < 12) {
+      if (upperCode.length < COUPON_CODE_MIN_LENGTH && !COUPON_CODE_PATTERN.test(upperCode)) {
         return { valid: false, message: t('agencies:ui.invitationCodeModal.keepTypingXxxXxxxxxxx', 'Keep typing... (XXX-XXXXXXXX)'), status: 'typing' };
       }
       if (upperCode.length >= COUPON_CODE_MIN_LENGTH && !COUPON_CODE_PATTERN.test(upperCode)) {

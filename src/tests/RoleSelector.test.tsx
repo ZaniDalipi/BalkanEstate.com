@@ -44,6 +44,17 @@ describe('RoleSelector', () => {
     expect(screen.getByText('Free')).toBeInTheDocument();
   });
 
+  it('tells a buyer without a plan before they fill in the form, but not with Buyer Pro', async () => {
+    const buyer = (tier: string) => ({ ...account(tier), role: 'buyer' }) as User;
+    const { unmount } = show(buyer('free'), planWith({ own: own('online', 3, 0), agency: null }));
+    expect(screen.getByRole('alert')).toHaveTextContent('Buyers cannot create property listings');
+    expect(screen.getByRole('button', { name: 'Switch Role' })).toBeEnabled();
+    expect(screen.queryByText('Private Seller', { selector: 'h4' })).toBeNull();
+    unmount();
+    show(buyer('buyer'), planWith({ own: own('online', 3, 0), agency: null }));
+    expect(await screen.findByText('0 of 3 online')).toBeInTheDocument();
+  });
+
   it('counts free for somebody without any plan data', async () => {
     show({ ...account('free'), subscription: undefined } as User, planWith({ own: own('online', 3, 2), agency: null }));
     expect(await screen.findByText('2 of 3 online')).toBeInTheDocument();

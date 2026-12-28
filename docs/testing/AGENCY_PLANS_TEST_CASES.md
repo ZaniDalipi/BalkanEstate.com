@@ -79,9 +79,9 @@ Stop with Ctrl+C. The next start begins again from zero, so **start again before
   **Expected:** two different, clear messages; nothing changes. *(An expired code: case 20.)*
 - [ ] **7. Agency whose plan ended** · `monthly` after a new start. Agency page `ended-estates`, invitation code from `codes ended`.
   **Expected:** refused, because the agency has no running plan.
-- [ ] **8. Already in an agency** · `adria-yearly` asks to join Moving Agency; `moving` tries a code of Adria Homes.
-  **Expected:** the first hears they are in an agency already, the second that they own one.
-- [ ] **9. Cancelled, but still running** · `monthly`. My Account → Subscription → *Cancel Subscription*; then ask to join.
+- [ ] **8. Already in an agency** · `adria-yearly` opens the page of Moving Agency; `moving` opens the page of Adria Homes.
+  **Expected:** neither has a *Request to Join Agency* button. *(The server refuses it as well; automated test.)*
+- [ ] **9. Cancelled, but still running** · `monthly`. My Account → Subscription → *Cancel Plan* → *Cancel at end of billing period*; then ask to join.
   **Expected:** possible, because the paid month still runs.
 
 ## B. An agent's plan ends
@@ -121,8 +121,8 @@ Stop with Ctrl+C. The next start begins again from zero, so **start again before
   **Expected:** free plan; the seat is free and the code can be used again.
 - [ ] **23. Removed by the owner** · `adria` → agency page → *Remove* next to Milo Member, then next to Carl Coded.
   **Expected:** Milo keeps Pro, Carl is on free.
-- [ ] **24. A removed admin** · new start. `adria` makes `adria-yearly` an admin on the agency page and then removes them. Open `/en/agency-dashboard` as `adria-yearly`.
-  **Expected:** no access.
+- [ ] **24. A removed admin** · new start. `adria` → agency page → *Make admin* next to Yara Member; `adria-yearly` opens `/en/agency-dashboard/agents`. Then *Remove admin rights*, open it again; then *Remove* from the agency, open it again.
+  **Expected:** as admin they see seats and plans, without admin rights only their own things, and out of the agency nothing.
 
 ## D. The agency's plan
 
@@ -160,7 +160,7 @@ Stop with Ctrl+C. The next start begins again from zero, so **start again before
 - [ ] **39. Imported listings** · only if you have a feed: My Account → *External Feeds*, after `posted monthly 29`.
   **Expected:** imported listings count as posted ones; those without a place are not put online. *(Otherwise covered by automated tests.)*
 - [ ] **40. Buyers** · `buyer`, then `buyerpro` → *New Listing*.
-  **Expected:** a buyer without a plan can't post. Buyer Pro can have 3 online.
+  **Expected:** a buyer without a plan is told before filling in the form that they can't post, with a button to change their role. Buyer Pro can have 3 online.
 
 ## F. Listings in an agency
 
@@ -214,7 +214,7 @@ Stop with Ctrl+C. The next start begins again from zero, so **start again before
   **Expected:** all 50 are still there; no new one.
 - [ ] **62. Area insights** · `used free insights 3`, `used yearly insights 30`; open the insights on a listing page.
   **Expected:** both are refused with the limit.
-- [ ] **63. Room styles** · `used free styles 3`, `used yearly styles 50`; My Account → Subscription shows how many are used.
+- [ ] **63. Room styles** · `used free styles 3`, `used yearly styles 50`; open a photo of a listing and choose the room styler. For `yearly`, My Account → Subscription also shows the number.
   **Expected:** both have none left.
 - [ ] **64. AI chat and photos** · `used free chat 3`, `used free photos 90`; then `used yearly chat 500`.
   **Expected:** free is refused, Pro is not.
@@ -231,7 +231,7 @@ Stop with Ctrl+C. The next start begins again from zero, so **start again before
 - [ ] **69. An old, long one** · new start. `promoted five 90`; look at My Promotions.
   **Expected:** it runs until its own end. Extending says no days can be added.
 - [ ] **70. A coupon made for 90 days only.** These can't be made any more; covered by automated tests.
-- [ ] **71. Featured agency** · `adria` → agency page → *Feature*.
+- [ ] **71. Featured agency** · `adria` → agency page → *Get Featured*.
   **Expected:** only 7, 14 and 28 days.
 
 ## J. Everywhere
@@ -249,8 +249,8 @@ Stop with Ctrl+C. The next start begins again from zero, so **start again before
   **Expected:** the agency plan can be chosen, with a button to renew.
 - [ ] **76. Other numbers** · `admin` → Admin → *Pricing & Plans* → Pro Monthly → change the listings → save. Open the pricing page.
   **Expected:** the new number is shown and applies to new payments.
-- [ ] **77. Asking for more** · `posted yearly 500`; `yearly` → *New Listing* → *Ask for more listings* → send.
-  **Expected:** "Request sent". Staff find it in Admin.
+- [ ] **77. Asking for more** · `posted yearly 500`; `yearly` → My Account → Subscription → *Ask for more listings* → send.
+  **Expected:** "Request sent". On the real site the team gets an email; here it is only written in the first terminal. Staff add them as in case 35.
 
 ---
 

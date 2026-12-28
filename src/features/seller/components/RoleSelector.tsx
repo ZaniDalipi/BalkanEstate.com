@@ -4,6 +4,7 @@ import { User, UserRole } from '@/types';
 import { useMyPlan } from '@/src/features/my-plan';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { couponsOf, planNameOf } from '../domain/roleCard';
+import BuyerNotice from './roleSelector/BuyerNotice';
 import RoleCard from './roleSelector/RoleCard';
 
 interface RoleSelectorProps {
@@ -16,12 +17,16 @@ interface RoleSelectorProps {
 const isAgent = ({ availableRoles, role, agentId, licenseNumber }: User): boolean =>
   !!availableRoles?.includes(UserRole.AGENT) || role === UserRole.AGENT || !!agentId || !!licenseNumber;
 
+/** The server refuses these; Buyer Pro may have a few online. */
+const mayNotPost = ({ role, subscription }: User): boolean => role === UserRole.BUYER && (subscription?.tier ?? 'free') === 'free';
+
 /** Private or agent: in an agency, an agent posts for the agency. Each card shows what is left on its side. */
 const RoleSelector: React.FC<RoleSelectorProps> = ({ currentUser, selectedRole, onRoleSelect }) => {
   const { t } = useTranslation(['seller']);
   const { plan, isLoading } = useMyPlan(currentUser.id);
   const { subscription } = currentUser;
   const agent = isAgent(currentUser);
+  if (mayNotPost(currentUser)) return <div className="mb-6"><BuyerNotice /></div>;
   const shared = { plan, isLoading, planName: planNameOf(subscription), coupons: couponsOf(subscription) };
 
   return (
