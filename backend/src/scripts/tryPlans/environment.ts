@@ -32,9 +32,11 @@ const SETTINGS: Record<string, string> = {
 for (const name of SWITCHED_OFF) process.env[name] = '';
 Object.assign(process.env, SETTINGS);
 
-// Without a key the AI pages say "not available" before they look at anybody's limit.
-// With these the limits can be tried, and an answer still needs a real key in backend/.env.
-if (!process.env.GEMINI_API_KEY) process.env.GOOGLE_AI_API_KEY ||= 'try-plans-without-answers';
+// Without a key the AI pages say "not available" before they look at anybody's limit. With these the limits can be tried.
+// Google AI is never called here, even with a real key in backend/.env: nothing answers at this address.
+process.env.GOOGLE_AI_API_KEY = 'try-plans-without-answers';
+process.env.GOOGLE_GEMINI_BASE_URL = 'http://127.0.0.1:9';
+// Area insights are written by Claude and still answer with a real key.
 process.env.ANTHROPIC_API_KEY ||= 'try-plans-without-answers';
 
 // Node's own notes about the site's models would hide what matters in the terminal

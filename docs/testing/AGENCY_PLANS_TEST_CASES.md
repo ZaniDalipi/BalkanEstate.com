@@ -34,7 +34,7 @@ Stop with Ctrl+C. The next start begins again from zero, so **start again before
 **Good to know**
 - Time passes by moving everything in the database into the past, so "8 days later" shows as dates that are 8 days earlier.
 - The payment window on the site can't take a payment here. Use `pay` instead, then reload the page.
-- Real AI answers need a `GOOGLE_AI_API_KEY` and, for area insights, an `ANTHROPIC_API_KEY` in `backend/.env`. Without it you see "not available" instead of an answer; the limits work.
+- The test site never calls Google AI, whatever key you have, so it costs nothing. AI chat, photos and room styles show an error instead of an answer; their limits work. Area insights answer only with a real `ANTHROPIC_API_KEY` in `backend/.env`.
 - The round island at the bottom right is a developer tool. It is not on the real site.
 
 ## Accounts
