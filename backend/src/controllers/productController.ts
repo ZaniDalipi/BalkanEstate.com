@@ -1,4 +1,5 @@
 import { Request, Response } from 'express';
+import { PRODUCT_FIELDS } from '../config/productFields';
 import Product from '../models/Product';
 import { apiLogger } from '../utils/logger';
 import { invalidateCache } from '../middleware/cache';
@@ -104,16 +105,6 @@ export const getAllProductsAdmin = async (_req: Request, res: Response): Promise
     });
   }
 };
-
-/** The fields of a plan that staff set; ids and dates belong to the database. */
-const PRODUCT_FIELDS = [
-  'productId', 'name', 'description', 'type', 'tier', 'price', 'currency', 'billingPeriod', 'durationDays',
-  'googlePlayProductId', 'appStoreProductId', 'externalProductId', 'externalPriceId', 'trialPeriodDays', 'hasFreeTrial',
-  'gracePeriodDays', 'features', 'targetRole', 'displayOrder', 'badge', 'badgeColor', 'highlighted', 'cardStyle', 'isActive',
-  'isVisible', 'maxActiveSubscriptions', 'listingsLimit', 'promotionCoupons', 'premiumCoupons', 'highlightedCoupons',
-  'featuredCoupons', 'agentCoupons', 'teamMembersLimit', 'includedBuildings', 'residencesPerYear', 'aiMessagesLimit',
-  'aiInsightsLimit', 'imageDescriptionLimit', 'roomStyleLimit', 'savedSearchesLimit', 'earlyAccessListings', 'advancedMarketInsights',
-] as const;
 
 /**
  * Create a new product - Admin only

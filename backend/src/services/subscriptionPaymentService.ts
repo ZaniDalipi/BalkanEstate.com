@@ -1,18 +1,22 @@
 import mongoose from 'mongoose';
 import User from '../models/User';
-import Subscription from '../models/Subscription';
+import Subscription, { type ISubscription } from '../models/Subscription';
 import PaymentRecord from '../models/PaymentRecord';
 import SubscriptionEvent from '../models/SubscriptionEvent';
 import Product from '../models/Product';
 import Agency from '../models/Agency';
-import PromotionCoupon from '../models/PromotionCoupon';
-import { sendAgentRegistrationCouponsEmail, sendEnterpriseWelcomeEmail, sendSubscriptionInvoice, sendProSubscriptionWelcomeEmail, sendMonthlyCouponEmail, sendSubscriptionExpired, sendSubscriptionExpiringSoon, sendRenewalReminderEmail } from './emailService';
+import { sendSubscriptionInvoice, sendProSubscriptionWelcomeEmail, sendMonthlyCouponEmail, sendSubscriptionExpired, sendSubscriptionExpiringSoon, sendRenewalReminderEmail } from './emailService';
 import { createNotificationWithPush } from './engagementService';
 import { generateSecureRandomString } from '../utils/secureRandom';
+import { isAgencyAgentProduct } from '../utils/planListingLimit';
 import { paymentLogger } from '../utils/logger';
+import { welcomeOwnAgency } from '../modules/agencies';
+import { planChanged } from '../modules/billing/infrastructure/planChange';
+import { planKindOf, replacesPlan } from '../modules/billing/domain/planAccess';
 import { clearUserPlan } from '../modules/billing/infrastructure/userPlan';
+import { agencyCoupons, proCoupons } from '../modules/promotions';
 import { periodEnd, renewalStart } from '../modules/billing/domain/plan';
-import { FREE_TIER_LIMITS, PRO_TIER_LIMITS, ENTERPRISE_TIER_LIMITS } from '../config/subscriptionConstants';
+import { HIDE_AFTER_DAYS } from '../modules/properties/domain/extraListings';
 
 const isProduction = process.env.NODE_ENV === 'production';
 
@@ -40,7 +44,7 @@ interface ProcessPaymentParams {
   periodEndsAt?: Date;
 }
 
-interface ProcessPaymentResult {
+export interface ProcessPaymentResult {
   success: boolean;
   subscription?: any;
   paymentRecord?: any;
@@ -113,13 +117,13 @@ export async function processSubscriptionPayment(
     // eslint-disable-next-line prefer-const
     let subscription!: NonNullable<typeof existingSubscription>;
 
-    // Cancel any active subscriptions for DIFFERENT products (plan upgrade/switch)
+    // The new plan replaces what it is an upgrade of. An agency's plan, or one from its code, runs next to a Pro.
     if (!existingSubscription) {
-      const otherActiveSubscriptions = await Subscription.find({
+      const otherActiveSubscriptions = (await Subscription.find({
         userId,
         productId: { $ne: productId },
         status: { $in: ['active', 'grace', 'pending_cancellation'] },
-      }).session(session);
+      }).session(session)).filter((other) => replacesPlan(productId, other.productId));
 
       for (const oldSub of otherActiveSubscriptions) {
         if (!isProduction) paymentLogger.info('🔄 Canceling old subscription for plan switch:', oldSub.productId, '→', productId);
@@ -205,6 +209,11 @@ export async function processSubscriptionPayment(
       existingSubscription.willCancelAt = undefined;
       existingSubscription.gracePeriodEndDate = undefined;
       existingSubscription.lastUpdated = new Date();
+      if (existingSubscription.store === 'agency_creation') {
+        // The agency's free year goes on as a paid one
+        const token = `web_${userId}_${Date.now()}_${generateSecureRandomString(8).toLowerCase()}`;
+        existingSubscription.set({ store, purchaseToken: token, transactionId: token });
+      }
       if (params.storeKey) {
         existingSubscription.store = store;
         existingSubscription.googlePlayProductId = product.googlePlayProductId;
@@ -293,80 +302,11 @@ export async function processSubscriptionPayment(
     );
     if (!isProduction) paymentLogger.info('✅ Payment record created:', paymentRecord._id, 'for user:', user.email);
 
-    // 6. Update user with subscription info
-    if (!isProduction) paymentLogger.info('👤 Updating user subscription info...');
-    user.isSubscribed = true;
-    user.subscriptionPlan = productId; // Product ID (e.g., 'buyer_monthly')
-    user.subscriptionProductName = product.name; // Human-readable name
-    user.subscriptionSource = store; // Track where subscription came from
-    user.subscriptionExpiresAt = expirationDate;
-    user.subscriptionStartedAt = startDate;
+    // 6. The account points to what was paid; what that gives is written by planChanged below, in one place for every plan
     user.activeSubscriptionId = subscription._id as mongoose.Types.ObjectId;
     user.lastPaymentDate = new Date();
     user.lastPaymentAmount = amount;
     user.totalPaid = (user.totalPaid || 0) + amount;
-    user.subscriptionStatus = 'active';
-
-    // Sync subscription embedded object (tier, listingsLimit, status)
-    const isEnterprise = productId.includes('enterprise') || productId === 'agency_yearly';
-    const isPro = productId.includes('pro_') || productId.includes('seller_pro_');
-    const isAgencyAgent = productId.includes('agency_agent') || productId === 'agency_monthly';
-    const isYearly = product.billingPeriod === 'yearly';
-
-    if (!user.subscription) {
-      user.subscription = {} as any;
-    }
-    user.subscription.status = 'active';
-    user.subscription.expiresAt = expirationDate;
-    user.subscription.startDate = startDate;
-
-    if (isEnterprise) {
-      user.subscription.tier = 'agency_owner';
-      user.subscription.listingsLimit = product.listingsLimit || ENTERPRISE_TIER_LIMITS.LISTINGS;
-    } else if (isPro) {
-      user.subscription.tier = 'pro';
-      user.subscription.listingsLimit = product.listingsLimit || (isYearly ? PRO_TIER_LIMITS.YEARLY.LISTINGS : PRO_TIER_LIMITS.MONTHLY.LISTINGS);
-    } else if (isAgencyAgent) {
-      user.subscription.tier = 'agency_agent';
-      user.subscription.listingsLimit = product.listingsLimit || 30; // Default 30 per month
-    }
-
-    // Initialize monthly counter for subscribed users
-    if (isEnterprise || isPro || isAgencyAgent) {
-      if (!existingSubscription) {
-        // New subscription: initialize monthly counter
-        user.subscription.listingsCreatedThisMonth = 0;
-        user.subscription.monthResetDate = new Date();
-        if (!isProduction) paymentLogger.info('🎯 New subscription initialized with monthly counter', {
-          userId,
-          monthlyAllowance: product.listingsLimit,
-        });
-      } else {
-        // Subscription renewal: reset monthly counter, old listings stay active
-        user.subscription.listingsCreatedThisMonth = 0;
-        user.subscription.monthResetDate = new Date();
-
-        if (!isProduction) paymentLogger.info('✅ Monthly renewal, counter reset', {
-          userId,
-          monthlyAllowance: product.listingsLimit,
-        });
-      }
-    }
-
-    user.markModified('subscription');
-
-    // Sync activeListingsLimit to match the plan
-    if (user.subscription.listingsLimit) {
-      user.activeListingsLimit = user.subscription.listingsLimit;
-    }
-
-    // Sync activeRole and primaryRole if user's role is agent/seller but these are stale
-    const currentRole = user.role;
-    if (currentRole && currentRole !== 'buyer') {
-      if (user.activeRole !== currentRole) user.activeRole = currentRole as any;
-      if (user.primaryRole !== currentRole) user.primaryRole = currentRole as any;
-    }
-
     await user.save({ session });
     if (!isProduction) paymentLogger.info('✅ User updated with subscription info');
 
@@ -393,6 +333,7 @@ export async function processSubscriptionPayment(
 
     // Commit the transaction
     await session.commitTransaction();
+    await planChanged(userId);
 
     if (!isProduction) paymentLogger.info(`✅ Payment processed successfully for user ${userId}`);
 
@@ -404,7 +345,7 @@ export async function processSubscriptionPayment(
 
     if (isEnterpriseProduct && isNewSubscription) {
       try {
-        await generateEnterpriseAgentCoupons(String(userId), user.name || 'Agency Owner', user.email);
+        await welcomeOwnAgency(userId);
         if (!isProduction) paymentLogger.info(`🎟️ Generated agent coupons for Enterprise subscription`);
       } catch (couponError) {
         // Don't fail the subscription if coupon generation fails
@@ -427,15 +368,7 @@ export async function processSubscriptionPayment(
         const premiumCoupons = product.premiumCoupons;
         const featuredCoupons = product.featuredCoupons;
 
-        // Generate actual PromotionCoupon codes for the enterprise user (2-week validity)
-        const generatedCodes = await generateProSubscriptionCoupons(
-          String(userId),
-          highlightedCoupons ?? 0,
-          premiumCoupons ?? 0,
-          featuredCoupons ?? 0,
-          subscription.expirationDate,
-          MAX_COUPON_VALIDITY_DAYS_AGENCY,
-        );
+        const { usable: generatedCodes } = await agencyCoupons(String(userId), product, subscription.expirationDate);
 
         // Send the initial promotion coupons email with codes
         await sendMonthlyCouponEmail({
@@ -470,14 +403,7 @@ export async function processSubscriptionPayment(
         const premiumCoupons = product.premiumCoupons;
         const featuredCoupons = product.featuredCoupons;
 
-        // Generate actual PromotionCoupon codes for the user
-        const generatedCodes = await generateProSubscriptionCoupons(
-          String(userId),
-          highlightedCoupons ?? 0,
-          premiumCoupons ?? 0,
-          featuredCoupons ?? 0,
-          subscription.expirationDate,
-        );
+        const { usable: generatedCodes } = await proCoupons(String(userId), product, subscription.expirationDate);
 
         await sendProSubscriptionWelcomeEmail({
           email: user.email,
@@ -551,7 +477,7 @@ export async function processSubscriptionPayment(
       success: true,
       subscription,
       paymentRecord,
-      user,
+      user: (await User.findById(userId)) ?? user,
       message: 'Payment processed and subscription activated',
     };
   } catch (error: any) {
@@ -635,120 +561,20 @@ export async function cancelSubscriptionSecurely(
 }
 
 /**
- * Revoke an agency-coupon subscription when an agent leaves or is removed from an agency.
- * Immediately cancels the subscription, downgrades to free tier, and frees the coupon.
- * Only affects store='agency_coupon' subscriptions — self-paid subscriptions are untouched.
- * All operations are atomic within a MongoDB transaction.
- */
-export async function revokeAgencyCouponSubscription(
-  userId: string | mongoose.Types.ObjectId,
-  agencyId: string | mongoose.Types.ObjectId
-): Promise<{ revoked: boolean; message: string }> {
-  const session = await mongoose.startSession();
-  session.startTransaction();
-
-  try {
-    // Handle both ObjectId and string userId formats for compatibility
-    // (getCurrentSubscription uses the same pattern — without this, the query
-    // may silently miss the document when called with a plain string from
-    // req.params, leaving an orphaned active Subscription behind.)
-    const userIdVariants = [userId, String(userId)];
-    try {
-      userIdVariants.push(new mongoose.Types.ObjectId(String(userId)));
-    } catch { /* invalid ObjectId string — ignore */ }
-
-    const subscription = await Subscription.findOne({
-      userId: { $in: userIdVariants },
-      store: 'agency_coupon',
-      status: { $in: ['active', 'pending_cancellation', 'grace'] },
-    }).session(session);
-
-    let subscriptionCanceled = false;
-
-    if (subscription) {
-      // Cancel the subscription immediately (not pending_cancellation)
-      subscription.status = 'canceled';
-      subscription.autoRenewing = false;
-      subscription.canceledAt = new Date();
-      subscription.expirationDate = new Date(); // Expire immediately so /subscriptions/current won't return it
-      subscription.cancellationReason = 'Agent left/removed from agency';
-      await subscription.save({ session });
-      subscriptionCanceled = true;
-
-      // Create audit event
-      await SubscriptionEvent.create(
-        [{
-          subscriptionId: subscription._id,
-          userId,
-          eventType: 'subscription_canceled',
-          store: 'agency_coupon',
-          metadata: {
-            reason: 'Agent left/removed from agency',
-            agencyId: String(agencyId),
-            immediateRevocation: true,
-          },
-        }],
-        { session }
-      );
-    }
-
-    // Downgrade user to free tier (always, even if no subscription found)
-    const user = await User.findById(userId).session(session);
-    if (user) {
-      user.subscription = {
-        ...user.subscription,
-        tier: 'free' as any,
-        status: 'expired' as any,
-        listingsLimit: FREE_TIER_LIMITS.LISTINGS,
-        savedSearchesLimit: FREE_TIER_LIMITS.SAVED_SEARCHES,
-        promotionCoupons: {
-          monthly: FREE_TIER_LIMITS.PROMOTION_COUPONS,
-          available: FREE_TIER_LIMITS.PROMOTION_COUPONS,
-          used: 0,
-          rollover: 0,
-          lastRefresh: new Date(),
-        },
-        expiresAt: undefined,
-      };
-      user.subscriptionStatus = 'expired';
-      await user.save({ session });
-    }
-
-    // Free up the agency coupon for reassignment (always, regardless of subscription)
-    const agency = await Agency.findById(agencyId).session(session);
-    if (agency?.agentCoupons) {
-      const coupon = agency.agentCoupons.find(
-        (c: any) => c.usedBy && String(c.usedBy) === String(userId) && c.status === 'used'
-      );
-      if (coupon) {
-        coupon.status = 'available';
-        coupon.usedBy = undefined;
-        coupon.usedAt = undefined;
-        await agency.save({ session });
-        paymentLogger.info(`Agency coupon ${coupon.code} freed for reassignment (user ${userId})`);
-      }
-    }
-
-    await session.commitTransaction();
-
-    paymentLogger.info(`Agency coupon subscription revoked for user ${userId} (agency ${agencyId}), subscription canceled: ${subscriptionCanceled}`);
-    return { revoked: true, message: 'Agency coupon subscription revoked and user downgraded to free tier' };
-  } catch (error: any) {
-    await session.abortTransaction();
-    paymentLogger.error(`Failed to revoke agency coupon subscription for user ${userId}:`, error);
-    throw new Error(`Agency coupon revocation failed: ${error.message}`);
-  } finally {
-    session.endSession();
-  }
-}
-
-/**
  * Check and update expired subscriptions
  * Should be run by a cron job daily
  * Includes retry logic for MongoDB transient transaction errors (WriteConflict)
  */
 const GRACE_PERIOD_DAYS = 7;
 const FRONTEND_BASE_URL = process.env.FRONTEND_URL || 'https://balkanestateai.com';
+
+/** The end of an agency's plan is told once, with what it means for the agency, and not as a plan of the person. */
+const agencyTells = async ({ productId, userId, keepsWithoutAgency }: ISubscription): Promise<boolean> => {
+  if (isAgencyAgentProduct(productId)) return !keepsWithoutAgency;
+  if (planKindOf(productId) === 'agency') return !!(await Agency.exists({ ownerId: userId }));
+  // An agent whose Pro ended hears what happens to their place, which says more than "you are on the free plan"
+  return !!(await Agency.exists({ agents: userId, ownerId: { $ne: userId }, 'subscription.status': { $in: ['active', 'trial'] }, 'subscription.expiresAt': { $gt: new Date() } }));
+};
 
 export async function updateExpiredSubscriptions(maxRetries = 3): Promise<number> {
   let lastError: any;
@@ -758,23 +584,25 @@ export async function updateExpiredSubscriptions(maxRetries = 3): Promise<number
     session.startTransaction();
 
     const expiredUsers: { userId: string; email: string; name: string; planName: string }[] = [];
+    const planOver = new Set<string>();
     const gracePeriodUsers: { userId: string; email: string; name: string; planName: string; gracePeriodEndDate: Date }[] = [];
 
     try {
       const now = new Date();
       let updatedCount = 0;
 
-      // Handle 'active' subscriptions: respect autoRenewing flag
+      // Handle 'active' subscriptions: respect autoRenewing flag. One the person cancelled runs out here as well.
       const activeExpired = await Subscription.find({
-        status: 'active',
+        status: { $in: ['active', 'pending_cancellation'] },
         expirationDate: { $lt: now },
       }).session(session);
 
       for (const subscription of activeExpired) {
+        planOver.add(String(subscription.userId));
         const user = await User.findById(subscription.userId).session(session);
 
         // Web subscriptions with auto-renewal ON → grace period instead of immediate expiry
-        if (subscription.autoRenewing && subscription.store === 'web') {
+        if (subscription.status === 'active' && subscription.autoRenewing && subscription.store === 'web') {
           const gracePeriodEndDate = new Date(now);
           gracePeriodEndDate.setDate(gracePeriodEndDate.getDate() + GRACE_PERIOD_DAYS);
 
@@ -815,11 +643,11 @@ export async function updateExpiredSubscriptions(maxRetries = 3): Promise<number
           await subscription.save({ session });
 
           if (user && String(user.activeSubscriptionId) === String(subscription._id)) {
-            expiredUsers.push({
+            if (!(await agencyTells(subscription))) expiredUsers.push({
               userId: String(user._id),
               email: user.email,
               name: user.name || 'Customer',
-              planName: subscription.productId || 'subscription',
+              planName: user.subscriptionProductName || subscription.productId || 'subscription',
             });
 
             clearUserPlan(user);
@@ -845,12 +673,13 @@ export async function updateExpiredSubscriptions(maxRetries = 3): Promise<number
       }).session(session);
 
       for (const subscription of graceExpired) {
+        planOver.add(String(subscription.userId));
         subscription.status = 'expired';
         await subscription.save({ session });
 
         const user = await User.findById(subscription.userId).session(session);
         if (user && String(user.activeSubscriptionId) === String(subscription._id)) {
-          expiredUsers.push({
+          if (!(await agencyTells(subscription))) expiredUsers.push({
             userId: String(user._id),
             email: user.email,
             name: user.name || 'Customer',
@@ -874,6 +703,8 @@ export async function updateExpiredSubscriptions(maxRetries = 3): Promise<number
 
       await session.commitTransaction();
       session.endSession();
+      // Their seat in an agency and their listings follow
+      for (const userId of planOver) await planChanged(userId);
 
       // Post-commit: send grace period renewal reminders
       for (const { email, name, planName, gracePeriodEndDate } of gracePeriodUsers) {
@@ -902,8 +733,8 @@ export async function updateExpiredSubscriptions(maxRetries = 3): Promise<number
           await createNotificationWithPush({
             userId,
             type: 'subscription_expiring',
-            title: 'Subscription Expired',
-            message: `Your ${planName} subscription has expired. Your account has been downgraded to the free plan.`,
+            title: 'Your plan has ended',
+            message: `Your ${planName} plan has ended. You are on the free plan now. If you have more listings online than it allows, the extra ones are hidden after ${HIDE_AFTER_DAYS} days, not deleted. In My Account you can choose which ones stay.`,
             icon: 'alert-circle',
             priority: 'high',
             data: { actionUrl: '/account', actionLabel: 'Resubscribe' },
@@ -1076,163 +907,6 @@ async function initializePromotionCoupons(
 }
 
 /**
- * Generate agent coupon codes for new Enterprise subscriptions
- * Creates 5 coupon codes and sends email to the agency owner
- */
-/**
-/**
- * Maximum validity period for generated promotion coupons.
- * Pro users get 30 days, agencies/enterprise get 14 days (2 weeks).
- */
-const MAX_COUPON_VALIDITY_DAYS_PRO = 30;
-const MAX_COUPON_VALIDITY_DAYS_AGENCY = 14;
-
-/**
- * Generate PromotionCoupon records for a new Pro subscriber.
- * Returns an array of { tier, code } objects to embed in the welcome email.
- */
-async function generateProSubscriptionCoupons(
-  userId: string,
-  highlightedCount: number,
-  premiumCount: number,
-  featuredCount: number,
-  validUntil: Date,
-  maxValidityDays: number = MAX_COUPON_VALIDITY_DAYS_PRO,
-): Promise<Array<{ tier: 'highlight' | 'premium' | 'featured'; code: string }>> {
-  const results: Array<{ tier: 'highlight' | 'premium' | 'featured'; code: string }> = [];
-
-  // Cap validity to maxValidityDays from now regardless of what the
-  // caller passed (end-of-month or subscription expiry can exceed the limit).
-  const maxExpiry = new Date(Date.now() + maxValidityDays * 24 * 60 * 60 * 1000);
-  const cappedValidUntil = validUntil < maxExpiry ? validUntil : maxExpiry;
-
-  const tiers: Array<{ tier: 'highlight' | 'premium' | 'featured'; count: number }> = [
-    { tier: 'highlight', count: highlightedCount },
-    { tier: 'premium', count: premiumCount },
-    { tier: 'featured', count: featuredCount },
-  ];
-
-  for (const { tier, count } of tiers) {
-    for (let i = 0; i < count; i++) {
-      const prefix = tier === 'highlight' ? 'HL' : tier === 'premium' ? 'PR' : 'FT';
-      const code = `${prefix}-${userId.slice(-5).toUpperCase()}-${generateSecureRandomString(6).toUpperCase()}`;
-
-      await PromotionCoupon.create({
-        code,
-        description: `Pro subscription ${tier} coupon for user ${userId}`,
-        discountType: 'percentage',
-        discountValue: 100,
-        validFrom: new Date(),
-        validUntil: cappedValidUntil,
-        status: 'active',
-        maxTotalUses: 1,   // single-use only
-        maxUsesPerUser: 1, // single-use only
-        applicableTiers: [tier],
-        isPublic: false,
-        generatedForUserId: new mongoose.Types.ObjectId(userId),
-        notes: `Auto-generated for userId:${userId}`,
-      });
-
-      results.push({ tier, code });
-    }
-  }
-
-  return results;
-}
-
-async function generateEnterpriseAgentCoupons(
-  userId: string,
-  ownerName: string,
-  ownerEmail: string
-): Promise<void> {
-  // Find or create agency for this user
-  let agency = await Agency.findOne({ ownerId: userId });
-
-  if (!agency) {
-    // If no agency exists yet, the coupons will be generated when they create the agency
-    if (!isProduction) paymentLogger.info('📋 No agency found yet - coupons will be generated when agency is created');
-    return;
-  }
-
-  // Check if coupons already exist (in case of duplicate calls)
-  const existingAvailableCoupons = agency.agentCoupons.filter(
-    (c: any) => c.status === 'available'
-  ).length;
-
-  if (existingAvailableCoupons >= 5) {
-    if (!isProduction) paymentLogger.info('✅ Agency already has 5 available coupons');
-    return;
-  }
-
-  // Generate coupon codes (up to 5 total)
-  const couponsToGenerate = 5 - existingAvailableCoupons;
-  const newCoupons: Array<{ code: string; expiresAt: Date }> = [];
-
-  for (let i = 0; i < couponsToGenerate; i++) {
-    const code = agency.generateCouponCode();
-    const expiresAt = new Date();
-    expiresAt.setFullYear(expiresAt.getFullYear() + 1); // Valid for 1 year
-
-    agency.agentCoupons.push({
-      code,
-      generatedAt: new Date(),
-      expiresAt,
-      status: 'available',
-    } as any);
-
-    newCoupons.push({ code, expiresAt });
-  }
-
-  // Update agency subscription status
-  agency.subscription = {
-    ...agency.subscription,
-    status: 'active',
-    expiresAt: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000), // 1 year from now
-    autoRenew: true,
-  };
-
-  await agency.save();
-
-  if (!isProduction) paymentLogger.info(`✅ Generated ${couponsToGenerate} agent coupons for agency ${agency.name}`);
-
-  // Send emails with the coupon codes and welcome message
-  try {
-    // Fetch Enterprise product to get coupon breakdown values
-    const enterpriseProduct = await Product.findOne({ productId: 'agency_yearly' }).lean();
-    const promotionCoupons = {
-      total: enterpriseProduct?.promotionCoupons || 5,
-      premium: enterpriseProduct?.premiumCoupons || 2,
-      highlighted: enterpriseProduct?.highlightedCoupons || 2,
-      featured: enterpriseProduct?.featuredCoupons || 1,
-    };
-
-    // Send agent registration coupons email
-    await sendAgentRegistrationCouponsEmail({
-      email: ownerEmail,
-      ownerName,
-      agencyName: agency.name,
-      coupons: newCoupons,
-    });
-    // Sent agent registration coupons email
-
-    // Send welcome/thank you email with promotion coupon breakdown
-    await sendEnterpriseWelcomeEmail({
-      email: ownerEmail,
-      ownerName,
-      agencyName: agency.name,
-      promotionCoupons,
-      agentCoupons: enterpriseProduct?.agentCoupons || 5,
-      teamMembersLimit: enterpriseProduct?.teamMembersLimit || 5,
-      listingsLimit: enterpriseProduct?.listingsLimit || 750,
-    });
-    // Sent Enterprise welcome email with coupon breakdown
-  } catch (emailError) {
-    paymentLogger.error('⚠️ Failed to send Enterprise emails:', emailError);
-    // Don't throw - coupons were still generated successfully
-  }
-}
-
-/**
  * Find subscriptions expiring within the next 5 hours and send warning emails/notifications.
  * Marks each subscription so the warning is only sent once.
  */
@@ -1287,14 +961,10 @@ export async function checkExpiringSoonSubscriptions(): Promise<number> {
   return notified;
 }
 
-export { generateEnterpriseAgentCoupons, generateProSubscriptionCoupons };
-
 export default {
   processSubscriptionPayment,
   cancelSubscriptionSecurely,
   updateExpiredSubscriptions,
   checkExpiringSoonSubscriptions,
   verifyPaymentIntegrity,
-  generateEnterpriseAgentCoupons,
-  generateProSubscriptionCoupons,
 };

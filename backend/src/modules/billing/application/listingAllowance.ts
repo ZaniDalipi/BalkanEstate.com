@@ -1,12 +1,11 @@
 import type { Types } from 'mongoose';
-import Property from '../../../models/Property';
 import type { IUser } from '../../../models/User';
 import { ownListingRule, type AmountRule } from '../domain/listingPlan';
 import { poolTotal } from '../domain/listingPool';
 import { agencyPlanEnded, agencyTotalUsedUp, amountUsedUp, onlineFull, type ListingRefusal } from '../domain/listingRefusal';
 import { amountFor, countUsed, takePlace } from '../infrastructure/listingAmounts';
 import ListingBooking, { type BookingSide, type IListingBooking } from '../infrastructure/models/ListingBooking';
-import { ONLINE_STATUSES, settleOnlinePlace, takeOnlinePlace } from '../infrastructure/onlinePlaces';
+import { settleOnlinePlace, takeOnlinePlace } from '../infrastructure/onlinePlaces';
 import { poolAgency, poolOf, settleYear } from './agencyPool';
 import { holderOf, type HolderAccount } from './holderOf';
 
@@ -19,9 +18,9 @@ export type Reservation =
 interface Place { side: BookingSide; amountId?: Types.ObjectId; agencyId?: string }
 type Taken = { ok: true; place: Place } | { ok: false; refusal: ListingRefusal };
 
-type Seller = Pick<IUser, '_id'>;
+export type Seller = Pick<IUser, '_id'>;
 
-const sideOf = (holder: HolderAccount, role: PostingRole): BookingSide => (holder.membership && role === 'agent' ? 'agency' : 'own');
+export const sideOf = (holder: HolderAccount, role: PostingRole): BookingSide => (holder.membership && role === 'agent' ? 'agency' : 'own');
 
 const takeFromAgency = async (agencyId: string): Promise<Taken> => {
   const agency = await poolAgency(agencyId);
@@ -95,50 +94,4 @@ export const reserveListing = async (seller: Seller, role: PostingRole, listingI
     await giveBack(seller._id, listingId, taken.place);
     throw error;
   }
-};
-
-const FREE_PASS: Reservation = { ok: true, keep: async () => undefined, release: async () => undefined };
-
-export interface ExistingListing { _id: unknown; sellerId: unknown; status?: string; createdAsRole?: string }
-
-const roleOf = (listing: ExistingListing): PostingRole => (listing.createdAsRole === 'private_seller' ? 'private_seller' : 'agent');
-
-/** A listing from before places were counted; a draft was never online, so it has not taken one. */
-const tookPlace = async (listing: ExistingListing): Promise<boolean> =>
-  ['sold', 'rented'].includes(listing.status ?? '') || !!(await ListingBooking.exists({ listingId: listing._id }));
-
-/**
- * Puts an existing listing online again. A listing takes a place once: with a
- * plan it is not counted again, on the free plan there has to be room for it.
- */
-export const reserveOnlineAgain = async (listing: ExistingListing): Promise<Reservation> => {
-  if (ONLINE_STATUSES.includes(listing.status ?? '')) return FREE_PASS;
-  const seller = { _id: listing.sellerId } as Seller;
-  const role = roleOf(listing);
-  if (!(await tookPlace(listing))) return reserveListing(seller, role, listing._id);
-
-  const holder = await holderOf(seller);
-  if (sideOf(holder, role) === 'agency') return holder.membership!.runs ? FREE_PASS : { ok: false, refusal: agencyPlanEnded() };
-  const rule = ownListingRule(holder);
-  if (rule.type === 'amount') return FREE_PASS;
-  const online = await takeOnlinePlace(holder.userId, listing._id, rule);
-  if (online.ok === false) return { ok: false, refusal: onlineFull(rule, online.online) };
-  const settle = () => settleOnlinePlace(holder.userId, listing._id);
-  return { ok: true, keep: settle, release: settle };
-};
-
-/** Moves a listing between private and agency. A listing that is not online takes its place when it goes online. */
-export const reserveMove = async (listing: ExistingListing, to: PostingRole): Promise<Reservation> => {
-  const seller = { _id: listing.sellerId } as Seller;
-  const holder = await holderOf(seller);
-  if (sideOf(holder, roleOf(listing)) === sideOf(holder, to)) return FREE_PASS;
-  if (ONLINE_STATUSES.includes(listing.status ?? '')) return reserveListing(seller, to, listing._id);
-  await countUsed((await ListingBooking.findOneAndDelete({ listingId: listing._id }))?.amountId, -1);
-  return FREE_PASS;
-};
-
-/** For listings loaded by id. */
-export const reserveOnlineAgainById = async (listingId: unknown): Promise<Reservation> => {
-  const listing = await Property.findById(listingId).select('sellerId status createdAsRole').lean();
-  return listing ? reserveOnlineAgain(listing) : FREE_PASS;
 };

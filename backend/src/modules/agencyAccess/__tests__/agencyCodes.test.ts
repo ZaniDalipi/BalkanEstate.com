@@ -4,7 +4,8 @@ import { appWith, makeAgency, signInAs } from '../../../__tests__/security/helpe
 import { makeListing } from '../../../__tests__/developments/helpers/explorerHarness';
 import Agency from '../../../models/Agency';
 import agencyRoutes from '../../../routes/agencyRoutes';
-import { claimAgentCoupon, releaseAgentCoupon, usePoolCoupon } from '..';
+import { claimCode, freeCode } from '../../agencies/infrastructure/seats';
+import { usePoolCoupon } from '..';
 
 const app = appWith('/api/agencies', agencyRoutes);
 const DAY = 86_400_000;
@@ -16,12 +17,12 @@ describe('invitation coupons', () => {
   it('bring in one person, whoever is first', async () => {
     const agency = await makeAgency(await agent(), { agentCoupons });
     const people = await Promise.all([1, 2, 3, 4].map(agent));
-    const claims = await Promise.all(people.map(({ id }) => claimAgentCoupon(agency._id, 'AGENT-ABCD2345', id)));
+    const claims = await Promise.all(people.map(({ id }) => claimCode(agency._id, 'AGENT-ABCD2345', id, 5)));
     expect(claims.filter(Boolean)).toHaveLength(1);
     const winner = people[claims.indexOf(true)];
-    await releaseAgentCoupon(agency._id, 'AGENT-ABCD2345', people[(claims.indexOf(true) + 1) % 4].id);
+    await freeCode(agency._id, people[(claims.indexOf(true) + 1) % 4].id);
     expect((await Agency.findById(agency._id))!.agentCoupons[0].status).toBe('used');
-    await releaseAgentCoupon(agency._id, 'AGENT-ABCD2345', winner.id);
+    await freeCode(agency._id, winner.id);
     expect((await Agency.findById(agency._id))!.agentCoupons[0].status).toBe('available');
   });
 

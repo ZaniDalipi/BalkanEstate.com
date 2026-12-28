@@ -63,8 +63,9 @@ jest.mock('../models/Agency', () => ({
   __esModule: true,
   default: { findById: jest.fn(async () => agencyDoc) },
 }));
-jest.mock('../services/subscriptionPaymentService', () => ({
-  generateProSubscriptionCoupons: jest.fn(async () => []),
+jest.mock('../modules/promotions', () => ({
+  proCoupons: jest.fn(async () => ({ usable: [], used: 0 })),
+  agencyCoupons: jest.fn(async () => ({ usable: [], used: 0 })),
 }));
 jest.mock('../services/emailService', () => ({
   sendMonthlyCouponEmail: jest.fn(async () => undefined),

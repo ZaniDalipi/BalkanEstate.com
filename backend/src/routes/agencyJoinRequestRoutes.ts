@@ -1,22 +1,22 @@
 import express from 'express';
 import {
-  createJoinRequest,
   getAgencyJoinRequests,
   getAgentJoinRequests,
-  approveJoinRequest,
   rejectJoinRequest,
   cancelJoinRequest,
-  joinByInvitationCode,
 } from '../controllers/agencyJoinRequestController';
+import { postApproveJoin, postAskByInvitation, postAskToJoin } from '../modules/agencies';
 import { protect } from '../middleware/auth';
+import { forgetsOnChange } from '../middleware/cache';
 
 const router = express.Router();
+router.use(forgetsOnChange('/api/agencies', '/api/agents'));
 
 // Create a join request
-router.post('/', protect, createJoinRequest);
+router.post('/', protect, postAskToJoin);
 
 // Join agency using invitation code
-router.post('/join-by-code', protect, joinByInvitationCode);
+router.post('/join-by-code', protect, postAskByInvitation);
 
 // Get all join requests for the current agent
 router.get('/my-requests', protect, getAgentJoinRequests);
@@ -25,7 +25,7 @@ router.get('/my-requests', protect, getAgentJoinRequests);
 router.get('/agency/:agencyId', protect, getAgencyJoinRequests);
 
 // Approve a join request (agency owner only)
-router.put('/:requestId/approve', protect, approveJoinRequest);
+router.put('/:requestId/approve', protect, postApproveJoin);
 
 // Reject a join request (agency owner only)
 router.put('/:requestId/reject', protect, rejectJoinRequest);

@@ -16,7 +16,7 @@ import { activateAgencySubscription } from '../../../controllers/adminSubscripti
 import { getCurrentSubscription } from '../../../controllers/subscriptionController';
 import subscriptionPaymentService from '../../../services/subscriptionPaymentService';
 import { createMockUser } from '../../../__tests__/setup';
-import { manageUserSubscription } from '..';
+import { changeListings, listingAllowanceOf, manageUserSubscription } from '..';
 import { datesProblem } from '../domain/givenPlan';
 import { planAccess } from '../domain/planAccess';
 
@@ -109,12 +109,12 @@ describe('a plan given by staff', () => {
     expect(await Subscription.countDocuments({ userId: user._id })).toBe(1);
   });
 
-  it('keeps a limit set by hand and the month\'s count when only the date changes', async () => {
+  it('keeps what staff added and what is used when only the date changes', async () => {
     const user = await person();
-    await give(user, { isSubscribed: true, subscriptionPlan: 'pro_monthly', subscriptionExpiresAt: inDays(30) });
-    await User.updateOne({ _id: user._id }, { activeListingsLimit: 99, 'subscription.listingsLimit': 99, 'subscription.listingsCreatedThisMonth': 4 });
-    await give(user, { subscriptionPlan: 'pro_monthly', subscriptionExpiresAt: inDays(90) });
-    expect((await seen(user)).me.subscription).toMatchObject({ listingsLimit: 99, listingsCreatedThisMonth: 4 });
+    await give(user, { isSubscribed: true, subscriptionPlan: 'pro_yearly', subscriptionExpiresAt: inDays(300) });
+    await changeListings({ user }, { add: 69, used: 4 });
+    await give(user, { subscriptionPlan: 'pro_yearly', subscriptionExpiresAt: inDays(320) });
+    expect((await listingAllowanceOf(user)).own).toMatchObject({ limit: 469, used: 4 });
   });
 
   it('is not taken away again because the record once came from an agency they left', async () => {

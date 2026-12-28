@@ -1,5 +1,5 @@
 import mongoose, { Document, Schema } from 'mongoose';
-import { SubscriptionStore, SubscriptionStatus } from './Subscription';
+import { SUBSCRIPTION_STORES, type SubscriptionStore, type SubscriptionStatus } from './Subscription';
 
 export type EventType =
   | 'subscription_purchased'
@@ -80,7 +80,7 @@ const SubscriptionEventSchema: Schema = new Schema(
     },
     store: {
       type: String,
-      enum: ['google', 'apple', 'web', 'agency_coupon'],
+      enum: SUBSCRIPTION_STORES,
       required: true,
       index: true,
     },

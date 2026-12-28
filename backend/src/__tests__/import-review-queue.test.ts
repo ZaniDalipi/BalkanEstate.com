@@ -11,7 +11,7 @@ const mockDraftFindOneAndUpdate = jest.fn();
 const mockDraftCreate = jest.fn();
 const mockSourceFindOne = jest.fn();
 const mockSourceUpdateOne = jest.fn();
-const mockGetMonthlyUsage = jest.fn();
+const mockReserveStatus = jest.fn();
 
 jest.mock('../models/Property', () => ({
   __esModule: true,
@@ -45,10 +45,7 @@ jest.mock('../models/User', () => ({
     updateOne: jest.fn(async () => ({})),
   },
 }));
-jest.mock('../services/listingLimitService', () => ({
-  __esModule: true,
-  default: { getMonthlyUsage: (...a: unknown[]) => mockGetMonthlyUsage(...a) },
-}));
+jest.mock('../modules/billing', () => ({ reserveStatus: (...a: unknown[]) => mockReserveStatus(...a) }));
 jest.mock('../services/geocodingService', () => ({ geocodeAddress: jest.fn(async () => null) }));
 jest.mock('../sockets/propertySocket', () => ({
   emitPropertyCreated: jest.fn(),
@@ -175,9 +172,10 @@ describe('acceptDraft', () => {
   it('refuses to publish past the monthly listing limit', async () => {
     mockDraftFindOne.mockResolvedValue(pendingNew());
     mockSourceFindOne.mockResolvedValue({ slug: 'user-feed' });
-    mockGetMonthlyUsage.mockResolvedValue({ remaining: 0 });
+    mockPropertyFindOne.mockReturnValue({ select: () => lean(null) });
+    mockReserveStatus.mockResolvedValue({ ok: false, refusal: { code: 'MONTHLY_LISTING_LIMIT_REACHED', message: 'No more this month', details: { limit: 30 } } });
 
-    await expect(acceptDraft(userId, 'id')).rejects.toMatchObject({ code: 'LISTING_LIMIT_REACHED' });
+    await expect(acceptDraft(userId, 'id')).rejects.toMatchObject({ code: 'LISTING_LIMIT_REACHED', details: { limitCode: 'MONTHLY_LISTING_LIMIT_REACHED' } });
     expect(mockPropertyFindOneAndUpdate).not.toHaveBeenCalled();
   });
 
@@ -193,7 +191,9 @@ describe('acceptDraft', () => {
     const propertyId = new Types.ObjectId();
     mockDraftFindOne.mockResolvedValue(draft);
     mockSourceFindOne.mockResolvedValue({ slug: 'user-feed' });
-    mockGetMonthlyUsage.mockResolvedValue({ remaining: 3 });
+    mockPropertyFindOne.mockReturnValue({ select: () => lean(null) });
+    const place = { ok: true, keep: jest.fn(), release: jest.fn() };
+    mockReserveStatus.mockResolvedValue(place);
     mockPropertyFindOneAndUpdate.mockResolvedValue({ _id: propertyId, toObject: () => ({}) });
 
     await expect(acceptDraft(userId, 'id')).resolves.toMatchObject({ kind: 'new' });
@@ -203,6 +203,8 @@ describe('acceptDraft', () => {
       expect.anything()
     );
     expect(draft).toMatchObject({ status: 'accepted', propertyId });
+    // The mock answers with a listing published at the same moment, so this place goes back
+    expect(place.release.mock.calls.length + place.keep.mock.calls.length).toBe(1);
   });
 
   it('will not accept a draft twice', async () => {

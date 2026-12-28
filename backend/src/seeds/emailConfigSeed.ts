@@ -599,7 +599,7 @@ export const defaultEmailConfigs = [
             <td style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.08);">
               <span style="display:inline-block;width:26px;height:26px;background:#059669;border-radius:50%;text-align:center;line-height:26px;font-size:13px;color:#fff;vertical-align:middle;">✓</span>
               <span style="color:#e2e8f0;font-size:14px;margin-left:10px;vertical-align:middle;">
-                <strong style="color:#fbbf24;">{{listingsLimit}}</strong> active listings per {{billingPeriodLabel}}
+                <strong style="color:#fbbf24;">{{listingsLimit}}</strong> listings a {{billingPeriodLabel}}
               </span>
             </td>
           </tr>
@@ -663,12 +663,12 @@ export const defaultEmailConfigs = [
     variables: [
       { name: 'userName',          description: 'User\'s display name',                             required: true,  example: 'Ana Kovač' },
       { name: 'planName',          description: 'Subscription plan name',                           required: true,  example: 'Pro Yearly' },
-      { name: 'listingsLimit',     description: 'Max active listings',                              required: true,  example: '250' },
+      { name: 'listingsLimit',     description: 'Listings a month or a year',                       required: true,  example: '500' },
       { name: 'billingPeriodLabel',description: '"month" or "year"',                                required: true,  example: 'year' },
       { name: 'totalCoupons',      description: 'Total promotion coupons per month',                required: true,  example: '2' },
       { name: 'couponBreakdown',   description: 'Human-readable breakdown e.g. "1 Highlighted + 1 Featured"', required: true, example: '1 Highlighted + 1 Featured' },
       { name: 'aiMessagesLabel',   description: '"Unlimited" or the message limit number',          required: true,  example: 'Unlimited' },
-      { name: 'aiInsightsLabel',   description: '"Unlimited" or the insights limit number',         required: true,  example: '20' },
+      { name: 'aiInsightsLabel',   description: '"Unlimited" or the insights limit number',         required: true,  example: '30' },
       { name: 'expiresAt',         description: 'Subscription expiry date (formatted)',             required: true,  example: '1 February 2027' },
       { name: 'couponCodesList',   description: 'Pre-rendered HTML block with actual coupon codes', required: false, example: '<div>...</div>' },
       { name: 'frontendUrl',       description: 'Frontend base URL',                                required: true,  example: 'https://balkanestateai.com' },

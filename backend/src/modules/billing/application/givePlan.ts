@@ -3,13 +3,13 @@ import Product, { type IProduct } from '../../../models/Product';
 import Subscription, { type ISubscription } from '../../../models/Subscription';
 import SubscriptionEvent from '../../../models/SubscriptionEvent';
 import User, { type IUser } from '../../../models/User';
-import { tellAccount } from '../../../infrastructure/realtime/rooms';
 import { AppError } from '../../../shared/http';
-import { isAgencyAgentProduct, NO_LISTING_OVERRIDE } from '../../../utils/planListingLimit';
+import { isAgencyAgentProduct } from '../../../utils/planListingLimit';
 import { memberAgencyOf } from '../../identity/infrastructure/memberAgency';
 import { DATES_MESSAGE, datesProblem, GIVEN_BY_STAFF } from '../domain/givenPlan';
 import { planAccess } from '../domain/planAccess';
 import { writePlan } from '../infrastructure/userPlan';
+import { agencyPlanGiven, planChanged } from '../infrastructure/planChange';
 import { currentSubscriptionOf } from './currentSubscription';
 import { sellablePlan } from './sellablePlan';
 
@@ -92,21 +92,19 @@ export const givePlan = async (gift: PlanGift): Promise<{ user: HydratedDocument
   writePlan(user, {
     productId, productName: product?.name ?? readableName(productId), startsAt, expiresAt,
     subscriptionId: record._id as Types.ObjectId, access,
-    // Only new dates: a limit set by hand and this month's count stay
+    // Only new dates: this month's coupons stay
     keepLimits: continues && user.subscription?.tier === access.tier,
-    listingOverride: access.tier === 'agency_agent' ? NO_LISTING_OVERRIDE : access.listingsLimit,
   });
   await user.save();
   if (agency && isOwner && access.tier === 'agency_owner') {
     // Their agency and its members live on the same plan
-    agency.set({ 'subscription.status': 'active', 'subscription.startDate': startsAt, 'subscription.expiresAt': expiresAt });
-    await agency.save();
+    await agencyPlanGiven(agency._id, { startsAt, expiresAt });
   }
 
   await SubscriptionEvent.create({
     subscriptionId: record._id, userId: user._id, eventType: continues ? 'subscription_updated' : 'subscription_purchased', store: 'web',
     metadata: { activatedByAdmin: true, adminUserId: gift.adminId, reason: gift.reason, plan: productId, startedAt: startsAt, expiresAt },
   });
-  tellAccount(user._id, { type: 'plan-changed' });
+  await planChanged(user._id);
   return { user, productId, expiresAt };
 };

@@ -55,7 +55,7 @@ import {
   runMonthlyCouponRefreshManually,
 } from '../jobs/monthlyCouponJob';
 import emailService, { sendProSubscriptionWelcomeEmail, sendMonthlyCouponEmail, sendSubscriptionInvoice } from '../services/emailService';
-import { generateProSubscriptionCoupons } from '../services/subscriptionPaymentService';
+import { proCoupons } from '../modules/promotions';
 import PaymentRecord from '../models/PaymentRecord';
 import Product from '../models/Product';
 import User from '../models/User';
@@ -76,17 +76,11 @@ import {
   activateUserSubscription,
   cancelSubscription,
   deactivateUserSubscription,
-  adjustListingLimit,
-  adjustAgencyListingLimit,
   activateAgencySubscription,
   deactivateAgencySubscription,
   getAgencySubscriptionHistory,
-  getCarryoverStats,
-  triggerSubscriptionRenewal,
-  updateCarryoverFields,
   getProductConfig,
   getAllProducts,
-  updateUserListingCounter,
 } from '../controllers/adminSubscriptionController';
 import {
   getAllBusinessListingsAdmin,
@@ -138,7 +132,9 @@ import { getArchivedListingsAdmin } from '../controllers/archivedListingControll
 import { getAdminAlertSettings, testAdminAlert, updateAdminAlertSettings } from '../controllers/adminAlertSettingsController';
 import { isAllowedPhotoUrl, allowedPhotoHostsHint } from '../config/imageHosts';
 import Article from '../models/Article';
-import { getOrders, manageUserSubscription, postAcceptOrder, postDismissOrder, postRefund } from '../modules/billing';
+import {
+  getAgencyListings, getOrders, getUserListings, manageUserSubscription, patchAgencyListings, patchUserListings, postAcceptOrder, postDismissOrder, postRefund,
+} from '../modules/billing';
 import {
   addAgencyExtraAdmin,
   getAgencyAllowanceAdmin,
@@ -183,7 +179,8 @@ router.get('/agencies', logAdminAction('VIEW_AGENCIES'), getAllAgenciesAdmin);
 router.get('/agencies/:agencyId/subscription', logAdminAction('VIEW_AGENCY_SUBSCRIPTION'), getAgencySubscriptionHistory);
 router.post('/agencies/:agencyId/subscription/activate', logAdminAction('ACTIVATE_AGENCY_SUBSCRIPTION'), activateAgencySubscription);
 router.post('/agencies/:agencyId/subscription/deactivate', logAdminAction('DEACTIVATE_AGENCY_SUBSCRIPTION'), deactivateAgencySubscription);
-router.patch('/agencies/:agencyId/listing-limit', logAdminAction('ADJUST_AGENCY_LISTING_LIMIT'), adjustAgencyListingLimit);
+router.get('/agencies/:agencyId/listings', logAdminAction('VIEW_AGENCY_LISTING_TOTAL'), getAgencyListings);
+router.patch('/agencies/:agencyId/listings', logAdminAction('CHANGE_AGENCY_LISTING_TOTAL'), patchAgencyListings);
 router.get('/agencies/:agencyId/residence-allowance', logAdminAction('VIEW_AGENCY_RESIDENCES'), getAgencyAllowanceAdmin);
 router.post('/agencies/:agencyId/residence-allowance', logAdminAction('ADD_AGENCY_RESIDENCES'), addAgencyExtraAdmin);
 router.get('/agencies/:id', logAdminAction('VIEW_AGENCY_DETAIL'), getAgencyDetailAdmin);
@@ -237,8 +234,8 @@ router.get('/subscriptions/:id', logAdminAction('VIEW_SUBSCRIPTION'), getSubscri
 router.post('/subscriptions/activate', logAdminAction('ACTIVATE_SUBSCRIPTION'), activateUserSubscription);
 router.post('/subscriptions/:id/cancel', logAdminAction('CANCEL_SUBSCRIPTION'), cancelSubscription);
 router.post('/subscriptions/:id/deactivate', logAdminAction('DEACTIVATE_SUBSCRIPTION'), deactivateUserSubscription);
-router.patch('/subscriptions/listing-limit/:userId', logAdminAction('ADJUST_LISTING_LIMIT'), adjustListingLimit);
-router.patch('/users/:userId/listing-counter', logAdminAction('UPDATE_LISTING_COUNTER'), updateUserListingCounter);
+router.get('/users/:userId/listings', logAdminAction('VIEW_USER_LISTING_AMOUNT'), getUserListings);
+router.patch('/users/:userId/listings', logAdminAction('CHANGE_USER_LISTING_AMOUNT'), patchUserListings);
 router.patch('/subscriptions/manage/:userId', logAdminAction('MANAGE_USER_SUBSCRIPTION'), manageUserSubscription);
 router.get('/payments/stats', logAdminAction('VIEW_PAYMENT_STATS'), getPaymentStats);
 router.get('/payments', logAdminAction('VIEW_PAYMENTS'), getAllPayments);
@@ -248,11 +245,7 @@ router.post('/payments/orders/:orderId/dismiss', logAdminAction('DISMISS_PAYMENT
 router.post('/payments/orders/:orderId/refund', logAdminAction('REFUND_PAYMENT_ORDER'), postRefund);
 router.get('/payments/:id', logAdminAction('VIEW_PAYMENT'), getPaymentById);
 
-// ===== Carryover Testing & Debugging =====
 router.get('/subscriptions/product-config/:productId', logAdminAction('VIEW_PRODUCT_CONFIG'), getProductConfig);
-router.get('/subscriptions/carryover/:userId', logAdminAction('VIEW_CARRYOVER_STATS'), getCarryoverStats);
-router.post('/subscriptions/trigger-renewal/:userId', logAdminAction('TRIGGER_RENEWAL'), triggerSubscriptionRenewal);
-router.patch('/subscriptions/carryover/:userId', logAdminAction('UPDATE_CARRYOVER_FIELDS'), updateCarryoverFields);
 
 // ===== Test Email Endpoints =====
 // Send test monthly coupon email (Pro user)
@@ -356,14 +349,7 @@ router.post('/test-emails/resend-pro-welcome', logAdminAction('RESEND_PRO_WELCOM
     const premiumCoupons = product.premiumCoupons ?? 0;
     const featuredCoupons = product.featuredCoupons ?? 0;
 
-    // Generate actual PromotionCoupon codes
-    const generatedCodes = await generateProSubscriptionCoupons(
-      String(user._id),
-      highlightedCoupons,
-      premiumCoupons,
-      featuredCoupons,
-      subscription.expirationDate,
-    );
+    const { usable: generatedCodes } = await proCoupons(String(user._id), product, subscription.expirationDate);
 
     await sendProSubscriptionWelcomeEmail({
       email: user.email,

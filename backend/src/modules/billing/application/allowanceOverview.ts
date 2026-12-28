@@ -1,7 +1,6 @@
 import type { IAgency } from '../../../models/Agency';
 import type { IUser } from '../../../models/User';
-import { AppError } from '../../../shared/http';
-import { agencyOwnRule, ownListingRule, type AmountRule } from '../domain/listingPlan';
+import { agencyOwnRule, ownListingRule } from '../domain/listingPlan';
 import { leftOf, poolTotal, type PoolAmount } from '../domain/listingPool';
 import { amountFor } from '../infrastructure/listingAmounts';
 import ListingAmount from '../infrastructure/models/ListingAmount';
@@ -77,25 +76,4 @@ export const agencyListingTotals = async (agency: Pick<IAgency, '_id' | 'ownerId
     parts: pool.map((part) => ({ broughtBy: part.broughtBy, kind: part.kind, limit: Math.max(0, part.limit + part.extra - part.usedOutside), until: part.until })),
     posted: posted.map(({ _id, count }) => ({ userId: String(_id), count })),
   };
-};
-
-const addTo = async (holder: { id: unknown; kind: 'user' | 'agency' }, rule: AmountRule, extra: number) => {
-  const amount = await amountFor(holder, rule);
-  // Never less than nothing extra: staff can take back what they added, not what was bought
-  return ListingAmount.findOneAndUpdate({ _id: amount._id }, [{ $set: { extra: { $max: [0, { $add: ['$extra', extra] }] } } }], { new: true });
-};
-
-/** Staff add listings to the month or year that runs now; the next one starts with the plan's own number again. */
-export const addListings = async (to: { user: Pick<IUser, '_id'> } | { agency: IAgency }, extra: number): Promise<{ limit: number; extra: number; used: number; until: Date }> => {
-  let amount;
-  if ('agency' in to) {
-    const membership = await membershipIn(to.agency, to.agency.ownerId);
-    if (!membership.runs) throw AppError.badRequest('AGENCY_PLAN_ENDED', "The agency's plan has ended. Renew it first.");
-    amount = await addTo({ id: to.agency._id, kind: 'agency' }, agencyOwnRule(membership), extra);
-  } else {
-    const rule = ownListingRule(await holderOf(to.user));
-    if (rule.type === 'online') throw AppError.badRequest('NO_PAID_PLAN', 'This account has no plan with a number of listings. Give it a plan first.');
-    amount = await addTo({ id: to.user._id, kind: 'user' }, rule, extra);
-  }
-  return { limit: amount!.limit + amount!.extra, extra: amount!.extra, used: amount!.used, until: amount!.until };
 };

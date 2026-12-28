@@ -23,7 +23,6 @@ import {
   organizeListingMedia,
 } from '../services/mediaService';
 import { recordPriceChange, processInstantAlertsForProperty, processInstantPriceDropForProperty } from '../jobs/propertyAlertsJob';
-import { FREE_TIER_LIMITS, PRO_TIER_LIMITS } from '../config/subscriptionConstants';
 import ArchivedListing from '../models/ArchivedListing';
 import { notifyAdmins } from '../services/adminNotificationService';
 import { archiveDeletedListing, archiveThumbnailPublicId as archiveThumbnailPublicIdOf } from '../services/listingArchiveService';
@@ -38,9 +37,10 @@ import {
 } from '../sockets/propertySocket';
 import { propertyLogger } from '../utils/logger';
 import { invalidateCache } from '../middleware/cache';
-import { currentSubscriptionOf } from '../modules/billing';
+import { refreshAccount } from '../modules/agencies';
+import { refusalError, reserveStatus } from '../modules/billing';
 import { isDraftListingKey } from '../services/media/mediaKeys';
-import { listingNumberProblems, mayView, PRICE, type Viewer } from '../modules/properties';
+import { endPassedRental, listingNumberProblems, makeAvailable, mayView, PRICE, recountListings, type Viewer } from '../modules/properties';
 import { getObjectIdParam, getParam } from '../utils/validateParams';
 import { renewListing, reassignListingRole, isListingRole, RENEW_COOLDOWN_HOURS } from '../services/listingQuickActionsService';
 import { respondIfValidationError } from '../middleware/propertyValidation';
@@ -77,7 +77,7 @@ import { hasUsableLocation } from '../utils/coordinates';
  * 1. PRIVATE SELLER (createdAsRole: 'private_seller')
  *    - Non-licensed individual selling their own property
  *    - Free users can only create as private seller (3 listings max)
- *    - Pro users can create as private seller (20 listings total shared with agent)
+ *    - Pro users can create as private seller (30 a month or 500 a year)
  *    - Once created as private seller, ALWAYS stays private seller
  *
  * 2. AGENT (createdAsRole: 'agent')
@@ -95,7 +95,7 @@ import { hasUsableLocation } from '../utils/coordinates';
  *
  * SUBSCRIPTION LIMITS:
  * - Free users: 3 active listings (private seller only)
- * - Pro users: 20 active listings total (can be split between roles however they want)
+ * - Pro users: 30 a month or 500 a year; in an agency see modules/billing/domain/listingPlan.ts
  * - Role-specific counters track: privateSellerCount + agentCount = totalListingsCount
  *
  * ═══════════════════════════════════════════════════════════════════════════
@@ -137,34 +137,9 @@ export const getProperty = async (
       property.rentedUntil &&
       new Date(property.rentedUntil) < today
     ) {
-      if (property.rentedAt) {
-        let monthlyRent = property.price;
-        if (property.rentPeriod === 'weekly') monthlyRent = property.price * 4.33;
-        else if (property.rentPeriod === 'daily') monthlyRent = property.price * 30;
+      await endPassedRental(property);
 
-        await Property.updateOne(
-          { _id: property._id },
-          { $push: { rentalHistory: {
-            startDate: property.rentedAt,
-            endDate: property.rentedUntil,
-            monthlyRent,
-            ...(property.currentTenantName && { tenantName: property.currentTenantName }),
-            ...(property.currentRentalNotes && { notes: property.currentRentalNotes }),
-          } } }
-        );
-      }
-
-      await Property.updateOne(
-        { _id: property._id },
-        {
-          $set: { status: 'active', availableFrom: new Date() },
-          $unset: { rentedAt: 1, rentedUntil: 1, currentTenantName: 1, currentRentalNotes: 1 },
-        }
-      );
-
-      await User.updateOne({ _id: property.sellerId }, { $inc: { listingsCount: 1 } });
-
-      // Reload the now-active property
+      // Reload it as it is now
       const refreshed = await Property.findById(id).populate(
         'sellerId',
         'name email phone avatarUrl avatarOptions gender role agencyName agencyId licenseNumber'
@@ -272,129 +247,8 @@ export const createProperty = async (
       return;
     }
 
-    // **CRITICAL: Verify subscription status from database - this is the source of truth**
-
-    // The plan that runs now, also one that was cancelled but is paid until later
-    const validSubscription = await currentSubscriptionOf(user);
-
-    // **AUTO-DOWNGRADE: If NO valid subscription in DB but user thinks they have Pro, downgrade to free**
-    // Skip agency tiers — agency_owner and agency_agent get subscriptions via the agency system, not the Subscription collection
-    if (!validSubscription && user.subscription && user.subscription.tier !== 'free' && user.subscription.tier !== 'buyer' && user.subscription.tier !== 'agency_agent' && user.subscription.tier !== 'agency_owner') {
-      // User has no active subscription, downgrading to free
-      user.subscription.tier = 'free';
-      user.subscription.status = 'expired';
-      user.subscription.listingsLimit = FREE_TIER_LIMITS.LISTINGS; // Free tier limit
-      user.subscription.promotionCoupons = {
-        monthly: 0,
-        available: 0,
-        used: 0,
-        rollover: 0,
-        lastRefresh: new Date(),
-      };
-
-      // Also update legacy fields
-      user.isSubscribed = false;
-      user.subscriptionPlan = undefined;
-      user.subscriptionExpiresAt = undefined;
-      if (user.proSubscription) {
-        user.proSubscription.isActive = false;
-      }
-
-      await user.save();
-      // User downgraded to free tier
-    }
-
-    // If user has valid subscription but proSubscription not set, sync it now
-    if (validSubscription && (!user.proSubscription || !user.proSubscription.isActive)) {
-      // Auto-syncing Pro subscription
-
-      const Product = (await import('../models/Product')).default;
-      const product = await Product.findOne({ productId: validSubscription.productId });
-
-      // Determine the correct listing limit based on product or plan type
-      const isYearlyPlan = validSubscription.productId.includes('yearly');
-      const defaultListingLimit = isYearlyPlan ? PRO_TIER_LIMITS.YEARLY.LISTINGS : PRO_TIER_LIMITS.MONTHLY.LISTINGS;
-
-      user.proSubscription = {
-        isActive: true,
-        plan: isYearlyPlan ? 'pro_yearly' : 'pro_monthly',
-        expiresAt: validSubscription.expirationDate,
-        startedAt: validSubscription.startDate,
-        totalListingsLimit: product?.listingsLimit || defaultListingLimit,
-        activeListingsCount: user.proSubscription?.activeListingsCount || 0,
-        privateSellerCount: user.proSubscription?.privateSellerCount || 0,
-        agentCount: user.proSubscription?.agentCount || 0,
-        promotionCoupons: {
-          monthly: product?.promotionCoupons || 3,
-          available: user.proSubscription?.promotionCoupons?.available || (product?.promotionCoupons || 3),
-          used: user.proSubscription?.promotionCoupons?.used || 0,
-          highlightCoupons: product?.highlightedCoupons || 2,
-          usedHighlightCoupons: user.proSubscription?.promotionCoupons?.usedHighlightCoupons || 0,
-        },
-      };
-
-      user.isSubscribed = true;
-      user.subscriptionPlan = validSubscription.productId;
-      user.subscriptionExpiresAt = validSubscription.expirationDate;
-
-      await user.save();
-      // Pro subscription auto-synced
-    }
-
-    // Initialize subscription object if doesn't exist (for existing users migration)
-    if (!user.subscription) {
-      // Check if user has an active Pro subscription (legacy or new system)
-      let tier: 'free' | 'pro' | 'agency_owner' | 'agency_agent' | 'buyer' = 'free';
-      let listingsLimit = FREE_TIER_LIMITS.LISTINGS;
-      let promotionCoupons = { monthly: 0, available: 0, used: 0, rollover: 0, lastRefresh: new Date() };
-      let savedSearchesLimit = FREE_TIER_LIMITS.SAVED_SEARCHES;
-
-      // Sync from proSubscription (legacy system)
-      if (user.proSubscription?.isActive) {
-        tier = 'pro';
-        // Default to yearly limit for legacy subscriptions
-        listingsLimit = user.proSubscription.totalListingsLimit || PRO_TIER_LIMITS.YEARLY.LISTINGS;
-        if (user.proSubscription.promotionCoupons) {
-          promotionCoupons = {
-            monthly: user.proSubscription.promotionCoupons.monthly || 3,
-            available: user.proSubscription.promotionCoupons.available || 3,
-            used: user.proSubscription.promotionCoupons.used || 0,
-            rollover: 0,
-            lastRefresh: new Date(),
-          };
-        }
-        savedSearchesLimit = -1; // Unlimited for Pro
-        // Migrating Pro subscription
-      }
-
-      // Count existing active properties to initialize counters correctly
-      const existingProperties = await Property.find({
-        sellerId: user._id,
-        status: { $in: ['active', 'pending', 'draft'] }
-      });
-
-      const activeListingsCount = existingProperties.length;
-      const privateSellerCount = existingProperties.filter(p => p.createdAsRole === 'private_seller').length;
-      const agentCount = existingProperties.filter(p => p.createdAsRole === 'agent').length;
-
-      // Found existing properties
-
-      user.subscription = {
-        tier,
-        status: 'active',
-        listingsLimit,
-        activeListingsCount,
-        privateSellerCount,
-        agentCount,
-        promotionCoupons,
-        savedSearchesLimit,
-        totalPaid: 0,
-        startDate: user.proSubscription?.startedAt || new Date(),
-        expiresAt: user.proSubscription?.expiresAt,
-      };
-      await user.save();
-      // Subscription initialized
-    }
+    // What they have now, from the agency's own list and the records of their plans
+    await refreshAccount(user);
 
     // Determine which role is being used to create this listing
     // PRIORITY: Use the role explicitly selected by user in the form, NOT the profile default
@@ -419,9 +273,8 @@ export const createProperty = async (
       user.activeRole = createdAsRole as 'private_seller' | 'agent';
     }
 
-    // Buyers without an active paid subscription (listingsLimit === 0) cannot create listings.
-    // Buyer Pro subscribers get listingsLimit = 3 and ARE allowed.
-    if (user.role === 'buyer' && (user.subscription?.listingsLimit ?? 0) === 0) {
+    // Buyers without a plan cannot create listings. Buyer Pro may have a few online.
+    if (user.role === 'buyer' && user.subscription.tier === 'free') {
       res.status(403).json({
         message: 'Buyers cannot create property listings. Upgrade to Buyer Pro to post up to 3 listings.',
         code: 'BUYER_CANNOT_CREATE_LISTING',
@@ -461,117 +314,7 @@ export const createProperty = async (
     // When posting as private_seller, the listing won't appear on the agency page.
     // Their profile role remains "agent" - only the listing's createdAsRole changes.
 
-    // Import services for listing management
-    const listingLimitService = require('../services/listingLimitService').default;
-
-    // Check listing limits based on subscription tier
-    const tier = user.subscription.tier || 'free';
-    const isProUser = !!(user.subscriptionPlan && (tier === 'pro' || tier === 'agency_agent' || tier === 'agency_owner'));
-    let monthlyAllowance = 0;
-
-    if (isProUser) {
-      // MONTHLY MODEL: Pro/agency users — check listingsCreatedThisMonth against product allowance
-      try {
-        // Prefer stored subscription limit (may be admin-overridden) over product default
-        monthlyAllowance = user.subscription.listingsLimit ||
-          await listingLimitService.getMonthlyAllowance(user.subscriptionPlan);
-
-        // Initialize monthResetDate if not set (first time using monthly model)
-        if (!user.subscription.monthResetDate) {
-          user.subscription.monthResetDate = new Date();
-          await user.save();
-        }
-
-        // Reset counter only if calendar month has actually changed since last reset
-        if (listingLimitService.isMonthBoundaryPassed(user.subscription.monthResetDate)) {
-          user.subscription.listingsCreatedThisMonth = 0;
-          user.subscription.monthResetDate = new Date();
-          await user.save();
-        }
-
-        const created = user.subscription.listingsCreatedThisMonth || 0;
-
-        if (created >= monthlyAllowance) {
-          res.status(403).json({
-            message: `You have reached your monthly listing limit (${created}/${monthlyAllowance}). Resets at the start of next month.`,
-            code: 'MONTHLY_LISTING_LIMIT_REACHED',
-            tier,
-            created,
-            monthlyAllowance,
-          });
-          return;
-        }
-      } catch (error: any) {
-        propertyLogger.error('Error checking monthly listing limit', { userId: user._id, error: error.message });
-        res.status(500).json({
-          message: 'Error checking listing limits. Please try again.',
-          code: 'LISTING_LIMIT_CHECK_ERROR',
-        });
-        return;
-      }
-    }
-
-    // ATOMIC check-and-increment to prevent race conditions
-    const roleCountField = createdAsRole === 'agent'
-      ? 'subscription.agentCount'
-      : 'subscription.privateSellerCount';
-
-    const incrementFields: Record<string, number> = {
-      'subscription.activeListingsCount': 1,
-      [roleCountField]: 1,
-      listingsCount: 1,
-      totalListingsCreated: 1,
-    };
-
-    let atomicFilter: Record<string, any>;
-
-    if (isProUser && monthlyAllowance > 0) {
-      // Pro/agency: atomically check and increment the monthly counter
-      incrementFields['subscription.listingsCreatedThisMonth'] = 1;
-      atomicFilter = {
-        _id: user._id,
-        'subscription.listingsCreatedThisMonth': { $lt: monthlyAllowance },
-      };
-    } else {
-      // Free tier: atomically check and increment total active count
-      const freeLimit = FREE_TIER_LIMITS.LISTINGS;
-      atomicFilter = {
-        _id: user._id,
-        'subscription.activeListingsCount': { $lt: freeLimit },
-      };
-    }
-
-    const atomicResult = await User.findOneAndUpdate(
-      atomicFilter,
-      { $inc: incrementFields },
-      { new: true }
-    );
-
-    if (!atomicResult) {
-      const freshUser = await User.findById(user._id);
-      if (isProUser) {
-        const currentCount = freshUser?.subscription?.listingsCreatedThisMonth || 0;
-        res.status(403).json({
-          message: `Monthly listing limit reached (${currentCount}/${monthlyAllowance}). Resets at the start of next month.`,
-          code: 'MONTHLY_LISTING_LIMIT_REACHED',
-          tier,
-          created: currentCount,
-          monthlyAllowance,
-        });
-      } else {
-        const freeLimit = FREE_TIER_LIMITS.LISTINGS;
-        const currentCount = freshUser?.subscription?.activeListingsCount || 0;
-        res.status(403).json({
-          message: `You have reached your free tier limit of ${freeLimit} active listings. Upgrade to Pro for more listings!`,
-          code: 'FREE_LISTING_LIMIT_REACHED',
-          tier,
-          limit: freeLimit,
-          current: currentCount,
-          upgradeAvailable: true,
-        });
-      }
-      return;
-    }
+    await user.save();
 
     // Geocode the property address automatically
     // Only geocode if we have at least city and country (for precision)
@@ -622,26 +365,26 @@ export const createProperty = async (
       }),
     };
 
-    // Property created with coordinates
+    // One place is taken before anything is saved, and given back if saving fails. A draft takes none until it goes online.
+    const listingId = new mongoose.Types.ObjectId();
+    const place = await reserveStatus(
+      { _id: listingId, sellerId: user._id, createdAsRole, status: 'draft' }, String(req.body.status ?? 'active'),
+    );
+    if (place.ok === false) throw refusalError(place.refusal);
 
     let property;
     try {
       property = await Property.create({
+        _id: listingId,
         ...propertyData,
         ...(auctionInput.value ? { auction: auctionInput.value, nextEventAt: auctionInput.value.startsAt } : {}),
       });
     } catch (createError) {
-      // Property creation failed — roll back the atomic counter increment
-      await User.findByIdAndUpdate(user._id, {
-        $inc: {
-          'subscription.activeListingsCount': -1,
-          [roleCountField]: -1,
-          listingsCount: -1,
-          totalListingsCreated: -1,
-        },
-      });
+      await place.release();
       throw createError;
     }
+    await place.keep();
+    await User.updateOne({ _id: user._id }, { $inc: { listingsCount: 1, totalListingsCreated: 1 } });
 
     // Best-effort: the listing is live either way, and the seller can add the
     // open house again from My Listings if saving it failed.
@@ -701,9 +444,7 @@ export const createProperty = async (
       propertyLogger.error('Failed to organize listing media (non-fatal):', organizeError);
     }
 
-    // Counters were already incremented atomically above (the findOneAndUpdate).
-    // Use atomicResult for accurate counts in the response.
-    const updatedUser = atomicResult;
+    const updatedSubscription = await recountListings(user._id);
 
     // Update stats for active listings
     if (sanitizedBody.status === 'active') {
@@ -757,19 +498,12 @@ export const createProperty = async (
     // Return updated subscription info so frontend can update UI immediately
     res.status(201).json({
       property,
-      updatedSubscription: {
-        activeListingsCount: updatedUser.subscription?.activeListingsCount,
-        privateSellerCount: updatedUser.subscription?.privateSellerCount,
-        agentCount: updatedUser.subscription?.agentCount,
-        listingsLimit: updatedUser.subscription?.listingsLimit,
-        listingsCreatedThisMonth: updatedUser.subscription?.listingsCreatedThisMonth,
-        monthResetDate: updatedUser.subscription?.monthResetDate,
-        tier: updatedUser.subscription?.tier,
-      },
+      updatedSubscription,
     });
   } catch (error: any) {
     // A rejected field is the client's mistake, not a server fault.
     if (respondIfValidationError(res, error)) return;
+    if (answerAppError(error, res)) return;
     propertyLogger.error('Create property error:', error);
     res.status(500).json({ message: 'Error creating property' });
   }
@@ -969,7 +703,17 @@ export const updateProperty = async (
     // Photos added while editing were uploaded as drafts — file them under this listing.
     await fileDraftListingMedia(property);
 
-    await property.save();
+    const place = await reserveStatus({ _id: property._id, sellerId: property.sellerId, createdAsRole: property.createdAsRole, status: previousStatus }, property.status);
+    if (place.ok === false) throw refusalError(place.refusal);
+    if (property.status !== previousStatus) property.set({ planHiddenAt: undefined, planHiddenStatus: undefined });
+    try {
+      await property.save();
+    } catch (saveError) {
+      await place.release();
+      throw saveError;
+    }
+    await place.keep();
+    if (property.status !== previousStatus) await recountListings(property.sellerId);
 
     if (auctionInput.value !== undefined) {
       await refreshEventDates(property._id);
@@ -1013,6 +757,7 @@ export const updateProperty = async (
     res.json({ property });
   } catch (error: any) {
     if (respondIfValidationError(res, error)) return;
+    if (answerAppError(error, res)) return;
     propertyLogger.error('Update property error:', error);
     res.status(500).json({ message: 'Error updating property' });
   }
@@ -1052,6 +797,7 @@ export const reassignPropertyRole = async (
     const userId = String((req.user as IUser)._id);
     const result = await reassignListingRole(id, userId, targetRole);
 
+    if (result.ok === false && result.reason === 'no_place') throw refusalError(result.refusal);
     if (result.ok === false) {
       const failures: Record<typeof result.reason, { status: number; message: string; code: string }> = {
         not_found: { status: 404, message: 'Property not found', code: 'PROPERTY_NOT_FOUND' },
@@ -1088,6 +834,7 @@ export const reassignPropertyRole = async (
       unchanged: !result.changed,
     });
   } catch (error: unknown) {
+    if (answerAppError(error, res)) return;
     propertyLogger.error('Reassign property role error:', error);
     res.status(500).json({ message: 'Error reassigning property role', code: 'REASSIGN_FAILED' });
   }
@@ -1145,78 +892,10 @@ export const deleteProperty = async (
       // Continue with property deletion even if media cleanup fails
     }
 
-    // Decrement listing count if property is active or pending
-    if (property.status === 'active' || property.status === 'pending' || property.status === 'draft') {
-      const user = await User.findById(String(currentUser._id));
-      if (user) {
-        // Auto-initialize subscription for existing users (migration-safe)
-        if (!user.subscription) {
-          let tier: 'free' | 'pro' | 'agency_owner' | 'agency_agent' | 'buyer' = 'free';
-          let listingsLimit = FREE_TIER_LIMITS.LISTINGS;
-
-          // Sync from proSubscription if exists
-          if (user.proSubscription?.isActive) {
-            tier = 'pro';
-            // Default to yearly limit for legacy subscriptions
-            listingsLimit = user.proSubscription.totalListingsLimit || PRO_TIER_LIMITS.YEARLY.LISTINGS;
-          }
-
-          // Count existing properties (excluding the one being deleted)
-          const existingProperties = await Property.find({
-            sellerId: user._id,
-            _id: { $ne: property._id },
-            status: { $in: ['active', 'pending', 'draft'] }
-          });
-
-          user.subscription = {
-            tier,
-            status: 'active',
-            listingsLimit,
-            activeListingsCount: existingProperties.length,
-            privateSellerCount: existingProperties.filter(p => p.createdAsRole === 'private_seller').length,
-            agentCount: existingProperties.filter(p => p.createdAsRole === 'agent').length,
-            promotionCoupons: {
-              monthly: user.proSubscription?.promotionCoupons?.monthly || 0,
-              available: user.proSubscription?.promotionCoupons?.available || 0,
-              used: user.proSubscription?.promotionCoupons?.used || 0,
-              rollover: 0,
-              lastRefresh: new Date(),
-            },
-            savedSearchesLimit: tier === 'pro' ? -1 : FREE_TIER_LIMITS.SAVED_SEARCHES, // Unlimited for Pro
-            totalPaid: 0,
-            startDate: user.proSubscription?.startedAt || new Date(),
-            expiresAt: user.proSubscription?.expiresAt,
-          };
-        }
-
-        // Decrement legacy listingsCount (for backwards compatibility)
-        if (user.listingsCount > 0) {
-          user.listingsCount -= 1;
-        }
-
-        // Decrement unified subscription counters based on the property's role
-        if (user.subscription.activeListingsCount > 0) {
-          user.subscription.activeListingsCount -= 1;
-        }
-
-        // Decrement role-specific counter based on how the property was created
-        if (property.createdAsRole === 'private_seller' && (user.subscription.privateSellerCount || 0) > 0) {
-          user.subscription.privateSellerCount = (user.subscription.privateSellerCount || 0) - 1;
-        } else if (property.createdAsRole === 'agent' && (user.subscription.agentCount || 0) > 0) {
-          user.subscription.agentCount = (user.subscription.agentCount || 0) - 1;
-        }
-
-        await user.save();
-
-        // Update agent activeListings count if user is an agent (legacy Agent collection)
-        if (user.role === 'agent') {
-          const agent = await Agent.findOne({ userId: user._id });
-          if (agent && agent.activeListings > 0) {
-            agent.activeListings -= 1;
-            await agent.save();
-          }
-        }
-      }
+    if (['active', 'pending', 'draft'].includes(property.status)) {
+      await User.updateOne({ _id: currentUser._id, listingsCount: { $gt: 0 } }, { $inc: { listingsCount: -1 } });
+      // Older numbers on the agent's own record
+      await Agent.updateOne({ userId: currentUser._id, activeListings: { $gt: 0 } }, { $inc: { activeListings: -1 } });
     }
 
     // Archive the listing before deletion (keep one photo and details)
@@ -1238,15 +917,7 @@ export const deleteProperty = async (
     // Invalidate properties cache so deletion is reflected immediately in search
     invalidateCache('/api/properties');
 
-    // Get updated subscription info to return to frontend
-    const updatedUser = await User.findById(String(currentUser._id));
-    const updatedSubscription = updatedUser?.subscription ? {
-      activeListingsCount: updatedUser.subscription.activeListingsCount,
-      privateSellerCount: updatedUser.subscription.privateSellerCount,
-      agentCount: updatedUser.subscription.agentCount,
-      listingsLimit: updatedUser.subscription.listingsLimit,
-      tier: updatedUser.subscription.tier,
-    } : null;
+    const updatedSubscription = await recountListings(currentUser._id);
 
     res.json({
       message: 'Property deleted successfully',
@@ -1791,56 +1462,9 @@ export const markAsAvailable = async (
       return;
     }
 
-    // Increment listing count back
-    const user = await User.findById(String(currentUser._id));
-    if (user) {
-      user.listingsCount += 1;
-      await user.save({ validateModifiedOnly: true });
-    }
-
-    // Save current rental period to history before clearing
-    if (property.rentedAt) {
-      const endDate = new Date();
-      // Calculate monthly rent equivalent for history
-      let monthlyRent = property.price;
-      if (property.rentPeriod === 'weekly') monthlyRent = property.price * 4.33;
-      else if (property.rentPeriod === 'daily') monthlyRent = property.price * 30;
-
-      await Property.updateOne(
-        { _id: property._id },
-        {
-          $push: {
-            rentalHistory: {
-              startDate: property.rentedAt,
-              endDate,
-              monthlyRent,
-              ...(property.currentTenantName && { tenantName: property.currentTenantName }),
-              ...(property.currentRentalNotes && { notes: property.currentRentalNotes }),
-            },
-          },
-        }
-      );
-    }
-
-    // Set availableFrom
-    const newAvailableFrom = req.body?.availableFrom ? new Date(req.body.availableFrom) : new Date();
-
-    // Use updateOne with $set and $unset to properly clear fields
-    await Property.updateOne(
-      { _id: property._id },
-      {
-        $set: {
-          status: 'active',
-          availableFrom: newAvailableFrom,
-        },
-        $unset: {
-          rentedAt: 1,
-          rentedUntil: 1,
-          currentTenantName: 1,
-          currentRentalNotes: 1,
-        },
-      }
-    );
+    const { availableFrom } = readFields(req.body ?? {}, { availableFrom: optional(date()) });
+    const place = await makeAvailable(property, availableFrom ?? new Date());
+    if (place.ok === false) throw refusalError(place.refusal);
 
     // Reload the property to return fresh data
     const updatedProperty = await Property.findById(property._id);
@@ -1850,6 +1474,7 @@ export const markAsAvailable = async (
 
     res.json({ property: updatedProperty });
   } catch (error: any) {
+    if (answerAppError(error, res)) return;
     propertyLogger.error('Mark as available error:', error);
     res.status(500).json({ message: 'Error marking property as available' });
   }

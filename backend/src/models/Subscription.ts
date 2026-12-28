@@ -81,6 +81,8 @@ export interface ISubscription extends Document {
 
   /** A plan from an agency code that runs a few days more after the agency was deleted. */
   keepsWithoutAgency?: boolean;
+  /** The end date the holder was reminded of, so that each paid period has one reminder. */
+  remindedOfEnd?: Date;
 
   // Audit
   lastUpdated: Date;
@@ -241,6 +243,7 @@ const SubscriptionSchema: Schema = new Schema(
       default: false,
     },
     keepsWithoutAgency: { type: Boolean },
+    remindedOfEnd: { type: Date },
     expiryWarningSent: {
       type: Boolean,
       default: false,

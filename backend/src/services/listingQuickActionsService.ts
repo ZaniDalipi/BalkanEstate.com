@@ -14,6 +14,8 @@ import Property from '../models/Property';
 import User from '../models/User';
 import SalesHistory from '../models/SalesHistory';
 import ArchivedListing from '../models/ArchivedListing';
+import { reserveMove, type ListingRefusal } from '../modules/billing';
+import { recountListings, type ShownCounts } from '../modules/properties';
 import { propertyLogger } from '../utils/logger';
 
 export const RENEW_COOLDOWN_HOURS = 24;
@@ -87,17 +89,10 @@ export const LISTING_ROLES: readonly ListingRole[] = ['private_seller', 'agent']
 export const isListingRole = (value: unknown): value is ListingRole =>
   typeof value === 'string' && (LISTING_ROLES as readonly string[]).includes(value);
 
-export interface SubscriptionCounters {
-  activeListingsCount?: number;
-  privateSellerCount?: number;
-  agentCount?: number;
-  listingsLimit?: number;
-  tier?: string;
-}
-
 export type ReassignResult =
-  | { ok: true; changed: boolean; previousRole: string | undefined; subscription: SubscriptionCounters | null }
-  | { ok: false; reason: 'not_found' | 'forbidden' | 'external' | 'user_not_found' | 'agent_required' };
+  | { ok: true; changed: boolean; previousRole: string | undefined; subscription: ShownCounts | null }
+  | { ok: false; reason: 'not_found' | 'forbidden' | 'external' | 'user_not_found' | 'agent_required' }
+  | { ok: false; reason: 'no_place'; refusal: ListingRefusal };
 
 /** Copy the new role onto the sale records and archive snapshots of this listing. */
 const propagateRole = async (
@@ -116,38 +111,6 @@ const propagateRole = async (
   await ArchivedListing.updateMany({ originalPropertyId: propertyId }, update);
 };
 
-const counterField = (role: string | undefined): string | null => {
-  if (role === 'agent') return 'subscription.agentCount';
-  if (role === 'private_seller') return 'subscription.privateSellerCount';
-  return null;
-};
-
-/** Move one listing from the old role's counter to the new one, never below zero. */
-const shiftRoleCounters = async (
-  userId: mongoose.Types.ObjectId,
-  previousRole: string | undefined,
-  targetRole: ListingRole
-): Promise<SubscriptionCounters | null> => {
-  const from = counterField(previousRole);
-  const to = counterField(targetRole) as string;
-  const stage: Record<string, unknown> = {
-    [to]: { $add: [{ $ifNull: [`$${to}`, 0] }, 1] },
-  };
-  if (from) stage[from] = { $max: [0, { $subtract: [{ $ifNull: [`$${from}`, 0] }, 1] }] };
-
-  await User.updateOne({ _id: userId, subscription: { $type: 'object' } }, [{ $set: stage }]);
-  const fresh = await User.findById(userId).select('subscription').lean();
-  const s = fresh?.subscription;
-  if (!s) return null;
-  return {
-    activeListingsCount: s.activeListingsCount,
-    privateSellerCount: s.privateSellerCount,
-    agentCount: s.agentCount,
-    listingsLimit: s.listingsLimit,
-    tier: s.tier,
-  };
-};
-
 /**
  * Move a listing between the seller's private profile and their agency.
  * Asking for the role the listing already has succeeds with `changed: false`:
@@ -162,7 +125,7 @@ export const reassignListingRole = async (
   const _id = new mongoose.Types.ObjectId(propertyId);
   const sellerId = new mongoose.Types.ObjectId(userId);
 
-  const property = await Property.findById(_id).select('sellerId createdAsRole').lean();
+  const property = await Property.findById(_id).select('sellerId createdAsRole status').lean();
   if (!property) return { ok: false, reason: 'not_found' };
   if (String(property.sellerId) !== String(sellerId)) return { ok: false, reason: 'forbidden' };
   if (property.createdAsRole === 'external') return { ok: false, reason: 'external' };
@@ -200,9 +163,14 @@ export const reassignListingRole = async (
   const update: Record<string, unknown> = { $set: set };
   if (Object.keys(unset).length > 0) update.$unset = unset;
 
-  // Only the request that actually flips the role moves the counters.
-  const written = await Property.updateOne({ _id, sellerId, createdAsRole: { $nin: [targetRole, 'external'] } }, update);
-  if (written.modifiedCount !== 1) {
+  // Private and agency listings are counted apart: the side it goes to needs a place
+  const place = await reserveMove(property, targetRole);
+  if (place.ok === false) return { ok: false, reason: 'no_place', refusal: place.refusal };
+  const written = await Property.updateOne({ _id, sellerId, createdAsRole: { $nin: [targetRole, 'external'] } }, update)
+    .catch(async (error: unknown) => { await place.release(); throw error; });
+  if (written.modifiedCount === 1) await place.keep();
+  else {
+    await place.release();
     // Nothing written. That is fine only if another request got there first
     // and the listing now has the role asked for; anything else is a failure
     // and must not be reported as "moved".
@@ -220,11 +188,11 @@ export const reassignListingRole = async (
     propertyLogger.error('Failed to copy the new role to sale/archive records (non-fatal):', error);
   }
 
-  let subscription: SubscriptionCounters | null = null;
+  let subscription: ShownCounts | null = null;
   try {
-    subscription = await shiftRoleCounters(sellerId, previousRole, targetRole);
+    subscription = await recountListings(sellerId);
   } catch (error) {
-    propertyLogger.error('Failed to shift per-role listing counters (non-fatal):', error);
+    propertyLogger.error('Failed to recount the listings of the seller (non-fatal):', error);
   }
 
   return { ok: true, changed: true, previousRole, subscription };

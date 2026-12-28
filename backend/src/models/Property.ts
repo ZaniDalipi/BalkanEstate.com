@@ -112,6 +112,9 @@ export interface IProperty extends Document {
   sellerId: mongoose.Types.ObjectId;
   createdByName: string; // Name of the user who created this listing
   createdByEmail: string; // Email of the user who created this listing
+  /** Taken offline because the owner's plan ended; it comes back with a new one, in the state it had. */
+  planHiddenAt?: Date;
+  planHiddenStatus?: 'active' | 'pending';
   createdAsRole: 'private_seller' | 'agent' | 'external'; // Which role context was used to create this listing
   createdByAgencyName?: string; // If created as agent, store agency name
   createdByAgencyId?: mongoose.Types.ObjectId; // If created as agent, direct reference to Agency document
@@ -323,6 +326,8 @@ const PropertySchema: Schema = new Schema(
       required: true,
       index: true,
     },
+    planHiddenAt: { type: Date },
+    planHiddenStatus: { type: String, enum: ['active', 'pending'] },
     createdAsRole: {
       type: String,
       enum: ['private_seller', 'agent', 'external'],

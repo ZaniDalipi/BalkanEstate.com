@@ -1,5 +1,6 @@
 import { Request, Response } from 'express';
 import { forgetSecondFactor } from '../modules/identity';
+import { closeAgency } from '../modules/agencies';
 import { forgetMember } from '../modules/agencyAccess';
 import { deleteAgencyMedia, deleteListingMedia, deleteUserPersonalMedia } from '../services/mediaService';
 import User from '../models/User';
@@ -598,14 +599,8 @@ export const deleteAgency = async (req: Request, res: Response): Promise<void> =
       return;
     }
 
-    // Unassign all agents from this agency
-    await User.updateMany(
-      { agencyId: id },
-      { $unset: { agencyId: '', agencyName: '' } }
-    );
-
-    // Delete the agency
-    await agency.deleteOne();
+    // Its agents keep what they pay for; plans from its codes run a few days more
+    const { agents } = await closeAgency(agency);
 
     try {
       await deleteAgencyMedia(id);
@@ -613,7 +608,7 @@ export const deleteAgency = async (req: Request, res: Response): Promise<void> =
       adminLogger.error('⚠️ Failed to delete media for removed agency:', mediaError);
     }
 
-    res.json({ message: 'Agency deleted successfully and agents unassigned' });
+    res.json({ message: `Agency deleted. ${agents} agent(s) were told; plans from its codes end in 7 days.` });
   } catch (error: any) {
     adminLogger.error('Delete agency error:', error);
     res.status(500).json({ message: 'Error deleting agency' });

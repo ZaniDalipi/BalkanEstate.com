@@ -153,7 +153,7 @@ function generateAgentCouponsEmail(params: {
         <h3 style="color: #92400e; font-size: 14px; font-weight: 600; margin: 0 0 8px 0;">✨ What Each Agent Gets</h3>
         <ul style="color: #78350f; font-size: 13px; margin: 0; padding-left: 20px; line-height: 1.6;">
           <li><strong>Full Year</strong> of Pro features included</li>
-          <li><strong>20 listings per month</strong> under your agency</li>
+          <li><strong>30 private listings a month</strong></li>
           <li><strong>Monthly promotion coupons</strong> shared with the team</li>
           <li><strong>Priority support</strong> and agency branding</li>
         </ul>

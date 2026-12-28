@@ -5,7 +5,9 @@ import User from '../../../models/User';
 import { processSubscriptionPayment } from '../../../services/subscriptionPaymentService';
 import { recordSecurityEvent } from '../../../infrastructure/audit/securityEvents';
 import { AppError } from '../../../shared/http';
+import { planKindOf } from '../domain/planAccess';
 import type { StorePurchase } from '../domain/storePurchase';
+import { agencyPlanTakenBack, planChanged } from '../infrastructure/planChange';
 import { clearUserPlan } from '../infrastructure/userPlan';
 
 const keyField = (store: StorePurchase['store']) => (store === 'google' ? 'purchaseToken' : 'transactionId');
@@ -36,9 +38,12 @@ export const linkPurchase = async (userId: string, product: IProduct, purchase: 
 
 const endPlan = async (subscription: ISubscription): Promise<void> => {
   const user = await User.findById(subscription.userId);
-  if (!user || String(user.activeSubscriptionId) !== String(subscription._id)) return;
-  clearUserPlan(user);
-  await user.save();
+  if (user && String(user.activeSubscriptionId) === String(subscription._id)) {
+    clearUserPlan(user);
+    await user.save();
+  }
+  if (planKindOf(subscription.productId) === 'agency') await agencyPlanTakenBack(subscription.userId);
+  await planChanged(subscription.userId);
 };
 
 /** One refund per payment, however often the store repeats its message. */

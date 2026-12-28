@@ -108,7 +108,7 @@ describe('Properties API', () => {
   describe('POST /api/properties', () => {
     it('should create property with valid data and auth', async () => {
       const app = createTestApp();
-      const { accessToken } = await getAuthToken(app);
+      const { accessToken } = await getAuthToken(app, { role: 'private_seller' });
 
       const propertyData = validListing();
 
@@ -142,7 +142,7 @@ describe('Properties API', () => {
 
     it('should reject property with missing required fields', async () => {
       const app = createTestApp();
-      const { accessToken } = await getAuthToken(app);
+      const { accessToken } = await getAuthToken(app, { role: 'private_seller' });
 
       const response = await request(app)
         .post('/api/properties')
@@ -161,7 +161,7 @@ describe('Properties API', () => {
 
     it('should reject a listing without a photo', async () => {
       const app = createTestApp();
-      const { accessToken } = await getAuthToken(app);
+      const { accessToken } = await getAuthToken(app, { role: 'private_seller' });
 
       const response = await request(app)
         .post('/api/properties')
@@ -177,7 +177,7 @@ describe('Properties API', () => {
   describe('GET /api/properties/:id', () => {
     it('should return property by ID', async () => {
       const app = createTestApp();
-      const { accessToken } = await getAuthToken(app);
+      const { accessToken } = await getAuthToken(app, { role: 'private_seller' });
 
       // First create a property
       const propertyData = validListing({ title: 'Property to Fetch', propertyType: 'house', city: 'Tirana', country: 'Albania' });
@@ -227,7 +227,7 @@ describe('Properties API', () => {
   describe('PUT /api/properties/:id', () => {
     it('should update property by owner', async () => {
       const app = createTestApp();
-      const { accessToken } = await getAuthToken(app);
+      const { accessToken } = await getAuthToken(app, { role: 'private_seller' });
 
       // Create property
       const createResponse = await request(app)
@@ -269,7 +269,7 @@ describe('Properties API', () => {
   describe('DELETE /api/properties/:id', () => {
     it('should delete property by owner', async () => {
       const app = createTestApp();
-      const { accessToken } = await getAuthToken(app);
+      const { accessToken } = await getAuthToken(app, { role: 'private_seller' });
 
       // Create property
       const createResponse = await request(app)

@@ -1,4 +1,5 @@
 import express, { Request, Response } from 'express';
+import { PRODUCT_FIELDS } from '../config/productFields';
 import Product from '../models/Product';
 import { protect } from '../middleware/auth';
 import { requireConfirmedChange } from '../modules/identity';
@@ -7,17 +8,6 @@ import { pickFields } from '../shared/validation';
 import { apiLogger } from '../utils/logger';
 import { resolveId } from '../utils/idObfuscation';
 import { clearResidenceTermsCache } from '../services/developments/billing/residenceTerms';
-
-/** The fields staff may set on a product; everything else in a request is ignored. */
-const PRODUCT_FIELDS = [
-  'productId', 'name', 'description', 'type', 'tier', 'price', 'currency', 'billingPeriod', 'durationDays',
-  'googlePlayProductId', 'appStoreProductId', 'externalProductId', 'externalPriceId', 'trialPeriodDays', 'hasFreeTrial',
-  'gracePeriodDays', 'features', 'targetRole', 'displayOrder', 'badge', 'badgeColor', 'highlighted', 'cardStyle',
-  'isActive', 'isVisible', 'maxActiveSubscriptions', 'listingsLimit', 'promotionCoupons', 'premiumCoupons',
-  'highlightedCoupons', 'featuredCoupons', 'agentCoupons', 'teamMembersLimit', 'includedBuildings', 'residencesPerYear',
-  'aiMessagesLimit', 'aiInsightsLimit', 'imageDescriptionLimit', 'roomStyleLimit', 'savedSearchesLimit',
-  'earlyAccessListings', 'advancedMarketInsights',
-] as const;
 
 const router = express.Router();
 
@@ -80,6 +70,8 @@ router.get('/', async (req: Request, res: Response): Promise<void> => {
         highlighted: product.highlighted,
         cardStyle: product.cardStyle,
         listingsLimit: product.listingsLimit,
+        agencyListings: product.agencyListings,
+        privateListings: product.privateListings,
         promotionCoupons: product.promotionCoupons,
         // Promotion coupon breakdown
         premiumCoupons: product.premiumCoupons,
@@ -91,6 +83,7 @@ router.get('/', async (req: Request, res: Response): Promise<void> => {
         aiMessagesLimit: product.aiMessagesLimit,
         aiInsightsLimit: product.aiInsightsLimit,
         imageDescriptionLimit: product.imageDescriptionLimit,
+        roomStyleLimit: product.roomStyleLimit,
         teamMembersLimit: product.teamMembersLimit,
         includedBuildings: product.includedBuildings,
         residencesPerYear: product.residencesPerYear,

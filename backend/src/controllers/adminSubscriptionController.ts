@@ -5,7 +5,8 @@
  * Used for monitoring payment activity and troubleshooting user subscription issues.
  */
 
-import { AGENCY_PLAN_ID, givePlan } from '../modules/billing';
+import { agencyPlanStarted, endAgencyPlan } from '../modules/agencies';
+import { AGENCY_PLAN_ID, givePlan, planChanged } from '../modules/billing';
 import { Request, Response } from 'express';
 import mongoose from 'mongoose';
 import Subscription from '../models/Subscription';
@@ -21,7 +22,6 @@ import { escapeRegex } from '../utils/escapeRegex';
 import { pagingOf } from '../utils/paging';
 import { answerAppError } from '../shared/http';
 import { integer, objectId, optional, readFields, text } from '../shared/validation';
-import { createNotificationWithPush } from '../services/engagementService';
 
 /**
  * @desc    Get all subscriptions with pagination and filters
@@ -376,11 +376,6 @@ export const cancelSubscription = async (req: Request, res: Response): Promise<v
       subscription.expirationDate = new Date(); // Cancelled alone, it would count until its date
       subscription.cancellationReason = reason || 'Admin cancellation';
 
-      if (user) {
-        user.isSubscribed = false;
-        user.subscriptionStatus = 'canceled';
-        await user.save();
-      }
     } else {
       // Cancel at end of period
       subscription.status = 'pending_cancellation';
@@ -388,13 +383,11 @@ export const cancelSubscription = async (req: Request, res: Response): Promise<v
       subscription.willCancelAt = subscription.expirationDate;
       subscription.cancellationReason = reason || 'Admin cancellation';
 
-      if (user) {
-        user.subscriptionStatus = 'canceled';
-        await user.save();
-      }
     }
 
     await subscription.save();
+    // Their account, a place in an agency and hidden listings follow
+    await planChanged(subscription.userId);
 
     // Create event
     await SubscriptionEvent.create({
@@ -423,116 +416,6 @@ export const cancelSubscription = async (req: Request, res: Response): Promise<v
   } catch (error: any) {
     adminLogger.error('[Admin] Error canceling subscription:', error);
     res.status(500).json({ message: 'Error canceling subscription' });
-  }
-};
-
-/**
- * @desc    Directly adjust a user's active listing limit (admin override)
- * @route   PATCH /api/admin/subscriptions/listing-limit/:userId
- * @access  Admin
- */
-export const adjustListingLimit = async (req: Request, res: Response): Promise<void> => {
-  try {
-    const userId = getObjectIdParam(req, res, 'userId');
-    if (!userId) return;
-    const { listingsLimit, reason, sendNotification } = req.body;
-
-    if (listingsLimit === undefined || listingsLimit === null || Number(listingsLimit) < 0) {
-      res.status(400).json({ message: 'listingsLimit must be a non-negative number' });
-      return;
-    }
-
-    const user = await User.findById(userId);
-    if (!user) {
-      res.status(404).json({ message: 'User not found' });
-      return;
-    }
-
-    const newLimit = Number(listingsLimit);
-    const oldLimit = user.subscription?.listingsLimit ?? 0;
-
-    // Update unified subscription object — initialize if missing
-    if (!user.subscription) {
-      user.subscription = {
-        tier: 'free',
-        status: 'active',
-        listingsLimit: newLimit,
-        activeListingsCount: 0,
-      } as any;
-    } else {
-      user.subscription.listingsLimit = newLimit;
-    }
-    user.markModified('subscription');
-
-    // Sync activeListingsLimit (the field actually checked for listing creation)
-    user.activeListingsLimit = newLimit;
-
-    // Also update proSubscription if it exists
-    if (user.proSubscription) {
-      user.proSubscription.totalListingsLimit = newLimit;
-      user.markModified('proSubscription');
-    }
-
-    // Also update legacy freeSubscription field if it exists
-    if (user.freeSubscription) {
-      user.freeSubscription.listingsLimit = newLimit;
-      user.markModified('freeSubscription');
-    }
-
-    await user.save();
-
-    // Audit trail (use userId as subscriptionId — no separate subscription doc for individual users)
-    await SubscriptionEvent.create({
-      subscriptionId: userId,
-      userId,
-      eventType: 'subscription_updated',
-      store: 'web',
-      metadata: {
-        action: 'admin_listing_limit_override',
-        newListingsLimit: newLimit,
-        adminUserId: (req as any).user?._id,
-        reason: reason || 'Admin manual override',
-      },
-    });
-
-    invalidateCache('/api/agents');
-    invalidateCache('/api/properties');
-
-    adminLogger.info(`[Admin] Listing limit for user ${userId} set to ${newLimit} by admin ${(req as any).user?._id}`);
-
-    // Invalidate user caches so they get fresh data on next request
-    invalidateCache(`/api/auth/me/${userId}`);
-    invalidateCache(`/api/users/${userId}`);
-
-    // Send notification to user about listing limit increase (if enabled)
-    if (sendNotification !== false) {
-      await createNotificationWithPush({
-        userId,
-        type: 'listing_limit_increased',
-        title: 'Listing Limit Increased',
-        message: `Your monthly listing limit has been increased to ${newLimit} listings. You can now create more listings this month!`,
-        icon: 'check-circle',
-        priority: 'high',
-        data: {
-          newLimit,
-          previousLimit: oldLimit,
-          actionUrl: '/account/listings',
-        },
-      }).catch((err) => {
-        adminLogger.error(`[Admin] Failed to send notification for listing limit increase:`, err);
-      });
-    }
-
-    res.json({
-      success: true,
-      message: `Listing limit updated to ${newLimit} for ${user.email}`,
-      listingsLimit: newLimit,
-      userId: user._id,
-      email: user.email,
-    });
-  } catch (error: any) {
-    adminLogger.error('[Admin] Error adjusting listing limit:', error);
-    res.status(500).json({ message: 'Error adjusting listing limit' });
   }
 };
 
@@ -571,12 +454,8 @@ export const deactivateUserSubscription = async (req: Request, res: Response): P
     subscription.cancellationReason = reason || 'Admin deactivation';
     await subscription.save();
 
+    await planChanged(subscription.userId);
     const user = await User.findById(subscription.userId);
-    if (user) {
-      user.isSubscribed = false;
-      user.subscriptionStatus = 'canceled';
-      await user.save();
-    }
 
     await SubscriptionEvent.create({
       subscriptionId: subscription._id,
@@ -644,21 +523,14 @@ export const activateAgencySubscription = async (req: Request, res: Response): P
     const expiresAt = new Date(now);
     expiresAt.setDate(expiresAt.getDate() + duration);
 
-    // Update agency subscription
-    agency.subscription.status = 'active';
-    agency.subscription.startDate = now;
-    agency.subscription.expiresAt = expiresAt;
-    agency.subscription.autoRenew = false;
-    agency.markModified('subscription');
-    await agency.save();
-
-    // The owner has the agency's plan on their own account, for the same time
+    // The owner has the agency's plan on their own account; the agency and its members follow it
     if (await User.exists({ _id: agency.ownerId })) {
       await givePlan({
         userId: String(agency.ownerId), productId: AGENCY_PLAN_ID, evenIfNotSold: true, startsAt: now, expiresAt,
         adminId: String((req.user as IUser | undefined)?._id ?? ''), reason: reason || 'Admin activation',
       });
     }
+    await agencyPlanStarted(agency._id, { startsAt: now, expiresAt });
 
     // Audit trail — use agency._id as subscriptionId since agency subscriptions are embedded
     await SubscriptionEvent.create({
@@ -733,17 +605,12 @@ export const deactivateAgencySubscription = async (req: Request, res: Response):
     const previousStatus = currentStatus;
 
     if (shouldDeactivateNow) {
-      agency.subscription.status = 'canceled';
-      agency.markModified('subscription');
-      await agency.save();
-
-      // Update owner user record
-      const owner = await User.findById(agency.ownerId);
-      if (owner) {
-        owner.isSubscribed = false;
-        owner.subscriptionStatus = 'canceled';
-        await owner.save();
-      }
+      // The owner's record ends first, or the agency would go on with it
+      await Subscription.updateMany(
+        { userId: { $in: [agency.ownerId, String(agency.ownerId)] }, productId: { $in: [AGENCY_PLAN_ID, 'seller_enterprise_yearly'] }, expirationDate: { $gt: new Date() } },
+        { $set: { status: 'canceled', canceledAt: new Date(), expirationDate: new Date(), autoRenewing: false, cancellationReason: reason || 'Admin deactivation' } },
+      );
+      await endAgencyPlan(agency._id);
     } else {
       // Let it expire naturally — just disable auto-renew
       agency.subscription.autoRenew = false;
@@ -826,281 +693,6 @@ export const getAgencySubscriptionHistory = async (req: Request, res: Response):
 };
 
 /**
- * @desc    Adjust listing limit for an agency and propagate to all its agents
- * @route   PATCH /api/admin/agencies/:agencyId/listing-limit
- * @access  Admin
- */
-export const adjustAgencyListingLimit = async (req: Request, res: Response): Promise<void> => {
-  try {
-    const agencyId = getObjectIdParam(req, res, 'agencyId');
-    if (!agencyId) return;
-    const { listingsLimit, reason } = req.body;
-
-    if (listingsLimit === undefined || listingsLimit === null || Number(listingsLimit) < 0) {
-      res.status(400).json({ message: 'listingsLimit must be a non-negative number' });
-      return;
-    }
-
-    const agency = await Agency.findById(agencyId);
-    if (!agency) {
-      res.status(404).json({ message: 'Agency not found' });
-      return;
-    }
-
-    const newLimit = Number(listingsLimit);
-
-    // Update agency subscription listingsLimit
-    (agency.subscription as any).listingsLimit = newLimit;
-    agency.markModified('subscription');
-    await agency.save();
-
-    // Propagate to the agency owner
-    const owner = await User.findById(agency.ownerId);
-    let ownerUpdated = false;
-    if (owner) {
-      if (!owner.subscription) {
-        owner.subscription = {
-          tier: 'agency_owner',
-          status: 'active',
-          listingsLimit: newLimit,
-          activeListingsCount: 0,
-        } as any;
-      } else {
-        owner.subscription.listingsLimit = newLimit;
-      }
-      owner.markModified('subscription');
-      owner.activeListingsLimit = newLimit; // recorded as an override, or /auth/me puts the plan's limit back
-      await owner.save();
-      ownerUpdated = true;
-    }
-
-    // Propagate to all agents in the agency
-    const agentIds = agency.agents || [];
-    let agentsUpdated = 0;
-    if (agentIds.length > 0) {
-      const result = await User.updateMany(
-        { _id: { $in: agentIds } },
-        { $set: { 'subscription.listingsLimit': newLimit, activeListingsLimit: newLimit } }
-      );
-      agentsUpdated = result.modifiedCount;
-    }
-
-    // Audit trail
-    await SubscriptionEvent.create({
-      subscriptionId: agency._id,
-      userId: agency.ownerId,
-      eventType: 'subscription_updated',
-      store: 'web',
-      metadata: {
-        action: 'admin_agency_listing_limit_override',
-        newListingsLimit: newLimit,
-        adminUserId: (req as any).user?._id,
-        reason: reason || 'Admin manual override',
-        agencyId: String(agency._id),
-        agencyName: agency.name,
-        ownerUpdated,
-        agentsUpdated,
-      },
-    });
-
-    invalidateCache('/api/agents');
-    invalidateCache('/api/properties');
-
-    adminLogger.info(`[Admin] Agency listing limit for ${agency.name} (${agencyId}) set to ${newLimit} by admin ${(req as any).user?._id} — owner: ${ownerUpdated}, agents: ${agentsUpdated}`);
-
-    res.json({
-      success: true,
-      message: `Listing limit updated to ${newLimit} for agency "${agency.name}" (owner + ${agentsUpdated} agents updated)`,
-      listingsLimit: newLimit,
-      agencyId: agency._id,
-      agencyName: agency.name,
-      ownerUpdated,
-      agentsUpdated,
-    });
-  } catch (error: any) {
-    adminLogger.error('[Admin] Error adjusting agency listing limit:', error);
-    res.status(500).json({ message: 'Error adjusting agency listing limit' });
-  }
-};
-
-/**
- * @desc    Get carryover stats for a user (testing)
- * @route   GET /api/admin/subscriptions/carryover/:userId
- * @access  Admin
- */
-export const getCarryoverStats = async (req: Request, res: Response): Promise<void> => {
-  try {
-    const userId = getObjectIdParam(req, res, 'userId');
-    if (!userId) return;
-
-    const user = await User.findById(userId).lean();
-    if (!user) {
-      res.status(404).json({ message: 'User not found' });
-      return;
-    }
-
-    const product = await Product.findOne({ productId: user.subscriptionPlan }).lean();
-
-    res.json({
-      success: true,
-      userId: user._id,
-      email: user.email,
-      name: user.name,
-      subscriptionPlan: user.subscriptionPlan,
-      product: product
-        ? {
-            productId: product.productId,
-            name: product.name,
-            listingsLimit: product.listingsLimit,
-            billingPeriod: product.billingPeriod,
-            tier: product.tier,
-          }
-        : null,
-      monthlyListing: {
-        listingsCreatedThisMonth: user.subscription?.listingsCreatedThisMonth ?? 0,
-        monthResetDate: user.subscription?.monthResetDate ?? null,
-      },
-      activeListingsCount: user.subscription?.activeListingsCount ?? 0,
-    });
-  } catch (error: any) {
-    adminLogger.error('[Admin] Error getting carryover stats:', error);
-    res.status(500).json({ message: 'Error getting carryover stats' });
-  }
-};
-
-/**
- * @desc    Manually trigger subscription renewal (for testing carryover)
- * @route   POST /api/admin/subscriptions/trigger-renewal/:userId
- * @access  Admin
- */
-export const triggerSubscriptionRenewal = async (req: Request, res: Response): Promise<void> => {
-  try {
-    const userId = getObjectIdParam(req, res, 'userId');
-    if (!userId) return;
-
-    const user = await User.findById(userId);
-    if (!user) {
-      res.status(404).json({ message: 'User not found' });
-      return;
-    }
-
-    if (!user.subscription) {
-      res.status(400).json({ message: 'User has no subscription' });
-      return;
-    }
-
-    const subscription = await Subscription.findOne({
-      userId,
-      status: { $in: ['active', 'grace', 'pending_cancellation'] },
-    });
-
-    if (!subscription) {
-      res.status(404).json({ message: 'No active subscription found' });
-      return;
-    }
-
-    const product = await Product.findOne({ productId: subscription.productId });
-    if (!product) {
-      res.status(404).json({ message: `Product not found: ${subscription.productId}` });
-      return;
-    }
-
-    // Calculate new expiration date
-    const newExpirationDate = new Date();
-    if (product.billingPeriod === 'yearly') {
-      newExpirationDate.setFullYear(newExpirationDate.getFullYear() + 1);
-    } else {
-      newExpirationDate.setMonth(newExpirationDate.getMonth() + 1);
-    }
-
-    // Update subscription
-    subscription.expirationDate = newExpirationDate;
-    subscription.renewalDate = newExpirationDate;
-    subscription.status = 'active';
-    subscription.autoRenewing = true;
-    subscription.lastUpdated = new Date();
-    await subscription.save();
-
-    // Reset monthly counter on renewal
-    user.subscription.listingsCreatedThisMonth = 0;
-    user.subscription.monthResetDate = new Date();
-
-    user.markModified('subscription');
-    await user.save();
-
-    // Fetch updated user
-    const updatedUser = await User.findById(userId).lean();
-
-    res.json({
-      success: true,
-      message: 'Subscription renewal triggered successfully',
-      subscription: {
-        expirationDate: subscription.expirationDate,
-        status: subscription.status,
-      },
-      monthlyListing: {
-        listingsCreatedThisMonth: updatedUser?.subscription?.listingsCreatedThisMonth ?? 0,
-        monthResetDate: updatedUser?.subscription?.monthResetDate ?? null,
-      },
-    });
-  } catch (error: any) {
-    adminLogger.error('[Admin] Error triggering renewal:', error);
-    res.status(500).json({ message: 'Error triggering renewal', error: error.message });
-  }
-};
-
-/**
- * @desc    Update monthly listing fields directly (for testing)
- * @route   PATCH /api/admin/subscriptions/monthly-listing/:userId
- * @access  Admin
- */
-export const updateCarryoverFields = async (req: Request, res: Response): Promise<void> => {
-  try {
-    const userId = getObjectIdParam(req, res, 'userId');
-    if (!userId) return;
-
-    const {
-      listingsCreatedThisMonth,
-      monthResetDate,
-    } = req.body;
-
-    const user = await User.findById(userId);
-    if (!user) {
-      res.status(404).json({ message: 'User not found' });
-      return;
-    }
-
-    if (!user.subscription) {
-      res.status(400).json({ message: 'User has no subscription' });
-      return;
-    }
-
-    // Update only provided fields
-    if (listingsCreatedThisMonth !== undefined) {
-      user.subscription.listingsCreatedThisMonth = listingsCreatedThisMonth;
-    }
-    if (monthResetDate !== undefined) {
-      user.subscription.monthResetDate = new Date(monthResetDate);
-    }
-
-    user.markModified('subscription');
-    await user.save();
-
-    res.json({
-      success: true,
-      message: 'Monthly listing fields updated',
-      monthlyListing: {
-        listingsCreatedThisMonth: user.subscription?.listingsCreatedThisMonth ?? 0,
-        monthResetDate: user.subscription?.monthResetDate ?? null,
-      },
-    });
-  } catch (error: any) {
-    adminLogger.error('[Admin] Error updating monthly listing fields:', error);
-    res.status(500).json({ message: 'Error updating monthly listing fields' });
-  }
-};
-
-/**
  * @desc    Get Product configuration (for understanding tier limits)
  * @route   GET /api/admin/subscriptions/product-config/:productId
  * @access  Admin
@@ -1169,179 +761,6 @@ export const getAllProducts = async (_req: Request, res: Response): Promise<void
   }
 };
 
-/**
- * @desc    Update user's monthly listing counter
- * @route   PATCH /api/admin/users/:userId/listing-counter
- * @access  Admin
- * @body    { listingsCreatedThisMonth: number, resetMonth: boolean }
- */
-/**
- * @desc    Update user's monthly listing counter
- * @route   PATCH /api/admin/users/:userId/listing-counter
- * @access  Admin
- * @body    { listingsCreatedThisMonth: number, resetMonth: boolean }
- *
- * IMPORTANT: Only explicit value changes are allowed. No automatic resets.
- * If resetMonth is true, monthResetDate is updated to current date.
- * Changes are reflected immediately in database and cached invalidated.
- */
-export const updateUserListingCounter = async (req: Request, res: Response): Promise<void> => {
-  try {
-    const { userId } = req.params;
-    const { listingsCreatedThisMonth, resetMonth } = req.body;
-
-    // ===== VALIDATION =====
-    // 1. Validate userId format
-    const userIdStr = typeof userId === 'string' ? userId : String(userId);
-    if (!userIdStr || !mongoose.Types.ObjectId.isValid(userIdStr)) {
-      res.status(400).json({
-        success: false,
-        message: 'Invalid user ID format',
-      });
-      return;
-    }
-
-    // 2. Validate listingsCreatedThisMonth
-    if (typeof listingsCreatedThisMonth !== 'number') {
-      res.status(400).json({
-        success: false,
-        message: 'listingsCreatedThisMonth must be a number',
-      });
-      return;
-    }
-
-    if (!Number.isInteger(listingsCreatedThisMonth)) {
-      res.status(400).json({
-        success: false,
-        message: 'listingsCreatedThisMonth must be a whole number',
-      });
-      return;
-    }
-
-    if (listingsCreatedThisMonth < 0) {
-      res.status(400).json({
-        success: false,
-        message: 'listingsCreatedThisMonth cannot be negative',
-      });
-      return;
-    }
-
-    if (listingsCreatedThisMonth > 999) {
-      res.status(400).json({
-        success: false,
-        message: 'listingsCreatedThisMonth cannot exceed 999',
-      });
-      return;
-    }
-
-    // 3. Validate resetMonth flag
-    if (typeof resetMonth !== 'boolean' && resetMonth !== undefined) {
-      res.status(400).json({
-        success: false,
-        message: 'resetMonth must be a boolean',
-      });
-      return;
-    }
-
-    // ===== FETCH USER =====
-    const user = await User.findById(userIdStr);
-    if (!user) {
-      res.status(404).json({
-        success: false,
-        message: 'User not found',
-      });
-      return;
-    }
-
-    // ===== CHECK FOR CHANGES =====
-    const currentCounter = user.subscription?.listingsCreatedThisMonth ?? 0;
-    const hasCounterChanged = listingsCreatedThisMonth !== currentCounter;
-    const hasResetRequested = resetMonth === true;
-
-    if (!hasCounterChanged && !hasResetRequested) {
-      res.status(400).json({
-        success: false,
-        message: 'No changes to apply. Counter and reset flag are the same.',
-      });
-      return;
-    }
-
-    // ===== BUILD UPDATE OBJECT =====
-    const updateData: Record<string, any> = {};
-
-    if (hasCounterChanged) {
-      updateData['subscription.listingsCreatedThisMonth'] = Math.floor(listingsCreatedThisMonth);
-    }
-
-    if (hasResetRequested) {
-      updateData['subscription.monthResetDate'] = new Date();
-    }
-
-    // ===== UPDATE DATABASE =====
-    const updatedUser = await User.findByIdAndUpdate(
-      userIdStr,
-      { $set: updateData },
-      { new: true, runValidators: true }
-    );
-
-    if (!updatedUser) {
-      res.status(500).json({
-        success: false,
-        message: 'Failed to update user',
-      });
-      return;
-    }
-
-    // ===== INVALIDATE CACHE =====
-    invalidateCache(`/api/auth/me/${userIdStr}`);
-    invalidateCache(`/api/auth/user/${userIdStr}`);
-    invalidateCache('/api/admin/subscriptions');
-
-    // ===== AUDIT LOG =====
-    adminLogger.info('[Admin] Updated user listing counter', {
-      adminId: (req.user as any)?._id,
-      adminEmail: (req.user as any)?.email,
-      userId: userIdStr,
-      userEmail: user.email,
-      changes: {
-        counterChanged: hasCounterChanged,
-        previousCounter: currentCounter,
-        newCounter: listingsCreatedThisMonth,
-        resetMonthDate: hasResetRequested,
-      },
-      timestamp: new Date().toISOString(),
-    });
-
-    // ===== RETURN SUCCESS RESPONSE =====
-    res.status(200).json({
-      success: true,
-      message: 'Listing counter updated successfully',
-      user: {
-        id: String(updatedUser._id),
-        email: updatedUser.email,
-        name: updatedUser.name,
-        subscription: {
-          tier: updatedUser.subscription?.tier,
-          listingsCreatedThisMonth: updatedUser.subscription?.listingsCreatedThisMonth || 0,
-          monthResetDate: updatedUser.subscription?.monthResetDate,
-          listingsLimit: updatedUser.subscription?.listingsLimit,
-          activeListingsCount: updatedUser.subscription?.activeListingsCount,
-        },
-      },
-    });
-  } catch (error: any) {
-    adminLogger.error('[Admin] Error updating user listing counter', {
-      userId: req.params.userId,
-      error: error.message,
-      stack: error.stack,
-    });
-    res.status(500).json({
-      success: false,
-      message: 'Error updating listing counter: ' + (error.message || 'Unknown error'),
-    });
-  }
-};
-
 export default {
   getAllSubscriptions,
   getSubscriptionById,
@@ -1351,15 +770,9 @@ export default {
   activateUserSubscription,
   cancelSubscription,
   deactivateUserSubscription,
-  adjustListingLimit,
-  adjustAgencyListingLimit,
   activateAgencySubscription,
   deactivateAgencySubscription,
   getAgencySubscriptionHistory,
-  getCarryoverStats,
-  updateUserListingCounter,
-  triggerSubscriptionRenewal,
-  updateCarryoverFields,
   getProductConfig,
   getAllProducts,
 };

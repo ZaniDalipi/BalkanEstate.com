@@ -235,6 +235,10 @@ export interface IUser extends Document {
 
   /** First day of the free agency year; it starts once per account. */
   agencyYearStartedAt?: Date;
+  /** When the last plan ended; after a while only a few listings stay online. Empty with a plan. */
+  planEndedAt?: Date;
+  /** The listings they want to keep online when that happens. */
+  keepListings?: mongoose.Types.ObjectId[];
 
   // Legacy Subscription Fields (kept for backwards compatibility - use subscription instead)
   proSubscription?: {
@@ -554,6 +558,8 @@ const UserSchema: Schema = new Schema(
       type: Date,
     },
     // Enterprise tier fields
+    planEndedAt: { type: Date },
+    keepListings: { type: [{ type: Schema.Types.ObjectId, ref: 'Property' }], default: undefined },
     agencyYearStartedAt: {
       type: Date,
     },
@@ -1229,10 +1235,10 @@ UserSchema.methods.getActiveListingsLimit = function (): number {
   // Agents (on paid plan or trial)
   if (this.role === 'agent') {
     if (this.isTrialActive()) {
-      return 10; // Trial agents get 10 active listings
+      return 10; // Trial agents
     }
     if (this.hasActiveSubscription()) {
-      return 50; // Paid agent subscription allows 50 active listings
+      return this.subscription?.listingsLimit ?? 3;
     }
     // Agent with expired trial/subscription - treated as private seller
     return 3;
@@ -1241,7 +1247,7 @@ UserSchema.methods.getActiveListingsLimit = function (): number {
   // Private sellers
   if (this.role === 'private_seller') {
     if (this.hasActiveSubscription()) {
-      return 20; // Paid private sellers get 20 active listings
+      return this.subscription?.listingsLimit ?? 3;
     }
     return 3; // Free private sellers get 3 active listings
   }

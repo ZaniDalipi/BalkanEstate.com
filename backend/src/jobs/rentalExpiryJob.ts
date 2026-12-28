@@ -1,6 +1,6 @@
 import { cronLogger } from '../utils/logger';
 import Property from '../models/Property';
-import User from '../models/User';
+import { endPassedRental } from '../modules/properties';
 import { invalidateCache } from '../middleware/cache';
 
 /**
@@ -10,7 +10,7 @@ import { invalidateCache } from '../middleware/cache';
  * rentedUntil date has passed. Runs hourly via cron.
  *
  * When a property's rentedUntil date expires:
- * 1. Status changes from 'rented' to 'active'
+ * 1. Status changes from 'rented' to 'active', or it stays hidden when the owner has no place left
  * 2. Rental period is saved to rentalHistory
  * 3. Owner's listing count is incremented back
  * 4. Cache is invalidated for immediate visibility
@@ -36,53 +36,10 @@ export const processExpiredRentals = async (): Promise<number> => {
 
   for (const property of expiredRentals) {
     try {
-      // Save rental period to history
-      if (property.rentedAt) {
-        let monthlyRent = property.price;
-        if (property.rentPeriod === 'weekly') monthlyRent = property.price * 4.33;
-        else if (property.rentPeriod === 'daily') monthlyRent = property.price * 30;
-
-        await Property.updateOne(
-          { _id: property._id },
-          {
-            $push: {
-              rentalHistory: {
-                startDate: property.rentedAt,
-                endDate: property.rentedUntil,
-                monthlyRent,
-                ...(property.currentTenantName && { tenantName: property.currentTenantName }),
-                ...(property.currentRentalNotes && { notes: property.currentRentalNotes }),
-              },
-            },
-          }
-        );
-      }
-
-      // Mark as active and clear rental fields
-      await Property.updateOne(
-        { _id: property._id },
-        {
-          $set: {
-            status: 'active',
-            availableFrom: new Date(),
-          },
-          $unset: {
-            rentedAt: 1,
-            rentedUntil: 1,
-            currentTenantName: 1,
-            currentRentalNotes: 1,
-          },
-        }
-      );
-
-      // Increment owner's listing count back
-      await User.updateOne(
-        { _id: property.sellerId },
-        { $inc: { listingsCount: 1 } }
-      );
+      const now = await endPassedRental(property);
 
       cronLogger.info(
-        `🏠 Auto-released rental: ${property.title || property._id} (owner: ${property.sellerId})`
+        `🏠 Rental over, now ${now}: ${property.title || property._id} (owner: ${property.sellerId})`
       );
       processed++;
     } catch (error) {

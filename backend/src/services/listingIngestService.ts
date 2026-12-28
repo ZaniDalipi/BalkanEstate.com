@@ -1,8 +1,6 @@
 import ListingSource, { type IListingSource } from '../models/ListingSource';
 import Property from '../models/Property';
 import DeferredListing from '../models/DeferredListing';
-import User from '../models/User';
-import listingLimitService from './listingLimitService';
 import { getAdapter } from './listingAdapters';
 import { normalize } from './listingNormalizerService';
 import { countPending, queueForReview } from './importReviewService';
@@ -35,11 +33,6 @@ export interface IngestStats {
   reviewMode?: boolean;
   /** Owner's total pending review queue after this run (review mode only). */
   pendingReview?: number;
-  monthlyUsage?: {
-    monthlyAllowance: number;
-    created: number;
-    remaining: number;
-  };
 }
 
 interface RunOptions {
@@ -60,105 +53,13 @@ export type IngestProgress = ListingIngestProgress;
 
 const log = cronLogger;
 
-const firstOfNextMonth = (now: Date = new Date()): Date => {
-  const d = new Date(now);
-  d.setUTCMonth(d.getUTCMonth() + 1);
-  d.setUTCDate(1);
-  d.setUTCHours(0, 1, 0, 0);
-  return d;
-};
-
-/**
- * Compute how many *new* listings this user is still allowed to create this
- * calendar month. Free tier with no plan returns 0 (we won't import anything
- * for them). When the source has no userId, returns Infinity (system import).
- */
-const getRemainingMonthlyCapacity = async (
-  source: IListingSource
-): Promise<{ remaining: number; allowance: number; created: number }> => {
-  if (!source.userId) {
-    return { remaining: Number.POSITIVE_INFINITY, allowance: 0, created: 0 };
-  }
-  try {
-    const usage = await listingLimitService.getMonthlyUsage(source.userId.toString());
-    return {
-      remaining: usage.remaining,
-      allowance: usage.monthlyAllowance,
-      created: usage.created,
-    };
-  } catch {
-    // If user has no subscription / no plan we cannot import — return 0
-    return { remaining: 0, allowance: 0, created: 0 };
-  }
-};
-
-/**
- * Mirror the counter updates that propertyController applies on a native
- * create so imported listings are properly "registered" against the user:
- * they count toward the active total, the role-specific bucket, and the
- * profile-visible listings count.
- */
-const incrementUserCountersForImport = async (userId: unknown): Promise<void> => {
-  if (!userId) return;
-  try {
-    const user = await User.findById(userId).select('role').lean();
-    const role = (user as { role?: string } | null)?.role;
-    const roleCountField = role === 'agent' ? 'subscription.agentCount' : 'subscription.privateSellerCount';
-
-    await User.updateOne(
-      { _id: userId },
-      {
-        $inc: {
-          'subscription.listingsCreatedThisMonth': 1,
-          'subscription.activeListingsCount': 1,
-          [roleCountField]: 1,
-          listingsCount: 1,
-          totalListingsCreated: 1,
-        },
-        $setOnInsert: { 'subscription.monthResetDate': new Date() },
-      }
-    );
-  } catch (err) {
-    log.info(`[ingest] failed to increment user counter ${String(userId)}: ${(err as Error).message}`);
-  }
-};
-
-const persistDeferred = async (
-  source: IListingSource,
-  raw: RawListing,
-  scheduledFor: Date
-): Promise<void> => {
-  try {
-    await DeferredListing.findOneAndUpdate(
-      { source: source._id, sourceListingId: raw.id },
-      {
-        $set: {
-          sourceSlug: source.slug,
-          userId: source.userId,
-          rawId: raw.id,
-          rawUrl: raw.url,
-          rawPayload: raw.raw,
-          scheduledFor,
-        },
-        $setOnInsert: { deferredAt: new Date() },
-      },
-      { upsert: true, new: true }
-    );
-  } catch (err) {
-    log.info(
-      `[ingest] failed to defer listing ${raw.id} for source ${source.slug}: ${(err as Error).message}`
-    );
-  }
-};
-
 /**
  * Run a single ListingSource end-to-end: adapter → normalize → upsert by
  * `(source, sourceListingId)`. Errors are caught per-listing so a single
  * malformed item doesn't abort the entire run.
  *
- * Respects the owning user's monthly listing limit: items that would be NEW
- * inserts past the limit are saved as `DeferredListing`s and replayed on the
- * 1st of next month.
+ * A user's own feed publishes nothing here: each listing takes its place from
+ * their plan when they publish it from the review queue.
  */
 export const runSource = async (
   source: IListingSource,
@@ -190,20 +91,6 @@ export const runSource = async (
   source.lastRunAt = new Date();
   await source.save();
 
-  // In review mode the limit is charged when the owner publishes a draft,
-  // not when the feed is fetched.
-  const capacity = reviewMode
-    ? { remaining: Number.POSITIVE_INFINITY, allowance: 0, created: 0 }
-    : await getRemainingMonthlyCapacity(source);
-  let remaining = capacity.remaining;
-  if (capacity.allowance > 0) {
-    stats.monthlyUsage = {
-      monthlyAllowance: capacity.allowance,
-      created: capacity.created,
-      remaining: capacity.remaining,
-    };
-  }
-
   try {
     // Emit a kick-off event so the frontend dock/modal know the run is alive
     // and can transition out of the "discovering" placeholder state before any
@@ -225,7 +112,7 @@ export const runSource = async (
       const since = options.fullRefresh ? undefined : source.lastSuccessAt;
       const limit = options.limit;
       log.info(
-        `[ingest] ${source.slug}: starting (since=${since?.toISOString() ?? 'none'}, limit=${limit ?? 'none'}, remaining=${remaining})`
+        `[ingest] ${source.slug}: starting (since=${since?.toISOString() ?? 'none'}, limit=${limit ?? 'none'})`
       );
       raws = await adapter.fetchListings(source, {
         since,
@@ -266,7 +153,6 @@ export const runSource = async (
       (source.adapterConfig as Record<string, unknown> | undefined)?.rehostImages === true;
     const emitNew =
       (source.adapterConfig as Record<string, unknown> | undefined)?.emitNewListingEvents === true;
-    const deferUntil = firstOfNextMonth();
 
     for (let i = 0; i < raws.length; i++) {
       throwIfCancelled(options.signal);
@@ -304,39 +190,29 @@ export const runSource = async (
         }).select('_id');
         const wasInsert = !existing;
 
-        // Limit only applies to genuinely new listings
-        if (wasInsert && remaining <= 0) {
-          await persistDeferred(source, raw, deferUntil);
-          stats.deferred++;
-        } else {
-          const normalized = await normalize(raw, source, { rehostImages });
-          const property = await Property.findOneAndUpdate(
-            { source: source.slug, sourceListingId: raw.id },
-            {
-              // A listing re-imported under another type (a garage once filed
-              // as 'other') loses the old type's rooms, as a saved edit does.
-              ...typeSafeUpdate(normalized.propertyType, { ...normalized, sourceFetchedAt: new Date() }),
-              $setOnInsert: { createdAt: new Date() },
-            },
-            { upsert: true, new: true, setDefaultsOnInsert: true }
-          );
+        const normalized = await normalize(raw, source, { rehostImages });
+        const property = await Property.findOneAndUpdate(
+          { source: source.slug, sourceListingId: raw.id },
+          {
+            // A listing re-imported under another type (a garage once filed
+            // as 'other') loses the old type's rooms, as a saved edit does.
+            ...typeSafeUpdate(normalized.propertyType, { ...normalized, sourceFetchedAt: new Date() }),
+            $setOnInsert: { createdAt: new Date() },
+          },
+          { upsert: true, new: true, setDefaultsOnInsert: true }
+        );
 
-          if (wasInsert) {
-            stats.imported++;
-            if (source.userId) {
-              await incrementUserCountersForImport(source.userId);
-              remaining--;
-            }
-            if (emitNew && property) emitPropertyCreated(property.toObject());
-            // If this raw item had a deferred copy from a previous run, drop it
-            await DeferredListing.deleteOne({
-              source: source._id,
-              sourceListingId: raw.id,
-            }).catch(() => undefined);
-          } else {
-            stats.updated++;
-            if (property) emitPropertyUpdated(String(property._id), property.toObject());
-          }
+        if (wasInsert) {
+          stats.imported++;
+          if (emitNew && property) emitPropertyCreated(property.toObject());
+          // If this raw item had a deferred copy from a previous run, drop it
+          await DeferredListing.deleteOne({
+            source: source._id,
+            sourceListingId: raw.id,
+          }).catch(() => undefined);
+        } else {
+          stats.updated++;
+          if (property) emitPropertyUpdated(String(property._id), property.toObject());
         }
       } catch (err) {
         stats.failed++;
@@ -357,12 +233,6 @@ export const runSource = async (
           title: (raw.raw as Record<string, unknown>)?.title as string | undefined,
           url: raw.url,
         },
-        monthlyUsage: stats.monthlyUsage
-          ? {
-              monthlyAllowance: stats.monthlyUsage.monthlyAllowance,
-              remaining: Math.max(0, remaining),
-            }
-          : undefined,
       });
     }
 
@@ -379,11 +249,6 @@ export const runSource = async (
       : stats.imported > 0 || stats.updated > 0;
     if (processedOk) {
       source.lastSuccessAt = new Date();
-    }
-    if (stats.deferred > 0) {
-      source.lastErrorMessage =
-        `Reached monthly limit — ${stats.deferred} listing(s) deferred to ${deferUntil.toISOString().slice(0, 10)}.`;
-    } else if (processedOk) {
       source.lastErrorMessage = undefined;
       source.lastErrorCode = undefined;
     }
@@ -439,12 +304,6 @@ export const runSource = async (
     message: stats.errors.length > 0 ? stats.errors[0] : undefined,
     reviewMode: stats.reviewMode,
     pendingReview: stats.pendingReview,
-    monthlyUsage: stats.monthlyUsage
-      ? {
-          monthlyAllowance: stats.monthlyUsage.monthlyAllowance,
-          remaining: Math.max(0, stats.monthlyUsage.remaining),
-        }
-      : undefined,
   });
 
   return stats;

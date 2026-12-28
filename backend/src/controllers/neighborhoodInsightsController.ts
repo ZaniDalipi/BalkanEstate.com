@@ -7,46 +7,11 @@ import {
   sendClaudeError,
   writeNeighbourhoodInsights,
 } from '../modules/ai';
-import User, { type IUser } from '../models/User';
-import Product from '../models/Product';
+import User from '../models/User';
 import { apiLogger } from '../utils/logger';
 import { readQuota, withMonthlyQuota } from '../utils/monthlyQuota';
-import {
-  FREE_TIER_LIMITS,
-  PRO_TIER_LIMITS,
-  ENTERPRISE_TIER_LIMITS,
-  PRO_BUYER_LIMITS,
-} from '../config/subscriptionConstants';
-
-// Usage limits
-const FREE_USER_MONTHLY_LIMIT = FREE_TIER_LIMITS.AI_INSIGHTS; // Free users get 3 insights per month
-
-/** The reports per month of the user's plan (-1 = unlimited). */
-const insightsLimitFor = async (user: IUser, isSubscribed: boolean): Promise<number> => {
-  let monthlyLimit = FREE_USER_MONTHLY_LIMIT;
-  if (isSubscribed && user.subscriptionPlan) {
-    const product = await Product.findOne({ productId: user.subscriptionPlan });
-    const limit = product?.aiInsightsLimit ?? undefined;
-    if (limit === -1) {
-      monthlyLimit = -1; // unlimited
-    } else if (typeof limit === 'number' && limit > 0) {
-      monthlyLimit = limit;
-    } else {
-      // Product doesn't have aiInsightsLimit set - use plan-based defaults
-      const plan = user.subscriptionPlan.toLowerCase();
-      if (plan.includes('enterprise') || plan.includes('agency')) {
-        monthlyLimit = ENTERPRISE_TIER_LIMITS.AI_INSIGHTS;
-      } else if (plan.includes('buyer')) {
-        monthlyLimit = PRO_BUYER_LIMITS.AI_INSIGHTS;
-      } else if (plan.includes('yearly')) {
-        monthlyLimit = PRO_TIER_LIMITS.YEARLY.AI_INSIGHTS;
-      } else if (plan.includes('monthly')) {
-        monthlyLimit = PRO_TIER_LIMITS.MONTHLY.AI_INSIGHTS;
-      }
-    }
-  }
-  return monthlyLimit;
-};
+import { FREE_TIER_LIMITS } from '../config/subscriptionConstants';
+import { resolvePlanLimit } from '../utils/planLimits';
 
 /**
  * Get neighborhood insights for a property location
@@ -111,8 +76,8 @@ export const getNeighborhoodInsights = async (req: Request, res: Response) => {
     }
 
     // Determine usage limit based on subscription plan from DB
-    const isSubscribed = !!user.isSubscribed && user.hasActiveSubscription();
-    const monthlyLimit = await insightsLimitFor(user, isSubscribed);
+    const monthlyLimit = await resolvePlanLimit(user, 'AI_INSIGHTS');
+    const isSubscribed = monthlyLimit === -1 || monthlyLimit > FREE_TIER_LIMITS.AI_INSIGHTS;
 
     try {
       const report = await withMonthlyQuota(
@@ -173,8 +138,8 @@ export const getUsageStats = async (req: Request, res: Response) => {
     }
 
     const { used, resetDate } = readQuota(user, 'neighborhoodInsights');
-    const isSubscribed = !!user.isSubscribed && user.hasActiveSubscription();
-    const monthlyLimit = await insightsLimitFor(user, isSubscribed);
+    const monthlyLimit = await resolvePlanLimit(user, 'AI_INSIGHTS');
+    const isSubscribed = monthlyLimit === -1 || monthlyLimit > FREE_TIER_LIMITS.AI_INSIGHTS;
 
     return res.status(200).json({
       used,

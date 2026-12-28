@@ -1,11 +1,11 @@
 import { date, flag, integer, list, number, oneOf, optional, text } from '../../../shared/validation';
+import { isPromotionDays, PROMOTION_DAYS } from './promotionDays';
 
 /** What an administrator may enter for a code. Everything has bounds, so a slip cannot give unlimited money away. */
 
 const DAY = 86_400_000;
 const MAX_VALID_DAYS = 5 * 366;
 const CODE = /^[A-Za-z0-9_-]+$/;
-export const PROMOTION_DAYS = [7, 15, 30, 60, 90] as const;
 const TIERS = ['featured', 'highlight', 'premium'] as const;
 
 const codeText = text({ min: 3, max: 50, pattern: CODE });
@@ -65,7 +65,7 @@ export const codeMismatch = (
   const percent = (input.discountType ?? 'percentage') === 'percentage';
   if (percent && (input.discountValue <= 0 || input.discountValue > 100)) return { field: 'discountValue', reason: 'must be between 0 and 100 percent' };
   if (input.validFrom && input.validFrom >= input.validUntil) return { field: 'validUntil', reason: 'must be after the first day' };
-  const wrong = input.applicableDurations?.filter((days) => !(PROMOTION_DAYS as readonly number[]).includes(days));
+  const wrong = input.applicableDurations?.filter((days) => !isPromotionDays(days));
   if (wrong?.length) return { field: 'applicableDurations', reason: `must be among ${PROMOTION_DAYS.join(', ')}` };
   return null;
 };

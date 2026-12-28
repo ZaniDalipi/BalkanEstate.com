@@ -6,6 +6,7 @@ import agencyRoutes from '../../../routes/agencyRoutes';
 import agencyDashboardRoutes from '../../../routes/agencyDashboardRoutes';
 import Agency from '../../../models/Agency';
 import AgencyJoinRequest from '../../../models/AgencyJoinRequest';
+import Subscription from '../../../models/Subscription';
 import User from '../../../models/User';
 import { forgetMember } from '..';
 import { appWith, makeAgency, signInAs, type Person } from '../../../__tests__/security/helpers';
@@ -34,6 +35,11 @@ describe('who belongs to an agency', () => {
     expect([refused.status, refused.body.code]).toEqual([403, 'JOIN_REQUEST_REQUIRED']);
 
     await AgencyJoinRequest.create({ agencyId: agency._id, agentId: wanted.id });
+    expect((await add()).body.code).toBe('PRO_REQUIRED');
+    await Subscription.create({
+      userId: wanted.id, productId: 'pro_monthly', store: 'web', status: 'active', startDate: new Date(), expirationDate: new Date(Date.now() + 86_400_000 * 20),
+      price: 25, currency: 'EUR', purchaseToken: 'wanted', transactionId: 'wanted',
+    });
     expect((await add()).status).toBe(200);
     expect((await Agency.findById(agency._id).lean())!.agents.map(String)).toContain(wanted.id);
   });

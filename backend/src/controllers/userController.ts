@@ -2,6 +2,8 @@ import { Request, Response } from 'express';
 import User, { IUser } from '../models/User';
 import Property from '../models/Property';
 import { syncUserStats, initializeUserStats } from '../utils/statsUpdater';
+import { refreshAllAccounts } from '../modules/agencies';
+import { recountListings } from '../modules/properties';
 import { apiLogger } from '../utils/logger';
 
 // Get all agents with their statistics
@@ -129,25 +131,7 @@ export const syncStats = async (req: Request, res: Response): Promise<void> => {
       return;
     }
 
-    // **SYNC SUBSCRIPTION COUNTERS**: Recount all properties and update subscription
-    if (user.subscription) {
-      const existingProperties = await Property.find({
-        sellerId: user._id,
-        status: { $in: ['active', 'pending', 'draft'] }
-      });
-
-      const activeListingsCount = existingProperties.length;
-      const privateSellerCount = existingProperties.filter((p: any) => p.createdAsRole === 'private_seller').length;
-      const agentCount = existingProperties.filter((p: any) => p.createdAsRole === 'agent').length;
-
-      user.subscription.activeListingsCount = activeListingsCount;
-      user.subscription.privateSellerCount = privateSellerCount;
-      user.subscription.agentCount = agentCount;
-
-      await user.save();
-
-      // Subscription counters updated
-    }
+    await recountListings(user._id);
 
     // Get current active listings count
     const activeListings = await Property.countDocuments({
@@ -181,113 +165,12 @@ export const syncStats = async (req: Request, res: Response): Promise<void> => {
  * This endpoint recounts all properties for all users and updates their subscription counters
  * Making the database the single source of truth
  */
-export const syncAllSubscriptionCounters = async (req: Request, res: Response): Promise<void> => {
+export const syncAllSubscriptionCounters = async (_req: Request, res: Response): Promise<void> => {
   try {
-    apiLogger.info('\n📊 Starting subscription counter sync for all users...\n');
-
-    // Get all users
-    const users = await User.find({});
-    apiLogger.info(`Found ${users.length} users to sync`);
-
-    let syncedCount = 0;
-    let errorCount = 0;
-    const results: any[] = [];
-
-    for (const user of users) {
-      try {
-        // Determine tier and limit from proSubscription or default to free
-        let tier: 'free' | 'pro' | 'agency_owner' | 'agency_agent' | 'buyer' = 'free';
-        let listingsLimit = 3;
-
-        if (user.proSubscription?.isActive) {
-          tier = 'pro';
-          listingsLimit = user.proSubscription.totalListingsLimit || 250; // Pro yearly default
-        }
-
-        // Count existing properties for this user
-        const existingProperties = await Property.find({
-          sellerId: user._id,
-          status: { $in: ['active', 'pending', 'draft'] }
-        });
-
-        const activeListingsCount = existingProperties.length;
-        const privateSellerCount = existingProperties.filter((p: any) => p.createdAsRole === 'private_seller').length;
-        const agentCount = existingProperties.filter((p: any) => p.createdAsRole === 'agent').length;
-
-        // Initialize or update subscription object
-        if (!user.subscription) {
-          // Initialize new subscription
-          const legacyCoupons = user.proSubscription?.promotionCoupons;
-          const promotionCoupons = {
-            monthly: tier === 'pro' ? 3 : 0,
-            available: legacyCoupons?.highlightCoupons ?? (tier === 'pro' ? 3 : 0),
-            used: legacyCoupons?.usedHighlightCoupons ?? 0,
-            rollover: 0,
-            lastRefresh: new Date(),
-          };
-
-          user.subscription = {
-            tier,
-            status: 'active',
-            listingsLimit,
-            activeListingsCount,
-            privateSellerCount,
-            agentCount,
-            promotionCoupons,
-            savedSearchesLimit: tier === 'pro' ? 10 : 3,
-            totalPaid: 0,
-            startDate: user.proSubscription?.startedAt || new Date(),
-            expiresAt: user.proSubscription?.expiresAt,
-          };
-        } else {
-          // Update existing subscription counters
-          user.subscription.activeListingsCount = activeListingsCount;
-          user.subscription.privateSellerCount = privateSellerCount;
-          user.subscription.agentCount = agentCount;
-
-          // Sync listingsLimit from proSubscription if available (source of truth)
-          // This preserves plan-specific limits: pro_monthly=20, pro_yearly=250
-          if (user.subscription.tier === 'pro' && user.proSubscription?.totalListingsLimit) {
-            user.subscription.listingsLimit = user.proSubscription.totalListingsLimit;
-          }
-        }
-
-        await user.save();
-
-        results.push({
-          email: user.email,
-          tier,
-          listingsLimit,
-          activeListingsCount,
-          privateSellerCount,
-          agentCount,
-          status: 'synced'
-        });
-
-        syncedCount++;
-        // User synced successfully
-      } catch (error) {
-        apiLogger.error('❌ Error syncing user:', error);
-        errorCount++;
-        results.push({
-          email: user.email,
-          status: 'error',
-          error: error instanceof Error ? error.message : 'Unknown error'
-        });
-      }
-    }
-
-    apiLogger.info(`\n📊 Sync complete: ${syncedCount} synced, ${errorCount} errors\n`);
-
-    res.json({
-      message: 'Subscription counters synced successfully',
-      totalUsers: users.length,
-      syncedCount,
-      errorCount,
-      results
-    });
+    const { total, synced, failed } = await refreshAllAccounts();
+    res.json({ message: 'Subscription counters synced successfully', totalUsers: total, syncedCount: synced, errorCount: failed });
   } catch (error) {
     apiLogger.error('Error syncing all subscription counters:', error);
-    res.status(500).json({ message: 'Server error', error: error instanceof Error ? error.message : 'Unknown error' });
+    res.status(500).json({ message: 'Server error' });
   }
 };

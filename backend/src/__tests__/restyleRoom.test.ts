@@ -161,14 +161,14 @@ describe('restyleRoom controller', () => {
   });
 
   it('does NOT 429 an agency agent even without isSubscribed (regression)', async () => {
-    // Agency agent: premium via embedded subscription, isSubscribed=false, high usage.
+    // Agency agent: premium via embedded subscription, isSubscribed=false, more used than free allows.
     mockFindById.mockResolvedValue({
       _id: 'u2',
       isSubscribed: false,
       subscriptionPlan: null,
       hasActiveSubscription: () => false,
       subscription: { tier: 'agency_agent', status: 'active', expiresAt: FUTURE },
-      roomStyleUsage: { monthlyCount: 500, monthResetDate: FUTURE },
+      roomStyleUsage: { monthlyCount: 20, monthResetDate: FUTURE },
       save: jest.fn(),
     });
     const res = makeRes();
@@ -176,8 +176,8 @@ describe('restyleRoom controller', () => {
 
     expect(res.status).not.toHaveBeenCalledWith(429);
     expect(mockGenerate).toHaveBeenCalledTimes(1);
-    // Unlimited plan → usage counter is NOT incremented.
-    expect(mockTake).not.toHaveBeenCalled();
+    // 50 a month: this one is counted
+    expect(mockTake).toHaveBeenCalledTimes(1);
   });
 
   it('accepts an exterior style (ext-modern) and generates', async () => {
@@ -273,7 +273,7 @@ describe('getRoomStyleUsage controller', () => {
     );
   });
 
-  it('reports unlimited for an agency agent', async () => {
+  it('reports 50 a month for an agency agent', async () => {
     mockFindById.mockResolvedValue({
       _id: 'u5',
       isSubscribed: false,
@@ -286,7 +286,7 @@ describe('getRoomStyleUsage controller', () => {
     await getRoomStyleUsage(makeReq({}, { _id: 'u5' }), res);
 
     expect(res.json).toHaveBeenCalledWith(
-      expect.objectContaining({ limit: -1, remaining: -1, isPremium: true })
+      expect.objectContaining({ limit: 50, remaining: 46, isPremium: true })
     );
   });
 });

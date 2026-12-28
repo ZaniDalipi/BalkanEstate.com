@@ -16,6 +16,10 @@ export type NotificationType =
   | 'agency_join_welcome'   // Welcome notification for agent joining agency
   | 'agency_coupon_redeemed' // Agent redeemed a coupon for your agency
   | 'agency_join_request'   // New join request from an agent
+  | 'agency_membership'     // Agent: what a plan's end or start means for their place in the agency
+  | 'agency_member_plan'    // Owner: an agent's plan, seat or membership changed
+  | 'plan_ending'           // A plan ends in a few days
+  | 'listings_hidden'       // Listings above the free number went offline
   | 'listing_limit_increased' // Listing limit increased by admin
   | 'new_listing'           // New property matches a saved search
   | 'price_drop'            // Price decreased on a watched property
@@ -88,6 +92,10 @@ const NotificationSchema: Schema = new Schema(
         'agency_join_welcome',
         'agency_coupon_redeemed',
         'agency_join_request',
+        'agency_membership',
+        'agency_member_plan',
+        'plan_ending',
+        'listings_hidden',
         'listing_limit_increased',
         'new_listing',
         'price_drop',

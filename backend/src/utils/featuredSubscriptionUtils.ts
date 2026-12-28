@@ -20,23 +20,15 @@ export const FEATURED_INTERVAL_CONFIG: Record<FeaturedSubscriptionInterval, Inte
   '7days': { days: 7, price: 6.99 },
   '14days': { days: 14, price: 11.99 },
   '28days': { days: 28, price: 24.99 },
+  // Not offered any more: kept so that existing records stay readable.
   '90days': { days: 90, price: 49.99 },
-  // Legacy intervals — kept for backward compatibility with existing records.
   weekly: { days: 7, price: 10 },
   monthly: { months: 1, price: 35 },
   yearly: { years: 1, price: 400 },
 };
 
-export const FEATURED_INTERVALS = Object.keys(
-  FEATURED_INTERVAL_CONFIG
-) as FeaturedSubscriptionInterval[];
-
-/** Type guard validating that an arbitrary value is a supported interval. */
-export const isValidFeaturedInterval = (
-  value: unknown
-): value is FeaturedSubscriptionInterval =>
-  typeof value === 'string' &&
-  Object.prototype.hasOwnProperty.call(FEATURED_INTERVAL_CONFIG, value);
+/** What can be chosen: 28 days at most. */
+export const FEATURED_INTERVALS = ['7days', '14days', '28days'] as const satisfies readonly FeaturedSubscriptionInterval[];
 
 /** Base (pre-discount) price in EUR for a given interval. */
 export const getIntervalPrice = (interval: FeaturedSubscriptionInterval): number =>

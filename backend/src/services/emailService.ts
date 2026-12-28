@@ -2710,7 +2710,7 @@ class EmailService {
           <p class="ec-text">Your <strong>${escapeHtml(planName)}</strong> subscription will expire on <strong>${expiryDate.toLocaleDateString()}</strong>.</p>
           <p class="ec-text">Don't lose access to your premium features! Renew your subscription to continue enjoying:</p>
           <ul class="ec-text">
-            <li>Unlimited saved searches</li>
+            <li>More saved searches</li>
             <li>Priority property notifications</li>
             <li>Market insights and analytics</li>
             <li>Ad-free experience</li>
@@ -2899,7 +2899,7 @@ class EmailService {
           <p class="ec-text">You'll continue to have access to premium features until <strong>${details.expiresAt.toLocaleDateString()}</strong>.</p>
           <p class="ec-text">Changed your mind? You can resubscribe anytime to regain access to:</p>
           <ul class="ec-text">
-            <li>Unlimited saved searches</li>
+            <li>More saved searches</li>
             <li>Priority property notifications</li>
             <li>Market insights and analytics</li>
             <li>Ad-free experience</li>
@@ -3204,7 +3204,7 @@ class EmailService {
               <ul style="color: #4b5563; font-size: 14px; line-height: 1.8;" class="ec-text">
                 <li>Premium property listings</li>
                 <li>Priority in search results</li>
-                <li>Unlimited saved searches</li>
+                <li>More saved searches</li>
                 <li>AI-powered property insights</li>
                 <li>Advanced analytics dashboard</li>
                 <li>Priority customer support</li>
@@ -4587,7 +4587,7 @@ Questions? Contact us at support@balkanestateai.com
         <h3 style="color: #fbbf24; font-size: 14px; font-weight: 600; margin: 0 0 8px 0;">✨ What Each Agent Gets</h3>
         <ul style="color: #e2e8f0; font-size: 13px; margin: 0; padding-left: 20px; line-height: 1.6;">
           <li><strong style="color: #fbbf24;">Pro features</strong> included with your agency membership</li>
-          <li><strong style="color: #fbbf24;">${agentListingsLimit} listings per month</strong> under your agency</li>
+          <li><strong style="color: #fbbf24;">${agentListingsLimit} private listings a month</strong>, and the listings your agency shares</li>
           <li><strong style="color: #fbbf24;">Monthly promotion coupons</strong> shared with the team</li>
           <li><strong style="color: #fbbf24;">Priority support</strong> and agency branding</li>
         </ul>
@@ -4652,7 +4652,7 @@ Questions? Contact us at support@balkanestateai.com
     const frontendUrl = process.env.FRONTEND_URL || 'https://balkanestateai.com';
 
     // Default values if not provided
-    const listingsLimit = params.listingsLimit || 750;
+    const listingsLimit = params.listingsLimit || 5000;
     const teamMembersLimit = params.teamMembersLimit || 5;
     const agentCoupons = params.agentCoupons || 5;
     const promotionCoupons = params.promotionCoupons || {
@@ -4669,7 +4669,7 @@ Questions? Contact us at support@balkanestateai.com
       const checkRow = (label: string) =>
         `<tr><td style="padding:8px 0;"><span style="display:inline-block;width:28px;height:28px;background:#059669;border-radius:50%;text-align:center;line-height:28px;font-size:14px;color:white;">&#10003;</span><span style="color:#e2e8f0;font-size:14px;margin-left:12px;">${label}</span></td></tr>`;
       const benefitsRows = [
-        checkRow(`<strong>${listingsLimit} Listings</strong> - Expandable as you grow`),
+        checkRow(`<strong>${listingsLimit} Listings a year</strong>, shared by the team - Expandable as you grow`),
         checkRow(`<strong>${agentCoupons} Agent Coupons</strong> - Each with yearly Pro subscription`),
         checkRow(`<strong>${promotionCoupons.total} Monthly Promotion Coupons</strong>`),
         `<tr><td style="padding:8px 0;padding-left:40px;"><span style="color:#cbd5e1;font-size:13px;">${couponBreakdown}</span></td></tr>`,
@@ -4784,7 +4784,7 @@ Questions? Contact us at support@balkanestateai.com
           <tr>
             <td style="padding: 8px 0;">
               <span style="display: inline-block; width: 28px; height: 28px; background: #059669; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; color: white;">✓</span>
-              <span style="color: #e2e8f0; font-size: 14px; margin-left: 12px;"><strong>${listingsLimit} Listings</strong> - Expandable as you grow</span>
+              <span style="color: #e2e8f0; font-size: 14px; margin-left: 12px;"><strong>${listingsLimit} Listings a year</strong>, shared by the team - Expandable as you grow</span>
             </td>
           </tr>
           <tr>
@@ -4881,7 +4881,7 @@ Questions? Contact us at support@balkanestateai.com
       to: params.email,
       subject: `🎉 Thank You for Choosing Enterprise! Welcome to BalkanEstateᴬᴵ`,
       html,
-      text: `Dear ${params.ownerName},\n\nWe're thrilled to have ${params.agencyName} join the BalkanEstateᴬᴵ Enterprise program!\n\nYour Enterprise Benefits:\n- ${listingsLimit} Listings (expandable)\n- ${agentCoupons} Agent Coupons with yearly Pro subscription\n- ${promotionCoupons.total} Monthly Promotion Coupons (${couponBreakdown})\n- Up to ${teamMembersLimit} Team Members\n- Priority Support\n- Agency Branding\n\nNext Steps:\n1. Check your inbox for ${agentCoupons} agent registration codes\n2. Share codes with your team\n3. Set up your agency profile\n4. Start listing properties!\n\nGo to your dashboard: ${frontendUrl}/agency/dashboard\n\nThank you for trusting us!\n— The BalkanEstateᴬᴵ Team\n\n© ${currentYear} BalkanEstateᴬᴵ`,
+      text: `Dear ${params.ownerName},\n\nWe're thrilled to have ${params.agencyName} join the BalkanEstateᴬᴵ Enterprise program!\n\nYour Enterprise Benefits:\n- ${listingsLimit} Listings a year, shared by the team (expandable)\n- ${agentCoupons} Agent Coupons with yearly Pro subscription\n- ${promotionCoupons.total} Monthly Promotion Coupons (${couponBreakdown})\n- Up to ${teamMembersLimit} Team Members\n- Priority Support\n- Agency Branding\n\nNext Steps:\n1. Check your inbox for ${agentCoupons} agent registration codes\n2. Share codes with your team\n3. Set up your agency profile\n4. Start listing properties!\n\nGo to your dashboard: ${frontendUrl}/agency/dashboard\n\nThank you for trusting us!\n— The BalkanEstateᴬᴵ Team\n\n© ${currentYear} BalkanEstateᴬᴵ`,
       category: 'alerts',
     });
   }
@@ -5022,7 +5022,7 @@ Questions? Contact us at support@balkanestateai.com
               <span style="color: #94a3b8; font-size: 14px;">Listings Limit</span>
             </td>
             <td style="padding: 10px 0; border-bottom: 1px solid #334155; text-align: right;">
-              <span style="color: #ffffff; font-size: 14px; font-weight: 600;" class="ec-text">${params.listingsLimit} listings</span>
+              <span style="color: #ffffff; font-size: 14px; font-weight: 600;" class="ec-text">${params.listingsLimit} private listings a month</span>
             </td>
           </tr>
           <tr>
@@ -5048,8 +5048,8 @@ Questions? Contact us at support@balkanestateai.com
       <div style="background: #1e293b; border-radius: 8px; padding: 20px; margin-bottom: 24px; border-left: 4px solid #10b981;">
         <h3 style="color: #ffffff; font-size: 16px; font-weight: 600; margin: 0 0 12px 0;">✨ What's Included</h3>
         <ul style="color: #e2e8f0; font-size: 14px; margin: 0; padding-left: 20px; line-height: 1.8;">
-          <li><strong style="color: #10b981;">Full Year</strong> of Pro features</li>
-          <li><strong style="color: #10b981;">${params.listingsLimit} active listings</strong> under your name</li>
+          <li><strong style="color: #10b981;">Pro features</strong></li>
+          <li><strong style="color: #10b981;">${params.listingsLimit} private listings a month</strong>, and the listings your agency shares</li>
           <li><strong style="color: #10b981;">Agency branding</strong> on all your listings</li>
           <li><strong style="color: #10b981;">Access to promotion coupons</strong> from your agency</li>
           <li><strong style="color: #10b981;">Priority support</strong> from our team</li>
@@ -5086,7 +5086,7 @@ Questions? Contact us at support@balkanestateai.com
       to: params.agentEmail,
       subject: `🎉 Welcome to ${safeAgencyName}! Your Pro Subscription is Active`,
       html,
-      text: `Hello ${params.agentName}!\n\nGreat news! You've successfully joined ${params.agencyName} and your Pro subscription is now active.\n\nYour Pro Subscription:\n- Plan: Pro (Agency Agent)\n- Listings Limit: ${params.listingsLimit} listings\n- Valid Until: ${expiryDate}\n- Agency: ${params.agencyName}\n\nWhat's Included:\n- Full Year of Pro features\n- ${params.listingsLimit} active listings under your name\n- Agency branding on all your listings\n- Access to promotion coupons from your agency\n- Priority support from our team\n\nView your agency: ${frontendUrl}/agencies/${params.agencyId}\n\n© ${currentYear} BalkanEstateᴬᴵ`,
+      text: `Hello ${params.agentName}!\n\nGreat news! You've successfully joined ${params.agencyName} and your Pro subscription is now active.\n\nYour Pro Subscription:\n- Plan: Pro (Agency Agent)\n- Private listings: ${params.listingsLimit} a month\n- Valid Until: ${expiryDate}\n- Agency: ${params.agencyName}\n\nWhat's Included:\n- Pro features\n- The listings your agency shares\n- Agency branding on all your listings\n- Access to promotion coupons from your agency\n- Priority support from our team\n\nView your agency: ${frontendUrl}/agencies/${params.agencyId}\n\n© ${currentYear} BalkanEstateᴬᴵ`,
       category: 'alerts',
     });
   }
@@ -6231,6 +6231,7 @@ Questions? Contact us at support@balkanestateai.com
 
     const frontendUrl = process.env.FRONTEND_URL || 'https://balkanestateai.com';
     const formatLimit = (n: number) => (n === -1 || n === undefined ? 'Unlimited' : String(n));
+    const period = params.billingPeriod === 'yearly' ? 'year' : 'month';
     const expiryStr = params.expiresAt.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
     const currentYear = new Date().getFullYear();
 
@@ -6249,8 +6250,7 @@ Questions? Contact us at support@balkanestateai.com
         userName:           escapeHtml(params.userName) || 'there',
         planName:           escapeHtml(params.planName),
         listingsLimit:      String(params.listingsLimit),
-        // The listing allowance resets monthly on every plan, yearly ones included
-        billingPeriodLabel: 'month',
+        billingPeriodLabel: period,
         totalCoupons:       String(params.promotionCoupons.total),
         couponBreakdown,
         aiMessagesLabel:    formatLimit(params.aiMessagesLimit),
@@ -6349,7 +6349,7 @@ Questions? Contact us at support@balkanestateai.com
             <td style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.08);">
               <span style="display: inline-block; width: 28px; height: 28px; background: #059669; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; color: white; vertical-align: middle;">✓</span>
               <span style="color: #e2e8f0; font-size: 14px; margin-left: 12px; vertical-align: middle;">
-                <strong style="color: #fbbf24;">${params.listingsLimit}</strong> active listings per month
+                <strong style="color: #fbbf24;">${params.listingsLimit}</strong> listings a ${period}
               </span>
             </td>
           </tr>
@@ -6452,7 +6452,7 @@ Questions? Contact us at support@balkanestateai.com
       to: params.email,
       subject: `🎉 Welcome to ${params.planName} — Your Benefits Are Ready!`,
       html,
-      text: `Hi ${params.userName},\n\nWelcome to ${params.planName}! Your subscription is now active.\n\n- ${params.listingsLimit} listings per month\n- ${params.promotionCoupons.total} promotion coupons/month (${couponBreakdown})\n- ${formatLimit(params.aiMessagesLimit)} AI messages\n- ${formatLimit(params.aiInsightsLimit)} insights/month\n- Unlimited saved searches\n${codesText}\nActive until: ${expiryStr}\nStart posting: ${frontendUrl}/sell\n\n© ${currentYear} BalkanEstateᴬᴵ`,
+      text: `Hi ${params.userName},\n\nWelcome to ${params.planName}! Your subscription is now active.\n\n- ${params.listingsLimit} listings a ${period}\n- ${params.promotionCoupons.total} promotion coupons/month (${couponBreakdown})\n- ${formatLimit(params.aiMessagesLimit)} AI messages\n- ${formatLimit(params.aiInsightsLimit)} insights/month\n- ${formatLimit(params.savedSearchesLimit)} saved searches\n${codesText}\nActive until: ${expiryStr}\nStart posting: ${frontendUrl}/sell\n\n© ${currentYear} BalkanEstateᴬᴵ`,
       category: 'alerts',
     });
   }
@@ -6661,7 +6661,7 @@ Questions? Contact us at support@balkanestateai.com
 
       <div class="info-row">
         <strong>Current Listing Limit:</strong>
-        <span>${params.currentListingLimit} listings/month</span>
+        <span>${params.currentListingLimit} listings</span>
       </div>
 
       <div class="info-row">
@@ -6739,13 +6739,13 @@ Questions? Contact us at support@balkanestateai.com
         <p class="subtitle">Hi ${escapeHtml(params.userName)}, your ${escapeHtml(params.planName)} plan has expired</p>
       </div>
 
-      <p>Because you have <strong>Auto-Renewal enabled</strong>, we're giving you a 7-day grace period to complete your renewal and keep all your benefits uninterrupted.</p>
+      <p>Nothing was charged. You can continue your plan at any time; until then your account follows the free plan.</p>
 
       <div class="highlight">
-        <p>⏰ Grace period ends: <strong>${graceEndStr}</strong></p>
+        <p>⏰ Renew before <strong>${graceEndStr}</strong> to continue the same subscription</p>
       </div>
 
-      <p>During the grace period your subscription remains fully active. Complete your renewal before it ends to avoid any interruption to your service.</p>
+      <p>Your listings stay online for 30 days after your plan ended. After that only the free number stays, and the others come back with a new plan.</p>
 
       <a href="${sanitizeUrlForHtml(params.renewalUrl)}" class="cta-button">Renew My Subscription</a>
 

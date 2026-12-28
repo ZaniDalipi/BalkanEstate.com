@@ -1,7 +1,9 @@
+import { LONGEST_PROMOTION_DAYS } from './promotionDays';
+
 /** Rules for featuring an agency on the agencies page. */
 
 export const TRIAL_DAYS = 7;
-const LONGEST_TRIAL_DAYS = 90;
+const LONGEST_TRIAL_DAYS = LONGEST_PROMOTION_DAYS;
 const DAY = 86_400_000;
 
 export const daysLater = (from: Date, days: number): Date => new Date(from.getTime() + days * DAY);

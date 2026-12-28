@@ -9,6 +9,7 @@ import { AGENCY_PLAN_ID, agencyPlanRuns } from '../domain/agencyYear';
 import type { HeldPlan, Holder, ListingNumbers, Membership } from '../domain/listingPlan';
 import { planKindOf } from '../domain/planAccess';
 
+const YEAR = 365 * 86_400_000;
 const RUNNING = ['active', 'trial', 'grace'];
 const RUNNING_OUT = ['pending_cancellation', 'canceled'];
 
@@ -25,9 +26,9 @@ const kindOfPlan = (subscription: ISubscription, numbers?: ListingNumbers): stri
 const planWithoutRecord = async (userId: unknown, now: Date): Promise<HeldPlan[]> => {
   const user = await User.findById(userId).select('proSubscription').lean();
   const old = user?.proSubscription;
-  if (!old?.isActive || !old.expiresAt || old.expiresAt <= now || await Subscription.exists({ userId })) return [];
+  if (!old?.isActive || (old.expiresAt && old.expiresAt <= now) || await Subscription.exists({ userId })) return [];
   return [{
-    id: `account_${String(userId)}`, productId: old.plan ?? 'pro_monthly', startDate: old.startedAt ?? now, expirationDate: old.expiresAt,
+    id: `account_${String(userId)}`, productId: old.plan ?? 'pro_monthly', startDate: old.startedAt ?? now, expirationDate: old.expiresAt ?? new Date(now.getTime() + YEAR),
     numbers: { tier: 'pro', listingsLimit: old.totalListingsLimit },
   }];
 };

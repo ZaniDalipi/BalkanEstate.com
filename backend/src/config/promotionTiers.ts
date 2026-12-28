@@ -7,7 +7,7 @@
  */
 
 export type PromotionTierType = 'standard' | 'featured' | 'highlight' | 'premium' | 'urgent';
-export type PromotionDuration = 7 | 15 | 30 | 60 | 90;
+export type PromotionDuration = 7 | 15 | 30;
 
 export interface PromotionTierFeature {
   name: string;
@@ -212,29 +212,21 @@ export const PROMOTION_TIERS: Record<PromotionTierType, PromotionTier> = {
 export const PROMOTION_PRICING: PromotionPricing[] = [
   // Standard (Free)
   { tierId: 'standard', duration: 30, price: 0, currency: 'EUR' },
-  { tierId: 'standard', duration: 60, price: 0, currency: 'EUR' },
-  { tierId: 'standard', duration: 90, price: 0, currency: 'EUR' },
 
   // Featured
   { tierId: 'featured', duration: 7, price: 1.99, currency: 'EUR' },
   { tierId: 'featured', duration: 15, price: 3.49, currency: 'EUR', discount: 12, popular: true },
   { tierId: 'featured', duration: 30, price: 5.99, currency: 'EUR', discount: 25 },
-  { tierId: 'featured', duration: 60, price: 9.99, currency: 'EUR', discount: 38 },
-  { tierId: 'featured', duration: 90, price: 13.99, currency: 'EUR', discount: 45 },
 
   // Highlight
   { tierId: 'highlight', duration: 7, price: 3.99, currency: 'EUR' },
   { tierId: 'highlight', duration: 15, price: 6.99, currency: 'EUR', discount: 12, popular: true },
   { tierId: 'highlight', duration: 30, price: 11.99, currency: 'EUR', discount: 25 },
-  { tierId: 'highlight', duration: 60, price: 19.99, currency: 'EUR', discount: 38 },
-  { tierId: 'highlight', duration: 90, price: 27.99, currency: 'EUR', discount: 45 },
 
   // Premium
   { tierId: 'premium', duration: 7, price: 7.99, currency: 'EUR' },
   { tierId: 'premium', duration: 15, price: 13.99, currency: 'EUR', discount: 12, popular: true },
   { tierId: 'premium', duration: 30, price: 23.99, currency: 'EUR', discount: 25 },
-  { tierId: 'premium', duration: 60, price: 39.99, currency: 'EUR', discount: 38 },
-  { tierId: 'premium', duration: 90, price: 55.99, currency: 'EUR', discount: 45 },
 ];
 
 /**

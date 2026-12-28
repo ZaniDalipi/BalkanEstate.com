@@ -7,7 +7,7 @@
 
 import { describe, it, expect } from '@jest/globals';
 
-// Simplified version of the listingLimitService calculation
+// Simplified version of the months calculation
 function getMaxAllowedListings(cycleStartDate: Date, monthlyAllowance: number): number {
   const now = new Date();
   const daysSinceStart = Math.floor((now.getTime() - cycleStartDate.getTime()) / (24 * 60 * 60 * 1000));

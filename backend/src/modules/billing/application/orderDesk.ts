@@ -6,8 +6,10 @@ import { AppError } from '../../../shared/http';
 import { fromMinor } from '../domain/money';
 import type { OrderStatus } from '../domain/orderState';
 import { periodBefore } from '../domain/plan';
+import { planKindOf } from '../domain/planAccess';
 import PaymentOrder, { type IPaymentOrder } from '../infrastructure/models/PaymentOrder';
 import { moveOrder } from '../infrastructure/orders';
+import { agencyPlanTakenBack, planChanged } from '../infrastructure/planChange';
 import { clearUserPlan } from '../infrastructure/userPlan';
 import { fulfilOrder } from './fulfilOrder';
 import { releaseOrderCode } from './releaseOrderCode';
@@ -83,5 +85,7 @@ export const recordRefund = async (orderId: string, adminId: string, reason: str
     user.subscriptionExpiresAt = subscription.expirationDate;
     await user.save();
   }
+  if (planKindOf(moved.productId) === 'agency') await agencyPlanTakenBack(moved.userId);
+  await planChanged(moved.userId);
   return moved;
 };

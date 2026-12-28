@@ -27,6 +27,8 @@ export {
   calculateDiscountedPrice,
 };
 
+import { isPromotionDays } from '../../modules/promotions/domain/promotionDays';
+
 export type { PromotionTierType, PromotionDuration };
 
 /**
@@ -40,7 +42,7 @@ export const isValidTier = (tier: string): tier is PromotionTierType => {
  * Validate promotion duration
  */
 export const isValidDuration = (duration: number): duration is PromotionDuration => {
-  return [7, 15, 30, 60, 90].includes(duration);
+  return isPromotionDays(duration);
 };
 
 /**

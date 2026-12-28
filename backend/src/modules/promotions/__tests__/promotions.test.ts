@@ -87,8 +87,58 @@ describe('promoting a listing', () => {
   });
 });
 
+describe('how long a promotion lasts', () => {
+  const setUp = async (leftDays?: number, duration = 30) => {
+    const seller = await signInAs({ role: 'private_seller' });
+    const listing = await makeListing(seller.id as never);
+    await makeCoupon({ code: 'FREE', maxTotalUses: 50, maxUsesPerUser: 50 });
+    const promotion = leftDays === undefined ? null : await Promotion.create({
+      userId: seller.id, propertyId: listing._id, startDate: soon(leftDays - duration), endDate: soon(leftDays), isActive: true,
+      promotionType: 'featured', promotionTier: 'featured', duration, price: 0, currency: 'EUR', paymentStatus: 'paid',
+    });
+    const extend = (days: number) => request(app).post(`/promotions/${String(promotion?._id)}/extend`).set(seller.auth).send({ duration: days, couponCode: 'FREE' });
+    return { seller, listing, extend, id: promotion?._id };
+  };
+  const daysLeft = async (id: unknown) => ((await Promotion.findById(id))!.endDate.getTime() - Date.now()) / DAY;
+
+  it.each([60, 90])('refuses %i days, also with a coupon', async (duration) => {
+    const { seller, listing } = await setUp();
+    for (const path of ['/promotions', '/promotions/checkout']) {
+      const answer = await request(app).post(path).set(seller.auth).send({ propertyId: String(listing._id), promotionTier: 'featured', duration, couponCode: 'FREE' });
+      expect(answer.status).toBe(400);
+      expect(answer.body).toMatchObject({ code: 'INVALID_DURATION', message: 'A promotion can last 7, 15, 30 days.' });
+    }
+    expect(await Promotion.countDocuments()).toBe(0);
+  });
+
+  it('extends to 30 days from today at most, and says how many days are possible', async () => {
+    const { extend, id } = await setUp(20);
+    const refused = await extend(30);
+    expect(refused.status).toBe(400);
+    expect(refused.body).toMatchObject({ code: 'TOO_LONG', possible: 10, choices: [7] });
+    expect(refused.body.message).toContain('10 more days');
+    expect(await PromotionCoupon.findOne({ code: 'FREE' })).toMatchObject({ currentTotalUses: 0 });
+    expect((await extend(7)).status).toBe(200);
+    expect(await daysLeft(id)).toBeCloseTo(27, 1);
+  });
+
+  it('lets one that already runs longer finish, without extending it', async () => {
+    const { extend, id } = await setUp(80, 90);
+    expect((await extend(7)).body).toMatchObject({ code: 'TOO_LONG', possible: 0, choices: [] });
+    expect(await daysLeft(id)).toBeCloseTo(80, 1);
+  });
+
+  it('says why a coupon for 90 days no longer works', async () => {
+    const { seller } = await setUp();
+    await makeCoupon({ code: 'LONG', applicableDurations: [90] });
+    const answer = await request(app).post('/coupons/validate').set(seller.auth).send({ code: 'LONG', tier: 'featured', duration: 30, price: 10 });
+    expect(answer.status).toBe(400);
+    expect(answer.body.message).toMatch(/30 days at most/);
+  });
+});
+
 describe('featuring an agency', () => {
-  const start = (who: Person, agencyId: unknown, body = {}) => request(app).post(`/agencies/${String(agencyId)}/featured-subscription`).set(who.auth).send({ interval: 'monthly', startTrial: true, ...body });
+  const start = (who: Person, agencyId: unknown, body = {}) => request(app).post(`/agencies/${String(agencyId)}/featured-subscription`).set(who.auth).send({ interval: '28days', startTrial: true, ...body });
 
   it('has one free trial, also for an agency that is made again', async () => {
     const owner = await signInAs({ role: 'agent' });
@@ -104,6 +154,12 @@ describe('featuring an agency', () => {
     await Agency.deleteOne({ _id: agency._id });
     const again = await makeAgency(owner);
     expect((await start(owner, again._id)).body.code).toBe('TRIAL_USED');
+  });
+
+  it.each(['90days', 'monthly', 'yearly'])('is not sold for %s', async (interval) => {
+    const owner = await signInAs({ role: 'agent' });
+    expect((await start(owner, (await makeAgency(owner))._id, { interval })).status).toBe(400);
+    expect(await AgencyFeaturedSubscription.countDocuments()).toBe(0);
   });
 
   it('waits for a payment otherwise, which only an administrator confirms', async () => {

@@ -303,8 +303,11 @@ const PERSONAL_PATH = /\/(my|me|mine)(\/|-|$)/;
 
 export const isPersonalPath = (path: string): boolean => PERSONAL_PATH.test(path);
 
+/** Seats, codes, plans and coupons of a team: they change all the time and are read straight back. */
+const TEAM_PATH = /^\/api\/agencies\/[^/]+\/(team|coupons)\/?$/;
+
 const isBlacklisted = (path: string): boolean => {
-  return isPersonalPath(path) || cacheBlacklist.some(pattern => path.includes(pattern));
+  return isPersonalPath(path) || TEAM_PATH.test(path) || cacheBlacklist.some(pattern => path.includes(pattern));
 };
 
 // In-memory store cleanup (Redis handles TTL natively)
@@ -403,6 +406,17 @@ export const apiCache = (req: Request, res: Response, next: NextFunction): void 
 export const invalidateCache = async (pathPattern: string): Promise<void> => {
   const deleted = await cacheStore.deleteByPattern(pathPattern);
   apiLogger.info(`Cache invalidated for pattern: ${pathPattern} (${deleted} entries)`);
+};
+
+/** For routes whose changes show in cached answers: these are forgotten before the change is answered. */
+export const forgetsOnChange = (...patterns: string[]) => (req: Request, res: Response, next: NextFunction): void => {
+  if (req.method === 'GET') { next(); return; }
+  const answer = res.json.bind(res);
+  res.json = (data: unknown): Response => {
+    if (res.statusCode < 400) for (const pattern of patterns) void invalidateCache(pattern);
+    return answer(data);
+  };
+  next();
 };
 
 export const clearCache = async (): Promise<void> => {

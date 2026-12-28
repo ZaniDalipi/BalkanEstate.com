@@ -131,7 +131,7 @@ const PromotionCouponSchema: Schema = new Schema(
     }],
     applicableDurations: [{
       type: Number,
-      enum: [7, 15, 30, 60, 90],
+      enum: [7, 15, 30, 60, 90], // 60 and 90 only in coupons from before; new ones have 30 at most
     }],
     minimumPurchaseAmount: {
       type: Number,

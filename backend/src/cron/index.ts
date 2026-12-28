@@ -2,6 +2,7 @@ import * as cron from 'node-cron';
 import mongoose from 'mongoose';
 import { cronLogger } from '../utils/logger';
 import AgencyFeaturedSubscription from '../models/AgencyFeaturedSubscription';
+import { regularCheck, remindOfEnding } from '../modules/agencies';
 import { expireUnpaidOrders } from '../modules/billing';
 import { endFeaturedPeriods } from '../modules/promotions';
 import { generateSecureRandomString } from '../utils/secureRandom';
@@ -9,7 +10,6 @@ import Agency from '../models/Agency';
 import User from '../models/User';
 import Subscription from '../models/Subscription';
 import PromotionCoupon from '../models/PromotionCoupon';
-import SubscriptionEvent from '../models/SubscriptionEvent';
 import emailService from '../services/emailService';
 import { updateExpiredSubscriptions } from '../services/subscriptionPaymentService';
 import { runWeeklyStatsJobs } from '../jobs/weeklyStatsJob';
@@ -159,60 +159,14 @@ export const startCronJobs = () => {
     });
   });
 
-  // Auto-expire agency subscriptions - runs every 6 hours (offset by 3 hours from user subscription check)
-  agencySubscriptionExpiryTask = cron.schedule('0 3,9,15,21 * * *', async () => {
-    await withDbConnection('agency subscription expiry', async () => {
+  // What only time changes in agencies and accounts: plans that ended, seats, notices of 7 days, listings to hide - every hour
+  agencySubscriptionExpiryTask = cron.schedule('25 * * * *', async () => {
+    await withDbConnection('agencies and plans check', async () => {
       try {
-        cronLogger.info('🏢 Checking and updating expired agency subscriptions...');
-        const now = new Date();
-
-        const expiredAgencies = await Agency.find({
-          'subscription.status': { $in: ['active', 'trial'] },
-          'subscription.expiresAt': { $lt: now },
-        });
-
-        let processed = 0;
-        for (const agency of expiredAgencies) {
-          agency.subscription.status = 'expired';
-          agency.markModified('subscription');
-          await agency.save();
-
-          // Update owner user record
-          const owner = await User.findById(agency.ownerId);
-          if (owner) {
-            owner.isSubscribed = false;
-            owner.subscriptionStatus = 'expired';
-            await owner.save();
-          }
-
-          // Audit trail
-          try {
-            await SubscriptionEvent.create({
-              subscriptionId: agency._id,
-              userId: agency.ownerId,
-              eventType: 'subscription_expired',
-              store: 'web',
-              previousStatus: 'active',
-              newStatus: 'expired',
-              metadata: {
-                agencyId: String(agency._id),
-                agencyName: agency.name,
-                expiredAt: now,
-                autoExpired: true,
-              },
-            });
-          } catch (eventErr) {
-            cronLogger.error(`Failed to create event for agency ${agency._id}:`, eventErr);
-          }
-
-          processed++;
-        }
-
-        if (processed > 0) {
-          cronLogger.info(`✅ Auto-expired ${processed} agency subscriptions`);
-        }
+        const { agenciesEnded, plansEnded, hidden } = await regularCheck();
+        if (agenciesEnded + plansEnded + hidden > 0) cronLogger.info(`🏢 ${agenciesEnded} agency plans and ${plansEnded} plans ended, ${hidden} listings hidden`);
       } catch (error) {
-        cronLogger.error('Agency subscription expiry cron error:', error);
+        cronLogger.error('Agencies and plans cron error:', error);
       }
     });
   });
@@ -240,12 +194,15 @@ export const startCronJobs = () => {
       threeDaysFromNow.setDate(threeDaysFromNow.getDate() + 3);
       threeDaysFromNow.setHours(23, 59, 59, 999);
 
-      let remindersSent = 0;
+      // Agents are told what exactly they would lose; the general reminder below then leaves them out
+      let remindersSent = await remindOfEnding();
 
       // 1. Send "your subscription will renew" reminders for auto-renewing subscriptions (7 days before)
       const autoRenewingSubscriptions = await Subscription.find({
         status: 'active',
         autoRenewing: true,
+        // Only a store charges by itself; a plan bought on the site ends at its date
+        store: { $in: ['google', 'apple'] },
         expirationDate: { $gte: sevenDaysStart, $lte: sevenDaysEnd },
         renewalReminderSent: { $ne: true }, // Don't send duplicate reminders
       }).populate('userId', 'name email');
@@ -273,7 +230,7 @@ export const startCronJobs = () => {
       // 2. Send "your subscription is expiring" reminders for non-auto-renewing subscriptions (3 days before)
       const expiringSubscriptions = await Subscription.find({
         status: 'active',
-        autoRenewing: false,
+        $or: [{ autoRenewing: false }, { store: { $nin: ['google', 'apple'] } }],
         expirationDate: { $gte: today, $lte: threeDaysFromNow },
         expiryReminderSent: { $ne: true }, // Don't send duplicate reminders
       }).populate('userId', 'name email');

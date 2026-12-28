@@ -1,6 +1,6 @@
 /**
- * An agency member posts on the agency_agent_yearly plan, whatever limit their
- * account had before joining.
+ * An agency member with a code posts on the agency_agent_yearly plan, whatever
+ * limit their account had before joining.
  *
  * Regression: joining gave 30 listings, then the next GET /auth/me took the free
  * default (3) stored on the user for an admin override and put it back, and
@@ -12,10 +12,9 @@ import Agency from '../models/Agency';
 import Product from '../models/Product';
 import Subscription from '../models/Subscription';
 import { getMe } from '../controllers/authController';
-import { joinAgencyByInvitationCode, redeemAgentCoupon } from '../controllers/agencyController';
-import { adjustAgencyListingLimit } from '../controllers/adminSubscriptionController';
+import { postJoinByInvitation, postRedeemCode } from '../modules/agencies';
 import { manageUserSubscription } from '../modules/billing';
-import { effectiveListingLimit } from '../utils/planListingLimit';
+import { patchAgencyListings } from '../modules/billing/presentation/listingAmountController';
 import { createMockUser } from './setup';
 
 jest.mock('../services/emailService');
@@ -67,8 +66,8 @@ describe('joining an agency', () => {
     const { agency } = await makeAgency();
     const user = await makeUser();
 
-    const joined = await call(redeemAgentCoupon, { user, body: { couponCode: COUPON } });
-    expect(joined.statusCode).toBe(200);
+    const joined = await call(postRedeemCode, { user, body: { couponCode: COUPON } });
+    expect(joined.body.code).toBeUndefined();
     expect(joined.body.subscriptionPlan).toBe('agency_agent_yearly');
 
     for (let i = 0; i < 2; i++) {
@@ -81,28 +80,31 @@ describe('joining an agency', () => {
     }
   });
 
-  it.each([3, 20, 250])('keeps the member plan after an invitation code when the old limit was %i', async (old) => {
+  it('an invitation code gives no plan: they keep the Pro they pay for', async () => {
     const { agency } = await makeAgency();
-    const user = await makeUser({
-      activeListingsLimit: old,
-      subscription: { tier: 'pro', status: 'active', listingsLimit: old },
+    const user = await makeUser();
+    const join = () => call(postJoinByInvitation, { user, body: { invitationCode: agency.invitationCode } });
+    expect((await join()).body.code).toBe('PRO_REQUIRED');
+    await makeProduct('pro_monthly', 30);
+    const until = new Date(Date.now() + 20 * DAY);
+    await Subscription.create({
+      userId: user._id, productId: 'pro_monthly', store: 'web', purchaseToken: 'own', transactionId: 'own', status: 'active', startDate: new Date(Date.now() - DAY),
+      expirationDate: until, price: 25, currency: 'EUR',
     });
-
-    const joined = await call(joinAgencyByInvitationCode, { user, body: { invitationCode: agency.invitationCode } });
-    expect(joined.statusCode).toBe(200);
-    expect((await me(user)).subscription).toMatchObject({ tier: 'agency_agent', listingsLimit: MEMBER_LIMIT });
+    expect((await join()).statusCode).toBe(200);
+    const seen = await me(user);
+    expect(seen.subscription).toMatchObject({ tier: 'pro', productId: 'pro_monthly' });
+    expect(new Date(seen.subscription.expiresAt)).toEqual(until);
   });
 
-  it.each(['registration', 'invitation'])('records the plan and its dates on the user after a %s code', async (kind) => {
+  it('records the plan and its dates on the user after a registration code', async () => {
     const { agency } = await makeAgency();
     // Left over from an earlier membership that ended
     const user = await makeUser({
       subscriptionExpiresAt: new Date(Date.now() - DAY),
       subscription: { tier: 'pro', status: 'active', listingsLimit: 3 },
     });
-    const joined = kind === 'registration'
-      ? await call(redeemAgentCoupon, { user, body: { couponCode: COUPON } })
-      : await call(joinAgencyByInvitationCode, { user, body: { invitationCode: agency.invitationCode } });
+    const joined = await call(postRedeemCode, { user, body: { couponCode: COUPON } });
     expect(joined.statusCode).toBe(200);
 
     const [stored, plan] = await Promise.all([User.findById(user._id), Subscription.findOne({ userId: user._id })]);
@@ -114,7 +116,7 @@ describe('joining an agency', () => {
   it('follows the plan when the admin changes its limit', async () => {
     await makeAgency();
     const user = await makeUser();
-    await call(redeemAgentCoupon, { user, body: { couponCode: COUPON } });
+    await call(postRedeemCode, { user, body: { couponCode: COUPON } });
 
     await Product.updateOne({ productId: 'agency_agent_yearly' }, { listingsLimit: 250 });
 
@@ -142,18 +144,18 @@ describe('an account that already joined', () => {
     return { owner, agency, user };
   };
 
-  it('is repaired on the next refresh, keeping what it used this month', async () => {
+  it('is repaired on the next refresh', async () => {
     const { user } = await brokenMember();
     expect((await me(user)).subscription).toMatchObject({
-      tier: 'agency_agent', listingsLimit: MEMBER_LIMIT, listingsCreatedThisMonth: 2,
+      tier: 'agency_agent', listingsLimit: MEMBER_LIMIT,
     });
     const stored = await User.findById(user._id);
     expect(stored!.subscriptionExpiresAt!.getTime()).toBeGreaterThan(Date.now() + 60 * DAY);
   });
 
-  it('keeps a limit an admin gave by hand', async () => {
+  it('follows the plan, not a limit left over from the old rules', async () => {
     const { user } = await brokenMember({ activeListingsLimit: 100 });
-    expect((await me(user)).subscription.listingsLimit).toBe(100);
+    expect((await me(user)).subscription.listingsLimit).toBe(MEMBER_LIMIT);
   });
 
   it('gets no member listings once the agency plan has ended', async () => {
@@ -168,14 +170,13 @@ describe('an account that already joined', () => {
     expect((await me(user)).subscription).toMatchObject({ tier: 'free', listingsLimit: 3 });
   });
 
-  it('keeps a limit an admin gave the whole agency', async () => {
+  it('is not changed when staff add listings to the total of the agency', async () => {
     const { agency, user } = await brokenMember();
     const admin = await makeUser();
-    const res = await call(adjustAgencyListingLimit, {
-      user: admin, params: { agencyId: String(agency._id) }, body: { listingsLimit: 80 },
-    });
+    const res = await call(patchAgencyListings, { user: admin, params: { agencyId: String(agency._id) }, body: { add: 80 } });
     expect(res.statusCode).toBe(200);
-    expect((await me(user)).subscription.listingsLimit).toBe(80);
+    expect(res.body.agency.limit).toBe(580);
+    expect((await me(user)).subscription.listingsLimit).toBe(MEMBER_LIMIT);
   });
 
   it('leaves the owner on the Enterprise tier', async () => {
@@ -209,15 +210,5 @@ describe('an admin giving the member plan', () => {
     const res = await activate(user._id);
     expect(res.statusCode).toBe(400);
     expect(res.body.message).toMatch(/members of an agency/);
-  });
-});
-
-describe('effectiveListingLimit', () => {
-  it('ignores limits from before joining for members only', () => {
-    for (const storedOverride of [0, 3, 10, 20]) {
-      expect(effectiveListingLimit({ tier: 'agency_agent', planLimit: 30, storedOverride })).toBe(30);
-      expect(effectiveListingLimit({ tier: 'pro', planLimit: 250, storedOverride })).toBe(storedOverride);
-    }
-    expect(effectiveListingLimit({ tier: 'pro', planLimit: 250 })).toBe(250);
   });
 });

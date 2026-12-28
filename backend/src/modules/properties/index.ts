@@ -11,3 +11,6 @@ export { getMapClusters } from './presentation/mapClustersController';
 export { COUNTRY_NAMES, countryNamedBy, countryNameOf } from './domain/countryMatch';
 export { PRICE, listingNumberProblems } from './domain/listingNumbers';
 export { countListings, findListings, idsAmong } from './infrastructure/listingRepository';
+export { countListingsOf, recountListings, type ShownCounts } from './application/listingCounters';
+export { endPassedRental, makeAvailable } from './application/endRental';
+export { activateListings } from './application/activateListings';

@@ -3,6 +3,7 @@ import { parseFields } from '../../../shared/validation';
 import { bulkCodeShape, codeMismatch, couponChangeShape, newCodeShape, newCouponShape } from '../domain/codeInput';
 import { couponMisfit } from '../domain/couponRules';
 import { daysLater, trialDaysOf } from '../domain/featuredAgency';
+import { daysToExtend, extendedEnd } from '../domain/promotionDays';
 
 const now = new Date('2026-06-15T12:00:00Z');
 const base = { code: 'SPRING-26', discountValue: 20, validUntil: '2026-07-15' };
@@ -37,6 +38,17 @@ describe('what an administrator may enter for a code', () => {
   });
 });
 
+describe('how far a promotion can be extended', () => {
+  it.each([[0, 30], [20, 10], [25, 5], [30, 0], [80, 0], [-3, 30]])('with %i days left, by %i days', (left, possible) => {
+    expect(daysToExtend(daysLater(now, left), now)).toBe(possible);
+  });
+  it('never past 30 days from today, and never shorter than it was', () => {
+    expect(extendedEnd(daysLater(now, 20), 30, now)).toEqual(daysLater(now, 30));
+    expect(extendedEnd(daysLater(now, 80), 30, now)).toEqual(daysLater(now, 80));
+    expect(extendedEnd(daysLater(now, -5), 7, now)).toEqual(daysLater(now, 7));
+  });
+});
+
 describe('what a coupon fits', () => {
   const coupon = { applicableTiers: ['featured'], applicableDurations: [30], minimumPurchaseAmount: 10 };
   it('checks tier, days and the least amount', () => {
@@ -45,10 +57,12 @@ describe('what a coupon fits', () => {
     expect(couponMisfit(coupon, { tier: 'featured', duration: 7, price: 10 })).toMatch(/30 days/);
     expect(couponMisfit(coupon, { tier: 'featured', duration: 30, price: 9.99 })).toMatch(/10\.00/);
     expect(couponMisfit({}, { price: 0 })).toBeNull();
+    expect(couponMisfit({ applicableDurations: [60, 90] }, { duration: 30, price: 10 })).toMatch(/30 days at most/);
+    expect(couponMisfit({ applicableDurations: [15, 90] }, { duration: 30, price: 10 })).toMatch(/only valid for 15 days/);
   });
   it('gives a longer trial only from a trial coupon, and never a very long one', () => {
     expect(trialDaysOf({ discountType: 'fixed', discountValue: 0, description: '30 day trial' })).toBe(30);
-    expect(trialDaysOf({ discountType: 'fixed', discountValue: 0, description: '999 day trial' })).toBe(90);
+    expect(trialDaysOf({ discountType: 'fixed', discountValue: 0, description: '999 day trial' })).toBe(30);
     expect(trialDaysOf({ discountType: 'fixed', discountValue: 5, description: '30 day trial' })).toBeNull();
     expect(daysLater(now, 7).toISOString()).toBe('2026-06-22T12:00:00.000Z');
   });

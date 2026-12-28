@@ -1,3 +1,4 @@
+import { resolveId } from '../utils/idObfuscation';
 import { Request, Response } from 'express';
 import mongoose from 'mongoose';
 import Agency, { IAgency } from '../models/Agency';
@@ -6,10 +7,14 @@ import User, { IUser } from '../models/User';
 import Inquiry from '../models/Inquiry';
 import Notification from '../models/Notification';
 import { createNotificationWithPush } from '../services/engagementService';
+import { agencyCouponPool } from '../modules/promotions';
 import PromotionCoupon from '../models/PromotionCoupon';
 import { getObjectIdParam } from '../utils/validateParams';
 import { agencyLogger } from '../utils/logger';
 import { archiveDeletedListings } from '../services/listingArchiveService';
+import { refusalError } from '../modules/billing';
+import { activateListings } from '../modules/properties';
+import { answerAppError } from '../shared/http';
 import { agencyRoleOf, canRemoveMember, isManager, memberRecord, workScope } from '../modules/agencyAccess';
 
 /** Whose listings and leads this request may touch: managers the whole team's, members their own. */
@@ -193,11 +198,7 @@ export const getOverview = async (
       topProperties,
       viewsTrend,
       inquiriesTrend,
-      promotionCoupons: {
-        available: agency.promotionCoupons.available,
-        used: agency.promotionCoupons.used,
-        monthly: agency.promotionCoupons.monthly,
-      },
+      promotionCoupons: await agencyCouponPool(agency),
       stats: agency.stats,
     });
   } catch (error: any) {
@@ -517,11 +518,8 @@ export const bulkPropertyAction = async (
 
     const agentUserIds = ownWork(req);
 
-    // Validate all property IDs are valid ObjectIds
-    const validPropertyIds = propertyIds.filter(
-      (id: string) =>
-        mongoose.Types.ObjectId.isValid(id) && /^[a-fA-F0-9]{24}$/.test(id)
-    );
+    // Ids come plain or in the encoded form the API hands out
+    const validPropertyIds = propertyIds.flatMap((id: unknown) => (typeof id === 'string' && resolveId(id)) || []);
 
     if (validPropertyIds.length === 0) {
       res.status(400).json({ message: 'No valid property IDs provided' });
@@ -535,13 +533,19 @@ export const bulkPropertyAction = async (
     };
 
     let affected = 0;
+    let refused = 0;
+    let reason: string | undefined;
+    let why: Record<string, unknown> | undefined;
 
     switch (action) {
       case 'activate': {
-        const result = await Property.updateMany(targetFilter, {
-          $set: { status: 'active' },
-        });
-        affected = result.modifiedCount;
+        const result = await activateListings(targetFilter);
+        // Nothing went online and there is a reason: that is the answer
+        if (result.affected === 0 && result.refusal) throw refusalError(result.refusal);
+        affected = result.affected;
+        refused = result.refused;
+        reason = result.refusal?.message;
+        why = result.refusal ? { ...result.refusal.details, code: result.refusal.code } : undefined;
         break;
       }
       case 'deactivate': {
@@ -580,10 +584,13 @@ export const bulkPropertyAction = async (
     );
 
     res.status(200).json({
-      message: `Bulk action '${action}' completed successfully`,
+      message: refused > 0 ? `${affected} done, ${refused} not: ${reason}` : `Bulk action '${action}' completed successfully`,
       affected,
+      refused,
+      ...(reason ? { reason, why } : {}),
     });
   } catch (error: any) {
+    if (answerAppError(error, res)) return;
     agencyLogger.error('Bulk property action error:', error);
     res.status(500).json({ message: 'Error performing bulk property action' });
   }
@@ -1147,6 +1154,7 @@ export const getFinancial = async (
       },
       promotedListings: promotedCount,
       promotionCoupons: await (async () => {
+        const pool = await agencyCouponPool(agency);
         // Fetch real promotion coupon codes from PromotionCoupon model
         const ownerIdStr = String(agency.ownerId);
         const allAgencyUserIds = [ownerIdStr, ...agency.agents.map((id) => String(id))];
@@ -1187,9 +1195,7 @@ export const getFinancial = async (
         );
 
         return {
-          available: agency.promotionCoupons.available,
-          used: agency.promotionCoupons.used,
-          monthly: agency.promotionCoupons.monthly,
+          ...pool,
           coupons,
         };
       })(),

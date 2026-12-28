@@ -35,6 +35,16 @@ export const planKindOf = (productId: string, product?: PlanNumbers | null): 'pr
 };
 
 /**
+ * Whether buying one plan ends the other. An agency's plan and the one from its
+ * code run next to a Pro of one's own, so neither is ended by it.
+ */
+export const replacesPlan = (bought: string, other: string): boolean => {
+  if (isAgencyAgentProduct(bought) || isAgencyAgentProduct(other)) return false;
+  const [now, before] = [planKindOf(bought), planKindOf(other)];
+  return now === before || before === 'buyer';
+};
+
+/**
  * What a plan gives its holder. One rule for everybody who asks: giving a plan
  * by hand and reading the account back must never disagree about it.
  */

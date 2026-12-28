@@ -1,9 +1,10 @@
 import { Request, Response } from 'express';
 import SavedSearch, { type ISavedSearch } from '../models/SavedSearch';
 import { IUser } from '../models/User';
+import { answerAppError } from '../shared/http';
 import { apiLogger } from '../utils/logger';
 import { getObjectIdParam } from '../utils/validateParams';
-import { MAX_NAME, publicSavedSearch, readNewSavedSearch, seenWith } from '../modules/savedSearches';
+import { MAX_NAME, publicSavedSearch, readNewSavedSearch, saveSearch, seenWith } from '../modules/savedSearches';
 
 /** A saved search as the client gets it. */
 const shown = (search: ISavedSearch) => publicSavedSearch(search.toJSON() as unknown as ISavedSearch);
@@ -51,10 +52,11 @@ export const createSavedSearch = async (
       return;
     }
 
-    const savedSearch = await SavedSearch.create({ userId: String((req.user as IUser)._id), ...asked.value });
+    const savedSearch = await saveSearch(req.user as IUser, asked.value);
 
     res.status(201).json({ savedSearch: shown(savedSearch) });
-  } catch (error: any) {
+  } catch (error: unknown) {
+    if (answerAppError(error, res)) return;
     apiLogger.error('Create saved search error:', error);
     res.status(500).json({ message: 'Error creating saved search' });
   }

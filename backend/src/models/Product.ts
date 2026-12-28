@@ -57,7 +57,7 @@ export interface IProduct extends Document {
 
   // Seller/Agent Subscription Benefits
   listingsLimit?: number; // 3 online (free), 30 a month or 500 a year (Pro), 5000 a year for the whole agency
-  agencyListings?: number; // Pro: what a member adds to the total of their agency for each paid period
+  agencyListings?: number; // Pro monthly: added to the total of the agency for each paid month. Pro yearly adds its own year (listingsLimit)
   privateListings?: number; // Listings a month as a private seller while in an agency
   promotionCoupons?: number; // Total monthly promotion coupons
 

@@ -99,9 +99,9 @@ export interface IAgency extends Document {
   // Agent Coupon System (5 yearly Pro subscriptions)
   agentCoupons: IAgencyCoupon[];
 
-  // Promotion Coupons (agency-wide pool, 15/month)
+  // Promotion Coupons (agency-wide pool, 5 a month)
   promotionCoupons: {
-    monthly: number; // 15
+    monthly: number; // 5
     available: number;
     used: number;
     lastRefresh: Date;
@@ -131,6 +131,10 @@ export interface IAgency extends Document {
     leftAt?: Date;
     isActive: boolean;
     couponCode?: string; // Which coupon they used to join
+    /** Since when they hold a seat without a plan of their own. */
+    seat?: Date;
+    /** No seat was free: until when they can get Pro before their membership ends. */
+    leaveBy?: Date;
   }>;
 
   // Agency admins (users who can manage the agency)
@@ -430,6 +434,8 @@ const AgencySchema: Schema = new Schema(
       couponCode: {
         type: String, // Which coupon code was used to join
       },
+      seat: { type: Date },
+      leaveBy: { type: Date },
     }],
     admins: [{
       type: Schema.Types.ObjectId,
@@ -511,11 +517,11 @@ const AgencySchema: Schema = new Schema(
     promotionCoupons: {
       monthly: {
         type: Number,
-        default: 15,
+        default: 5,
       },
       available: {
         type: Number,
-        default: 15,
+        default: 5,
       },
       used: {
         type: Number,

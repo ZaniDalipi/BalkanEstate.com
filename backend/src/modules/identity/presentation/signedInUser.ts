@@ -37,8 +37,6 @@ export const signedInUser = (user: IUser) => ({
     status: user.subscription.status,
     listingsLimit: user.subscription.listingsLimit,
     activeListingsCount: user.subscription.activeListingsCount,
-    listingsCreatedThisMonth: user.subscription.listingsCreatedThisMonth || 0,
-    monthResetDate: user.subscription.monthResetDate,
     promotionCoupons: user.subscription.promotionCoupons,
     savedSearchesLimit: user.subscription.savedSearchesLimit,
     expiresAt: user.subscription.expiresAt,

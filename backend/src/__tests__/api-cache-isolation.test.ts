@@ -8,7 +8,7 @@ process.env.SKIP_TEST_DB = 'true';
 
 import request from 'supertest';
 import express from 'express';
-import { apiCache, clearCache, invalidateCache, isPersonalPath } from '../middleware/cache';
+import { apiCache, clearCache, forgetsOnChange, invalidateCache, isPersonalPath } from '../middleware/cache';
 
 /** An app whose answers say who asked and how many times the handler really ran. */
 const createApp = () => {
@@ -73,6 +73,36 @@ describe('apiCache', () => {
     expect(second.body.calls).toBe(2);
     expect(first.headers['cache-control']).toBe('private, no-store');
     expect(first.headers['x-cache']).toBeUndefined();
+  });
+});
+
+describe('agencies', () => {
+  const agencyApp = () => {
+    const app = express();
+    let codes = 0;
+    app.use('/api', apiCache);
+    app.use('/api/agencies', forgetsOnChange('/api/agencies'));
+    app.post('/api/agencies/a/codes', (_req, res) => { codes += 1; res.json({ codes }); });
+    app.post('/api/agencies/a/refused', (_req, res) => { codes += 1; res.status(403).json({}); });
+    app.get(['/api/agencies/a', '/api/agencies/a/team'], (_req, res) => { res.json({ codes }); });
+    return app;
+  };
+  const codesAt = async (app: express.Express, path: string) => (await request(app).get(path).set('Authorization', 'Bearer owner')).body.codes;
+
+  it('shows a change straight away, and keeps the answer after a refused one', async () => {
+    const app = agencyApp();
+    expect(await codesAt(app, '/api/agencies/a')).toBe(0);
+    await request(app).post('/api/agencies/a/codes');
+    expect(await codesAt(app, '/api/agencies/a')).toBe(1);
+    await request(app).post('/api/agencies/a/refused');
+    expect(await codesAt(app, '/api/agencies/a')).toBe(1);
+  });
+
+  it('never keeps the seats and plans of a team', async () => {
+    const app = agencyApp();
+    expect(await codesAt(app, '/api/agencies/a/team')).toBe(0);
+    await request(app).post('/api/agencies/a/refused');
+    expect(await codesAt(app, '/api/agencies/a/team')).toBe(1);
   });
 });
 

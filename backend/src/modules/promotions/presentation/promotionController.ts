@@ -10,7 +10,7 @@ import {
 import { AppError, handle } from '../../../shared/http';
 import { flag, integer, objectId, optional, readFields, text, type Reader } from '../../../shared/validation';
 import { fromMinor, toMinor } from '../../billing/domain/money';
-import { PROMOTION_DAYS } from '../domain/codeInput';
+import { daysToExtend, extendedEnd, isPromotionDays, LONGEST_PROMOTION_DAYS, PROMOTION_DAYS } from '../domain/promotionDays';
 import { grantPromotion } from '../application/grantPromotion';
 import { usableCoupon } from '../application/usableCoupon';
 import { withCoupon } from '../application/withCoupon';
@@ -24,8 +24,8 @@ const TIERS: readonly string[] = ['featured', 'highlight', 'premium'];
 const userIdOf = (req: Request): string => String((req.user as IUser)._id);
 const days = (raw: unknown): PromotionDuration => {
   const parsed = integer({ min: 1, max: 365 })(raw);
-  if (parsed.ok === false || !(PROMOTION_DAYS as readonly number[]).includes(parsed.value)) throw AppError.badRequest('INVALID_DURATION', 'Invalid duration', 'duration');
-  return parsed.value as PromotionDuration;
+  if (parsed.ok === false || !isPromotionDays(parsed.value)) throw AppError.badRequest('INVALID_DURATION', `A promotion can last ${PROMOTION_DAYS.join(', ')} days.`, 'duration');
+  return parsed.value;
 };
 const coupon: Reader<string | undefined> = optional(text({ max: 50 }));
 
@@ -119,6 +119,14 @@ const ownPromotion = async (id: string, userId: string): Promise<IPromotion> => 
   return promotion;
 };
 
+const requireRoom = (endDate: Date, duration: PromotionDuration): void => {
+  const possible = daysToExtend(endDate);
+  if (duration <= possible) return;
+  const days = PROMOTION_DAYS.filter((choice) => choice <= possible);
+  const instead = days.length > 0 ? `Choose ${days.join(' or ')} days.` : 'Extend it when fewer days are left.';
+  throw new AppError(400, 'TOO_LONG', `A promotion can run ${LONGEST_PROMOTION_DAYS} days from today at most, so ${possible} more days are possible. ${instead}`, 'duration', { possible, choices: days });
+};
+
 /** POST /api/promotions/:id/extend */
 export const extendPromotion = handle(async (req, res) => {
   const userId = userIdOf(req);
@@ -129,14 +137,14 @@ export const extendPromotion = handle(async (req, res) => {
   const { property, error } = await verifyPropertyOwnership(propertyId, userId);
   if (error || !property) throw AppError.notFound('Property not found');
 
+  requireRoom(promotion.endDate, duration);
+
   const tier = promotion.promotionTier as PromotionTierType;
   const { price, used } = await priced(userId, getPromotionPrice(tier, duration), { propertyId, tier, duration, urgent: false, couponCode, allowance: false, property });
   if (price > 0 || !used) throw notConfigured(price, used?.discount ?? 0);
 
   const extended = await withCoupon({ ...used, userId, useId: promotion._id as never }, async () => {
-    const from = promotion.endDate > new Date() ? promotion.endDate : new Date();
-    const end = new Date(from);
-    end.setDate(end.getDate() + duration);
+    const end = extendedEnd(promotion.endDate, duration);
     promotion.endDate = end;
     promotion.duration += duration;
     promotion.isActive = true;

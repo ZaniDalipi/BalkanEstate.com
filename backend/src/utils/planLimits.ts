@@ -8,7 +8,7 @@ import {
 } from '../config/subscriptionConstants';
 
 /**
- * The monthly limit of an AI feature for a user's real plan.
+ * How much of a feature a user's real plan gives: a month for AI, at once for saved searches.
  *
  * IMPORTANT — why this is not just `user.isSubscribed`:
  * A user's premium access can come from several places, and `isSubscribed` /
@@ -29,9 +29,13 @@ const PRODUCT_FIELDS = {
   AI_MESSAGES: 'aiMessagesLimit',
   ROOM_STYLES: 'roomStyleLimit',
   IMAGE_DESCRIPTIONS: 'imageDescriptionLimit',
+  AI_INSIGHTS: 'aiInsightsLimit',
+  SAVED_SEARCHES: 'savedSearchesLimit',
 } as const;
 
 export type PlanFeature = keyof typeof PRODUCT_FIELDS;
+
+export const UNLIMITED_USES = -1;
 
 // Embedded subscription / Subscription-doc statuses that still grant access.
 const ACTIVE_SUB_STATUSES = ['active', 'trial', 'grace', 'pending_cancellation'];
@@ -51,7 +55,7 @@ const limitFromTier = (tier: string, feature: PlanFeature): number => {
   switch (tier) {
     case 'agency_owner':
     case 'agency_agent':
-      return ENTERPRISE_TIER_LIMITS[feature]; // Unlimited AI usage for agency plans
+      return ENTERPRISE_TIER_LIMITS[feature];
     case 'pro':
       return PRO_TIER_LIMITS.MONTHLY[feature];
     case 'buyer':
@@ -61,16 +65,17 @@ const limitFromTier = (tier: string, feature: PlanFeature): number => {
   }
 };
 
-const limitFromProductId = async (productId: string, feature: PlanFeature): Promise<number> => {
+/** The number staff set for the plan; without one, what the plan's name or tier stands for. */
+const limitFromProductId = async (productId: string, feature: PlanFeature, tier?: string): Promise<number> => {
   const product = await Product.findOne({ productId }).lean();
   const raw = product?.[PRODUCT_FIELDS[feature]];
-  const limit = typeof raw === 'number' ? raw : limitFromPlanString(productId, feature);
+  const limit = typeof raw === 'number' ? raw : tier ? limitFromTier(tier, feature) : limitFromPlanString(productId, feature);
   // Buying something never leaves an account with less than it had for free.
   return limit === -1 ? -1 : Math.max(limit, FREE_TIER_LIMITS[feature]);
 };
 
 /**
- * Resolve the effective monthly limit for a user.
+ * Resolve the effective limit for a user.
  * Returns -1 for unlimited, otherwise the number of uses.
  * Checks (in priority order): embedded subscription tier → isSubscribed+plan →
  * active Subscription document → legacy proSubscription → free tier.
@@ -85,7 +90,7 @@ export const resolvePlanLimit = async (user: any, feature: PlanFeature): Promise
     ACTIVE_SUB_STATUSES.includes(sub.status) &&
     (!sub.expiresAt || new Date(sub.expiresAt) > now);
   if (embeddedActive && sub.tier && sub.tier !== 'free') {
-    return limitFromTier(sub.tier, feature);
+    return user.subscriptionPlan ? limitFromProductId(user.subscriptionPlan, feature, sub.tier) : limitFromTier(sub.tier, feature);
   }
 
   // 2. Direct paid subscription flag + plan (web/stripe/paddle subscribers).

@@ -6,6 +6,7 @@
 
 import Promotion from '../../models/Promotion';
 import User from '../../models/User';
+import { extendedEnd, isPromotionDays, LONGEST_PROMOTION_DAYS } from '../../modules/promotions';
 import { cronLogger } from '../../utils/logger';
 import {
   getPromotionPrice,
@@ -23,14 +24,13 @@ const processPromotion = async (promotion: any, property: any): Promise<boolean>
   }
 
   const promotionTier = promotion.promotionTier as PromotionTierType;
-  const duration = promotion.autoExtendDuration || 30;
-  const extensionPrice = getPromotionPrice(promotionTier, duration as any, false);
+  // A choice from before may still say 60 or 90
+  const duration = isPromotionDays(promotion.autoExtendDuration) ? promotion.autoExtendDuration : LONGEST_PROMOTION_DAYS;
+  const extensionPrice = getPromotionPrice(promotionTier, duration, false);
 
   // Free extension - process directly
   if (extensionPrice <= 0) {
-    const currentEndDate = new Date(promotion.endDate);
-    const newEndDate = new Date(currentEndDate);
-    newEndDate.setDate(newEndDate.getDate() + duration);
+    const newEndDate = extendedEnd(new Date(promotion.endDate), duration);
 
     promotion.endDate = newEndDate;
     promotion.duration = promotion.duration + duration;

@@ -13,7 +13,7 @@ dotenv.config({ path: path.resolve(__dirname, '../../', envFile) });
 
 log.info(`🌍 Environment: ${env.toUpperCase()}`);
 
-const PROMOTION_PLANS = [
+export const PROMOTION_PLANS = [
   // ============================================================================
   // LISTING PROMOTION PLANS
   // ============================================================================
@@ -23,7 +23,7 @@ const PROMOTION_PLANS = [
     name: 'Featured',
     description: 'Priority in search',
     icon: '⭐',
-    pricing: { duration7: 9, duration30: 29, duration90: 69 },
+    pricing: { duration7: 9, duration30: 29 },
     features: ['Top of search', 'Featured badge', '2x visibility'],
     visibilityMultiplier: '2x',
     displayOrder: 1,
@@ -45,7 +45,7 @@ const PROMOTION_PLANS = [
     name: 'Highlight',
     description: 'Stand out',
     icon: '💎',
-    pricing: { duration7: 19, duration30: 49, duration90: 119 },
+    pricing: { duration7: 19, duration30: 49 },
     features: ['Featured benefits', 'Colored highlight', '3x visibility'],
     visibilityMultiplier: '3x',
     displayOrder: 2,
@@ -68,7 +68,7 @@ const PROMOTION_PLANS = [
     name: 'Premium',
     description: 'Homepage featured',
     icon: '🏆',
-    pricing: { duration7: 39, duration30: 99, duration90: 229 },
+    pricing: { duration7: 39, duration30: 99 },
     features: ['Highlight benefits', 'Homepage carousel', '5x visibility'],
     visibilityMultiplier: '5x',
     displayOrder: 3,
@@ -94,7 +94,7 @@ const PROMOTION_PLANS = [
     name: 'Featured Agency',
     description: 'Featured everywhere on the platform',
     icon: '🏢',
-    pricing: { duration7: 6.99, duration14: 11.99, duration28: 24.99, duration90: 49.99 },
+    pricing: { duration7: 6.99, duration14: 11.99, duration28: 24.99 },
     features: [
       'Featured in agency directory',
       'Priority in search results',
@@ -154,11 +154,11 @@ async function seedPromotionPlans() {
     log.info(`📊 Total plans: ${PROMOTION_PLANS.length}`);
     log.info('\n💰 Promotion Plans Summary:');
     log.info('   LISTING PROMOTIONS:');
-    log.info('     Featured: €9/7d, €29/30d, €69/90d (2x visibility)');
-    log.info('     Highlight: €19/7d, €49/30d, €119/90d (3x visibility)');
-    log.info('     Premium: €39/7d, €99/30d, €229/90d (5x visibility)');
+    log.info('     Featured: €9/7d, €29/30d (2x visibility)');
+    log.info('     Highlight: €19/7d, €49/30d (3x visibility)');
+    log.info('     Premium: €39/7d, €99/30d (5x visibility)');
     log.info('   AGENCY PROMOTIONS:');
-    log.info('     Featured Agency: €6.99/7d, €11.99/14d, €24.99/28d, €49.99/90d (3x visibility)');
+    log.info('     Featured Agency: €6.99/7d, €11.99/14d, €24.99/28d (3x visibility)');
 
   } catch (error) {
     log.error('❌ Error seeding promotion plans:', error);
@@ -169,5 +169,5 @@ async function seedPromotionPlans() {
   }
 }
 
-// Run the seed function
-seedPromotionPlans();
+// Only when run directly, not when the plans are imported
+if (require.main === module) void seedPromotionPlans();

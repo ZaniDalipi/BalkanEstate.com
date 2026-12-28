@@ -89,6 +89,7 @@ import savedCityRoutes from './routes/savedCityRoutes';
 import savedSearchRoutes from './routes/savedSearchRoutes';
 import conversationRoutes from './routes/conversationRoutes';
 import paymentRoutes from './routes/paymentRoutes';
+import { myPlanRouter } from './modules/agencies';
 import { payseraWebhookRouter } from './modules/billing';
 import subscriptionRoutes from './routes/subscriptionRoutes';
 import webhookRoutes from './routes/webhookRoutes';
@@ -151,7 +152,6 @@ import { initializeAppStoreService } from './services/appStoreService';
 import { scheduleReconciliation } from './workers/reconciliationWorker';
 import { scheduleExpirationWorker } from './workers/subscriptionExpirationWorker';
 import { startPromotionRefreshWorker } from './workers/promotionRefreshWorker';
-import { startMonthlyResetWorker } from './workers/monthlyResetWorker';
 import { startTrialManagementJob } from './jobs/trialManagementJob';
 import { startCityMarketDataUpdateJob } from './jobs/updateCityMarketData';
 import { ensureAllFeaturedCitiesExist } from './services/cityMarketDataService';
@@ -271,10 +271,6 @@ startCityMarketDataUpdateJob();
 serverLogger.info('✅ City market data update job started (biweekly)');
 
 // Monthly coupon refresh (1st of each month) is scheduled once, in startCronJobs() (src/cron/index.ts)
-
-// Start monthly listing counter reset worker (1st of each month at 00:00 UTC)
-startMonthlyResetWorker();
-serverLogger.info('✅ Monthly listing counter reset worker started');
 
 // Initialize push notification service (VAPID setup)
 initializePushService();
@@ -396,6 +392,7 @@ app.use('/api/agencies', agencyRoutes);
 app.use('/api/agency-dashboard', agencyDashboardRoutes);
 app.use('/api/agency-favorites', agencyFavoriteRoutes);
 app.use('/api/agency-join-requests', agencyJoinRequestRoutes);
+app.use('/api/my-plan', myPlanRouter);
 app.use('/api/agents', agentRoutes);
 app.use('/api/agent-requests', agentRequestRoutes);
 app.use('/api/geocoding', geocodingRoutes);

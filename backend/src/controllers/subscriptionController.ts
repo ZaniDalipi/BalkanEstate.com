@@ -5,7 +5,8 @@ import PaymentRecord from '../models/PaymentRecord';
 import Product from '../models/Product';
 import User from '../models/User';
 import { getGooglePlayService } from '../services/googlePlayService';
-import { currentSubscriptionOf, isGivenByStaff } from '../modules/billing';
+import { refreshAccount } from '../modules/agencies';
+import { currentSubscriptionOf, isGivenByStaff, planChanged } from '../modules/billing';
 import { canUndoCancellation } from '../modules/billing/domain/plan';
 import { subscriptionLogger } from '../utils/logger';
 import { getObjectIdParam } from '../utils/validateParams';
@@ -67,60 +68,11 @@ export const getCurrentSubscription = async (req: Request, res: Response): Promi
 
     // The same answer /auth/me gives: two rules here once showed two different plans
     const holder = await User.findById(userId).select('activeSubscriptionId');
-    let subscription = await currentSubscriptionOf(holder ?? { _id: userId });
-
-    // Safety net: if an agency_coupon subscription doc is still active but the user
-    // is no longer part of an agency, auto-cancel the orphaned doc so the UI
-    // immediately reflects the free tier (prevents stale "Agency Pro" display).
-    if (subscription && subscription.store === 'agency_coupon') {
-      const subUser = await User.findById(userId).select('agencyId subscription').lean();
-      if (!subUser?.agencyId) {
-        // User left/was removed from agency but the Subscription doc wasn't cleaned up
-        subscription.status = 'canceled';
-        subscription.canceledAt = new Date();
-        subscription.expirationDate = new Date();
-        subscription.cancellationReason = 'Agent no longer part of agency (auto-cleanup)';
-        await subscription.save();
-        subscriptionLogger.info(`Auto-canceled orphaned agency_coupon subscription ${subscription._id} for user ${userId} (no agencyId)`);
-        subscription = null;
-      }
-    }
+    const subscription = await currentSubscriptionOf(holder ?? { _id: userId });
 
     if (!subscription) {
-      // No Subscription document found - check user's subscription field (database is source of truth)
+      // Accounts from before subscriptions had records of their own
       const user = await User.findById(userId);
-
-      // Check for agency agent subscription (tier set in database via coupon redemption or getMe sync)
-      // Also verify user still belongs to an agency — if agencyId is cleared, they left/were removed
-      if (user?.subscription?.tier === 'agency_agent' && user.subscription.status === 'active' && user.agencyId) {
-        const expiresAt = user.subscription.expiresAt || new Date(Date.now() + 365 * 24 * 60 * 60 * 1000);
-
-        res.status(200).json({
-          subscription: {
-            _id: `agency_agent_${userId}`,
-            userId: userId,
-            store: 'agency_coupon',
-            productId: 'agency_agent_yearly',
-            startDate: user.agency?.joinedAt || user.createdAt,
-            renewalDate: expiresAt,
-            expirationDate: expiresAt,
-            status: 'active',
-            autoRenewing: false,
-            price: 0,
-            currency: 'EUR',
-            isAcknowledged: true,
-            createdAt: user.agency?.joinedAt || user.createdAt,
-            updatedAt: user.updatedAt,
-            isAgencyAgent: true,
-            agencyId: user.agencyId,
-            agencyName: user.agencyName,
-            listingsLimit: user.subscription.listingsLimit || 30,
-            listingsCreatedThisMonth: user.subscription.listingsCreatedThisMonth || 0,
-            monthResetDate: user.subscription.monthResetDate,
-          },
-        });
-        return;
-      }
 
       // Check for legacy proSubscription (database is source of truth)
       if (user?.proSubscription?.isActive && user.proSubscription.expiresAt && new Date(user.proSubscription.expiresAt) > new Date()) {
@@ -463,56 +415,24 @@ export const syncProSubscription = async (req: Request, res: Response): Promise<
       return;
     }
 
-    const activeSubscription = await currentSubscriptionOf(user);
-
-    if (activeSubscription) {
-      subscriptionLogger.info(`🔄 Syncing Pro subscription for user ${user._id}`);
-
-      // Get product details for benefits
-      const product = await Product.findOne({ productId: activeSubscription.productId });
-
-      // Update/initialize proSubscription based on active subscription (20 listings)
-      user.proSubscription = {
-        isActive: true, // 🔥 THIS IS THE FIX
-        plan: activeSubscription.productId.includes('yearly') ? 'pro_yearly' : 'pro_monthly',
-        expiresAt: activeSubscription.expirationDate,
-        startedAt: activeSubscription.startDate,
-        totalListingsLimit: product?.listingsLimit || 20, // 20 active listings for Pro
-        activeListingsCount: user.proSubscription?.activeListingsCount || 0,
-        privateSellerCount: user.proSubscription?.privateSellerCount || 0,
-        agentCount: user.proSubscription?.agentCount || 0,
-        promotionCoupons: {
-          monthly: product?.promotionCoupons || 3,
-          available: user.proSubscription?.promotionCoupons?.available || (product?.promotionCoupons || 3),
-          used: user.proSubscription?.promotionCoupons?.used || 0,
-          highlightCoupons: product?.highlightedCoupons || 2, // All Pro users get 2 coupons
-          usedHighlightCoupons: user.proSubscription?.promotionCoupons?.usedHighlightCoupons || 0,
-        },
-      };
-
-      user.isSubscribed = true;
-      user.subscriptionPlan = activeSubscription.productId;
-      user.subscriptionExpiresAt = activeSubscription.expirationDate;
-
-      await user.save();
-
-      subscriptionLogger.info(`✅ Pro subscription synced! isActive: ${user.proSubscription?.isActive || false}`);
-
-      res.status(200).json({
-        message: 'Pro subscription synced successfully',
-        user: {
-          id: user._id,
-          email: user.email,
-          isSubscribed: user.isSubscribed,
-          subscriptionPlan: user.subscriptionPlan,
-          subscriptionExpiresAt: user.subscriptionExpiresAt,
-        },
-      });
-    } else {
-      res.status(404).json({
-        message: 'No active subscription found',
-      });
+    const { plan } = await refreshAccount(user);
+    await user.save();
+    await planChanged(user._id);
+    if (!plan) {
+      res.status(404).json({ message: 'No active subscription found' });
+      return;
     }
+
+    res.status(200).json({
+      message: 'Pro subscription synced successfully',
+      user: {
+        id: user._id,
+        email: user.email,
+        isSubscribed: user.isSubscribed,
+        subscriptionPlan: user.subscriptionPlan,
+        subscriptionExpiresAt: user.subscriptionExpiresAt,
+      },
+    });
   } catch (error: any) {
     subscriptionLogger.error('Error syncing Pro subscription:', error);
     res.status(500).json({ message: 'Error syncing Pro subscription' });

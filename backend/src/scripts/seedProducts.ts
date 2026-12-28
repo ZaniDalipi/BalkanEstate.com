@@ -54,6 +54,7 @@ export const PRODUCTS = [
     aiMessagesLimit: 3,
     aiInsightsLimit: 3,
     imageDescriptionLimit: 90, // photos per month: 3 listings with 30 photos
+    roomStyleLimit: 3, // a month
   },
 
   // ============================================================================
@@ -106,6 +107,7 @@ export const PRODUCTS = [
     aiMessagesLimit: -1, // unlimited (rate limited)
     aiInsightsLimit: 30, // a month
     imageDescriptionLimit: -1, // unlimited
+    roomStyleLimit: 50, // a month
   },
 
   // ============================================================================
@@ -146,7 +148,6 @@ export const PRODUCTS = [
     hasFreeTrial: false,
     gracePeriodDays: 3,
     listingsLimit: 500, // a year, may all be posted in one month
-    agencyListings: 500, // added to the agency's total
     privateListings: 35, // a month as a private seller while in an agency
     promotionCoupons: 3, // 2 highlighted + 1 premium per month
     premiumCoupons: 1, // 1 premium placement
@@ -157,6 +158,7 @@ export const PRODUCTS = [
     aiMessagesLimit: -1, // unlimited (rate limited)
     aiInsightsLimit: 30, // a month
     imageDescriptionLimit: -1, // unlimited
+    roomStyleLimit: 50, // a month
   },
 
   // ============================================================================
@@ -209,6 +211,7 @@ export const PRODUCTS = [
     aiMessagesLimit: -1,
     aiInsightsLimit: 30, // a month
     imageDescriptionLimit: -1,
+    roomStyleLimit: 50, // a month
   },
   {
     productId: 'seller_pro_yearly',
@@ -245,7 +248,6 @@ export const PRODUCTS = [
     hasFreeTrial: false,
     gracePeriodDays: 3,
     listingsLimit: 500, // a year, may all be posted in one month
-    agencyListings: 500, // added to the agency's total
     privateListings: 35, // a month as a private seller while in an agency
     promotionCoupons: 3,
     premiumCoupons: 1,
@@ -256,6 +258,7 @@ export const PRODUCTS = [
     aiMessagesLimit: -1,
     aiInsightsLimit: 30, // a month
     imageDescriptionLimit: -1,
+    roomStyleLimit: 50, // a month
   },
   {
     productId: 'seller_enterprise_yearly',
@@ -308,6 +311,7 @@ export const PRODUCTS = [
     aiMessagesLimit: -1,
     aiInsightsLimit: 30, // per person and month
     imageDescriptionLimit: -1, // unlimited
+    roomStyleLimit: 50, // a month
   },
 
   // ============================================================================
@@ -361,6 +365,7 @@ export const PRODUCTS = [
     aiMessagesLimit: -1, // unlimited (rate limited)
     aiInsightsLimit: 30, // per person and month
     imageDescriptionLimit: -1, // unlimited
+    roomStyleLimit: 50, // a month
   },
 
   // ============================================================================
@@ -409,6 +414,7 @@ export const PRODUCTS = [
     aiMessagesLimit: -1, // unlimited (rate limited)
     aiInsightsLimit: 30, // a month
     imageDescriptionLimit: -1, // unlimited
+    roomStyleLimit: 50, // a month
   },
 
   // ============================================================================
@@ -605,11 +611,10 @@ export const PRODUCTS = [
     ],
     targetRole: 'agent' as const,
     displayOrder: 13,
-    badge: 'BEST VALUE',
     badgeColor: 'amber',
     highlighted: false,
-    isActive: true,
-    isVisible: true,
+    isActive: false, // Not sold any more: 28 days is the longest
+    isVisible: false,
     hasFreeTrial: false,
     gracePeriodDays: 0,
     listingsLimit: 0,
@@ -668,10 +673,11 @@ export const PRODUCTS = [
     highlightedCoupons: 0,
     featuredCoupons: 0,
     agentCoupons: 0,
-    savedSearchesLimit: 3,
-    aiMessagesLimit: 50,
+    savedSearchesLimit: -1, // unlimited
+    aiMessagesLimit: -1, // unlimited
     aiInsightsLimit: 30,
     imageDescriptionLimit: 50,
+    roomStyleLimit: 30, // a month
   },
 
   // Alias for existing subscribers created before the buyer_monthly rename
@@ -708,10 +714,11 @@ export const PRODUCTS = [
     highlightedCoupons: 0,
     featuredCoupons: 0,
     agentCoupons: 0,
-    savedSearchesLimit: 3,
-    aiMessagesLimit: 50,
+    savedSearchesLimit: -1, // unlimited
+    aiMessagesLimit: -1, // unlimited
     aiInsightsLimit: 30,
     imageDescriptionLimit: 50,
+    roomStyleLimit: 30, // a month
   },
 
   // ============================================================================
@@ -1073,10 +1080,10 @@ async function seedProducts() {
     log.info(`📊 Total products: ${PRODUCTS.length}`);
     log.info('\n💰 Pricing Summary:');
     log.info('   Free: €0 (3 listings, 3 saved searches, 3 AI messages, 3 insights)');
-    log.info('   Pro Monthly: €25 (20 listings/mo, 3 promo coupons/mo, 20 insights/mo, unlimited AI & searches)');
-    log.info('   Pro Yearly: €200 (250 listings/year, 3 promo coupons/mo, 20 insights/mo, unlimited AI & searches)');
-    log.info('   Enterprise: €1000/year (750 listings, 5 team members, 5 promo coupons, unlimited everything)');
-    log.info('   Agency Agent: €0 (granted via agent registration code, 30 listings/month, unlimited AI & searches)');
+    log.info('   Pro Monthly: €25 (30 listings/mo, 3 promo coupons/mo, 30 insights/mo, 50 searches, unlimited AI)');
+    log.info('   Pro Yearly: €200 (500 listings/year, 3 promo coupons/mo, 30 insights/mo, 50 searches, unlimited AI)');
+    log.info('   Agency: €1000/year (5,000 listings/year shared, 5 team members, 5 promo coupons/mo, unlimited AI)');
+    log.info('   Agency Agent: €0 (granted via agent registration code, 30 private listings/month, 50 searches, unlimited AI)');
     log.info('   Buyer Pro: €3/month (unlimited searches, instant alerts, early access, market insights)');
 
   } catch (error) {

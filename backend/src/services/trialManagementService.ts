@@ -2,6 +2,7 @@ import User, { IUser } from '../models/User';
 import { sendEmail } from './emailService';
 import { TRIAL_LIMITS, FREE_TIER_LIMITS } from '../config/subscriptionConstants';
 import { subscriptionLogger } from '../utils/logger';
+import { clearUserPlan } from '../modules/billing/infrastructure/userPlan';
 import { escapeHtml } from '../utils/escapeHtml';
 
 /**
@@ -315,8 +316,8 @@ export const sendTrialExpirationReminder = async (user: IUser): Promise<void> =>
 
         <p><strong>Monthly Plan Pricing:</strong></p>
         <ul>
-          <li><strong>Agent Plan:</strong> Access to 50 active listings + premium features</li>
-          <li><strong>Private Seller Plan:</strong> 20 active listings</li>
+          <li><strong>Pro Monthly:</strong> 30 listings a month + premium features</li>
+          <li><strong>Pro Yearly:</strong> 500 listings a year + premium features</li>
           <li><strong>Free Plan:</strong> 3 active listings</li>
         </ul>
 
@@ -409,8 +410,8 @@ const sendTrialExpiredEmail = async (user: IUser): Promise<void> => {
         <h3>Want More Features?</h3>
         <p>You can upgrade anytime to access premium features:</p>
         <ul>
-          <li><strong>Private Seller Monthly Plan:</strong> 20 active listings</li>
-          <li><strong>Agent Plan:</strong> 50 active listings + advanced features</li>
+          <li><strong>Pro Monthly:</strong> 30 listings a month + advanced features</li>
+          <li><strong>Pro Yearly:</strong> 500 listings a year + advanced features</li>
           <li><strong>Pay Per Listing:</strong> Need more? Pay for individual extra listings</li>
         </ul>
 
@@ -437,6 +438,7 @@ const sendTrialExpiredEmail = async (user: IUser): Promise<void> => {
  * Expire trial and downgrade user to private_seller
  */
 export const expireTrialAndDowngrade = async (user: IUser): Promise<void> => {
+  clearUserPlan(user);
   // Mark trial as expired
   user.trialExpired = true;
   user.subscriptionStatus = 'expired';
@@ -449,9 +451,6 @@ export const expireTrialAndDowngrade = async (user: IUser): Promise<void> => {
   // Downgrade to private_seller
   user.role = 'private_seller';
   user.activeListingsLimit = FREE_TIER_LIMITS.LISTINGS; // Free tier: 3 active listings
-  user.isSubscribed = false;
-  user.subscriptionPlan = undefined;
-  user.subscriptionProductName = undefined;
 
   // Initialize free subscription for private seller
   if (!user.freeSubscription) {

@@ -4,7 +4,7 @@ import Product, { IProduct } from '../models/Product';
 import Subscription from '../models/Subscription';
 import MonthlyCouponDelivery, { MonthlyCouponDeliveryKind } from '../models/MonthlyCouponDelivery';
 import { sendMonthlyCouponEmail } from './emailService';
-import { generateProSubscriptionCoupons } from './subscriptionPaymentService';
+import { agencyCoupons, proCoupons, type GivenCoupon } from '../modules/promotions';
 import { promotionLogger } from '../utils/logger';
 
 /**
@@ -21,12 +21,6 @@ interface CouponRefreshResult {
   agenciesRefreshed: number;
   emailsSent: number;
   errors: string[];
-}
-
-// End of current month at 23:59:59 UTC
-function endOfCurrentMonth(): Date {
-  const now = new Date();
-  return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 0, 23, 59, 59, 999));
 }
 
 /** Calendar month in UTC as `YYYY-MM` — the period a monthly delivery belongs to. */
@@ -88,7 +82,6 @@ export async function refreshProUserCoupons(): Promise<{ refreshed: number; emai
     return { refreshed: 0, emailsSent: 0, errors: [`Failed to query active Pro subscriptions: ${err}`] };
   }
 
-  const monthEnd = endOfCurrentMonth();
   const period = couponPeriod();
 
   for (const sub of activeProSubscriptions) {
@@ -141,15 +134,9 @@ export async function refreshProUserCoupons(): Promise<{ refreshed: number; emai
       claimed = false; // refreshed — keep the claim even if the email fails below
 
       // Generate actual coupon codes (only for the new monthly allocation)
-      let couponCodes: Array<{ tier: 'highlight' | 'premium' | 'featured'; code: string }> = [];
+      let couponCodes: GivenCoupon[] = [];
       try {
-        couponCodes = await generateProSubscriptionCoupons(
-          String(userId),
-          highlightedAmount,
-          premiumAmount,
-          featuredAmount,
-          monthEnd,
-        );
+        ({ usable: couponCodes } = await proCoupons(String(userId), product));
       } catch (codeErr) {
         errors.push(`Failed to generate coupon codes for ${user.email}: ${codeErr}`);
         // still send email, just without embedded codes
@@ -223,7 +210,6 @@ export async function refreshAgencyCoupons(): Promise<{ refreshed: number; email
     return { refreshed: 0, emailsSent: 0, errors: [`Failed to query active Agency subscriptions: ${err}`] };
   }
 
-  const monthEnd = endOfCurrentMonth();
   const period = couponPeriod();
 
   for (const sub of activeAgencySubscriptions) {
@@ -253,16 +239,9 @@ export async function refreshAgencyCoupons(): Promise<{ refreshed: number; email
       claimedAgencyId = null; // refreshed — keep the claim even if an email fails below
 
       // Generate codes for the owner (shared with the whole agency) — 2-week validity
-      let couponCodes: Array<{ tier: 'highlight' | 'premium' | 'featured'; code: string }> = [];
+      let couponCodes: GivenCoupon[] = [];
       try {
-        couponCodes = await generateProSubscriptionCoupons(
-          String(ownerId),
-          highlightedAmount,
-          premiumAmount,
-          featuredAmount,
-          monthEnd,
-          14, // Agency coupons expire in 2 weeks
-        );
+        ({ usable: couponCodes } = await agencyCoupons(String(ownerId), agencyProduct));
       } catch (codeErr) {
         errors.push(`Failed to generate codes for agency ${agency.name}: ${codeErr}`);
       }

@@ -67,7 +67,6 @@ export const PRO_TIER_LIMITS: {
   };
   YEARLY: {
     LISTINGS: number;
-    AGENCY_LISTINGS: number;
     PRIVATE_LISTINGS: number;
     PROMOTION_COUPONS: number;
     PREMIUM_COUPONS: number;
@@ -94,7 +93,6 @@ export const PRO_TIER_LIMITS: {
   },
   YEARLY: {
     LISTINGS: 500, // a year, may all be posted in one month
-    AGENCY_LISTINGS: 500,
     PRIVATE_LISTINGS: 35,
     PROMOTION_COUPONS: 3, // per month
     PREMIUM_COUPONS: 1,
@@ -126,9 +124,9 @@ export const ENTERPRISE_TIER_LIMITS: {
   PRIVATE_LISTINGS: 30, // a month, the owner's own
   TEAM_MEMBERS: 5,
   PROMOTION_COUPONS: 5,
-  PREMIUM_COUPONS: 1,
+  PREMIUM_COUPONS: 2,
   HIGHLIGHTED_COUPONS: 2,
-  FEATURED_COUPONS: 2,
+  FEATURED_COUPONS: 1,
   AI_INSIGHTS: 30, // per person and month
   SAVED_SEARCHES: 50, // per person
   AI_MESSAGES: -1, // unlimited
@@ -151,9 +149,9 @@ export const AGENCY_TIER_LIMITS = {
     LISTINGS: 5000,
     AGENT_COUPONS: 5, // Monthly agent coupons
     PROMOTION_COUPONS: 5,
-    PREMIUM_COUPONS: 1,
+    PREMIUM_COUPONS: 2,
     HIGHLIGHTED_COUPONS: 2,
-    FEATURED_COUPONS: 2,
+    FEATURED_COUPONS: 1,
     TEAM_MEMBERS: 5,
   },
   YEARLY_LARGE: {
@@ -179,7 +177,7 @@ export const PRO_BUYER_LIMITS = {
   LISTINGS: 0, // Buyers don't create listings
   SAVED_SEARCHES: -1, // unlimited
   AI_MESSAGES: -1, // unlimited
-  AI_INSIGHTS: 50, // per month
+  AI_INSIGHTS: 30, // per month
   IMAGE_DESCRIPTIONS: 50, // photos per month
   ROOM_STYLES: 30, // AI room restyles per month (image generation — capped for cost)
 };

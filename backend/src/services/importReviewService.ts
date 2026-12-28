@@ -7,7 +7,7 @@ import ImportedListingDraft, {
 import ListingSource, { type IListingSource } from '../models/ListingSource';
 import Property, { type IProperty } from '../models/Property';
 import User from '../models/User';
-import listingLimitService from './listingLimitService';
+import { reserveStatus } from '../modules/billing';
 import { geocodeAddress } from './geocodingService';
 import {
   BLOCKING_ISSUES,
@@ -335,34 +335,6 @@ export const updateDraft = async (
   return toDto(draft, source?.name, live ? (live as unknown as Doc) : undefined);
 };
 
-/** Mirror the counters a native listing create bumps (see propertyController). */
-const incrementUserCountersForPublish = async (userId: Types.ObjectId): Promise<void> => {
-  const user = await User.findById(userId).select('role').lean();
-  const role = (user as { role?: string } | null)?.role;
-  const roleCountField = role === 'agent' ? 'subscription.agentCount' : 'subscription.privateSellerCount';
-  await User.updateOne(
-    { _id: userId },
-    {
-      $inc: {
-        'subscription.listingsCreatedThisMonth': 1,
-        'subscription.activeListingsCount': 1,
-        [roleCountField]: 1,
-        listingsCount: 1,
-        totalListingsCreated: 1,
-      },
-    }
-  );
-};
-
-const remainingCapacity = async (userId: Types.ObjectId): Promise<number> => {
-  try {
-    return (await listingLimitService.getMonthlyUsage(String(userId))).remaining;
-  } catch {
-    // No subscription / plan — the user can't create listings.
-    return 0;
-  }
-};
-
 /** Re-geocode when the owner corrected the location the feed sent. */
 const refreshCoordinates = async (data: Doc, original: Doc): Promise<void> => {
   const moved = ['address', 'city', 'country'].some((f) => (data[f] ?? null) !== (original[f] ?? null));
@@ -428,25 +400,32 @@ export const acceptDraft = async (
     return { propertyId: encodeId(String(live._id)), kind: 'update' };
   }
 
-  if ((await remainingCapacity(userId)) <= 0) {
-    throw new ReviewError(
-      'You have reached your monthly listing limit. Upgrade your plan or publish next month.',
-      403,
-      'LISTING_LIMIT_REACHED'
+  // Published before by a request that failed half way: it has its place already
+  const known = await Property.findOne({ source: source.slug, sourceListingId: draft.sourceListingId }).select('_id').lean();
+  const _id = known?._id ?? new Types.ObjectId();
+  const place = await reserveStatus({ _id, sellerId: userId, status: 'draft', createdAsRole: String(data.createdAsRole ?? 'agent') }, 'active');
+  if (place.ok === false) throw new ReviewError(place.refusal.message, 403, 'LISTING_LIMIT_REACHED', { ...place.refusal.details, limitCode: place.refusal.code });
+
+  let property;
+  try {
+    property = await Property.findOneAndUpdate(
+      { source: source.slug, sourceListingId: draft.sourceListingId },
+      {
+        ...typeSafeUpdate(data.propertyType, { ...data, status: 'active', lastRenewed: now, sourceFetchedAt: now }),
+        $setOnInsert: { createdAt: now, _id },
+      },
+      { upsert: true, new: true, setDefaultsOnInsert: true }
     );
+  } catch (error) {
+    await place.release();
+    throw error;
   }
+  // The same draft published twice at once is one listing, so it takes one place
+  if (String(property._id) === String(_id)) await place.keep();
+  else await place.release();
 
-  const property = await Property.findOneAndUpdate(
-    { source: source.slug, sourceListingId: draft.sourceListingId },
-    {
-      ...typeSafeUpdate(data.propertyType, { ...data, status: 'active', lastRenewed: now, sourceFetchedAt: now }),
-      $setOnInsert: { createdAt: now },
-    },
-    { upsert: true, new: true, setDefaultsOnInsert: true }
-  );
-
-  await incrementUserCountersForPublish(userId).catch((err) =>
-    log.info(`[import-review] counter update failed for ${String(userId)}: ${(err as Error).message}`)
+  await User.updateOne({ _id: userId }, { $inc: { listingsCount: 1, totalListingsCreated: 1 } }).catch((err: Error) =>
+    log.info(`[import-review] counter update failed for ${String(userId)}: ${err.message}`)
   );
   await ListingSource.updateOne({ _id: draft.source }, { $inc: { listingsImported: 1 } });
 

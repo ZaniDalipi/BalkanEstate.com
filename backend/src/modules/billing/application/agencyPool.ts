@@ -11,12 +11,13 @@ import { heldPlans, membershipIn } from './holderOf';
 
 type PoolAgency = Pick<IAgency, '_id' | 'ownerId' | 'agents' | 'subscription'>;
 
-/** On their own, or for an agency they were in before. */
-const usedElsewhere = (amountId: unknown, agencyId: unknown): Promise<number> => ListingBooking.countDocuments({ amountId, agencyId: { $ne: agencyId } });
+/** On their own, for an agency they were in before, or set by staff: everything that was not posted for this agency. */
+const usedElsewhere = async (amount: IListingAmount, agencyId: unknown): Promise<number> =>
+  Math.max(0, amount.used - await ListingBooking.countDocuments({ amountId: amount._id, agencyId }));
 
 const asPoolAmount = async (amount: IListingAmount, agencyId: unknown, broughtBy: string | null): Promise<PoolAmount> => ({
   id: String(amount._id), kind: amount.kind, broughtBy, limit: amount.limit, extra: amount.extra, used: amount.used, until: amount.until,
-  usedOutside: broughtBy ? await usedElsewhere(amount._id, agencyId) : 0,
+  usedOutside: broughtBy ? await usedElsewhere(amount, agencyId) : 0,
 });
 
 /** Every amount the agency can use now, the one that ends soonest first. Empty when the agency's plan does not run. */
@@ -71,3 +72,6 @@ export const settleYearOf = async (userId: unknown, now = new Date()): Promise<v
 };
 
 export const poolAgency = (agencyId: unknown) => Agency.findById(agencyId).select('ownerId agents subscription');
+
+/** How many listings a member's own Pro adds to their agency. */
+export const proShare = (plans: Parameters<typeof agencyShare>[0], now = new Date()): number => agencyShare(plans, now)?.limit ?? 0;

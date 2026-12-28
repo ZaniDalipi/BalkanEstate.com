@@ -15,7 +15,9 @@ import { validatePassword, passwordContainsUserInfo } from '../utils/passwordVal
 import { sendVerificationEmail } from '../services/emailVerificationService';
 import { allowNewAccount, checkSignIn, confirmPassword, deviceOf, endAllSessions, forgetSecondFactor, openSession, recordSignIn, signedInUser, startSession, tooManyAttempts } from '../modules/identity';
 import { readProfile, readPublicKey, readRoleChange, readSignup } from '../modules/identity/domain/accountFields';
-import { agencyPlanRuns, currentSubscriptionOf, planAccess } from '../modules/billing';
+import { agencyForNewAgent, joinAsNewAgent, refreshAccount, refuseAgencyAtSignup } from '../modules/agencies';
+import { planChanged } from '../modules/billing';
+import { countListingsOf } from '../modules/properties';
 import { forgetMember } from '../modules/agencyAccess';
 import { memberAgencyOf } from '../modules/identity/infrastructure/memberAgency';
 import { AppError, answerAppError } from '../shared/http';
@@ -25,15 +27,10 @@ import { notifyAdmins } from '../services/adminNotificationService';
 import { authLogger } from '../utils/logger';
 import { generateSecureAgentId } from '../utils/secureRandom';
 import { setRefreshTokenCookie } from '../utils/cookieUtils';
-import { FREE_TIER_LIMITS, PRO_TIER_LIMITS, ENTERPRISE_TIER_LIMITS } from '../config/subscriptionConstants';
+import { FREE_TIER_LIMITS } from '../config/subscriptionConstants';
 import { buildFrontendRedirectUrl } from '../utils/redirectValidation';
 import { validateLicenseNumber } from '../utils/licenseValidation';
 import { defaultAvatarOptionsForUser } from '../utils/defaultAvatar';
-import { recordAgencyMemberPlan } from '../services/agencyMemberPlan';
-import {
-  agencyAgentListingLimit,
-  effectiveListingLimit,
-} from '../utils/planListingLimit';
 
 const emailTaken = (): AppError => new AppError(409, 'EMAIL_TAKEN', 'An account with this email already exists', 'email');
 
@@ -112,9 +109,7 @@ export const signup = async (req: Request, res: Response): Promise<void> => {
     // ============================================
 
     let agencyName: string | undefined = undefined;
-    let agencyId: mongoose.Types.ObjectId | undefined = undefined;
     let generatedAgentId: string | undefined = undefined;
-    let verifiedAgency: any = null;
 
     if (sanitizedRole === 'agent') {
       // License number is optional — agents can register without one
@@ -133,23 +128,8 @@ export const signup = async (req: Request, res: Response): Promise<void> => {
         }
       }
 
-      agencyName = 'Independent Agent'; // Default for independent agents
-
-      // If agency invitation code is provided, verify it
-      if (agencyInvitationCode) {
-        verifiedAgency = await Agency.findOne({ invitationCode: agencyInvitationCode.toUpperCase() });
-
-        if (!verifiedAgency) {
-          res.status(400).json({
-            message: 'Invalid agency invitation code. Please check the code and try again.',
-            code: 'INVALID_AGENCY_CODE'
-          });
-          return;
-        }
-
-        agencyName = verifiedAgency.name;
-        agencyId = verifiedAgency._id as unknown as mongoose.Types.ObjectId;
-      }
+      refuseAgencyAtSignup(agencyInvitationCode);
+      agencyName = 'Independent Agent';
 
       // Generate agent ID using secure random
       generatedAgentId = generateSecureAgentId();
@@ -176,7 +156,6 @@ export const signup = async (req: Request, res: Response): Promise<void> => {
       role: sanitizedRole,
       licenseNumber: sanitizedRole === 'agent' && licenseNumber ? licenseNumber : undefined,
       agencyName: agencyName,
-      agencyId: agencyId,
       agentId: generatedAgentId,
       isEmailVerified: false,
       activeListingsLimit,
@@ -190,7 +169,7 @@ export const signup = async (req: Request, res: Response): Promise<void> => {
       }
     });
 
-    // If agent, create Agent record and add to agency
+    // If agent, create Agent record
     if (sanitizedRole === 'agent') {
       try {
         const agentLanguages = languages && languages.length > 0 ? languages : ['English'];
@@ -199,7 +178,6 @@ export const signup = async (req: Request, res: Response): Promise<void> => {
         await Agent.create({
           userId: user._id,
           agencyName: agencyName!,
-          agencyId: agencyId || undefined,
           agentId: generatedAgentId!,
           ...(hasLicense ? { licenseNumber } : {}),
           // Only an admin who has seen the licence can verify it
@@ -208,21 +186,6 @@ export const signup = async (req: Request, res: Response): Promise<void> => {
           languages: agentLanguages,
           isActive: true,
         });
-
-        // Add agent to agency's agents array if agency was provided
-        if (agencyId && verifiedAgency) {
-          const userObjectId = user._id as unknown as mongoose.Types.ObjectId;
-          if (!verifiedAgency.agents.some((aid: any) => aid.toString() === userObjectId.toString())) {
-            verifiedAgency.agents.push(userObjectId);
-            verifiedAgency.totalAgents = verifiedAgency.agents.length;
-
-            const existingLanguages = verifiedAgency.languages || [];
-            const mergedLanguages = [...new Set([...existingLanguages, ...agentLanguages])];
-            verifiedAgency.languages = mergedLanguages;
-
-            await verifiedAgency.save();
-          }
-        }
 
         // Initialize dual-role system for agents
         user.availableRoles = ['agent', 'private_seller'];
@@ -406,6 +369,16 @@ export const login = async (req: Request, res: Response): Promise<void> => {
   }
 };
 
+/** The numbers shown on their account. */
+const countOwnListings = async (user: IUser): Promise<void> => {
+  const counts = await countListingsOf(user._id);
+  user.subscription ??= {
+    tier: 'free', status: 'active', listingsLimit: FREE_TIER_LIMITS.LISTINGS, savedSearchesLimit: FREE_TIER_LIMITS.SAVED_SEARCHES, totalPaid: 0, ...counts,
+    promotionCoupons: { monthly: 0, available: 0, used: 0, rollover: 0, lastRefresh: new Date() },
+  };
+  Object.assign(user.subscription, counts);
+};
+
 // @desc    Get current user
 // @route   GET /api/auth/me
 // @access  Private
@@ -427,344 +400,10 @@ export const getMe = async (req: Request, res: Response): Promise<void> => {
       return;
     }
 
-    // **AUTO-SYNC AGENCY DATA**: Comprehensive sync for users in agencies
-    // This fixes users who joined via coupon before the sync fix was implemented
-    // Membership is what the agency's own lists say, not what the account remembers
-    const memberAgency = await memberAgencyOf(user._id);
-
-    // Determine if this user is the agency owner
-    const isAgencyOwner = !!memberAgency && String(memberAgency.ownerId) === String(user._id);
-
-    // If user is in an agency, sync ALL relevant fields
-    if (memberAgency) {
-      let needsSync = false;
-
-      // Sync top-level agencyId
-      if (!user.agencyId || String(user.agencyId) !== String(memberAgency._id)) {
-        user.agencyId = memberAgency._id as any;
-        needsSync = true;
-      }
-
-      // Sync agencyName (fix "Independent Agent" or missing)
-      if (!user.agencyName || user.agencyName === 'Independent Agent') {
-        user.agencyName = memberAgency.name;
-        needsSync = true;
-      }
-
-      // Sync agency object
-      if (!user.agency) {
-        user.agency = { role: isAgencyOwner ? 'owner' : 'agent' };
-        needsSync = true;
-      }
-      if (!user.agency.agencyId || String(user.agency.agencyId) !== String(memberAgency._id)) {
-        user.agency.agencyId = memberAgency._id as any;
-        user.agency.role = isAgencyOwner ? 'owner' : 'agent';
-        needsSync = true;
-      }
-
-      // Sync subscription based on role (owner = enterprise, agent = agency_agent)
-      // Only while the agency's own plan runs: membership alone gives nothing
-      const planRuns = agencyPlanRuns(memberAgency);
-      if (planRuns && (!user.subscription || user.subscription.tier === 'free')) {
-        const expiresAt = memberAgency.subscription.expiresAt;
-
-        const Product = (await import('../models/Product')).default;
-
-        if (isAgencyOwner) {
-          // Agency owner gets enterprise tier
-          const agencyProduct = await Product.findOne({ productId: 'agency_yearly' }).lean();
-          const enterpriseListingsLimit = agencyProduct?.listingsLimit ?? ENTERPRISE_TIER_LIMITS.LISTINGS;
-          const enterprisePromoCoupons = agencyProduct?.promotionCoupons ?? ENTERPRISE_TIER_LIMITS.PROMOTION_COUPONS;
-
-          user.subscription = {
-            tier: 'agency_owner',
-            status: 'active',
-            listingsLimit: enterpriseListingsLimit,
-            activeListingsCount: user.subscription?.activeListingsCount || 0,
-            privateSellerCount: user.subscription?.privateSellerCount || 0,
-            agentCount: user.subscription?.agentCount || 0,
-            promotionCoupons: { monthly: enterprisePromoCoupons, available: enterprisePromoCoupons, used: 0, rollover: 0, lastRefresh: new Date() },
-            savedSearchesLimit: -1,
-            totalPaid: user.subscription?.totalPaid || 0,
-            expiresAt: expiresAt,
-          };
-          user.isEnterpriseTier = true;
-          user.isSubscribed = true;
-          user.subscriptionPlan = 'agency_yearly';
-        } else {
-          // Regular agency agent
-          const agentProduct = await Product.findOne({ productId: 'agency_agent_yearly' }).lean();
-          const agentListingsLimit = agencyAgentListingLimit(agentProduct);
-
-          const authNextReset = new Date();
-          authNextReset.setDate(authNextReset.getDate() + 30);
-          authNextReset.setHours(0, 0, 0, 0);
-          user.subscription = {
-            tier: 'agency_agent',
-            status: 'active',
-            listingsLimit: agentListingsLimit,
-            activeListingsCount: user.subscription?.activeListingsCount || 0,
-            privateSellerCount: user.subscription?.privateSellerCount || 0,
-            agentCount: user.subscription?.agentCount || 0,
-            monthlyListingsCreated: 0,
-            listingsMonthResetDate: authNextReset,
-            promotionCoupons: { monthly: 0, available: 0, used: 0, rollover: 0, lastRefresh: new Date() },
-            savedSearchesLimit: -1,
-            totalPaid: user.subscription?.totalPaid || 0,
-            expiresAt: expiresAt,
-          };
-        }
-        needsSync = true;
-      }
-
-      // Sync Agent record
-      const agentRecord = await Agent.findOne({ userId: user._id });
-      if (agentRecord && (!agentRecord.agencyId || agentRecord.agencyName === 'Independent Agent')) {
-        agentRecord.agencyId = memberAgency._id as any;
-        agentRecord.agencyName = memberAgency.name;
-        await agentRecord.save();
-        authLogger.info(`🔄 Auto-synced Agent record for user ${user._id}: ${memberAgency.name}`);
-      }
-
-      // **AUTO-CREATE SUBSCRIPTION DOCUMENT**: Ensure agency members have a Subscription document
-      // This is needed because getCurrentSubscription checks the Subscription collection first
-      const Subscription = (await import('../models/Subscription')).default;
-
-      if (planRuns) try {
-        const existingAgentSubscription = await Subscription.findOne({ userId: user._id });
-        // A plan the member pays for themselves is never replaced
-        const paysThemselves = !!existingAgentSubscription && existingAgentSubscription.price > 0 && existingAgentSubscription.isActive();
-        // Include userId so multiple agents sharing the same coupon code don't
-        // collide on the (store, transactionId) compound unique index
-        const agentCouponId = user.agency?.couponCode
-          ? `${user.agency.couponCode}_${user._id}`
-          : `agent_${user._id}`;
-
-        const subExpiresAt = memberAgency.subscription.expiresAt;
-
-        if (paysThemselves) {
-          authLogger.info(`Auto-sync: user ${user._id} keeps the plan they pay for`);
-        } else if (isAgencyOwner && user.subscription?.tier === 'agency_owner') {
-          // Agency owner: ensure they have an enterprise Subscription document
-          if (!existingAgentSubscription) {
-            await Subscription.create({
-              userId: user._id,
-              productId: 'agency_yearly',
-              store: 'agency_creation',
-              purchaseToken: `agency_owner_${user._id}`,
-              transactionId: `agency_owner_${user._id}`,
-              status: 'active',
-              startDate: new Date(),
-              renewalDate: subExpiresAt,
-              expirationDate: subExpiresAt,
-              autoRenewing: true,
-              price: 0,
-              currency: 'EUR',
-              isAcknowledged: true,
-            });
-            authLogger.info(`✅ Auto-created Enterprise Subscription document for agency owner ${user._id}`);
-          } else if (existingAgentSubscription.productId !== 'agency_yearly') {
-            existingAgentSubscription.productId = 'agency_yearly';
-            existingAgentSubscription.store = 'agency_creation';
-            existingAgentSubscription.purchaseToken = `agency_owner_${user._id}`;
-            existingAgentSubscription.transactionId = `agency_owner_${user._id}`;
-            existingAgentSubscription.status = 'active';
-            existingAgentSubscription.expirationDate = subExpiresAt;
-            existingAgentSubscription.renewalDate = subExpiresAt;
-            existingAgentSubscription.expiryReminderSent = false;
-            await existingAgentSubscription.save();
-            authLogger.info(`✅ Auto-updated Subscription to Enterprise for agency owner ${user._id}`);
-          }
-        } else if (!isAgencyOwner && user.subscription?.tier === 'agency_agent') {
-          // Regular agency agent
-          if (!existingAgentSubscription) {
-            await Subscription.create({
-              userId: user._id,
-              productId: 'agency_agent_yearly',
-              store: 'agency_coupon',
-              purchaseToken: agentCouponId,
-              transactionId: agentCouponId,
-              status: 'active',
-              startDate: user.agency?.joinedAt || new Date(),
-              renewalDate: subExpiresAt,
-              expirationDate: subExpiresAt,
-              autoRenewing: true,
-              price: 0,
-              currency: 'EUR',
-              isAcknowledged: true,
-            });
-            authLogger.info(`✅ Auto-created Subscription document for agency agent ${user._id}`);
-          } else if (existingAgentSubscription.productId !== 'agency_agent_yearly') {
-            existingAgentSubscription.productId = 'agency_agent_yearly';
-            existingAgentSubscription.store = 'agency_coupon';
-            existingAgentSubscription.purchaseToken = agentCouponId;
-            existingAgentSubscription.transactionId = agentCouponId;
-            existingAgentSubscription.status = 'active';
-            existingAgentSubscription.price = 0;
-            existingAgentSubscription.autoRenewing = true;
-            existingAgentSubscription.expirationDate = subExpiresAt;
-            existingAgentSubscription.renewalDate = subExpiresAt;
-            existingAgentSubscription.expiryReminderSent = false;
-            await existingAgentSubscription.save();
-            authLogger.info(`✅ Auto-updated Subscription document for agency agent ${user._id}`);
-          }
-        }
-      } catch (subError: any) {
-        // Don't let subscription sync errors break the /me endpoint —
-        // the next request will retry automatically
-        if (subError.code === 11000) {
-          authLogger.warn(`Auto-sync: duplicate subscription key for ${user._id}, skipping`);
-        } else {
-          authLogger.error(`Auto-sync: subscription error for ${user._id}:`, subError);
-        }
-      }
-
-      if (needsSync) {
-        authLogger.info(`🔄 Auto-synced agency data for user ${user._id}: ${memberAgency.name}`);
-      }
-    }
-
-    // **AUTO-MIGRATION & SYNC**: Initialize or sync subscription object
-    const Property = (await import('../models/Property')).default;
-    const Product = (await import('../models/Product')).default;
-
-    // Check if user has an active Pro subscription (legacy or new system)
-    let tier: 'free' | 'pro' | 'agency_owner' | 'agency_agent' | 'buyer' = 'free';
-    let listingsLimit = FREE_TIER_LIMITS.LISTINGS;
-    let promotionCoupons = { monthly: FREE_TIER_LIMITS.PROMOTION_COUPONS, available: FREE_TIER_LIMITS.PROMOTION_COUPONS, used: 0, rollover: 0, lastRefresh: new Date() };
-    let savedSearchesLimit = FREE_TIER_LIMITS.SAVED_SEARCHES;
-    let subscriptionExpiresAt: Date | undefined;
-    let subscriptionStatus: string = 'active';
-    let subscriptionProductId: string | undefined;
-
-    // **CRITICAL: The Subscriptions collection is the source of truth**
-    const dbSubscription = await currentSubscriptionOf(user);
-
-    if (dbSubscription) {
-      const productId = dbSubscription.productId;
-      subscriptionProductId = productId;
-      subscriptionStatus = dbSubscription.status;
-
-      // Look up product limits from DB - single source of truth
-      const dbProduct = productId ? await Product.findOne({ productId }).lean() : null;
-      const access = planAccess(productId, dbProduct, { isMember: !!memberAgency, isOwner: isAgencyOwner });
-      if (access.tier !== 'free') {
-        ({ tier, listingsLimit, savedSearchesLimit } = access);
-        promotionCoupons = { monthly: access.promotionCoupons, available: access.promotionCoupons, used: 0, rollover: 0, lastRefresh: new Date() };
-        subscriptionExpiresAt = dbSubscription.expirationDate;
-      }
-    } else {
-      // **NO VALID SUBSCRIPTION FOUND** - check if user.subscription thinks they have Pro and downgrade
-      // Skip agency tiers — agency_owner and agency_agent get subscriptions via the agency system, not the Subscription collection
-      if (user.subscription && user.subscription.tier !== 'free' && user.subscription.tier !== 'agency_agent' && user.subscription.tier !== 'agency_owner') {
-        subscriptionStatus = 'expired';
-      }
-    }
-
-    // PRIORITY 2: Sync from proSubscription (legacy system) - only if not already Pro from Subscriptions
-    if (tier === 'free' && user.proSubscription?.isActive && !(user.proSubscription.expiresAt && user.proSubscription.expiresAt <= new Date())) {
-      tier = 'pro';
-      // Legacy proSubscription - default to yearly limits
-      listingsLimit = user.proSubscription.totalListingsLimit || PRO_TIER_LIMITS.YEARLY.LISTINGS;
-      if (user.proSubscription.promotionCoupons) {
-        promotionCoupons = {
-          monthly: user.proSubscription.promotionCoupons.monthly || 3,
-          available: user.proSubscription.promotionCoupons.available || 3,
-          used: user.proSubscription.promotionCoupons.used || 0,
-          rollover: 0,
-          lastRefresh: new Date(),
-        };
-      }
-      savedSearchesLimit = -1; // Unlimited for Pro
-      subscriptionExpiresAt = user.proSubscription.expiresAt;
-    }
-
-    // **ALWAYS COUNT** existing active properties from database (single source of truth)
-    const existingProperties = await Property.find({
-      sellerId: user._id,
-      status: { $in: ['active', 'pending', 'draft'] }
-    });
-
-    const activeListingsCount = existingProperties.length;
-    const privateSellerCount = existingProperties.filter((p: any) => p.createdAsRole === 'private_seller').length;
-    const agentCount = existingProperties.filter((p: any) => p.createdAsRole === 'agent').length;
-
-    if (!user.subscription) {
-      // Initialize new subscription
-      user.subscription = {
-        tier,
-        status: subscriptionStatus as 'active' | 'trial' | 'grace' | 'canceled' | 'expired' | 'pending_cancellation',
-        listingsLimit,
-        activeListingsCount,
-        privateSellerCount,
-        agentCount,
-        promotionCoupons,
-        savedSearchesLimit,
-        totalPaid: 0,
-        startDate: user.proSubscription?.startedAt || new Date(),
-        expiresAt: subscriptionExpiresAt || user.proSubscription?.expiresAt,
-      };
-    } else {
-      // Sync existing subscription counters from database
-      user.subscription.activeListingsCount = activeListingsCount;
-      user.subscription.privateSellerCount = privateSellerCount;
-      user.subscription.agentCount = agentCount;
-
-      // **CRITICAL: Always sync tier and status from database truth**
-      // If DB shows Pro (from active or cancelled-but-valid subscription), update to Pro
-      if (tier === 'pro' && user.subscription.tier !== 'pro') {
-        user.subscription.tier = 'pro';
-        user.subscription.listingsLimit = listingsLimit; // Use plan-specific limit (20 or 250)
-        user.subscription.expiresAt = subscriptionExpiresAt;
-      } else if (tier === 'agency_owner' && user.subscription.tier !== 'agency_owner') {
-        user.subscription.tier = 'agency_owner';
-        user.subscription.listingsLimit = listingsLimit; // Use DB Product value (falls back to ENTERPRISE_TIER_LIMITS.LISTINGS)
-        user.subscription.expiresAt = subscriptionExpiresAt;
-      } else if (tier === 'buyer' && user.subscription.tier !== 'buyer' && !(memberAgency && agencyPlanRuns(memberAgency))) {
-        user.subscription.tier = 'buyer';
-        user.subscription.listingsLimit = listingsLimit;
-        user.subscription.savedSearchesLimit = savedSearchesLimit;
-        user.subscription.expiresAt = subscriptionExpiresAt;
-      } else if (tier === 'agency_agent' && dbSubscription) {
-        user.subscription.tier = 'agency_agent';
-        user.subscription.savedSearchesLimit = savedSearchesLimit;
-        recordAgencyMemberPlan(user, dbSubscription);
-      }
-
-      // **AUTO-DOWNGRADE: If NO valid subscription in DB, downgrade to free**
-      // Skip agency tiers — agency_owner and agency_agent get subscriptions via the agency system, not the Subscription collection
-      if (subscriptionStatus === 'expired' && user.subscription.tier !== 'free' && user.subscription.tier !== 'agency_agent' && user.subscription.tier !== 'agency_owner') {
-        user.subscription.tier = 'free';
-        user.subscription.status = 'expired';
-        user.subscription.listingsLimit = FREE_TIER_LIMITS.LISTINGS;
-        user.subscription.promotionCoupons = { monthly: FREE_TIER_LIMITS.PROMOTION_COUPONS, available: FREE_TIER_LIMITS.PROMOTION_COUPONS, used: 0, rollover: 0, lastRefresh: new Date() };
-        user.subscription.savedSearchesLimit = FREE_TIER_LIMITS.SAVED_SEARCHES;
-        user.subscription.expiresAt = undefined;
-      } else {
-        // Sync status from DB
-        user.subscription.status = subscriptionStatus as 'active' | 'trial' | 'grace' | 'canceled' | 'expired' | 'pending_cancellation';
-        if (subscriptionExpiresAt) {
-          user.subscription.expiresAt = subscriptionExpiresAt;
-        }
-      }
-
-      // Sync listingsLimit for all paid tiers based on their actual DB Product value
-      // BUT: respect admin overrides — when an admin manually sets a custom limit
-      // via /admin/subscriptions/listing-limit/:userId, they update both
-      // user.subscription.listingsLimit and user.activeListingsLimit to the same value.
-      // If activeListingsLimit differs from the product default, that's the admin
-      // override and must be preserved (otherwise getMe stomps it on every call).
-      // Agency members are the exception: a limit left from before they joined
-      // (free, trial, Pro monthly) is not an override and gives way to their plan.
-      if (listingsLimit > 0 && user.subscription.tier !== 'free' && user.subscription.tier !== 'buyer') {
-        user.subscription.listingsLimit = effectiveListingLimit({
-          tier: user.subscription.tier,
-          planLimit: listingsLimit,
-          storedOverride: user.activeListingsLimit,
-        });
-      }
-
-    }
+    // The agency's own list says who is in it, and the Subscription records what somebody has.
+    // Being in an agency gives no plan by itself.
+    const { plan, changed } = await refreshAccount(user);
+    await countOwnListings(user);
 
     // Accounts created before avatars were stored have no character of their
     // own, so every surface invented one from whichever id it held and the same
@@ -776,6 +415,8 @@ export const getMe = async (req: Request, res: Response): Promise<void> => {
     }
 
     await user.save();
+    // Their plan ended or came back since the last visit: seats and hidden listings follow now, not at the next check
+    if (changed) await planChanged(user._id);
 
     res.json({
       user: {
@@ -812,11 +453,9 @@ export const getMe = async (req: Request, res: Response): Promise<void> => {
         subscription: user.subscription ? {
           tier: user.subscription.tier,
           status: user.subscription.status,
-          productId: subscriptionProductId,
+          productId: plan?.productId,
           listingsLimit: user.subscription.listingsLimit,
           activeListingsCount: user.subscription.activeListingsCount,
-          listingsCreatedThisMonth: user.subscription.listingsCreatedThisMonth || 0,
-          monthResetDate: user.subscription.monthResetDate,
           privateSellerCount: user.subscription.privateSellerCount,
           agentCount: user.subscription.agentCount,
           promotionCoupons: user.subscription.promotionCoupons,
@@ -1024,7 +663,7 @@ export const switchRole = async (req: Request, res: Response): Promise<void> => 
       return;
     }
 
-    const user = await User.findById(String(currentUser._id));
+    let user = await User.findById(String(currentUser._id));
 
     if (!user) {
       res.status(404).json({ message: 'User not found' });
@@ -1153,22 +792,9 @@ export const switchRole = async (req: Request, res: Response): Promise<void> => 
         }
       }
 
-      let agency = null;
-      let agencyName = 'Independent Agent'; // Default for independent agents
-
-      // If agency invitation code is provided, verify it
-      if (agencyInvitationCode) {
-        agency = await Agency.findOne({ invitationCode: agencyInvitationCode.toUpperCase() });
-
-        if (!agency) {
-          res.status(404).json({
-            message: 'Invalid agency invitation code. Please check the code and try again.'
-          });
-          return;
-        }
-
-        agencyName = agency.name; // Use verified agency name
-      }
+      // Checked before anything changes; joining itself follows once they are an agent
+      const agency = agencyInvitationCode ? await agencyForNewAgent(String(user._id), agencyInvitationCode) : null;
+      const agencyName = (user.agencyId && user.agencyName) || 'Independent Agent';
 
       const generatedAgentId = generateSecureAgentId();
 
@@ -1185,11 +811,6 @@ export const switchRole = async (req: Request, res: Response): Promise<void> => 
         user.licenseVerified = false;
         user.licenseVerificationDate = undefined;
 
-        // Link to agency if one was provided
-        if (agency) {
-          user.agencyId = agency._id as unknown as mongoose.Types.ObjectId;
-        }
-
         // Update role
         user.role = role;
         await user.save({ session });
@@ -1203,7 +824,7 @@ export const switchRole = async (req: Request, res: Response): Promise<void> => 
         if (existingAgentRecord) {
           // Update existing agent record
           existingAgentRecord.agencyName = agencyName;
-          existingAgentRecord.agencyId = agency ? (agency._id as mongoose.Types.ObjectId) : undefined;
+          existingAgentRecord.agencyId = user.agencyId;
           existingAgentRecord.agentId = generatedAgentId;
           existingAgentRecord.licenseNumber = licenseNumber || undefined;
           existingAgentRecord.licenseCountry = licenseCountry || undefined;
@@ -1218,7 +839,7 @@ export const switchRole = async (req: Request, res: Response): Promise<void> => 
           await Agent.create([{
             userId: user._id,
             agencyName: agencyName,
-            agencyId: agency ? agency._id : undefined,
+            agencyId: user.agencyId,
             agentId: generatedAgentId,
             licenseNumber: licenseNumber || undefined,
             licenseCountry: licenseCountry || undefined,
@@ -1227,32 +848,6 @@ export const switchRole = async (req: Request, res: Response): Promise<void> => 
             languages: agentLanguages,
             isActive: true,
           }], { session });
-        }
-
-        // Add agent to agency's agents array if agency was provided
-        if (agency) {
-          const userObjectId = user._id as unknown as mongoose.Types.ObjectId;
-          if (!agency.agents.some(agentId => agentId.toString() === userObjectId.toString())) {
-            agency.agents.push(userObjectId);
-            agency.totalAgents = agency.agents.length;
-
-            // Auto-sync agent languages to agency (merge unique languages)
-            const existingLanguages = agency.languages || [];
-            const mergedLanguages = [...new Set([...existingLanguages, ...agentLanguages])];
-            agency.languages = mergedLanguages;
-
-            // Add to agentDetails for tracking join order
-            if (!agency.agentDetails) {
-              agency.agentDetails = [];
-            }
-            agency.agentDetails.push({
-              userId: userObjectId,
-              joinedAt: new Date(),
-              isActive: true,
-            } as any);
-
-            await agency.save({ session });
-          }
         }
 
         // Commit the transaction
@@ -1264,6 +859,7 @@ export const switchRole = async (req: Request, res: Response): Promise<void> => 
       } finally {
         session.endSession();
       }
+      if (agency) user = await joinAsNewAgent(agency, String(user._id));
     } else {
       // For non-agent role switches
       // If switching from agent to private_seller, deactivate agent profile but keep data

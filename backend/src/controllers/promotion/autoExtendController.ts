@@ -5,10 +5,8 @@
 
 import { Request, Response } from 'express';
 import { IUser } from '../../models/User';
-import {
-  verifyPromotionOwnership,
-  isValidDuration,
-} from '../../services/promotion/promotionService';
+import { verifyPromotionOwnership } from '../../services/promotion/promotionService';
+import { isPromotionDays, PROMOTION_DAYS } from '../../modules/promotions';
 import { promotionLogger } from '../../utils/logger';
 import { getObjectIdParam } from '../../utils/validateParams';
 
@@ -47,7 +45,11 @@ export const updateAutoExtend = async (
       promotion.autoExtend = autoExtend;
     }
 
-    if (autoExtendDuration && isValidDuration(autoExtendDuration)) {
+    if (autoExtendDuration !== undefined) {
+      if (!isPromotionDays(autoExtendDuration)) {
+        res.status(400).json({ message: `A promotion can last ${PROMOTION_DAYS.join(', ')} days.`, code: 'INVALID_DURATION', field: 'autoExtendDuration' });
+        return;
+      }
       promotion.autoExtendDuration = autoExtendDuration;
     }
 
