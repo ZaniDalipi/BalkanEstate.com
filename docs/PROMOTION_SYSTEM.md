@@ -39,8 +39,6 @@ The Property Promotion System is a comprehensive ad promotion platform inspired 
 - 7 days: €19.99
 - 15 days: €34.99 (12% discount) ⭐ Most Popular
 - 30 days: €59.99 (25% discount)
-- 60 days: €99.99 (38% discount)
-- 90 days: €129.99 (45% discount)
 
 **Tagline**: "Stand out with enhanced visibility"
 
@@ -62,8 +60,6 @@ The Property Promotion System is a comprehensive ad promotion platform inspired 
 - 7 days: €39.99
 - 15 days: €69.99 (12% discount) ⭐ Most Popular
 - 30 days: €119.99 (25% discount)
-- 60 days: €199.99 (38% discount)
-- 90 days: €259.99 (45% discount)
 
 **Tagline**: "Maximum visibility with distinctive highlighting"
 
@@ -87,8 +83,6 @@ The Property Promotion System is a comprehensive ad promotion platform inspired 
 - 7 days: €79.99
 - 15 days: €139.99 (12% discount) ⭐ Most Popular
 - 30 days: €249.99 (25% discount)
-- 60 days: €419.99 (38% discount)
-- 90 days: €549.99 (45% discount)
 
 **Tagline**: "Ultimate exposure - Top of search, always"
 
@@ -381,7 +375,7 @@ Request body:
 {
   "propertyId": "string",
   "promotionTier": "featured" | "highlight" | "premium",
-  "duration": 7 | 15 | 30 | 60 | 90,
+  "duration": 7 | 15 | 30,
   "hasUrgentBadge": boolean,
   "useAgencyAllocation": boolean,
   "couponCode": "string" // Optional
@@ -658,7 +652,7 @@ The backend is **fully implemented and ready**. The frontend UI still needs to b
 
 **Features to implement**:
 1. **Tier Selection Cards**: Display all 4 tiers (Standard, Featured, Highlight, Premium)
-2. **Duration Selector**: Radio buttons or dropdown for duration (7, 15, 30, 60, 90 days)
+2. **Duration Selector**: Radio buttons or dropdown for duration (7, 15, 30 days)
 3. **Urgent Badge Toggle**: Checkbox to add urgent badge (+€14.99)
 4. **Agency Allocation Display**: Show available allocations if user has agency
 5. **Price Calculator**: Show final price with discounts
