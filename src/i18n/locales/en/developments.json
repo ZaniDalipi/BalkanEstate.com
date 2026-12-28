@@ -446,7 +446,20 @@
       "onListing": "On the listing",
       "homes": "Homes: {{n}}",
       "chip": "360° ×{{n}}",
-      "chipLong": "Homes with a 360° tour: {{n}}"
+      "chipLong": "Homes with a 360° tour: {{n}}",
+      "back": "Back",
+      "rooms": "Rooms",
+      "roomCount": "Rooms: {{n}}",
+      "roomNumber": "Room {{n}}",
+      "goTo": "Go to: {{room}}",
+      "loadingRoom": "Going to: {{room}}…",
+      "look": "{{room}}. Drag, or use the arrow keys, to look around.",
+      "hint": "Drag to look around",
+      "plan": "Floor plan",
+      "showPlan": "Show the plan",
+      "hidePlan": "Hide the plan",
+      "failed": "The 360° picture of “{{room}}” could not be loaded. Try again, or go to another room.",
+      "flat": "This browser can’t show the room in 360°. Slide along the picture instead."
     },
     "showcase": {
       "back": "Back to building",
@@ -486,7 +499,16 @@
     "viewsFailed": "The picture could not be loaded.",
     "phoneHint": "Swipe to look around · tap a building to explore",
     "loadingPicture": "Loading the picture…",
-    "showNames": "Show names"
+    "showNames": "Show names",
+    "time": {
+      "title": "Time of day",
+      "play": "Let the day pass",
+      "pause": "Stop the day",
+      "day": "Daylight",
+      "golden": "Golden hour",
+      "dusk": "Blue hour",
+      "night": "Night"
+    }
   },
   "feature": {
     "big_terrace": "With big terrace",
@@ -749,6 +771,19 @@
       "nothing": "The chosen view has no regions to copy.",
       "create": "Copy regions",
       "done": "Regions copied: {{made}}. Move and resize them where needed."
+    },
+    "lights": {
+      "title": "Times of day",
+      "count": "{{n}} of {{max}}",
+      "help": "Add the same shot at other times of day, for example at night with the lights on. Visitors slide from one to the other. Keep the camera and the crop exactly the same; you can make the other versions from this picture with an image generator.",
+      "mainLabel": "The picture of this view shows",
+      "isMain": "The picture of this view",
+      "add": "Add picture",
+      "replace": "Replace",
+      "remove": "Remove picture",
+      "removeTitle": "Remove this time of day?",
+      "removeMessage": "Visitors will no longer see the building at this time of day. The regions stay.",
+      "mismatch": "Not shown to visitors: its shape no longer matches the picture of this view. Replace it."
     }
   },
   "inventory": {
@@ -942,6 +977,29 @@
       "test": "Open",
       "fromListing": "Buyers see the 360° tour of the linked listing. Add a link here to show a different tour for this unit.",
       "help": "Paste the share link of the tour (Matterport, Kuula, Z360 or another 360° viewer). Buyers see a 360° badge on this unit and can open the tour."
+    },
+    "tourRooms": {
+      "title": "360° rooms",
+      "count": "{{n}} of {{max}}",
+      "help": "Upload one 360° picture per room, from a 360° camera, a phone app or a rendering (twice as wide as high). Buyers walk through the apartment on this site. The rooms are shown instead of a tour link.",
+      "add": "Add 360° pictures",
+      "uploading": "Uploading {{at}} of {{of}}…",
+      "badType": "Use JPG, PNG or WebP pictures.",
+      "unreadable": "This picture could not be opened.",
+      "onPlan": "On the floor plan",
+      "kind": "Which room: {{room}}",
+      "name": "Own name for: {{room}}",
+      "namePlaceholder": "Own name (optional)",
+      "up": "Move up: {{room}}",
+      "down": "Move down: {{room}}",
+      "remove": "Remove: {{room}}",
+      "removeTitle": "Remove this room?",
+      "removeMessage": "“{{room}}” is taken out of the 360° tour and its picture is deleted.",
+      "removeConfirm": "Remove room",
+      "placeTitle": "Let visitors walk from room to room",
+      "placeHelp": "Put each picture where the camera stood, and aim it to where the middle of the picture looks. Visitors then see the plan in the corner and the way to the other rooms.",
+      "needsPlan": "Add this unit’s floor plan above first, then put the rooms on it.",
+      "place": "Rooms on the plan: {{placed}} of {{total}}"
     }
   },
   "manage": {
@@ -1097,7 +1155,8 @@
     "partOf": "Part of {{name}}",
     "apartment": "Apartment {{number}}",
     "viewApartment": "See it in the project",
-    "viewResidence": "View project"
+    "viewResidence": "View project",
+    "tour": "Walk through it in 360°"
   },
   "import": {
     "open": "Import from spreadsheet",
@@ -1487,7 +1546,13 @@
     "FLOORPLAN_REQUIRED": "Upload a floor plan first, then place the photos on it.",
     "PAYMENT_PLAN_TOTAL": "The instalments add up to {{total}}%. They must add up to exactly 100%.",
     "ZONE_HAS_NO_FLOORS": "A zone has no floors. Add its villas directly as units.",
-    "ZONE_NEEDS_ONE_LEVEL": "This building has {{floors}} floors. A zone keeps its villas on one level: delete the other floors first, or keep it an apartment block."
+    "ZONE_NEEDS_ONE_LEVEL": "This building has {{floors}} floors. A zone keeps its villas on one level: delete the other floors first, or keep it an apartment block.",
+    "LIGHT_TAKEN": "Another picture of this view already shows that time of day. Remove it first.",
+    "LIGHT_SHAPE": "This picture must have the same shape as the picture of this view ({{width}} × {{height}}), so the building stays in place.",
+    "PANORAMA_SHAPE": "This is not a whole 360° picture: it must be twice as wide as high.",
+    "PANORAMA_SMALL": "This 360° picture is too small: at least {{min}} pixels wide.",
+    "TOUR_FULL": "A tour can have at most {{max}} rooms. Remove some first.",
+    "TOUR_ROOMS_CHANGED": "The rooms changed meanwhile. Reload the page and try again."
   },
   "notices": {
     "trialEndsSoon": {

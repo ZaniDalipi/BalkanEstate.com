@@ -6,6 +6,7 @@ import { unitArea } from '../../../../utils/unitFilters';
 import { AvailabilityBadge } from '../../../shared/Badges';
 import { TourBadge } from '../../../shared/TourBadge';
 import { useUnitText } from '../useUnitText';
+import { hasTour } from '../../../../virtual-tour/domain/tourRooms';
 
 interface UnitHeaderProps {
   unit: PublicUnit;
@@ -33,7 +34,7 @@ export const UnitHeader: React.FC<UnitHeaderProps> = ({ unit, variant }) => {
         <div className="flex flex-wrap items-center gap-2">
           <AvailabilityBadge state={unit.availability} />
           {unit.floorLabel && <span className="text-xs font-medium text-slate-500">{unit.floorLabel}</span>}
-          {unit.virtualTourUrl && <TourBadge />}
+          {hasTour(unit) && <TourBadge />}
         </div>
         <h2 className="mt-3 text-3xl font-light tracking-tight text-slate-900">{txt.title(unit)}</h2>
         {facts.length > 0 && <p className="mt-1 text-sm text-slate-500">{facts.join(' · ')}</p>}
@@ -49,7 +50,7 @@ export const UnitHeader: React.FC<UnitHeaderProps> = ({ unit, variant }) => {
       <div className="flex flex-wrap items-center gap-2 pr-12">
         <h2 className="text-2xl font-bold text-slate-900">{txt.title(unit)}</h2>
         <AvailabilityBadge state={unit.availability} />
-        {unit.virtualTourUrl && <TourBadge />}
+        {hasTour(unit) && <TourBadge />}
       </div>
       <p className="mt-1 text-sm text-slate-500">{[unit.buildingName, unit.floorLabel || null, kind].filter(Boolean).join(' · ')}</p>
       <div className="mt-3">

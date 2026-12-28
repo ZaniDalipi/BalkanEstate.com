@@ -48,6 +48,7 @@ export const MEDIA_ASSET_KINDS = [
   'development-builder-logo',
   'development-builder-banner',
   'development-gallery',
+  'development-tour',
   'business-logo',
   'business-banner',
   'site-logo',

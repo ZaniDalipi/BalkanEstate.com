@@ -8,7 +8,7 @@ import { UnitSpecs } from './UnitSpecs';
 import { UnitActions } from './UnitActions';
 import { DrawerCompanions } from './DrawerCompanions';
 import { useUnitDrawer } from '../../../../hooks/useUnitDrawer';
-import { TourButton } from './TourButton';
+import { UnitTour } from './UnitTour';
 import { UnitFloorShot } from './UnitFloorShot';
 import { hasUnitMedia } from './unitGallery';
 import { useFloorShot } from './showcase/useFloorShot';
@@ -72,7 +72,7 @@ export const DrawerUnitContent: React.FC<DrawerUnitContentProps> = ({ slug, unit
       <div className={besideShowcase ? 'space-y-5 px-6 pt-6' : 'space-y-5 px-5 pt-5'}>
         <UnitHeader unit={unit} variant={besideShowcase ? 'card' : 'sheet'} />
 
-        <TourButton unit={unit} />
+        <UnitTour unit={unit} onOpenChange={onChildModalChange} />
 
         <UnitSpecs unit={unit} />
 

@@ -744,6 +744,45 @@ the Zillow sheet:
 - Public responses carry `virtualTourUrl` (the effective one) and `tourSource`
   (`unit` | `listing`).
 
+### The apartment's own 360° rooms
+
+Instead of a link, an apartment can have a tour of its own: one 360° picture per
+room (`DevelopmentUnit.tourRooms`, at most 20). The rooms win over the link.
+
+- **Owner:** unit editor → *360° rooms*. Several files at once; each must be a whole
+  sphere (twice as wide as high), at least 2048 px wide, JPG/PNG/WebP up to 25 MB.
+  Pictures wider than 5760 px are made smaller in the browser. The room is guessed
+  from the file name and can be changed, named and reordered; *Rooms on the plan* opens the photo
+  placer: put the camera where it stood, aimed at what the **middle** of the picture
+  looks at. That angle is what makes the direction carry over between rooms.
+- **Visitors:** a card in the apartment's sheet and page (`?tour=1`, or `?tour=<room id>` to share a room)
+  opens a full-screen viewer: drag, pinch, scroll or arrow keys; markers to the
+  neighbouring rooms; the room list; the floor plan with the position and a cone for the
+  direction. A listing linked to the apartment gets a "Walk through it in 360°" link.
+  Rooms that are not on the plan are reached from the list.
+- **Code:** `src/features/developments/virtual-tour` (`domain/sphere.ts` and
+  `walking.ts` hold the maths, `presentation/webgl` draws) and
+  `backend/src/modules/unitTours`. No 3D library. The pictures are WebGL textures, so
+  the media bucket must send CORS headers for the site's origins; without WebGL the
+  picture is shown flat, and one that can't be loaded offers *Try again*.
+- **API:** `POST | PATCH /api/dashboard/developments/:id/units/:unitId/tour-rooms`,
+  `DELETE …/tour-rooms/:roomId`. Lists carry `tourRoomCount` only; the apartment's own response the rooms.
+
+## 7b-7a. Times of day
+
+A view of the residence, a building or a floor can have the same shot at other times of
+day (daylight, golden hour, blue hour, night with the lights on). Visitors get a slider that mixes
+them and a button that lets the day pass; it plays once by itself, never with "reduce motion".
+
+- **Owner:** interactive explorer → *Times of day* under the view. Say what the view's own picture
+  shows, then add the others. They must have the same shape (within 1%), so the
+  regions stay on the building. The app does not generate them: make them from the
+  view's own picture in an image tool, same camera and crop.
+- After *Replace image* with another shape, the other times are kept but not shown until replaced.
+- Changes are live at once (no publishing), like *Replace image*.
+- **Code:** `src/features/developments/time-of-day`, `backend/src/modules/sceneLights`.
+- **API:** `PATCH …/scenes/:sceneId/light`, `PUT | DELETE …/scenes/:sceneId/lights/:light`.
+
 ## 7b-8. The builder
 
 The company building the residence, shown to buyers as a professional profile.

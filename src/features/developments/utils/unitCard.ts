@@ -1,6 +1,7 @@
 import type { PublicUnit } from '../types';
 import { UNIT_FLAGS, unitHasFlag } from './unitFilters';
 import { isHome } from './residenceStory';
+import { hasTour } from '../virtual-tour/domain/tourRooms';
 
 /** A short highlight on a unit card, as an i18n key with its English default. */
 export interface UnitHighlight {
@@ -19,7 +20,7 @@ const FEATURE_TEXT: Record<string, string> = { sea_view: 'Sea view', garden: 'Ga
  */
 export const unitHighlights = (u: PublicUnit, max = 3): UnitHighlight[] => {
   const out: UnitHighlight[] = [];
-  if (u.virtualTourUrl) out.push({ key: 'explorer.tour.label', defaultValue: '360° tour' });
+  if (hasTour(u)) out.push({ key: 'explorer.tour.label', defaultValue: '360° tour' });
   for (const flag of UNIT_FLAGS) {
     if (unitHasFlag(u, flag)) out.push({ key: `explorer.flag.${flag}`, defaultValue: FLAG_TEXT[flag] });
   }

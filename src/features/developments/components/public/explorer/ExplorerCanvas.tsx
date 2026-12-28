@@ -22,6 +22,7 @@ import { useApartmentDive } from './dive/useApartmentDive';
 import { coverBox } from './immersive/coverBox';
 import { useElementSize } from './immersive/useElementSize';
 import { FilterSweep } from './FilterSweep';
+import { LightLayers, type LightLayersProps } from '../../../time-of-day';
 
 export interface ExplorerCanvasProps {
   view: Pick<PublicSceneView, 'imageUrl' | 'imageWidth' | 'imageHeight' | 'hotspots' | 'viewName'>;
@@ -47,6 +48,8 @@ export interface ExplorerCanvasProps {
   litUnitIds?: Set<string>;
   /** Called when the buyer zooms in or back out (the hero steps its headline aside meanwhile). */
   onZoomedChange?: (zoomed: boolean) => void;
+  /** The view's other times of day, laid over its picture. */
+  lights?: LightLayersProps;
   className?: string;
 }
 
@@ -73,6 +76,7 @@ export const ExplorerCanvas: React.FC<ExplorerCanvasProps> = ({
   openUnitId,
   litUnitIds,
   onZoomedChange,
+  lights,
   className,
 }) => {
   const pz = usePanZoom({ wheelAlwaysZooms: fullscreen });
@@ -118,6 +122,7 @@ export const ExplorerCanvas: React.FC<ExplorerCanvasProps> = ({
       >
         <div ref={pz.contentRef} className={cn('absolute inset-0', pz.isZoomed ? 'cursor-grab active:cursor-grabbing' : '')} style={pz.contentStyle}>
           <ViewPicture url={view.imageUrl} name={view.viewName} />
+          {lights && <LightLayers {...lights} />}
           <RegionLayer
             width={W}
             height={H}

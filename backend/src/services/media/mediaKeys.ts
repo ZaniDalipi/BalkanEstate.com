@@ -91,6 +91,8 @@ export const mediaFolder = (kind: MediaAssetKind, ctx: MediaKeyContext): string 
       return `developments/${namedSegment(ctx.developmentName, ctx.developmentId || ctx.userId)}/builder/banner`;
     case 'development-gallery':
       return `developments/${namedSegment(ctx.developmentName, ctx.developmentId || ctx.userId)}/gallery`;
+    case 'development-tour':
+      return `developments/${namedSegment(ctx.developmentName, ctx.developmentId || ctx.userId)}/tours`;
     case 'business-logo':
       return `businesses/${namedSegment(ctx.businessName, ctx.businessListingId || ctx.userId)}/logo`;
     case 'business-banner':

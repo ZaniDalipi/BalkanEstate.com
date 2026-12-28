@@ -36,6 +36,11 @@ function serverCodes(): Set<string> {
   const backend = join(ROOT, 'backend/src');
   const files = [
     ...readdirSync(join(backend, 'services/developments'), { recursive: true }).map((f) => join(backend, 'services/developments', String(f))),
+    ...['sceneLights', 'unitTours'].flatMap((m) =>
+      readdirSync(join(backend, 'modules', m), { recursive: true })
+        .map((f) => join(backend, 'modules', m, String(f)))
+        .filter((f) => !f.includes('__tests__'))
+    ),
     ...['controllers', 'middleware', 'routes'].flatMap((dir) =>
       readdirSync(join(backend, dir))
         .filter((f) => /^(development|residence|adminResidence|upload)/.test(f))
@@ -60,7 +65,7 @@ describe('the client knows every code the server sends', () => {
     const codes = serverCodes();
     expect(codes.size).toBeGreaterThan(40);
     // The scan finds codes in every form the server uses: object literals, class fields, UnitLinkError arguments.
-    for (const c of ['UNIT_NUMBER_TAKEN', 'STORAGE_NOT_CONFIGURED', 'TYPE_SOLD_WITH', 'IMPORT_DUPLICATE_ROW', 'FORBIDDEN']) expect(codes.has(c), c).toBe(true);
+    for (const c of ['UNIT_NUMBER_TAKEN', 'STORAGE_NOT_CONFIGURED', 'TYPE_SOLD_WITH', 'IMPORT_DUPLICATE_ROW', 'FORBIDDEN', 'LIGHT_SHAPE', 'TOUR_FULL']) expect(codes.has(c), c).toBe(true);
     const unknown = [...codes].filter((c) => !API_ERROR_TEXT[c] && !BILLING.includes(c));
     expect(unknown).toEqual([]);
   });

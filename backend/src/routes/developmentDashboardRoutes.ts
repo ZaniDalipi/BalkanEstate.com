@@ -62,6 +62,8 @@ import {
 } from '../controllers/developmentSceneController';
 import { attachListing } from '../controllers/developmentSuggestionController';
 import { deleteBuilderImage, linkBuilderBusinessHandler, uploadBuilderImage } from '../controllers/developmentBuilderController';
+import { changeMainLight, deleteLightImage, uploadLightImage } from '../modules/sceneLights';
+import { deleteTourRoom, updateTourRooms, uploadTourRoom } from '../modules/unitTours';
 import { deleteGalleryPhoto, reorderGalleryPhotos, uploadGalleryPhotos } from '../controllers/developmentGalleryController';
 
 const router = express.Router();
@@ -326,6 +328,11 @@ router.delete(
   requireDevelopmentPermission('unit.manage'),
   deleteUnitGalleryImage
 );
+// The unit's 360° tour: one panorama per room.
+const tourRooms = '/:developmentId/units/:unitId/tour-rooms';
+router.post(tourRooms, protect, developmentAuth, requireDevelopmentPermission('media.upload'), acceptFile('panorama', 'panorama'), uploadTourRoom);
+router.patch(tourRooms, protect, limiterFor('write'), developmentAuth, requireDevelopmentPermission('media.upload'), updateTourRooms);
+router.delete(`${tourRooms}/:roomId`, protect, limiterFor('write'), developmentAuth, requireDevelopmentPermission('unit.manage'), deleteTourRoom);
 router.get('/:developmentId/audit', protect, developmentAuth, requireDevelopmentPermission('team.manage'), listAudit);
 router.patch(
   '/:developmentId/units/:unitId/availability',
@@ -440,5 +447,17 @@ router.delete(
   requireDevelopmentPermission('scene.edit'),
   deleteScene
 );
+// The view at other times of day (golden hour, night with the lights on…).
+router.patch('/:developmentId/scenes/:sceneId/light', protect, limiterFor('write'), developmentAuth, requireDevelopmentPermission('scene.edit'), changeMainLight);
+router.put(
+  '/:developmentId/scenes/:sceneId/lights/:light',
+  protect,
+  developmentAuth,
+  requireDevelopmentPermission('scene.edit'),
+  requireDevelopmentPermission('media.upload'),
+  singleImage('image'),
+  uploadLightImage
+);
+router.delete('/:developmentId/scenes/:sceneId/lights/:light', protect, limiterFor('write'), developmentAuth, requireDevelopmentPermission('scene.edit'), deleteLightImage);
 
 export default router;

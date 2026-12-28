@@ -7,6 +7,7 @@ import { useUnitText } from './useUnitText';
 import { isExtraUnit } from '../../../utils/unitCompanions';
 import { CompanionNote } from './CompanionNote';
 import { TourBadge } from '../../shared/TourBadge';
+import { hasTour } from '../../../virtual-tour/domain/tourRooms';
 
 export interface Fact {
   label: string;
@@ -59,7 +60,7 @@ export const UnitFacts: React.FC<{ unit: PublicUnit; companions?: { comesWith: P
       <div className="mb-3 flex items-center justify-between gap-3">
         <p className="text-base font-bold text-slate-900">{txt.title(unit)}</p>
         <span className="flex shrink-0 items-center gap-1.5">
-          {unit.virtualTourUrl && <TourBadge />}
+          {hasTour(unit) && <TourBadge />}
           <AvailabilityBadge state={unit.availability} />
         </span>
       </div>

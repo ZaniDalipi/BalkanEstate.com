@@ -1,4 +1,5 @@
 import mongoose, { Document, Schema } from 'mongoose';
+import { MAX_ROOM_NAME, MAX_TOUR_ROOMS, TOUR_ROOM_KINDS, type TourRoom } from '../modules/unitTours/domain/tourRooms';
 import { encodeRefsOnJSON } from '../utils/encodeRefsOnJSON';
 import {
   UNIT_AVAILABILITY_STATES,
@@ -69,6 +70,8 @@ export interface IDevelopmentUnit extends Document {
   virtualTourUrl?: string;
   floorplan?: IUnitImage;
   gallery: IUnitImage[];
+  /** Uploaded 360° pictures, one per room, in walking order; shown instead of `virtualTourUrl`. */
+  tourRooms: TourRoom[];
   floorplanMediaId?: mongoose.Types.ObjectId;
   mediaIds: mongoose.Types.ObjectId[];
   tour360Url?: string;
@@ -103,6 +106,20 @@ const UnitImageSchema = new Schema<IUnitImage>(
     floorplanSpot: { type: UnitPhotoSpotSchema, default: undefined },
   },
   { _id: false }
+);
+
+const TourRoomSchema = new Schema<TourRoom>(
+  {
+    id: { type: String, required: true },
+    kind: { type: String, enum: TOUR_ROOM_KINDS, required: true },
+    name: { type: String, trim: true, maxlength: MAX_ROOM_NAME },
+    url: { type: String, required: true, maxlength: 2048 },
+    publicId: { type: String },
+    width: { type: Number, required: true, min: 1 },
+    height: { type: Number, required: true, min: 1 },
+    spot: { type: UnitPhotoSpotSchema, default: undefined },
+  },
+  { _id: false, id: false }
 );
 
 const DevelopmentUnitSchema: Schema = new Schema(
@@ -168,6 +185,14 @@ const DevelopmentUnitSchema: Schema = new Schema(
       validate: {
         validator: (v: unknown[]) => Array.isArray(v) && v.length <= 30,
         message: 'A unit gallery holds at most 30 images',
+      },
+    },
+    tourRooms: {
+      type: [TourRoomSchema],
+      default: [],
+      validate: {
+        validator: (v: unknown[]) => Array.isArray(v) && v.length <= MAX_TOUR_ROOMS,
+        message: `A tour holds at most ${MAX_TOUR_ROOMS} rooms`,
       },
     },
     floorplanMediaId: { type: Schema.Types.ObjectId, ref: 'MediaAsset' },

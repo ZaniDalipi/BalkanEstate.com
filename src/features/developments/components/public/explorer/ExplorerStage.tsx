@@ -31,7 +31,7 @@ export const ExplorerStage: React.FC<ExplorerStageProps> = (p) => {
   const { t } = useTranslation('developments');
   const targetKey = p.crumbs.map((c) => c.key).join('/');
   const level = p.floors?.find((f) => f.id === p.activeFloorId)?.level;
-  const { fs, showFilters, setShowFilters, mode, setMode, onKeyDown, orbit } = useStageControls(p.views, p.viewIndex, p.onViewIndex, targetKey, level);
+  const { fs, showFilters, setShowFilters, mode, setMode, onKeyDown, orbit, day } = useStageControls(p.views, p.viewIndex, p.onViewIndex, targetKey, level);
   const preview = useFloorPreview(p.unitsById, p.onPointFloor);
   const view = p.views[p.viewIndex];
   const full = fs.isFullscreen;
@@ -71,6 +71,7 @@ export const ExplorerStage: React.FC<ExplorerStageProps> = (p) => {
                 onFocusArrive={p.onFocusArrive}
                 openUnitId={p.openUnitId}
                 litUnitIds={preview.litUnitIds}
+                lights={day}
                 className={full ? undefined : PHONE_CANVAS_WIDTH}
               />
             </OrbitView>
@@ -95,6 +96,7 @@ export const ExplorerStage: React.FC<ExplorerStageProps> = (p) => {
       </div>
 
       <ExplorerStageControls
+        day={day}
         fullscreen={full}
         buildings={p.buildings}
         activeBuildingId={p.activeBuildingId}

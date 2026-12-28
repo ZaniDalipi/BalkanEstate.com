@@ -17,6 +17,7 @@ import { FloorPicker } from '../floors/FloorPicker';
 import { useFloorPreview } from '../floors/useFloorPreview';
 import { hasNameTags } from '../../../../utils/nameTags';
 import { HeroIntroPanel } from './HeroIntroPanel';
+import { LightLayers, TimeOfDaySlider } from '../../../../time-of-day';
 import { HERO_STAGE_ID } from '../../../../utils/residenceStory';
 
 export interface ImmersiveStageProps extends ExplorerStageProps {
@@ -40,7 +41,7 @@ export const ImmersiveStage: React.FC<ImmersiveStageProps> = (p) => {
   const { t } = useTranslation('developments');
   const targetKey = p.crumbs.map((c) => c.key).join('/');
   const level = p.floors?.find((f) => f.id === p.activeFloorId)?.level;
-  const { fs, showFilters, setShowFilters, mode, setMode, onKeyDown, orbit } = useStageControls(p.views, p.viewIndex, p.onViewIndex, targetKey, level);
+  const { fs, showFilters, setShowFilters, mode, setMode, onKeyDown, orbit, day } = useStageControls(p.views, p.viewIndex, p.onViewIndex, targetKey, level);
   const preview = useFloorPreview(p.unitsById, p.onPointFloor);
   const view = p.views[p.viewIndex];
   const [zoomed, setZoomed] = useState(false);
@@ -67,6 +68,9 @@ export const ImmersiveStage: React.FC<ImmersiveStageProps> = (p) => {
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-70 blur-2xl"
           />
+          <div className="absolute inset-0 opacity-70">
+            <LightLayers stops={day.stops} time={day.time} small className="scale-110 object-cover blur-2xl" />
+          </div>
           <ExplorerCanvas
             fit="cover"
             view={view}
@@ -83,6 +87,7 @@ export const ImmersiveStage: React.FC<ImmersiveStageProps> = (p) => {
             openUnitId={p.openUnitId}
             litUnitIds={preview.litUnitIds}
             onZoomedChange={setZoomed}
+            lights={day}
           />
         </OrbitView>
       )}
@@ -112,14 +117,17 @@ export const ImmersiveStage: React.FC<ImmersiveStageProps> = (p) => {
         chips={p.buildings.length > 1 ? <BuildingChips buildings={p.buildings} activeId={p.activeBuildingId} onSelect={p.onBuilding} /> : undefined}
         stepAside={level !== undefined || zoomed}
         legend={
-          <ExplorerLegend
-            counts={p.legend}
-            selected={p.selectedAvailability}
-            onToggle={p.onToggleAvailability}
-            showAvailability={mode === 'availability'}
-            onToggleShowAvailability={() => setMode(mode === 'availability' ? 'clean' : 'availability')}
-            showNamesSwitch={!!view && hasNameTags(view.hotspots)}
-          />
+          <div className="flex flex-col items-start gap-3 landscape:gap-2">
+            <TimeOfDaySlider day={day} />
+            <ExplorerLegend
+              counts={p.legend}
+              selected={p.selectedAvailability}
+              onToggle={p.onToggleAvailability}
+              showAvailability={mode === 'availability'}
+              onToggleShowAvailability={() => setMode(mode === 'availability' ? 'clean' : 'availability')}
+              showNamesSwitch={!!view && hasNameTags(view.hotspots)}
+            />
+          </div>
         }
       />
 

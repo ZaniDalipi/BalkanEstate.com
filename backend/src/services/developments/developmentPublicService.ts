@@ -24,6 +24,7 @@ import { toObjectId } from './developmentRefs';
 import { resolveEffectiveAvailability } from './unitAvailability';
 import { publicResidenceFilter } from './billing/publicResidenceFilter';
 import { effectiveTour } from './unitTour';
+import { publicTourRooms } from '../../modules/unitTours/domain/tourRooms';
 import { listingCover, listingPhotoSpot, listingPlans, listingUnitFacts, type ListingFactsSource, type ListingMediaSource } from './unitListingMedia';
 import { isPropertyImageTag } from '../../config/propertyImageTags';
 import { loadOwnerAgency, resolveCompany } from './residenceCompany';
@@ -203,6 +204,11 @@ export const toPublicUnit = (
     json.virtualTourUrl = tour.url;
     json.tourSource = tour.source;
   } else delete json.virtualTourUrl;
+  // Rooms uploaded as 360° pictures: how many in lists, the rooms themselves in the detail.
+  delete json.tourRooms;
+  const rooms = publicTourRooms(unit.tourRooms);
+  if (rooms.length) json.tourRoomCount = rooms.length;
+  if (rooms.length && opts.detail) json.tourRooms = rooms;
   json.availability = effective.availability;
   json.availabilitySource = effective.source;
   // Only links between visible units: a hidden spot's id never leaves the server.
@@ -309,7 +315,7 @@ export const getPublicDevelopmentDetail = async (slug: unknown) => {
   const [{ buildings, floors, entrances }, units, floorsWithViews, ownerAgency, business] = await Promise.all([
     loadStructureMaps(developmentId),
     DevelopmentUnit.find(visibleUnitFilter(developmentId)).select(
-      'buildingId entranceId availability listingIds primaryListingId virtualTourUrl'
+      'buildingId entranceId availability listingIds primaryListingId virtualTourUrl tourRooms.id'
     ),
     floorsWithPublishedViews(developmentId),
     needsAgency ? loadOwnerAgency(development) : Promise.resolve(null),
@@ -336,7 +342,7 @@ export const getPublicDevelopmentDetail = async (slug: unknown) => {
       .map((id) => listings.get(String(id)))
       .filter((l): l is ListingLite => !!l && l.status !== 'draft')
       .map((l) => ({ id: String(l._id), virtualTour360Url: l.virtualTour360Url }));
-    if (effectiveTour(u.virtualTourUrl, publicListings, u.primaryListingId ? String(u.primaryListingId) : undefined)) s.withTour += 1;
+    if (u.tourRooms?.length || effectiveTour(u.virtualTourUrl, publicListings, u.primaryListingId ? String(u.primaryListingId) : undefined)) s.withTour += 1;
     stats.set(key, s);
   }
 
@@ -502,7 +508,7 @@ export interface ListingResidence {
   slug: string;
   city: string;
   /** Present when the listing sits on a visible apartment. */
-  unit?: { id: string; unitNumber: string; buildingName?: string; floorLabel?: string };
+  unit?: { id: string; unitNumber: string; buildingName?: string; floorLabel?: string; hasTourRooms?: boolean };
 }
 
 /**
@@ -522,14 +528,14 @@ export const getListingResidence = async (rawListingId: unknown): Promise<Listin
   const residence: ListingResidence = { name: development.name, slug: development.slug, city: development.city };
   if (listing.unitId) {
     const unit = await DevelopmentUnit.findOne({ _id: listing.unitId, ...visibleUnitFilter(development._id as mongoose.Types.ObjectId) })
-      .select('unitNumber buildingId floorId')
+      .select('unitNumber buildingId floorId tourRooms.id')
       .lean();
     if (unit) {
       const [building, floor] = await Promise.all([
         DevelopmentBuilding.findById(unit.buildingId).select('name').lean(),
         unit.floorId ? DevelopmentFloor.findById(unit.floorId).select('label').lean() : null,
       ]);
-      residence.unit = { id: encodeId(String(unit._id)), unitNumber: unit.unitNumber, buildingName: building?.name, floorLabel: floor?.label };
+      residence.unit = { id: encodeId(String(unit._id)), unitNumber: unit.unitNumber, buildingName: building?.name, floorLabel: floor?.label, ...(unit.tourRooms?.length ? { hasTourRooms: true } : {}) };
     }
   }
   return residence;

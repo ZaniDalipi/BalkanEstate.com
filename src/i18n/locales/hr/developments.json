@@ -472,7 +472,20 @@
       "onListing": "Na oglasu",
       "homes": "Stanova: {{n}}",
       "chip": "360° ×{{n}}",
-      "chipLong": "Stanova s 360° šetnjom: {{n}}"
+      "chipLong": "Stanova s 360° šetnjom: {{n}}",
+      "back": "Natrag",
+      "rooms": "Prostorije",
+      "roomCount": "Prostorija: {{n}}",
+      "roomNumber": "Prostorija {{n}}",
+      "goTo": "Idi u: {{room}}",
+      "loadingRoom": "Idemo u: {{room}}…",
+      "look": "{{room}}. Povucite ili koristite strelice za pogled uokolo.",
+      "hint": "Povucite za pogled uokolo",
+      "plan": "Tlocrt",
+      "showPlan": "Prikaži tlocrt",
+      "hidePlan": "Sakrij tlocrt",
+      "failed": "Slika od 360° za “{{room}}” nije učitana. Pokušajte ponovno ili idite u drugu prostoriju.",
+      "flat": "Ovaj preglednik ne može prikazati prostoriju u 360°. Pomičite se duž slike."
     },
     "showcase": {
       "back": "Natrag na zgradu",
@@ -513,7 +526,16 @@
     "viewsFailed": "Slika se nije mogla učitati.",
     "phoneHint": "Povucite za razgledavanje · dodirnite zgradu da je istražite",
     "loadingPicture": "Učitavanje slike…",
-    "showNames": "Prikaži nazive"
+    "showNames": "Prikaži nazive",
+    "time": {
+      "title": "Doba dana",
+      "play": "Pusti da dan prođe",
+      "pause": "Zaustavi dan",
+      "day": "Danje svjetlo",
+      "golden": "Zlatni sat",
+      "dusk": "Plavi sat",
+      "night": "Noć"
+    }
   },
   "feature": {
     "big_terrace": "S velikom terasom",
@@ -756,6 +778,19 @@
       "nothing": "Odabrani prikaz nema zona za kopiranje.",
       "create": "Kopiraj zone",
       "done": "Kopirano zona: {{made}}. Pomaknite ih i prilagodite veličinu gdje treba."
+    },
+    "lights": {
+      "title": "Doba dana",
+      "count": "{{n}} od {{max}}",
+      "help": "Dodajte isti kadar u druga doba dana, na primjer noću s upaljenim svjetlima. Posjetitelji klize od jednog do drugog. Kamera i izrez moraju ostati potpuno isti; druge verzije možete izraditi od ove slike pomoću generatora slika.",
+      "mainLabel": "Slika ovog pogleda prikazuje",
+      "isMain": "Slika ovog pogleda",
+      "add": "Dodaj sliku",
+      "replace": "Zamijeni",
+      "remove": "Ukloni sliku",
+      "removeTitle": "Ukloniti ovo doba dana?",
+      "removeMessage": "Posjetitelji više neće vidjeti zgradu u ovo doba dana. Područja ostaju.",
+      "mismatch": "Ne prikazuje se posjetiteljima: oblik više ne odgovara slici ovog pogleda. Zamijenite je."
     }
   },
   "inventory": {
@@ -949,6 +984,29 @@
       "test": "Otvori",
       "fromListing": "Kupci vide 360° šetnju povezanog oglasa. Dodajte poveznicu ovdje kako biste prikazali drugu šetnju za ovu jedinicu.",
       "help": "Zalijepite poveznicu za dijeljenje šetnje (Matterport, Kuula, Z360 ili drugi 360° preglednik). Kupci vide oznaku 360° na ovoj jedinici i mogu otvoriti šetnju."
+    },
+    "tourRooms": {
+      "title": "Prostorije u 360°",
+      "count": "{{n}} od {{max}}",
+      "help": "Učitajte jednu sliku od 360° po prostoriji, s kamere od 360°, iz aplikacije na telefonu ili iz vizualizacije (dvostruko šira nego viša). Kupci prolaze kroz stan na ovoj stranici. Prostorije se prikazuju umjesto poveznice šetnje.",
+      "add": "Dodaj slike od 360°",
+      "uploading": "Učitavanje {{at}} od {{of}}…",
+      "badType": "Koristite slike JPG, PNG ili WebP.",
+      "unreadable": "Ova slika se ne može otvoriti.",
+      "onPlan": "Na tlocrtu",
+      "kind": "Koja prostorija: {{room}}",
+      "name": "Vlastiti naziv za: {{room}}",
+      "namePlaceholder": "Vlastiti naziv (neobavezno)",
+      "up": "Pomakni gore: {{room}}",
+      "down": "Pomakni dolje: {{room}}",
+      "remove": "Ukloni: {{room}}",
+      "removeTitle": "Ukloniti ovu prostoriju?",
+      "removeMessage": "“{{room}}” se uklanja iz šetnje od 360°, a slika se briše.",
+      "removeConfirm": "Ukloni prostoriju",
+      "placeTitle": "Omogućite posjetiteljima da idu iz prostorije u prostoriju",
+      "placeHelp": "Postavite svaku sliku ondje gdje je stajala kamera i usmjerite je kamo gleda sredina slike. Posjetitelji tada vide tlocrt u kutu i put do drugih prostorija.",
+      "needsPlan": "Prvo gore dodajte tlocrt ove jedinice, zatim na njega postavite prostorije.",
+      "place": "Prostorije na tlocrtu: {{placed}} od {{total}}"
     }
   },
   "manage": {
@@ -1104,7 +1162,8 @@
     "partOf": "Dio projekta {{name}}",
     "apartment": "Stan {{number}}",
     "viewApartment": "Pogledaj u projektu",
-    "viewResidence": "Pogledaj projekt"
+    "viewResidence": "Pogledaj projekt",
+    "tour": "Prođite kroz njega u 360°"
   },
   "import": {
     "open": "Uvezi iz tablice",
@@ -1498,7 +1557,13 @@
     "FLOORPLAN_REQUIRED": "Najprije učitajte tlocrt, a zatim na njega postavite fotografije.",
     "PAYMENT_PLAN_TOTAL": "Rate ukupno iznose {{total}}%. Moraju iznositi točno 100%.",
     "ZONE_HAS_NO_FLOORS": "Zona nema katove. Dodajte njezine vile izravno kao jedinice.",
-    "ZONE_NEEDS_ONE_LEVEL": "Ova zgrada ima {{floors}} katova. Zona drži vile na jednoj razini: najprije izbrišite ostale katove ili je ostavite kao stambenu zgradu."
+    "ZONE_NEEDS_ONE_LEVEL": "Ova zgrada ima {{floors}} katova. Zona drži vile na jednoj razini: najprije izbrišite ostale katove ili je ostavite kao stambenu zgradu.",
+    "LIGHT_TAKEN": "Druga slika ovog pogleda već prikazuje to doba dana. Prvo je uklonite.",
+    "LIGHT_SHAPE": "Ova slika mora imati isti oblik kao slika ovog pogleda ({{width}} × {{height}}), da zgrada ostane na mjestu.",
+    "PANORAMA_SHAPE": "Ovo nije cijela slika od 360°: mora biti dvostruko šira nego viša.",
+    "PANORAMA_SMALL": "Ova slika od 360° je premala: najmanje {{min}} piksela širine.",
+    "TOUR_FULL": "Šetnja može imati najviše {{max}} prostorija. Prvo uklonite neke.",
+    "TOUR_ROOMS_CHANGED": "Prostorije su se u međuvremenu promijenile. Ponovno učitajte stranicu i pokušajte ponovno."
   },
   "notices": {
     "trialEndsSoon": {

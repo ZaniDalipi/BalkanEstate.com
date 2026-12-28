@@ -27,6 +27,8 @@ export const UPLOAD_POLICIES = {
   aiPhoto: policy(PHOTO_TYPES, MAX_AI_IMAGE_SIZE_BYTES, PHOTO_REFUSAL),
   /** Residence covers, scenes, floor plans and gallery. */
   residence: policy(['jpeg', 'png', 'webp', 'avif'], 10 * MB, 'Only JPG, PNG, WebP or AVIF images are accepted'),
+  /** One room of a home's 360° tour: a whole-sphere picture, so far more pixels than a photo. */
+  panorama: policy(['jpeg', 'png', 'webp'], 25 * MB, 'Only JPG, PNG or WebP images are accepted'),
   /** Licences and certificates: a photo of the paper, or a PDF. Stored privately. */
   document: policy([...PHOTO_TYPES, 'pdf'], 10 * MB, 'Only images and PDF files are allowed'),
 } as const satisfies Record<string, UploadPolicy>;

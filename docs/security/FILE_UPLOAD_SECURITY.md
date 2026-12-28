@@ -7,6 +7,7 @@
 | `photo` | Listings, avatars, chat, logos, advertising | JPEG, PNG, GIF, WebP, AVIF, TIFF | 5 MB |
 | `content` | Articles, destinations, cities (staff) | the same | 10 MB |
 | `aiPhoto` | Photos for the AI features | the same | 10 MB |
+| `panorama` | 360° rooms of a residence apartment | JPEG, PNG, WebP | 25 MB |
 | `residence` | Covers, plans, scenes, gallery | JPEG, PNG, WebP, AVIF | 10 MB |
 | `document` | Licences and certificates | the same as `photo`, and PDF | 10 MB |
 

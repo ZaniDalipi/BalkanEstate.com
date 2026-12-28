@@ -472,7 +472,20 @@
       "onListing": "În anunț",
       "homes": "Locuințe: {{n}}",
       "chip": "360° ×{{n}}",
-      "chipLong": "Locuințe cu tur 360°: {{n}}"
+      "chipLong": "Locuințe cu tur 360°: {{n}}",
+      "back": "Înapoi",
+      "rooms": "Încăperi",
+      "roomCount": "Încăperi: {{n}}",
+      "roomNumber": "Încăperea {{n}}",
+      "goTo": "Mergi la: {{room}}",
+      "loadingRoom": "Mergem la: {{room}}…",
+      "look": "{{room}}. Trageți sau folosiți săgețile pentru a privi în jur.",
+      "hint": "Trageți pentru a privi în jur",
+      "plan": "Planul apartamentului",
+      "showPlan": "Arată planul",
+      "hidePlan": "Ascunde planul",
+      "failed": "Imaginea la 360° pentru „{{room}}” nu s-a încărcat. Încercați din nou sau mergeți în altă încăpere.",
+      "flat": "Acest browser nu poate afișa încăperea la 360°. Glisați de-a lungul imaginii."
     },
     "showcase": {
       "back": "Înapoi la clădire",
@@ -513,7 +526,16 @@
     "viewsFailed": "Imaginea nu a putut fi încărcată.",
     "phoneHint": "Glisați pentru a privi în jur · atingeți o clădire pentru a o explora",
     "loadingPicture": "Se încarcă imaginea…",
-    "showNames": "Arată numele"
+    "showNames": "Arată numele",
+    "time": {
+      "title": "Momentul zilei",
+      "play": "Lasă ziua să treacă",
+      "pause": "Oprește ziua",
+      "day": "Lumina zilei",
+      "golden": "Ora de aur",
+      "dusk": "Ora albastră",
+      "night": "Noapte"
+    }
   },
   "feature": {
     "big_terrace": "Cu terasă mare",
@@ -756,6 +778,19 @@
       "nothing": "Vederea aleasă nu are zone de copiat.",
       "create": "Copiază zonele",
       "done": "Zone copiate: {{made}}. Mutați-le și redimensionați-le unde e nevoie."
+    },
+    "lights": {
+      "title": "Momentele zilei",
+      "count": "{{n}} din {{max}}",
+      "help": "Adăugați același cadru în alte momente ale zilei, de exemplu noaptea cu luminile aprinse. Vizitatorii glisează de la unul la altul. Păstrați camera și decupajul exact la fel; celelalte versiuni le puteți face din această imagine cu un generator de imagini.",
+      "mainLabel": "Imaginea acestei vederi arată",
+      "isMain": "Imaginea acestei vederi",
+      "add": "Adaugă imagine",
+      "replace": "Înlocuiește",
+      "remove": "Elimină imaginea",
+      "removeTitle": "Eliminați acest moment al zilei?",
+      "removeMessage": "Vizitatorii nu vor mai vedea clădirea în acest moment al zilei. Zonele rămân.",
+      "mismatch": "Nu se arată vizitatorilor: forma ei nu mai corespunde cu imaginea acestei vederi. Înlocuiți-o."
     }
   },
   "inventory": {
@@ -949,6 +984,29 @@
       "test": "Deschide",
       "fromListing": "Cumpărătorii văd turul 360° al anunțului legat. Adăugați un link aici ca să arătați alt tur pentru această unitate.",
       "help": "Lipiți linkul de partajare al turului (Matterport, Kuula, Z360 sau alt vizualizator 360°). Cumpărătorii văd un semn 360° pe această unitate și pot deschide turul."
+    },
+    "tourRooms": {
+      "title": "Încăperi la 360°",
+      "count": "{{n}} din {{max}}",
+      "help": "Încărcați câte o imagine la 360° pentru fiecare încăpere, de la o cameră 360°, dintr-o aplicație de telefon sau dintr-o randare (de două ori mai lată decât înaltă). Cumpărătorii se plimbă prin apartament pe acest site. Încăperile se arată în locul linkului turului.",
+      "add": "Adaugă imagini la 360°",
+      "uploading": "Se încarcă {{at}} din {{of}}…",
+      "badType": "Folosiți imagini JPG, PNG sau WebP.",
+      "unreadable": "Această imagine nu a putut fi deschisă.",
+      "onPlan": "Pe plan",
+      "kind": "Ce încăpere: {{room}}",
+      "name": "Nume propriu pentru: {{room}}",
+      "namePlaceholder": "Nume propriu (opțional)",
+      "up": "Mută în sus: {{room}}",
+      "down": "Mută în jos: {{room}}",
+      "remove": "Elimină: {{room}}",
+      "removeTitle": "Eliminați această încăpere?",
+      "removeMessage": "„{{room}}” este scoasă din turul la 360°, iar imaginea ei este ștearsă.",
+      "removeConfirm": "Elimină încăperea",
+      "placeTitle": "Lăsați vizitatorii să meargă din încăpere în încăpere",
+      "placeHelp": "Puneți fiecare imagine acolo unde a stat camera și îndreptați-o spre unde privește mijlocul imaginii. Vizitatorii văd atunci planul în colț și drumul spre celelalte încăperi.",
+      "needsPlan": "Adăugați mai întâi, mai sus, planul acestei unități, apoi puneți încăperile pe el.",
+      "place": "Încăperi pe plan: {{placed}} din {{total}}"
     }
   },
   "manage": {
@@ -1104,7 +1162,8 @@
     "partOf": "Parte din {{name}}",
     "apartment": "Apartamentul {{number}}",
     "viewApartment": "Vezi-l în proiect",
-    "viewResidence": "Vezi proiectul"
+    "viewResidence": "Vezi proiectul",
+    "tour": "Plimbați-vă prin el la 360°"
   },
   "import": {
     "open": "Importă din tabel",
@@ -1498,7 +1557,13 @@
     "FLOORPLAN_REQUIRED": "Încărcați mai întâi un plan, apoi plasați fotografiile pe el.",
     "PAYMENT_PLAN_TOTAL": "Ratele însumează {{total}}%. Trebuie să însumeze exact 100%.",
     "ZONE_HAS_NO_FLOORS": "O zonă nu are etaje. Adaugă vilele ei direct ca unități.",
-    "ZONE_NEEDS_ONE_LEVEL": "Această clădire are {{floors}} etaje. O zonă își ține vilele pe un singur nivel: șterge mai întâi celelalte etaje sau păstreaz-o ca bloc de apartamente."
+    "ZONE_NEEDS_ONE_LEVEL": "Această clădire are {{floors}} etaje. O zonă își ține vilele pe un singur nivel: șterge mai întâi celelalte etaje sau păstreaz-o ca bloc de apartamente.",
+    "LIGHT_TAKEN": "O altă imagine a acestei vederi arată deja acel moment al zilei. Eliminați-o mai întâi.",
+    "LIGHT_SHAPE": "Această imagine trebuie să aibă aceeași formă ca imaginea acestei vederi ({{width}} × {{height}}), ca să rămână clădirea la locul ei.",
+    "PANORAMA_SHAPE": "Aceasta nu este o imagine completă la 360°: trebuie să fie de două ori mai lată decât înaltă.",
+    "PANORAMA_SMALL": "Această imagine la 360° este prea mică: cel puțin {{min}} pixeli lățime.",
+    "TOUR_FULL": "Un tur poate avea cel mult {{max}} încăperi. Eliminați câteva mai întâi.",
+    "TOUR_ROOMS_CHANGED": "Încăperile s-au schimbat între timp. Reîncărcați pagina și încercați din nou."
   },
   "notices": {
     "trialEndsSoon": {

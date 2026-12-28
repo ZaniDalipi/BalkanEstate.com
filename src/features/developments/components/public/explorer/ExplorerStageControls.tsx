@@ -6,8 +6,11 @@ import { ExplorerLegend } from './ExplorerLegend';
 import { HIDE_WHEN_IMMERSED } from './dive/diveStyle';
 import { FloorPicker } from './floors/FloorPicker';
 import type { FloorStop } from './floors/floorStack';
+import { TimeOfDaySlider, type TimeOfDay } from '../../../time-of-day';
 
 interface ExplorerStageControlsProps {
+  /** The time of day of the picture; its slider shows when there are pictures of several. */
+  day: TimeOfDay;
   fullscreen: boolean;
   buildings: DevelopmentBuilding[];
   activeBuildingId?: string;
@@ -58,7 +61,8 @@ export const ExplorerStageControls: React.FC<ExplorerStageControlsProps> = (p) =
         )}
       </div>
 
-      <div className={cn(float, 'z-10 px-3 py-3 sm:bottom-[4.25rem] sm:left-3 sm:p-0 lg:bottom-3', full && 'bottom-[calc(var(--stage-safe-bottom,0px)+5rem)] left-[calc(var(--stage-safe-left,0px)+0.75rem)] p-0 lg:bottom-[calc(var(--stage-safe-bottom,0px)+0.75rem)]', HIDE_WHEN_IMMERSED)}>
+      <div className={cn(float, 'z-10 flex flex-col items-start gap-3 px-3 py-3 sm:gap-2 lg:flex-row-reverse lg:items-end sm:bottom-[4.25rem] sm:left-3 sm:p-0 lg:bottom-3', full && 'bottom-[calc(var(--stage-safe-bottom,0px)+5rem)] left-[calc(var(--stage-safe-left,0px)+0.75rem)] p-0 lg:bottom-[calc(var(--stage-safe-bottom,0px)+0.75rem)]', HIDE_WHEN_IMMERSED)}>
+        <TimeOfDaySlider day={p.day} className="w-full sm:w-72" />
         <ExplorerLegend
           counts={p.legend}
           selected={p.selectedAvailability}

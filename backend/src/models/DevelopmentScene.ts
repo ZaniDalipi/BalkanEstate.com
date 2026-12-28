@@ -11,6 +11,7 @@ import {
   type HotspotShape,
   type SceneViewDirection,
 } from '../config/developments';
+import { DEFAULT_SCENE_LIGHT, SCENE_LIGHTS, type SceneLight, type SceneLightImage } from '../modules/sceneLights/domain/sceneLights';
 import { encodeRefsOnJSON } from '../utils/encodeRefsOnJSON';
 
 /**
@@ -63,6 +64,10 @@ export interface IDevelopmentScene extends Document {
   imagePublicId?: string;
   imageWidth: number;
   imageHeight: number;
+  /** The time of day the main picture shows. */
+  light: SceneLight;
+  /** The same shot at other times of day (golden hour, night with the lights on…), one per light. */
+  lightImages: SceneLightImage[];
   draft: ISceneVersion;
   published?: ISceneVersion;
   version: number;
@@ -108,6 +113,17 @@ const SceneVersionSchema = new Schema<ISceneVersion>(
   { _id: false }
 );
 
+const SceneLightImageSchema = new Schema<SceneLightImage>(
+  {
+    light: { type: String, enum: SCENE_LIGHTS, required: true },
+    url: { type: String, required: true },
+    publicId: { type: String },
+    width: { type: Number, required: true, min: 1 },
+    height: { type: Number, required: true, min: 1 },
+  },
+  { _id: false }
+);
+
 const DevelopmentSceneSchema: Schema = new Schema(
   {
     developmentId: {
@@ -137,6 +153,8 @@ const DevelopmentSceneSchema: Schema = new Schema(
     imagePublicId: { type: String },
     imageWidth: { type: Number, required: true, min: 1 },
     imageHeight: { type: Number, required: true, min: 1 },
+    light: { type: String, enum: SCENE_LIGHTS, default: DEFAULT_SCENE_LIGHT },
+    lightImages: { type: [SceneLightImageSchema], default: [] },
     draft: { type: SceneVersionSchema, default: () => ({ hotspots: [], version: 0 }) },
     published: { type: SceneVersionSchema, default: undefined },
     version: { type: Number, default: 0 },

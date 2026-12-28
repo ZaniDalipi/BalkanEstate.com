@@ -14,6 +14,7 @@ import type { LinkedListing } from '../../types';
 import { unitGallery } from './explorer/drawer/unitGallery';
 import { UnitSpecs } from './explorer/drawer/UnitSpecs';
 import { UnitActions } from './explorer/drawer/UnitActions';
+import { UnitTour } from './explorer/drawer/UnitTour';
 import { useUnitText } from './explorer/useUnitText';
 
 const ListingRow: React.FC<{ listing: LinkedListing; primary: boolean }> = ({ listing, primary }) => {
@@ -117,6 +118,7 @@ const UnitDetailPage: React.FC = () => {
               <p className="text-sm text-slate-500">{formatPrice(unit.pricePerSqm ?? Math.round(price / area), unit.currency)}/m²</p>
             ) : null}
           </div>
+          <UnitTour unit={unit} />
           <UnitSpecs unit={unit} />
           {slug && <UnitActions slug={slug} unit={unit} development={development} onModalChange={() => undefined} />}
         </div>

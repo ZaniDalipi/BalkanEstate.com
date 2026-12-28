@@ -47,6 +47,7 @@ import { ValidationError } from './developmentService';
 import { AuthorizationError, NotFoundError } from './developmentListingService';
 import { publicResidenceFilter } from './billing/publicResidenceFilter';
 import { effectiveTour } from './unitTour';
+import { aspectChangedBetween, publicLights, type PublicSceneLight, type SceneLight, type SceneLightImage } from '../../modules/sceneLights/domain/sceneLights';
 
 const log = createLogger('DevelopmentSceneService');
 
@@ -56,8 +57,6 @@ export const MAX_HOTSPOT_ID_LENGTH = 64;
 export const MAX_HOTSPOT_LABEL_LENGTH = 80;
 export const MAX_VIEW_NAME_LENGTH = 80;
 export const MAX_SORT_ORDER = 999; // the model's bound
-/** Relative aspect-ratio change above which a replacement image may misalign regions. */
-export const ASPECT_CHANGE_THRESHOLD = 0.01;
 
 // ---------------------------------------------------------------------------
 // Errors
@@ -182,12 +181,6 @@ const parseSortOrder = (raw: unknown): number | undefined => {
 };
 
 const parseBool = (raw: unknown): boolean => raw === true || raw === 'true' || raw === '1';
-
-const aspectChangedBetween = (oldW: number, oldH: number, newW: number, newH: number): boolean => {
-  if (!oldW || !oldH || !newW || !newH) return false;
-  const oldAspect = oldW / oldH;
-  return Math.abs(oldAspect - newW / newH) / oldAspect > ASPECT_CHANGE_THRESHOLD;
-};
 
 /** Live-scene lookup, always scoped to the development in the route. */
 const liveSceneFilter = (developmentId: Id, sceneId: unknown) => ({
@@ -848,9 +841,11 @@ export const deleteScene = async (actor: SceneActor, sceneId: unknown): Promise<
     { new: true }
   );
   if (!scene) throw new NotFoundError('Scene not found', { code: 'VIEW_NOT_FOUND' });
-  if (scene.imagePublicId) {
+  for (const publicId of [scene.imagePublicId, ...(scene.lightImages ?? []).map((l) => l.publicId)]) {
+    if (!publicId) continue;
     try {
-      await deleteImage(scene.imagePublicId);
+      // eslint-disable-next-line no-await-in-loop
+      await deleteImage(publicId);
     } catch (err) {
       log.warn('Could not delete scene image on delete:', err);
     }
@@ -952,6 +947,9 @@ export interface PublicSceneView {
   imageUrl: string;
   imageWidth: number;
   imageHeight: number;
+  /** Only when the view has pictures of other times of day: what the main one shows, and the others. */
+  light?: SceneLight;
+  lights?: PublicSceneLight[];
   hotspots: PublicHotspot[];
 }
 
@@ -972,6 +970,8 @@ type LeanScene = {
   imageUrl: string;
   imageWidth: number;
   imageHeight: number;
+  light?: SceneLight;
+  lightImages?: SceneLightImage[];
   published?: { hotspots?: IHotspot[] } | null;
 };
 
@@ -1059,7 +1059,7 @@ const filterPublicHotspots = async (developmentId: Id, scenes: LeanScene[]): Pro
 };
 
 const PUBLIC_SCENE_FIELDS =
-  'targetType viewKey viewName viewDirection sortOrder imageUrl imageWidth imageHeight published.hotspots';
+  'targetType viewKey viewName viewDirection sortOrder imageUrl imageWidth imageHeight light lightImages published.hotspots';
 
 const publishedScenesOf = (developmentId: Id, targetType: SceneTargetType, targetId: Id) =>
   DevelopmentScene.find({
@@ -1090,6 +1090,7 @@ export const listPublicViews = async (
     imageUrl: s.imageUrl,
     imageWidth: s.imageWidth,
     imageHeight: s.imageHeight,
+    ...publicLights(s),
     hotspots: hotspots[i],
   }));
 };

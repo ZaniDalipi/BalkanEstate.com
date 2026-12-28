@@ -131,6 +131,7 @@ export const toDashboardUnits = async (
     // Storage keys stay server-side; the dashboard only needs URLs.
     if (json.floorplan) json.floorplan = withoutPublicId(json.floorplan);
     if (Array.isArray(json.gallery)) json.gallery = json.gallery.map(withoutPublicId);
+    if (Array.isArray(json.tourRooms)) json.tourRooms = json.tourRooms.map(withoutPublicId);
     return {
       ...json,
       effectiveAvailability: effective.availability,
@@ -152,7 +153,7 @@ export const toDashboardUnits = async (
   });
 };
 
-const toDashboardUnit = async (developmentId: Id, unit: IDevelopmentUnit): Promise<DashboardUnitJSON> =>
+export const toDashboardUnit = async (developmentId: Id, unit: IDevelopmentUnit): Promise<DashboardUnitJSON> =>
   (await toDashboardUnits(developmentId, [unit]))[0];
 
 // ---------------------------------------------------------------------------

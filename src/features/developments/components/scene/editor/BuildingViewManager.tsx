@@ -7,6 +7,7 @@ import { ViewUploadForm } from './ViewUploadForm';
 import { ViewSettingsForm } from './ViewSettingsForm';
 import { useViewActions } from './useViewActions';
 import { ACCEPTED_IMAGE_TYPES } from './imageFile';
+import { SceneLightsPanel } from '../../../time-of-day/editor';
 
 interface BuildingViewManagerProps {
   developmentId: string;
@@ -119,6 +120,7 @@ export const BuildingViewManager: React.FC<BuildingViewManagerProps> = ({
       {actions.error && <p role="alert" className="text-sm text-red-600">{actions.error}</p>}
       {actions.info && <p role="status" className="text-sm text-emerald-700">{actions.info}</p>}
       {editing && active && <ViewSettingsForm key={active.id} developmentId={developmentId} scene={active} onDone={() => setEditing(false)} />}
+      {active && <SceneLightsPanel key={`lights-${active.id}`} developmentId={developmentId} scene={active} />}
       {adding && (
         <ViewUploadForm
           developmentId={developmentId}

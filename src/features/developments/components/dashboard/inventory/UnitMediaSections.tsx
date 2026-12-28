@@ -3,6 +3,7 @@ import type { DashboardUnit } from '../../../types';
 import { useUnitAdmin } from '../../../hooks/useUnitAdmin';
 import { FloorplanUpload } from './FloorplanUpload';
 import { UnitGallerySection } from './UnitGallerySection';
+import { UnitTourRoomsSection } from '../../../virtual-tour/editor';
 import { roleCan } from './permissions';
 
 interface UnitMediaSectionsProps {
@@ -16,7 +17,7 @@ interface UnitMediaSectionsProps {
 }
 
 /**
- * Floorplan and photo gallery of a unit in the edit dialog. Photo changes are
+ * Floorplan, photo gallery and 360° rooms of a unit in the edit dialog. Photo changes are
  * saved immediately, so this keeps the unit the server last returned (the
  * dialog's `unit` prop is the row it was opened from and goes stale). A
  * picked floor plan waits for Save — unless photos are placed on it first,
@@ -61,6 +62,15 @@ export const UnitMediaSections: React.FC<UnitMediaSectionsProps> = ({ developmen
         developmentId={developmentId}
         unitId={unit.id}
         gallery={live.gallery ?? []}
+        preparePlan={live.floorplan?.url || planFile ? preparePlan : undefined}
+        canUpload={canUpload}
+        canRemove={canRemove}
+        onUnit={onUnit}
+      />
+      <UnitTourRoomsSection
+        developmentId={developmentId}
+        unitId={unit.id}
+        rooms={live.tourRooms ?? []}
         preparePlan={live.floorplan?.url || planFile ? preparePlan : undefined}
         canUpload={canUpload}
         canRemove={canRemove}

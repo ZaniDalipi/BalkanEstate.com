@@ -4,6 +4,7 @@ import { useEntranceKindLabel } from '../../shared/entranceKind';
 import { formatArea, formatPrice } from '../../../utils/format';
 import type { Fact } from './RegionCardFacts';
 import { companionsOf, isExtraUnit } from '../../../utils/unitCompanions';
+import { hasTour } from '../../../virtual-tour/domain/tourRooms';
 
 /** Per-building figures for the building card (computed once per explorer). */
 export interface BuildingFacts {
@@ -71,7 +72,7 @@ export function useRegionCard(
     }
     if (h.linkType === 'floor') {
       // Opening a floor: say up front how many of its homes can be toured in 360°.
-      const withTour = [...unitsById.values()].filter((u) => u.floorId === h.linkId && u.virtualTourUrl).length;
+      const withTour = [...unitsById.values()].filter((u) => u.floorId === h.linkId && hasTour(u)).length;
       return {
         title: h.label || t('scene.linkTypes.floor', 'Floor'),
         facts: withTour > 0 ? [tourFact(withTour)] : undefined,
@@ -146,7 +147,7 @@ export const computeBuildingFacts = (units: PublicUnit[]): Map<string, BuildingF
     const f = m.get(u.buildingId) ?? { units: 0, available: 0, floors: 0, withTour: 0, floorIds: new Set<string>() };
     f.units += 1;
     if (u.availability === 'available') f.available += 1;
-    if (u.virtualTourUrl) f.withTour += 1;
+    if (hasTour(u)) f.withTour += 1;
     f.floorIds.add(u.floorId);
     if (!u.priceOnRequest && typeof u.price === 'number' && u.price > 0 && (f.priceFrom === undefined || u.price < f.priceFrom)) {
       f.priceFrom = u.price;

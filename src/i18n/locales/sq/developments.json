@@ -470,7 +470,20 @@
       "onListing": "Te njoftimi",
       "homes": "Banesa: {{n}}",
       "chip": "360° ×{{n}}",
-      "chipLong": "Banesa me tur 360°: {{n}}"
+      "chipLong": "Banesa me tur 360°: {{n}}",
+      "back": "Kthehu",
+      "rooms": "Dhomat",
+      "roomCount": "Dhoma: {{n}}",
+      "roomNumber": "Dhoma {{n}}",
+      "goTo": "Shko te: {{room}}",
+      "loadingRoom": "Po shkojmë te: {{room}}…",
+      "look": "{{room}}. Tërhiqni ose përdorni shigjetat për të parë përreth.",
+      "hint": "Tërhiqni për të parë përreth",
+      "plan": "Planimetria",
+      "showPlan": "Shfaq planimetrinë",
+      "hidePlan": "Fshih planimetrinë",
+      "failed": "Fotoja 360° e “{{room}}” nuk u ngarkua. Provoni përsëri ose shkoni në një dhomë tjetër.",
+      "flat": "Ky shfletues nuk mund ta shfaqë dhomën në 360°. Rrëshqitni përgjatë fotos."
     },
     "showcase": {
       "back": "Kthehu te ndërtesa",
@@ -510,7 +523,16 @@
     "viewsFailed": "Fotografia nuk mund të ngarkohej.",
     "phoneHint": "Rrëshqit për të parë përreth · prek një ndërtesë për ta eksploruar",
     "loadingPicture": "Po ngarkohet fotoja…",
-    "showNames": "Shfaq emrat"
+    "showNames": "Shfaq emrat",
+    "time": {
+      "title": "Koha e ditës",
+      "play": "Lëre ditën të kalojë",
+      "pause": "Ndale ditën",
+      "day": "Dritë dite",
+      "golden": "Ora e artë",
+      "dusk": "Ora blu",
+      "night": "Natë"
+    }
   },
   "feature": {
     "big_terrace": "Me tarracë të madhe",
@@ -749,6 +771,19 @@
       "nothing": "Pamja e zgjedhur nuk ka zona për t’u kopjuar.",
       "create": "Kopjo zonat",
       "done": "Zona të kopjuara: {{made}}. Lëvizini dhe ndryshojini përmasat sipas nevojës."
+    },
+    "lights": {
+      "title": "Kohët e ditës",
+      "count": "{{n}} nga {{max}}",
+      "help": "Shtoni të njëjtën pamje në kohë të tjera të ditës, për shembull natën me dritat ndezur. Vizitorët rrëshqasin nga njëra te tjetra. Mbajeni kamerën dhe prerjen saktësisht njësoj; versionet e tjera mund t’i bëni nga kjo foto me një gjenerues imazhesh.",
+      "mainLabel": "Fotoja e kësaj pamjeje tregon",
+      "isMain": "Fotoja e kësaj pamjeje",
+      "add": "Shto foto",
+      "replace": "Zëvendëso",
+      "remove": "Hiq foton",
+      "removeTitle": "Të hiqet kjo kohë e ditës?",
+      "removeMessage": "Vizitorët nuk do ta shohin më ndërtesën në këtë kohë të ditës. Zonat mbeten.",
+      "mismatch": "Nuk u shfaqet vizitorëve: forma e saj nuk përputhet më me foton e kësaj pamjeje. Zëvendësojeni."
     }
   },
   "inventory": {
@@ -942,6 +977,29 @@
       "test": "Hap",
       "fromListing": "Blerësit shohin turin 360° të njoftimit të lidhur. Shtoni një lidhje këtu për të treguar një tur tjetër për këtë njësi.",
       "help": "Ngjitni lidhjen e ndarjes së turit (Matterport, Kuula, Z360 ose një shikues tjetër 360°). Blerësit shohin një shenjë 360° në këtë njësi dhe mund ta hapin turin."
+    },
+    "tourRooms": {
+      "title": "Dhomat 360°",
+      "count": "{{n}} nga {{max}}",
+      "help": "Ngarkoni një foto 360° për çdo dhomë, nga një kamerë 360°, një aplikacion telefoni ose një vizualizim (dy herë më e gjerë se e lartë). Blerësit ecin nëpër apartament në këtë faqe. Dhomat shfaqen në vend të lidhjes së turit.",
+      "add": "Shto foto 360°",
+      "uploading": "Po ngarkohet {{at}} nga {{of}}…",
+      "badType": "Përdorni foto JPG, PNG ose WebP.",
+      "unreadable": "Kjo foto nuk u hap.",
+      "onPlan": "Në planimetri",
+      "kind": "Cila dhomë: {{room}}",
+      "name": "Emër i vetin për: {{room}}",
+      "namePlaceholder": "Emër i vetin (opsional)",
+      "up": "Lëviz lart: {{room}}",
+      "down": "Lëviz poshtë: {{room}}",
+      "remove": "Hiq: {{room}}",
+      "removeTitle": "Të hiqet kjo dhomë?",
+      "removeMessage": "“{{room}}” hiqet nga turi 360° dhe fotoja e saj fshihet.",
+      "removeConfirm": "Hiq dhomën",
+      "placeTitle": "Lërini vizitorët të ecin nga dhoma në dhomë",
+      "placeHelp": "Vendosni çdo foto aty ku ishte kamera dhe drejtojeni nga shikon mesi i fotos. Vizitorët pastaj shohin planimetrinë në cep dhe rrugën për te dhomat e tjera.",
+      "needsPlan": "Shtoni më parë lart planimetrinë e kësaj njësie, pastaj vendosni dhomat në të.",
+      "place": "Dhoma në planimetri: {{placed}} nga {{total}}"
     }
   },
   "manage": {
@@ -1097,7 +1155,8 @@
     "partOf": "Pjesë e {{name}}",
     "apartment": "Apartamenti {{number}}",
     "viewApartment": "Shikoje në projekt",
-    "viewResidence": "Shiko projektin"
+    "viewResidence": "Shiko projektin",
+    "tour": "Ecni nëpër të në 360°"
   },
   "import": {
     "open": "Importo nga tabela",
@@ -1487,7 +1546,13 @@
     "FLOORPLAN_REQUIRED": "Ngarko fillimisht një planimetri, pastaj vendos fotot mbi të.",
     "PAYMENT_PLAN_TOTAL": "Këstet shkojnë gjithsej {{total}}%. Duhet të jenë saktësisht 100%.",
     "ZONE_HAS_NO_FLOORS": "Një zonë nuk ka kate. Shtojini vilat e saj direkt si njësi.",
-    "ZONE_NEEDS_ONE_LEVEL": "Kjo ndërtesë ka {{floors}} kate. Një zonë i mban vilat në një nivel: fshini katet e tjera më parë, ose mbajeni si pallat apartamentesh."
+    "ZONE_NEEDS_ONE_LEVEL": "Kjo ndërtesë ka {{floors}} kate. Një zonë i mban vilat në një nivel: fshini katet e tjera më parë, ose mbajeni si pallat apartamentesh.",
+    "LIGHT_TAKEN": "Një foto tjetër e kësaj pamjeje e tregon tashmë atë kohë të ditës. Hiqeni më parë.",
+    "LIGHT_SHAPE": "Kjo foto duhet të ketë të njëjtën formë si fotoja e kësaj pamjeje ({{width}} × {{height}}), që ndërtesa të mbetet në vend.",
+    "PANORAMA_SHAPE": "Kjo nuk është foto e plotë 360°: duhet të jetë dy herë më e gjerë se e lartë.",
+    "PANORAMA_SMALL": "Kjo foto 360° është shumë e vogël: të paktën {{min}} piksel e gjerë.",
+    "TOUR_FULL": "Një tur mund të ketë më së shumti {{max}} dhoma. Hiqni disa më parë.",
+    "TOUR_ROOMS_CHANGED": "Dhomat ndryshuan ndërkohë. Ringarkoni faqen dhe provoni përsëri."
   },
   "notices": {
     "trialEndsSoon": {

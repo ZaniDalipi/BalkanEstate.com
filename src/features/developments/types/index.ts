@@ -5,6 +5,8 @@
  * the development_* models. Kept as plain, narrow types so components and hooks
  * stay decoupled from transport details.
  */
+import type { SceneLight } from '../time-of-day/domain/timeOfDay';
+import type { TourRoom } from '../virtual-tour/domain/tourRooms';
 
 export const DEVELOPMENT_CATEGORIES = [
   'apartment_building',
@@ -246,6 +248,8 @@ export interface DevelopmentUnit {
    * responses: the tour buyers see (its own, else its linked listing's; see `tourSource`).
    */
   virtualTourUrl?: string;
+  /** The home's own 360° tour, one panorama per room (shown instead of the link). */
+  tourRooms?: TourRoom[];
   price?: number;
   currency?: string;
   pricePerSqm?: number;
@@ -486,6 +490,8 @@ export interface PublicUnit extends DevelopmentUnit {
   priceNegotiable?: boolean;
   /** Whether a published listing is attached (`primaryListingId` is then set). */
   hasListing?: boolean;
+  /** How many rooms its own 360° tour has; the rooms themselves come with the apartment, not in lists. */
+  tourRoomCount?: number;
   /** Where `virtualTourUrl` comes from: the unit itself or its linked listing. */
   tourSource?: 'unit' | 'listing';
   /** For a parking spot / storage room: the units it is sold with. */
@@ -602,6 +608,10 @@ export interface Scene {
   imageUrl: string;
   imageWidth: number;
   imageHeight: number;
+  /** The time of day the view's own picture shows ('day' when unset). */
+  light?: SceneLight;
+  /** The same shot at other times of day. */
+  lightImages?: Array<{ light: SceneLight; url: string; width: number; height: number }>;
   draft: SceneVersion;
   published?: SceneVersion;
   version: number;
@@ -674,7 +684,7 @@ export interface ListingResidence {
   name: string;
   slug: string;
   city: string;
-  unit?: { id: string; unitNumber: string; buildingName?: string; floorLabel?: string };
+  unit?: { id: string; unitNumber: string; buildingName?: string; floorLabel?: string; hasTourRooms?: boolean };
 }
 
 export interface NearbySuggestion {
@@ -910,6 +920,9 @@ export interface PublicSceneView {
   imageUrl: string;
   imageWidth: number;
   imageHeight: number;
+  /** Only when the view has pictures of other times of day: what its own shows, and the others in day order. */
+  light?: SceneLight;
+  lights?: Array<{ light: SceneLight; imageUrl: string }>;
   /** Already filtered server-side to links a visitor may see. */
   hotspots: Hotspot[];
 }
