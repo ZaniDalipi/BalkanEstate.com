@@ -1,3 +1,5 @@
+import '../../config/loadEnv';
+
 /** Import first. The settings of the test site: its own database, and nothing that reaches anybody. */
 
 export const DATABASE_PORT = 27997;
@@ -29,6 +31,11 @@ const SETTINGS: Record<string, string> = {
 
 for (const name of SWITCHED_OFF) process.env[name] = '';
 Object.assign(process.env, SETTINGS);
+
+// Without a key the AI pages say "not available" before they look at anybody's limit.
+// With these the limits can be tried, and an answer still needs a real key in backend/.env.
+if (!process.env.GEMINI_API_KEY) process.env.GOOGLE_AI_API_KEY ||= 'try-plans-without-answers';
+process.env.ANTHROPIC_API_KEY ||= 'try-plans-without-answers';
 
 // Node's own notes about the site's models would hide what matters in the terminal
 process.removeAllListeners('warning');

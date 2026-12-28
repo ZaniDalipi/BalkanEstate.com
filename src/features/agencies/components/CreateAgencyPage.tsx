@@ -201,7 +201,7 @@ const CreateAgencyPage: React.FC = () => {
         phone: user.phone || '',
         city: user.city || '',
         country: user.country || '',
-        name: user.agencyName || '',
+        name: user.agencyName === 'Independent Agent' ? '' : user.agencyName || '',
         licenseNumber: user.licenseNumber || '',
       }));
 
@@ -229,7 +229,7 @@ const CreateAgencyPage: React.FC = () => {
       phone: user.phone || '',
       city: user.city || '',
       country: user.country || '',
-      name: user.agencyName || '',
+      name: user.agencyName === 'Independent Agent' ? '' : user.agencyName || '',
       licenseNumber: user.licenseNumber || '',
     } : EMPTY_AGENCY_FORM);
   };

@@ -34,7 +34,7 @@ Stop with Ctrl+C. The next start begins again from zero, so **start again before
 **Good to know**
 - Time passes by moving everything in the database into the past, so "8 days later" shows as dates that are 8 days earlier.
 - The payment window on the site can't take a payment here. Use `pay` instead, then reload the page.
-- Real AI answers need a `GEMINI_API_KEY` in `backend/.env`. The limits can be tried without it.
+- Real AI answers need a `GOOGLE_AI_API_KEY` and, for area insights, an `ANTHROPIC_API_KEY` in `backend/.env`. Without it you see "not available" instead of an answer; the limits work.
 - The round island at the bottom right is a developer tool. It is not on the real site.
 
 ## Accounts
@@ -212,7 +212,7 @@ Stop with Ctrl+C. The next start begins again from zero, so **start again before
   **Expected:** one works, the next is refused with a reason.
 - [ ] **61. Back on free with 50** · `used five searches 50`, `end five`; try to save another.
   **Expected:** all 50 are still there; no new one.
-- [ ] **62. Area insights** · `used free insights 3`, `used yearly insights 30`; open the insights on a listing page.
+- [ ] **62. Area insights** · `used free insights 3`, `used yearly insights 30`; open a listing → *Neighborhood Insights* → *Generate Insights*.
   **Expected:** both are refused with the limit.
 - [ ] **63. Room styles** · `used free styles 3`, `used yearly styles 50`; open a photo of a listing and choose the room styler. For `yearly`, My Account → Subscription also shows the number.
   **Expected:** both have none left.
