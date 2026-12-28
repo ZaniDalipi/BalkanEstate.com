@@ -500,7 +500,11 @@
     "title": "Creează-ți agenția",
     "subtitle": "Abonamentul tău Enterprise este activ. Verifică detaliile și confirmă.",
     "reviewDetails": "Verifică detaliile agenției",
-    "createAgency": "Creează-mi agenția"
+    "createAgency": "Creează-mi agenția",
+    "created": "Agenția dvs. „{{name}}” a fost creată.",
+    "codesEmailed": "V-am trimis pe e-mail cele 5 coduri pentru agenții dvs.",
+    "codes": "Codurile pentru agenții dvs.: {{codes}}.",
+    "codesInDashboard": "Codurile pentru agenții dvs. sunt în panoul agenției."
   },
   "ui": {
     "agencyDetailPage": {

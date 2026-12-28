@@ -465,7 +465,11 @@
     "title": "Create Your Agency",
     "subtitle": "Your Enterprise subscription is active. Review the details and confirm.",
     "reviewDetails": "Review Agency Details",
-    "createAgency": "Create My Agency"
+    "createAgency": "Create My Agency",
+    "created": "Your agency \"{{name}}\" has been created.",
+    "codesEmailed": "We emailed you the 5 codes for your agents.",
+    "codes": "The codes for your agents: {{codes}}.",
+    "codesInDashboard": "The codes for your agents are in the agency dashboard."
   },
   "ui": {
     "agencyDetailPage": {

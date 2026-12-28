@@ -14,6 +14,7 @@ import type { PhotoOwner } from '../types/photoOwner';
 import BeforeAfterSlider from './BeforeAfterSlider';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
+import { isPaidPlan } from '@/src/shared/utils/subscriptionHelpers';
 import { saveImage } from '@/src/shared/utils/pwa';
 import { useEscapeLayer } from '@/src/features/developments/components/public/explorer/useEscapeLayer';
 
@@ -107,6 +108,8 @@ const RoomStylerModal: React.FC<RoomStylerModalProps> = ({ imageUrl, owner, onCl
     }, [onClose]);
 
     const selectedLabel = styleOptions.find(s => s.id === selectedStyle)?.label ?? '';
+    // Somebody on a paid plan has the largest amount already: the date of the new ones is above
+    const hasPaidPlan = isPaidPlan(state.currentUser?.subscription);
     const showUpgrade = isExhausted || (status === 'error' && !!errorMsg?.toLowerCase().includes('limit'));
     const generateDisabled = status === 'loading' || isExhausted;
 
@@ -220,6 +223,7 @@ const RoomStylerModal: React.FC<RoomStylerModalProps> = ({ imageUrl, owner, onCl
                             <p className="text-sm font-semibold text-violet-800 dark:text-violet-200">
                                 {t('property:roomStyler.limitTitle', "You've used all your restyles this month")}
                             </p>
+                            {!hasPaidPlan && <>
                             <p className="mt-1 text-xs text-violet-700 dark:text-violet-300">
                                 {t('property:roomStyler.limitMessage', 'Upgrade to Pro Buyer or another plan to keep reimagining rooms — or wait until your quota resets.')}
                             </p>
@@ -230,6 +234,7 @@ const RoomStylerModal: React.FC<RoomStylerModalProps> = ({ imageUrl, owner, onCl
                             >
                                 {t('property:roomStyler.upgrade', 'View plans')}
                             </button>
+                            </>}
                         </div>
                     )}
 

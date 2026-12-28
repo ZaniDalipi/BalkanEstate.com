@@ -7,6 +7,7 @@ import Footer from '@/components/shared/Footer';
 import { ArrowLeftIcon } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { apiRequest } from '@/src/shared/api';
+import type { User } from '@/types';
 import { validatePaymentRedirectUrl } from '@/src/utils/security';
 import { replacePlaceholders, translateFeature } from '@/src/shared/utils/featurePlaceholders';
 import { navigate } from '@/src/app/router/navigation';
@@ -39,6 +40,8 @@ const DEFAULT_ENTERPRISE_PLAN: EnterprisePlan = {
   ],
 };
 
+const readAccount = async (): Promise<User> => (await apiRequest<{ user: User }>('/auth/me', { requiresAuth: true })).user;
+
 const AgencyPaymentPage: React.FC = () => {
   const { t } = useTranslation(['agencies', 'common']);
   const { state, dispatch } = useAppContext();
@@ -67,9 +70,12 @@ const AgencyPaymentPage: React.FC = () => {
 
   const isConfirmMode = hasEnterpriseSubscription && hasActiveSubscription;
 
+  // True once the agency exists: the empty form is no longer the place to go to
+  const createdRef = useRef(false);
+
   // Redirect if no pending agency data
   useEffect(() => {
-    if (!pendingAgencyData) {
+    if (!pendingAgencyData && !createdRef.current) {
       navigate(paths.createAgency());
     }
   }, [pendingAgencyData, dispatch]);
@@ -159,7 +165,7 @@ const AgencyPaymentPage: React.FC = () => {
         await apiRequest('/payments/apply-free-subscription', {
           method: 'POST', body: { productId: enterprisePlan.productId, discountCode: appliedCoupon.code }, requiresAuth: true,
         });
-        dispatch({ type: 'SET_CURRENT_USER', payload: await apiRequest<any>('/auth/me', { requiresAuth: true }) });
+        dispatch({ type: 'SET_CURRENT_USER', payload: await readAccount() });
         return;
       }
 
@@ -207,32 +213,30 @@ const AgencyPaymentPage: React.FC = () => {
 
       const data = await createAgency(agencyData);
 
-      // Clear pending data, and the form's saved draft
-      dispatch({ type: 'SET_PENDING_AGENCY_DATA', payload: null });
+      createdRef.current = true;
+      // The details stay until the page is left, they hold the success message up
       clearAgencyDraft(state.currentUser?.id);
 
       // Immediately refresh user data so the creator has access to the dashboard right away
       try {
-        const userData = await apiRequest<any>('/auth/me', { requiresAuth: true });
-        dispatch({ type: 'SET_CURRENT_USER', payload: userData });
+        dispatch({ type: 'SET_CURRENT_USER', payload: await readAccount() });
       } catch {
         // Non-critical - still show success
       }
 
-      let msg = `Your agency "${pendingAgencyData.name}" has been created successfully!`;
+      const msg = [t('confirm.created', { name: pendingAgencyData.name, defaultValue: 'Your agency "{{name}}" has been created.' })];
       if (data.agentCoupons?.generated) {
-        if (data.agentCoupons.emailSent) {
-          msg += ' 5 agent registration codes have been sent to your email.';
-        } else {
-          const codesList = data.agentCoupons.codes?.map((c: any) => c.code).join(', ');
-          msg += ` Your 5 agent codes: ${codesList || '(check agency dashboard)'}`;
-        }
+        const codes = data.agentCoupons.codes?.map((c: { code: string }) => c.code).join(', ');
+        if (data.agentCoupons.emailSent) msg.push(t('confirm.codesEmailed', 'We emailed you the 5 codes for your agents.'));
+        else if (codes) msg.push(t('confirm.codes', { codes, defaultValue: 'The codes for your agents: {{codes}}.' }));
+        else msg.push(t('confirm.codesInDashboard', 'The codes for your agents are in the agency dashboard.'));
       }
-      setSuccessMessage(msg);
+      setSuccessMessage(msg.join(' '));
 
       // Navigate to agency details after a brief moment to show success message
       const agencySlug = data.agency?.slug;
       setTimeout(() => {
+        dispatch({ type: 'SET_PENDING_AGENCY_DATA', payload: null });
         if (agencySlug) {
           navigate(paths.agency(agencySlug));
         } else {

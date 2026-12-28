@@ -2,6 +2,7 @@ import express, { Request, Response } from 'express';
 import { PRODUCT_FIELDS } from '../config/productFields';
 import Product from '../models/Product';
 import { protect } from '../middleware/auth';
+import { forgetsOnChange } from '../middleware/cache';
 import { requireConfirmedChange } from '../modules/identity';
 import { requirePermission } from '../shared/authorization';
 import { pickFields } from '../shared/validation';
@@ -10,6 +11,8 @@ import { resolveId } from '../utils/idObfuscation';
 import { clearResidenceTermsCache } from '../services/developments/billing/residenceTerms';
 
 const router = express.Router();
+// Staff see the numbers they just saved, and so does the pricing page
+router.use(forgetsOnChange('/api/products'));
 
 // ============================================================================
 // PUBLIC ROUTES

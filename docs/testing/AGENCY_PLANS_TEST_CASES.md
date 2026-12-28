@@ -139,7 +139,7 @@ Stop with Ctrl+C. The next start begins again from zero, so **start again before
 - [ ] **30. Deleted by staff** · `admin` (code from `code`) → Admin → *Agencies* → delete Adria Homes. `show adria-code1`, `show adria-yearly`; then `days 8`.
   **Expected:** agents with a code have 7 more days, then free. Pro agents keep Pro, with their own yearly amount.
 - [ ] **31. Pro owner makes an agency** · `pay yearly agency_yearly`, then `/en/create-agency` as `yearly`; `show yearly`.
-  **Expected:** they own the agency and their Pro yearly is still listed as active.
+  **Expected:** "Agency Created!" is shown, then the page of the new agency opens. They own the agency and their Pro yearly is still listed as active.
 
 ## E. Listings on your own
 
@@ -157,8 +157,8 @@ Stop with Ctrl+C. The next start begins again from zero, so **start again before
   **Expected:** first refused with the reason, then it works.
 - [ ] **38. A post that fails** · `monthly`. Fill in a new listing, switch the internet off, publish; `show monthly`. Switch it on, publish again.
   **Expected:** a message, everything you typed is kept, 0 used. The second time it is 1.
-- [ ] **39. Imported listings** · only if you have a feed: My Account → *External Feeds*, after `posted monthly 29`.
-  **Expected:** imported listings count as posted ones; those without a place are not put online. *(Otherwise covered by automated tests.)*
+- [ ] **39. Imported listings** · only if you have a feed: `posted monthly 29`; My Account → *External Feeds* → *Add feed*, choose listings, then *Imported Drafts* → select all → *Publish selected*.
+  **Expected:** one goes online, the others stay as drafts: "You have no listings left". *(Otherwise covered by automated tests.)*
 - [ ] **40. Buyers** · `buyer`, then `buyerpro` → *New Listing*.
   **Expected:** a buyer without a plan is told before filling in the form that they can't post, with a button to change their role. Buyer Pro can have 3 online.
 
@@ -215,7 +215,7 @@ Stop with Ctrl+C. The next start begins again from zero, so **start again before
 - [ ] **62. Area insights** · `used free insights 3`, `used yearly insights 30`; open a listing → *Neighborhood Insights* → *Generate Insights*.
   **Expected:** both are refused with the limit.
 - [ ] **63. Room styles** · `used free styles 3`, `used yearly styles 50`; open a photo of a listing and choose the room styler. For `yearly`, My Account → Subscription also shows the number.
-  **Expected:** both have none left.
+  **Expected:** both have none left. `free` is offered a plan, `yearly` isn't.
 - [ ] **64. AI chat and photos** · `used free chat 3`, `used free photos 90`; then `used yearly chat 500`.
   **Expected:** free is refused, Pro is not.
 - [ ] **65. Coupons** · `codes monthly`, `codes adria`; use a coupon of Adria as `adria-code1` (case 66), then `codes adria`.
@@ -243,11 +243,11 @@ Stop with Ctrl+C. The next start begins again from zero, so **start again before
 
 ## K. More to try
 
-- [ ] **74. No way around Pro** · Sign up as a new agent with an agency's invitation code.
-  **Expected:** refused: you need Pro first.
-- [ ] **75. The owner renews from the pricing page** · `ended` → pricing page.
-  **Expected:** the agency plan can be chosen, with a button to renew.
-- [ ] **76. Other numbers** · `admin` → Admin → *Pricing & Plans* → Pro Monthly → change the listings → save. Open the pricing page.
+- [ ] **74. No way around Pro** · `buyer` → My Account → Profile Settings → *Agent* → *Switch to Real Estate Agent*, with the invitation code from `codes adria`.
+  **Expected:** the field for the code is locked and says Pro is needed. *(The server refuses it as well; automated test.)*
+- [ ] **75. The owner renews from the pricing page** · `ended` → pricing page → *Agency*.
+  **Expected:** the agency plan can be chosen; the button opens the payment window.
+- [ ] **76. Other numbers** · `admin` → Admin → *Pricing & Plans* → Pro Monthly (`pro_monthly`; `seller_pro_monthly` is an older double) → *Edit* → change the listings → save. Open the pricing page.
   **Expected:** the new number is shown and applies to new payments.
 - [ ] **77. Asking for more** · `posted yearly 500`; `yearly` → My Account → Subscription → *Ask for more listings* → send.
   **Expected:** "Request sent". On the real site the team gets an email; here it is only written in the first terminal. Staff add them as in case 35.

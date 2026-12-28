@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { canCreateAgency, hasPlanToJoinAgency } from './subscriptionHelpers';
+import { canCreateAgency, hasPlanToJoinAgency, isPaidPlan } from './subscriptionHelpers';
 import type { UserSubscription } from '../types/user.types';
 
 const plan = (tier: string, status = 'active') => ({ tier, status }) as UserSubscription;
@@ -15,3 +15,7 @@ describe('agency rules', () => {
     'joining an agency with %s (%s): %s', (tier, status, allowed) => { expect(hasPlanToJoinAgency(plan(tier, status))).toBe(allowed); },
   );
 });
+
+it.each([['pro', 'active', true], ['buyer', 'active', true], ['agency_agent', 'pending_cancellation', true], ['pro', 'expired', false], ['free', 'active', false]])(
+  'a paid plan that runs: %s (%s): %s', (tier, status, paid) => { expect(isPaidPlan(plan(tier, status))).toBe(paid); },
+);

@@ -500,7 +500,11 @@
     "title": "Izradite svoju agenciju",
     "subtitle": "Vaša Enterprise pretplata je aktivna. Pregledajte detalje i potvrdite.",
     "reviewDetails": "Pregledajte detalje agencije",
-    "createAgency": "Izradi moju agenciju"
+    "createAgency": "Izradi moju agenciju",
+    "created": "Vaša agencija \"{{name}}\" je stvorena.",
+    "codesEmailed": "Poslali smo vam e-poštom 5 kodova za vaše agente.",
+    "codes": "Kodovi za vaše agente: {{codes}}.",
+    "codesInDashboard": "Kodovi za vaše agente nalaze se na nadzornoj ploči agencije."
   },
   "ui": {
     "agencyDetailPage": {

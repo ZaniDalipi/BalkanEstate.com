@@ -464,7 +464,11 @@
     "title": "Krijoni agjencinë tuaj",
     "subtitle": "Abonimi juaj Enterprise është aktiv. Rishikoni detajet dhe konfirmoni.",
     "reviewDetails": "Rishikoni detajet e agjencisë",
-    "createAgency": "Krijo agjencinë time"
+    "createAgency": "Krijo agjencinë time",
+    "created": "Agjencia juaj \"{{name}}\" u krijua.",
+    "codesEmailed": "Ju dërguam me email 5 kodet për agjentët tuaj.",
+    "codes": "Kodet për agjentët tuaj: {{codes}}.",
+    "codesInDashboard": "Kodet për agjentët tuaj janë në panelin e agjencisë."
   },
   "ui": {
     "agencyDetailPage": {

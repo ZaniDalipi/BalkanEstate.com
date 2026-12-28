@@ -51,14 +51,20 @@ export function canCreateAgency(
   return { allowed: true };
 }
 
+const RUNNING = ['active', 'trial', 'grace', 'canceled', 'pending_cancellation'];
+type PlanOfAccount = Pick<UserSubscription, 'tier' | 'status'> | undefined;
+
+/** Any plan that is paid for, also one that is cancelled but still runs. */
+export function isPaidPlan(subscription: PlanOfAccount): boolean {
+  return !!subscription && subscription.tier !== 'free' && RUNNING.includes(subscription.status);
+}
+
 /**
  * Whether the account may join an agency with an invitation code. The same rule
  * as on the server: a running Pro, Enterprise or agency plan, also one that is cancelled but still paid for.
  */
-export function hasPlanToJoinAgency(subscription: Pick<UserSubscription, 'tier' | 'status'> | undefined): boolean {
-  return !!subscription
-    && ['pro', 'agency_owner', 'agency_agent'].includes(subscription.tier)
-    && ['active', 'trial', 'grace', 'canceled', 'pending_cancellation'].includes(subscription.status);
+export function hasPlanToJoinAgency(subscription: PlanOfAccount): boolean {
+  return isPaidPlan(subscription) && ['pro', 'agency_owner', 'agency_agent'].includes(subscription?.tier ?? '');
 }
 
 /**
