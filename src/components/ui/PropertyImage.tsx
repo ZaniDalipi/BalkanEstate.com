@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { optimizeImageUrl, getPropertyImagePlaceholder } from '@/config/mediaConfig';
 import { SoftIcon } from '@/src/shared/illustrations';
 
@@ -18,6 +18,9 @@ interface PropertyImageProps {
   transitionDurationClass?: string;
   onLoad?: () => void;
 }
+
+/** A photo that loads this soon after mounting came from the browser's cache. */
+const CACHED_MS = 150;
 
 /**
  * Builds the exact placeholder / main / srcSet URLs used by <PropertyImage>.
@@ -91,6 +94,10 @@ const PropertyImage: React.FC<PropertyImageProps> = ({
   // nothing can see it, so it goes.
   const [placeholderGone, setPlaceholderGone] = useState(false);
   const [error, setError] = useState(!src);
+  // A photo the browser already has (a list the user comes back to) is simply
+  // there: fading it in again would make the page look like it is reloading.
+  const mountedAt = useRef(performance.now());
+  const [instant, setInstant] = useState(false);
 
   // Wait out the fade (the longest is 300ms; callers can also override the
   // transition through imgClassName, so don't rely on transitionend).
@@ -139,10 +146,11 @@ const PropertyImage: React.FC<PropertyImageProps> = ({
         fetchpriority={priority ? 'high' : 'auto'}
         width={displayWidth}
         height={displayHeight}
-        className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity ${transitionDurationClass} ${
+        className={`absolute inset-0 w-full h-full object-cover object-center ${instant ? '' : `transition-opacity ${transitionDurationClass}`} ${
           loaded ? 'opacity-100' : 'opacity-0'
         } ${imgClassName}`}
         onLoad={() => {
+          if (performance.now() - mountedAt.current < CACHED_MS) setInstant(true);
           setLoaded(true);
           onLoad?.();
         }}

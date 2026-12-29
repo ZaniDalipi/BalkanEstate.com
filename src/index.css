@@ -107,7 +107,7 @@
   --ease-split-open: linear(0, 0.0212, 0.0752, 0.15, 0.2363, 0.3271, 0.4176, 0.504, 0.5843, 0.657, 0.7216, 0.7778, 0.826, 0.8666, 0.9003, 0.9279, 0.95, 0.9675, 0.981, 0.9912, 0.9986, 1.0039, 1.0074, 1.0096, 1.0107, 1.0111, 1.0109, 1.0103, 1.0095, 1.0086, 1.0076, 1.0066, 1.0056, 1.0047, 1.0039, 1.0032, 1.0025, 1.002, 1.0015, 1.0011, 1);
   --ease-split-close: linear(0, 0.0241, 0.0827, 0.1602, 0.2459, 0.3329, 0.4168, 0.495, 0.5663, 0.6299, 0.6861, 0.735, 0.7773, 0.8135, 0.8444, 0.8706, 0.8926, 0.9111, 0.9266, 0.9395, 0.9503, 0.9591, 0.9665, 0.9726, 0.9776, 0.9817, 0.9851, 0.9878, 0.9901, 0.992, 0.9935, 0.9947, 0.9957, 0.9965, 0.9972, 0.9977, 0.9982, 0.9985, 0.9988, 0.999, 1);
 
-  /* Pages move in once ready (`.be-page-fade`); nothing is played in front of a
+  /* Pages appear once ready (`.be-page-fade`); nothing is played in front of a
      tap. See the "Page changes and loading" section at the end of this file. */
 }
 
@@ -2792,42 +2792,21 @@ html.reduce-motion .celebration-bar {
   .be-logo-loader__glow { animation-name: be-logo-word; }
 }
 
-/* The arriving page. On a desktop it fades; on phones and tablets it also moves
-   a short way in the direction the user is going (`data-motion`, chosen in
-   src/app/navigation/pageMotion). Transform and opacity only, `backwards` (not
-   `both`) so nothing stays applied once it ends. While it moves, the wrapper is
-   the containing block of the page's `position: fixed` bars, which would shift
-   them: `data-bars` keeps them hidden until it lands, then fades them in.
-   Durations: keep SLIDE_MS and BARS_MS in pageMotion.ts in step. */
+/* The arriving page fades in on desktops. On phones and tablets a white loading
+   screen (PageCover) stands between the pages, and the new one appears whole. */
 @keyframes be-page-enter {
-  from { opacity: 0; }
-}
-@keyframes be-page-slide {
-  /* Not from 0: an empty first frame reads as a blink. */
-  from { opacity: 0.35; transform: translate3d(var(--be-from-x, 0), var(--be-from-y, 0), 0); }
-}
-@keyframes be-bar-enter {
   from { opacity: 0; }
 }
 .be-page-fade {
   animation: be-page-enter 180ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
 }
-.be-page-fade[data-motion='none'] { animation: none; }
 @media (max-width: 1023.98px) {
-  .be-page-fade[data-motion='forward'] { --be-from-x: 56px; }
-  .be-page-fade[data-motion='back'] { --be-from-x: -40px; }
-  .be-page-fade[data-motion='up'] { --be-from-y: 48px; }
-  .be-page-fade:is([data-motion='forward'], [data-motion='back'], [data-motion='up']) {
-    animation: be-page-slide 340ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
-  }
-  .be-page-fade[data-motion='photo'] { animation-duration: 260ms; }
-  .be-page-fade[data-bars='waiting'] .fixed { opacity: 0 !important; }
-  .be-page-fade[data-bars='arriving'] .fixed { animation: be-bar-enter 220ms ease-out backwards; }
+  .be-page-fade { animation: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .be-page-fade.be-page-fade.be-page-fade { animation: none; }
+  .be-page-fade { animation: none; }
 }
-html.reduce-motion .be-page-fade.be-page-fade { animation: none; }
+html.reduce-motion .be-page-fade { animation: none; }
 
 /* No grey flash on tap in mobile Safari/Chrome; pressed states come from the
    app's own press feedback instead. */

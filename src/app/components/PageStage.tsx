@@ -1,14 +1,14 @@
 import React, { Suspense, useRef } from 'react';
-import { usePageMotion } from '@/src/app/navigation/pageMotion/usePageMotion';
+import { usePageCover } from '@/src/app/navigation/pageCover/usePageCover';
+import { useNavigationActivity } from '@/src/app/navigation/useNavigationActivity';
 import { ErrorBoundary } from './ErrorBoundary';
 import { NavigationPendingIndicator } from './NavigationPendingIndicator';
+import { PageCover } from './PageCover';
 import { RouteLoader } from '@/src/shared/components/ui/RouteLoader';
 
 interface PageStageProps {
   /** The page's identity; a new key gives the page a clean mount. */
   pageKey: string;
-  /** What is on screen: a change plays the page entrance. Defaults to `pageKey`. */
-  motionKey?: string;
   children: React.ReactNode;
 }
 
@@ -25,20 +25,31 @@ interface PageStageProps {
  * between screens. Now only a cold start, with nothing to keep on screen,
  * shows the fallback; a slow navigation gets the small top spinner instead.
  *
- * The page that arrives moves in the direction the user is going (phones and
- * tablets) or fades in (desktop): see `usePageMotion` and `.be-page-fade`.
+ * On phones and tablets a white screen with the circle covers the change, and
+ * the new page appears once it is complete (`usePageCover`). Desktops keep the
+ * old page in view and fade the new one in.
  */
-export const PageStage: React.FC<PageStageProps> = ({ pageKey, motionKey = pageKey, children }) => {
-  const pageRef = useRef<HTMLDivElement>(null);
-  usePageMotion(pageRef, motionKey);
-  return (
-    <>
-      <NavigationPendingIndicator />
-      <Suspense fallback={<RouteLoader />}>
-        <ErrorBoundary level="route" key={pageKey}>
-          <div ref={pageRef} className="be-page-fade h-full">{children}</div>
-        </ErrorBoundary>
-      </Suspense>
-    </>
-  );
+export const PageStage: React.FC<PageStageProps> = ({ pageKey, children }) => (
+  <>
+    <PageChangeProgress />
+    <Suspense fallback={<RouteLoader />}>
+      <ErrorBoundary level="route" key={pageKey}>
+        <div className="be-page-fade h-full">{children}</div>
+      </ErrorBoundary>
+    </Suspense>
+  </>
+);
+
+/** On its own, so that a tick of the loading state never re-renders the page. */
+const PageChangeProgress: React.FC = () => {
+  const loading = useNavigationActivity();
+  const covered = usePageCover(loading);
+  // The page has appeared complete: what it still fetches out of view is not
+  // announced with a second circle on top of it.
+  const announced = useRef(false);
+  if (covered) announced.current = true;
+  else if (!loading) announced.current = false;
+
+  if (covered) return <PageCover />;
+  return <NavigationPendingIndicator loading={loading && !announced.current} />;
 };

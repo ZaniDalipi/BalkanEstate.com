@@ -1,6 +1,6 @@
 import React, { memo, useRef, useCallback } from 'react';
 import { installNavigationHistory } from '@/app/navigation/navHistory';
-import { watchTaps } from '@/app/navigation/pageMotion/tappedPhoto';
+import { watchTaps } from '@/app/navigation/pageCover/tappedPhoto';
 import { useSwipeBack } from '@/app/navigation/useSwipeBack';
 
 // Patch history and start tracking direction before the router is created, so
@@ -20,8 +20,8 @@ interface ViewTransitionProps {
 /**
  * Wrapper around the active page.
  *
- * It animates nothing itself. The arriving page is moved by `usePageMotion`
- * (in PageStage), in the commit that swaps the pages. The browser's View
+ * It animates nothing itself: `PageStage` covers the change with a white
+ * loading screen on phones and fades the new page in on desktops. The browser's View
  * Transitions API is deliberately not used: it holds the document's rendering
  * suspended until the new page has committed, so a tap visibly did nothing.
  *

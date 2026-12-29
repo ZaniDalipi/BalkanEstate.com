@@ -1,6 +1,5 @@
 import React from 'react';
 import { CircleSpinner } from '@/src/shared/components/ui/CircleSpinner';
-import { useNavigationActivity } from '@/src/app/navigation/useNavigationActivity';
 import { usePageSpinnerVisible } from '@/src/shared/components/ui/pageSpinnerStore';
 
 /**
@@ -12,10 +11,9 @@ import { usePageSpinnerVisible } from '@/src/shared/components/ui/pageSpinnerSto
  * on. It steps aside while the page shows its own big loader, sits just below
  * the mobile top bar (~4rem, plus the notch via `--floating-search-top-pad`)
  * so it never covers the title, and ignores touches so it never blocks the
- * page.
+ * page. On phones a change of page is covered whole instead (`PageCover`).
  */
-export const NavigationPendingIndicator: React.FC = () => {
-  const loading = useNavigationActivity();
+export const NavigationPendingIndicator: React.FC<{ loading: boolean }> = ({ loading }) => {
   const pageSpinnerShown = usePageSpinnerVisible();
   if (!loading || pageSpinnerShown) return null;
 

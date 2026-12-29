@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { holdSwipe } from './pageCover/swipeRelease';
 import { canNavigateBack, setNavigationDirection } from './navHistory';
 
 /**
@@ -134,13 +135,9 @@ export function useSwipeBack(
       captured = false;
 
       if (commit) {
-        // Go back on the frame the finger lifts. The drag itself is the only
-        // motion here: nothing is played out afterwards, so the previous page
-        // is on screen immediately rather than after an exit animation the user
-        // has already told us the outcome of. Clearing the styles first puts
-        // the wrapper back at rest before its children are swapped, so the
-        // arriving page is never sitting under a leftover transform.
-        reset();
+        // Go back on the frame the finger lifts. The page stays where it was
+        // let go until the loading screen is over it (`usePageCover`).
+        holdSwipe(reset);
         setNavigationDirection('back');
         onBack();
         return;

@@ -16,8 +16,9 @@
 import type { DataRouter } from 'react-router-dom';
 import { buildLocalizedPath, getCurrentLanguageFromUrl, parseLanguageFromPath } from '@/src/utils/languageRouting';
 import type { LanguageCode } from '@/src/i18n';
-import { forgetTappedPhoto, noteTappedPhoto } from '@/src/app/navigation/pageMotion/tappedPhoto';
+import { forgetTappedPhoto, noteTappedPhoto } from '@/src/app/navigation/pageCover/tappedPhoto';
 import { canNavigateBack, setNavigationDirection, type NavigationDirection } from '@/src/app/navigation/navHistory';
+import { describeRoute } from './routeKeys';
 
 let router: DataRouter | null = null;
 
@@ -78,7 +79,7 @@ export function navigate(to: string, options: NavigateOptions = {}): void {
   }
   if (options.direction) setNavigationDirection(options.direction);
   const target = localizePath(to);
-  // The card is still on screen: its photo flies into the listing it opens.
+  // The card is still on screen: the listing it opens starts with its photo.
   if (options.direction !== 'back' && /^(\/[a-z]{2})?\/property\//.test(target)) noteTappedPhoto();
   else forgetTappedPhoto();
   if (!router) {
@@ -132,6 +133,14 @@ export function onRouteChange(listener: () => void): () => void {
  */
 export function routerLocationKey(): string | null {
   return router ? router.state.location.key : null;
+}
+
+/** Which screen the router has moved to (`RouteKeys.screenKey`); null before the router exists. */
+export function routerScreenKey(): string | null {
+  if (!router) return null;
+  const { matches } = router.state;
+  const params = matches[matches.length - 1]?.params ?? {};
+  return describeRoute(matches.map((match) => match.route.handle), params).screenKey;
 }
 
 /**

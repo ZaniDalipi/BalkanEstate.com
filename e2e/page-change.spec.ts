@@ -1,9 +1,9 @@
 import { test, expect, type Page } from '@playwright/test';
 
 /**
- * How a listing opens on a phone: the tapped photo grows into the gallery, the
- * page never jumps, and going back slides the other way.
- * Logic: src/app/navigation/pageMotion/ (see ARCHITECTURE.md → Page motion).
+ * How pages change on a phone: a tap puts up a white screen with the circle,
+ * then the next page appears once, complete.
+ * Logic: src/app/navigation/pageCover/ (see ARCHITECTURE.md → Page changes).
  */
 
 const PHOTO = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><rect width="800" height="600" fill="#38bdf8"/><circle cx="600" cy="150" r="70" fill="#fde047"/><path d="M150 600V330L400 170 650 330V600Z" fill="#f8fafc"/><rect x="350" y="430" width="100" height="170" fill="#b45309"/></svg>`;
@@ -17,7 +17,7 @@ const listing = (n: number) => ({
   lat: 41.33, lng: 19.82, amenities: [], materials: [], specialFeatures: [], createdAt: '2026-12-01T00:00:00Z', lastRenewed: '2026-12-01T00:00:00Z',
 });
 
-async function openHome(page: Page) {
+async function openResults(page: Page) {
   const listings = [1, 2, 3, 4].map(listing);
   await page.route((url) => !['localhost', '127.0.0.1'].includes(url.hostname), (r) => r.abort());
   await page.route(/photos\.example\.com|\/api\/image-proxy/, (r) => r.fulfill({ contentType: 'image/svg+xml', headers: { 'access-control-allow-origin': '*' }, body: PHOTO }));
@@ -36,62 +36,56 @@ async function openHome(page: Page) {
   });
   await page.addInitScript(() => {
     localStorage.setItem('balkanestate_visited', 'true');
-    // Every entrance the page wrapper is given, as it is given.
+    // Each time the cover goes up and comes down, with what the page then shows.
     const seen: string[] = [];
-    Object.assign(window, { __motions: seen });
-    new MutationObserver((records) => records.forEach(({ target }) => {
-      const motion = (target as HTMLElement).dataset?.motion;
-      if (motion) seen.push(motion);
-    })).observe(document, { subtree: true, attributes: true, attributeFilter: ['data-motion'] });
-    new MutationObserver((records) => records.forEach((r) => r.addedNodes.forEach((n) => {
-      if (n instanceof HTMLElement && 'photoFlight' in n.dataset) seen.push('photo-layer');
-    }))).observe(document, { subtree: true, childList: true });
+    Object.assign(window, { __covers: seen });
+    const isCover = (node: Node) => node instanceof HTMLElement && node.dataset.testid === 'page-cover';
+    new MutationObserver((records) => records.forEach((record) => {
+      if (Array.from(record.addedNodes).some(isCover)) seen.push('up');
+      if (!Array.from(record.removedNodes).some(isCover)) return;
+      const photos = Array.from(document.images).filter((img) => {
+        const { top, width } = img.getBoundingClientRect();
+        return width > 100 && top >= 0 && top < window.innerHeight;
+      });
+      seen.push(photos.length > 0 && photos.every((img) => img.complete) ? 'down, photos in place' : 'down');
+    })).observe(document, { subtree: true, childList: true });
   });
-  await page.goto('/en');
+  await page.goto('/en/search');
+  // Phones open on the map.
+  if ((page.viewportSize()?.width ?? 0) < 1024) await page.getByRole('tab', { name: 'List' }).click({ timeout: 15000 });
   const card = page.getByRole('article', { name: /^Home 1,/ }).first();
   await card.scrollIntoViewIfNeeded();
   await expect(card.getByRole('img', { name: /Home 1/ }).first()).toBeVisible();
   return card;
 }
 
-const motions = (page: Page) => page.evaluate(() => (window as unknown as { __motions: string[] }).__motions);
+const covers = (page: Page) => page.evaluate(() => (window as unknown as { __covers: string[] }).__covers);
 
 test.describe('on a phone', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
 
-  test('the tapped photo flies into the listing, and back slides out', async ({ page }) => {
-    const card = await openHome(page);
+  test('a listing and the way back each appear once, complete', async ({ page }) => {
+    const card = await openResults(page);
     await card.click();
-    await expect(page.locator('[data-photo-target]')).toBeVisible({ timeout: 20000 });
-    await expect.poll(() => motions(page)).toContain('photo-layer');
-    expect(await motions(page)).toContain('photo');
-    // The flying photo removes itself, and nothing stays transformed.
-    await expect(page.locator('[data-photo-flight]')).toHaveCount(0, { timeout: 5000 });
-    await expect(page.locator('.be-page-fade')).toHaveCSS('transform', 'none');
+    await expect.poll(() => covers(page)).toEqual(['up', 'down, photos in place']);
+    await expect(page.getByText('Call', { exact: true }).first()).toBeVisible();
 
     await page.getByRole('button', { name: /back/i }).first().click();
-    await expect.poll(() => motions(page)).toContain('back');
-    await expect(page.locator('.be-page-fade')).not.toHaveAttribute('data-bars', /.*/);
-  });
-
-  test('reduced motion opens the listing with nothing moving', async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    const card = await openHome(page);
-    await card.click();
-    await expect(page.locator('[data-photo-target]')).toBeVisible({ timeout: 20000 });
-    expect(await motions(page)).not.toContain('photo-layer');
-    await expect(page.locator('.be-page-fade')).toHaveCSS('animation-name', 'none');
+    await expect.poll(() => covers(page)).toEqual(['up', 'down, photos in place', 'up', 'down, photos in place']);
+    await expect(page.getByRole('article', { name: /^Home 1,/ }).first()).toBeVisible();
   });
 });
 
 test.describe('on a desktop', () => {
   test.use({ viewport: { width: 1280, height: 800 } });
 
-  test('a page only fades in, it does not slide', async ({ page, isMobile }) => {
+  test('a page fades in and nothing covers it', async ({ page, isMobile }) => {
     test.skip(isMobile, 'the desktop layout');
-    await openHome(page);
+    await openResults(page);
+    await page.goto('/en');
     await page.getByRole('button', { name: 'Buy Property' }).click();
-    await expect.poll(() => motions(page)).toContain('forward');
+    await expect(page).toHaveURL(/\/en\/search/);
     await expect(page.locator('.be-page-fade')).toHaveCSS('animation-name', 'be-page-enter');
+    expect(await covers(page)).toEqual([]);
   });
 });

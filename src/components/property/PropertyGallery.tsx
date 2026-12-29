@@ -4,6 +4,7 @@
 import React, { useState, useMemo, useCallback, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
+import { tappedCopyOf } from '@/src/app/navigation/pageCover/tappedPhoto';
 import { Property, PropertyImageTag } from '../../../types';
 import {
   ChevronLeftIcon,
@@ -226,6 +227,9 @@ export const PropertyGallery: React.FC<PropertyGalleryProps> = ({
   const [loadedUrls, setLoadedUrls] = useState<Record<string, true>>({});
   const [failedUrls, setFailedUrls] = useState<Record<string, true>>({});
   const [aspects, setAspects] = useState<Record<string, number>>({});
+
+  const firstUrl = property.imageUrl;
+  const [cardPhoto] = useState(() => (firstUrl ? tappedCopyOf(getGallerySources(firstUrl).src) : null));
 
   const markLoaded = useCallback((url: string, img: HTMLImageElement) => {
     if (img.naturalWidth > 0 && img.naturalHeight > 0) {
@@ -622,7 +626,7 @@ export const PropertyGallery: React.FC<PropertyGalleryProps> = ({
            for the vertical platforms, so a taller box round one would add letterboxing,
            not picture. An Instagram embed that reports its height overrides both. ── */}
       <div
-        data-photo-target
+       
         className={`relative w-full bg-neutral-900 overflow-hidden ${sizedToInstagram ? '' : frameAspectClass}`}
         style={sizedToInstagram ? { height: `${instagramHeight}px`, maxHeight: '90vh' } : { maxHeight: '90vh' }}
       >
@@ -697,7 +701,7 @@ export const PropertyGallery: React.FC<PropertyGalleryProps> = ({
 
                     {/* Shimmer sweep — only while this photo is genuinely still
                         in flight, so a cached photo never flashes a skeleton. */}
-                    {!isLoaded && (
+                    {!isLoaded && !(item.url === firstUrl && cardPhoto) && (
                       <div className="gallery-shimmer absolute inset-0 pointer-events-none" aria-hidden="true" />
                     )}
 
@@ -708,9 +712,21 @@ export const PropertyGallery: React.FC<PropertyGalleryProps> = ({
                       transition={isActive ? { duration: KEN_BURNS_DURATION, ease: 'linear' } : { duration: 0 }}
                       style={{ willChange: 'transform' }}
                     >
+                      {/* The copy the tapped card was showing: there at once,
+                          until the larger one below has faded in over it. */}
+                      {item.url === firstUrl && cardPhoto && (
+                        <img
+                          src={cardPhoto}
+                          alt=""
+                          aria-hidden="true"
+                          decoding="sync"
+                          className={`absolute inset-0 pointer-events-none select-none w-full h-full ${isWide ? 'object-cover' : 'object-contain'}`}
+                        />
+                      )}
                       <img
                         ref={registerSlideImage}
                         data-gallery-url={item.url}
+                        data-has-preview={item.url === firstUrl && cardPhoto ? '' : undefined}
                         src={sources.src}
                         srcSet={sources.srcSet || undefined}
                         sizes={sources.srcSet ? sources.sizes : undefined}
@@ -725,7 +741,7 @@ export const PropertyGallery: React.FC<PropertyGalleryProps> = ({
                         // Never lazy: every mounted slide is one swipe away, and
                         // lazy would defer exactly the fetch we are racing.
                         loading="eager"
-                        className={`pointer-events-none select-none w-full h-full ${isWide ? 'object-cover' : 'object-contain'}`}
+                        className={`relative pointer-events-none select-none w-full h-full ${isWide ? 'object-cover' : 'object-contain'}`}
                         // Reveal: the photo settles out of the blur rather than
                         // snapping in. Written inline because the transition has
                         // to name the exact properties being animated.
