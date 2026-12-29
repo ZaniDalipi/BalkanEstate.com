@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { initPressFeedback, __testing } from '@/shared/interaction/pressFeedback';
 
-const { pressScale, findPressable, hasOwnTransform, isOverMedia, MAX_RIPPLE_PX } = __testing;
+const { pressScale, findPressable, hasOwnTransform } = __testing;
 
 function pointerDown(target: Element, x = 10, y = 10) {
   target.dispatchEvent(
@@ -15,15 +15,6 @@ function pointerUp(target: Element = document.body, x = 10, y = 10) {
 
 function pointerMove(target: Element, x: number, y: number) {
   target.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, cancelable: true, clientX: x, clientY: y }));
-}
-
-/** Let the ripple's anchor-tracking loop run for a few frames. */
-function nextFrames(count = 1): Promise<void> {
-  return new Promise((resolve) => {
-    let left = count;
-    const tick = () => (left-- > 0 ? requestAnimationFrame(tick) : resolve());
-    requestAnimationFrame(tick);
-  });
 }
 
 /**
@@ -46,7 +37,6 @@ describe('pressFeedback', () => {
 
   afterEach(() => {
     vi.restoreAllMocks();
-    document.getElementById('press-ripple-layer')?.remove();
   });
 
   describe('pressScale', () => {
@@ -107,7 +97,7 @@ describe('pressFeedback', () => {
 
     it('opts out inside the photo gallery / map (data-no-swipe-back)', () => {
       // The gallery and map reuse the swipe-back opt-out: a drag there means
-      // something else, and a ripple under that drag would misfire the same
+      // something else, and a press under that drag would misfire the same
       // way a swipe-back would.
       document.body.innerHTML = '<div data-no-swipe-back><button id="b">Next</button></div>';
       expect(findPressable(document.getElementById('b'))).toBeNull();
@@ -116,23 +106,6 @@ describe('pressFeedback', () => {
     it('opts out via data-no-press without touching swipe-back', () => {
       document.body.innerHTML = '<div data-no-press><button id="b">Next</button></div>';
       expect(findPressable(document.getElementById('b'))).toBeNull();
-    });
-  });
-
-  describe('isOverMedia', () => {
-    it('recognises a press that landed on a photo', () => {
-      document.body.innerHTML = '<div data-pressable><img id="p" alt="" /></div>';
-      expect(isOverMedia(document.getElementById('p'))).toBe(true);
-    });
-
-    it('does not treat a text node inside a card as media', () => {
-      document.body.innerHTML = '<div data-pressable><img alt="" /><p id="t">Street</p></div>';
-      expect(isOverMedia(document.getElementById('t'))).toBe(false);
-    });
-
-    it('honours an explicit data-press-no-ripple opt-out', () => {
-      document.body.innerHTML = '<button><span id="s" data-press-no-ripple>x</span></button>';
-      expect(isOverMedia(document.getElementById('s'))).toBe(true);
     });
   });
 
@@ -170,24 +143,30 @@ describe('pressFeedback', () => {
   });
 
   describe('integration', () => {
-    it('spawns a ripple clipped to the control on pointerdown', () => {
+    it('draws nothing over the control: a tap leaves no circle or tint', () => {
+      initPressFeedback();
+      document.body.innerHTML = '<div data-pressable id="card"><p id="price">450.000 €</p></div>';
+      const card = document.getElementById('card')!;
+      stubRect(card, {});
+      const elements = document.querySelectorAll('*').length;
+
+      pointerDown(document.getElementById('price')!);
+      expect(card.style.transform).toMatch(/scale\(/);
+      expect(document.querySelectorAll('*')).toHaveLength(elements);
+      expect(card.style.background).toBe('');
+      pointerUp();
+    });
+
+    it.each(['scroll', 'pointercancel'])('lets go when the press turns into a %s', (type) => {
       initPressFeedback();
       document.body.innerHTML = '<button id="b">Go</button>';
       const btn = document.getElementById('b')!;
-      stubRect(btn, { left: 5, top: 5, right: 105, bottom: 45, width: 100, height: 40 });
+      stubRect(btn, {});
 
       pointerDown(btn);
-
-      const layer = document.getElementById('press-ripple-layer');
-      expect(layer).not.toBeNull();
-      const ripple = layer!.querySelector('.press-ripple') as HTMLElement;
-      expect(ripple).not.toBeNull();
-      expect(ripple.style.left).toBe('5px');
-      expect(ripple.style.top).toBe('5px');
-      expect(ripple.style.width).toBe('100px');
-      expect(ripple.style.height).toBe('40px');
-
-      pointerUp();
+      expect(btn.style.transform).toMatch(/scale\(/);
+      window.dispatchEvent(new Event(type));
+      expect(btn.style.transform).toBe('');
     });
 
     it('presses a plain button in on pointerdown and releases it on pointerup', () => {
@@ -218,89 +197,6 @@ describe('pressFeedback', () => {
       pointerUp();
     });
 
-    it('still ripples a control it does not scale', () => {
-      initPressFeedback();
-      document.body.innerHTML = '<button id="b" style="transform: translateY(-4px)">Go</button>';
-      const btn = document.getElementById('b')!;
-      stubRect(btn, {});
-
-      pointerDown(btn);
-      expect(document.querySelector('.press-ripple')).not.toBeNull();
-      pointerUp();
-    });
-
-    it('does not wash a photo over: a press on an image scales but does not ripple', () => {
-      // The complaint this covers: a tap anywhere on a listing card's photo
-      // painted a large translucent slab of the card's text colour across the
-      // picture, which reads as a black thing appearing on the photo.
-      initPressFeedback();
-      document.body.innerHTML = '<div id="card" data-pressable><img id="photo" alt="" /><p id="addr">Street</p></div>';
-      const card = document.getElementById('card')!;
-      const photo = document.getElementById('photo')!;
-      stubRect(card, { left: 0, top: 0, right: 280, bottom: 530, width: 280, height: 530 });
-
-      pointerDown(photo, 100, 100);
-
-      expect(document.querySelector('.press-ripple')).toBeNull();
-      // The press is still acknowledged — the whole card moves under the finger.
-      expect(card.style.transform).toMatch(/scale\(/);
-
-      pointerUp();
-      expect(card.style.transform).toBe('');
-    });
-
-    it('still ripples the non-photo part of the same card', () => {
-      initPressFeedback();
-      document.body.innerHTML = '<div id="card" data-pressable><img id="photo" alt="" /><p id="addr">Street</p></div>';
-      const card = document.getElementById('card')!;
-      const addr = document.getElementById('addr')!;
-      stubRect(card, { left: 0, top: 0, right: 280, bottom: 530, width: 280, height: 530 });
-
-      pointerDown(addr, 100, 400);
-      expect(document.querySelector('.press-ripple')).not.toBeNull();
-      pointerUp();
-    });
-
-    it('keeps rippling a press on an icon inside a button', () => {
-      // An svg is the button's label, not a picture — it must not be treated
-      // as media, or most icon buttons would lose their feedback.
-      initPressFeedback();
-      document.body.innerHTML = '<button id="b"><svg id="i"></svg></button>';
-      const btn = document.getElementById('b')!;
-      stubRect(btn, {});
-
-      pointerDown(document.getElementById('i')!);
-      expect(document.querySelector('.press-ripple')).not.toBeNull();
-      pointerUp();
-    });
-
-    it('caps the ripple on a large surface instead of covering it', () => {
-      initPressFeedback();
-      document.body.innerHTML = '<div id="card" data-pressable><p id="addr">Street</p></div>';
-      const card = document.getElementById('card')!;
-      stubRect(card, { left: 0, top: 0, right: 280, bottom: 530, width: 280, height: 530 });
-
-      pointerDown(document.getElementById('addr')!, 100, 400);
-
-      const circle = document.querySelector('.press-ripple__circle') as HTMLElement;
-      expect(parseFloat(circle.style.width)).toBe(MAX_RIPPLE_PX);
-      pointerUp();
-    });
-
-    it('still covers a small control completely', () => {
-      initPressFeedback();
-      document.body.innerHTML = '<button id="b">Go</button>';
-      const btn = document.getElementById('b')!;
-      stubRect(btn, { left: 0, top: 0, right: 100, bottom: 40, width: 100, height: 40 });
-
-      pointerDown(btn, 50, 20);
-
-      const circle = document.querySelector('.press-ripple__circle') as HTMLElement;
-      // Diagonal of the half-box, doubled — well under the cap.
-      expect(parseFloat(circle.style.width)).toBeCloseTo(2 * Math.hypot(50, 20), 5);
-      pointerUp();
-    });
-
     it('cancels the press when the pointer drags past the threshold', () => {
       initPressFeedback();
       document.body.innerHTML = '<button id="b">Go</button>';
@@ -323,10 +219,10 @@ describe('pressFeedback', () => {
       btn.dispatchEvent(
         new PointerEvent('pointerdown', { bubbles: true, button: 2, clientX: 10, clientY: 10 }),
       );
-      expect(document.querySelector('.press-ripple')).toBeNull();
+      expect(btn.style.transform).toBe('');
     });
 
-    it('does not press-scale a control marked data-no-press-scale, but still ripples it', () => {
+    it('does not press-scale a control marked data-no-press-scale', () => {
       initPressFeedback();
       document.body.innerHTML = '<button id="b" data-no-press-scale>Go</button>';
       const btn = document.getElementById('b')!;
@@ -334,7 +230,6 @@ describe('pressFeedback', () => {
 
       pointerDown(btn);
       expect(btn.style.transform).toBe('');
-      expect(document.querySelector('.press-ripple')).not.toBeNull();
       pointerUp();
     });
 
@@ -347,104 +242,6 @@ describe('pressFeedback', () => {
 
       pointerDown(btn);
       expect(btn.style.transform).toBe('');
-      expect(document.querySelector('.press-ripple')).toBeNull();
-    });
-
-    /**
-     * The ripple is `position: fixed` at the control's rect as it was on
-     * pointerdown. If the control then moves and the ripple does not, what is
-     * left on screen is a control-sized, control-coloured slab stranded at the
-     * old position — the large grey rectangle that showed up over the Recently
-     * Viewed rail when a press turned into a scroll.
-     */
-    describe('does not strand a ripple when the control moves', () => {
-      it('drops the ripple when the press turns into a scroll', () => {
-        initPressFeedback();
-        document.body.innerHTML = '<button id="b">Go</button>';
-        const btn = document.getElementById('b')!;
-        stubRect(btn, {});
-
-        pointerDown(btn);
-        expect(document.querySelector('.press-ripple')).not.toBeNull();
-
-        // `scroll` does not bubble, so the listener is a capturing one on
-        // window — dispatching on document reaches it the same way a nested
-        // card rail's scroll does.
-        document.dispatchEvent(new Event('scroll'));
-        expect(document.querySelector('.press-ripple')).toBeNull();
-      });
-
-      it('drops the ripple when the press turns into a drag', () => {
-        initPressFeedback();
-        document.body.innerHTML = '<button id="b">Go</button>';
-        const btn = document.getElementById('b')!;
-        stubRect(btn, {});
-
-        pointerDown(btn, 10, 10);
-        expect(document.querySelector('.press-ripple')).not.toBeNull();
-
-        pointerMove(btn, 40, 10); // past DRAG_CANCEL_PX
-        expect(document.querySelector('.press-ripple')).toBeNull();
-      });
-
-      it('drops the ripple when the pointer is cancelled', () => {
-        initPressFeedback();
-        document.body.innerHTML = '<button id="b">Go</button>';
-        const btn = document.getElementById('b')!;
-        stubRect(btn, {});
-
-        pointerDown(btn);
-        window.dispatchEvent(new PointerEvent('pointercancel', { bubbles: true }));
-        expect(document.querySelector('.press-ripple')).toBeNull();
-      });
-
-      it('keeps the ripple for a real tap, so the feedback still plays out', () => {
-        initPressFeedback();
-        document.body.innerHTML = '<button id="b">Go</button>';
-        const btn = document.getElementById('b')!;
-        stubRect(btn, {});
-
-        pointerDown(btn);
-        pointerUp();
-        // A pointerup is the tap the user meant; only an abandoned press
-        // retracts the ripple.
-        expect(document.querySelector('.press-ripple')).not.toBeNull();
-      });
-
-      it('re-anchors the ripple to the control when the control moves', async () => {
-        initPressFeedback();
-        document.body.innerHTML = '<button id="b">Go</button>';
-        const btn = document.getElementById('b')!;
-        stubRect(btn, { left: 5, top: 400, right: 105, bottom: 440, width: 100, height: 40 });
-
-        pointerDown(btn);
-        pointerUp(); // a real tap — the ripple lives on for its animation
-        const ripple = document.querySelector('.press-ripple') as HTMLElement;
-        expect(ripple.style.top).toBe('400px');
-
-        // The page scrolls underneath during the ripple's tail.
-        stubRect(btn, { left: 5, top: 240, right: 105, bottom: 280, width: 100, height: 40 });
-        await nextFrames(2);
-
-        expect(ripple.style.top).toBe('240px');
-        expect(ripple.style.left).toBe('5px');
-      });
-
-      it('removes the ripple when its control leaves the DOM', async () => {
-        initPressFeedback();
-        document.body.innerHTML = '<button id="b">Go</button>';
-        const btn = document.getElementById('b')!;
-        stubRect(btn, {});
-
-        pointerDown(btn);
-        pointerUp();
-        expect(document.querySelector('.press-ripple')).not.toBeNull();
-
-        btn.remove(); // e.g. the tap navigated and the list unmounted
-        await nextFrames(2);
-
-        expect(document.querySelector('.press-ripple')).toBeNull();
-      });
     });
 
     it('releases via the safety timeout if pointerup never arrives', () => {

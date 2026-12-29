@@ -322,7 +322,7 @@ const PropertyCardInner = memo<PropertyCardInnerProps>(({
       tabIndex={0}
       // Not `role="button"`: the card is announced as an article, and a tap
       // on it navigates. `data-pressable` opts a non-button clickable region
-      // into the same global press feedback (ripple + scale) as a real
+      // into the same global press feedback (a slight press-in) as a real
       // button, without changing its accessibility role.
       data-pressable
       aria-label={`${property.title || propertyTypeLabel}, ${property.isNegotiable ? t('property:byNegotiation', 'By Negotiation') : formatPrice(property.price, property.country) + (isRental ? '/mo' : '')}, ${safeProperty.city}, ${safeProperty.country}`}
