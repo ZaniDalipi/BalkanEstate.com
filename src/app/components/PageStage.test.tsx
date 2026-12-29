@@ -185,6 +185,20 @@ describe('PageStage on a phone', () => {
     expect(screen.getByRole('heading', { name: 'Slow page' })).toBeInTheDocument();
   });
 
+  it('covers the browser\'s own step back too, for a moment even when the page is ready', async () => {
+    const { router } = setup([{ path: 'agents', element: <h1>Agents page</h1>, handle: { view: 'agents' } }]);
+    await act(async () => { void router.navigate('/agents'); });
+    await pass(900);
+    expect(cover()).toBeNull();
+    await act(async () => { void router.navigate(-1); });
+    expect(cover()).toBeInTheDocument();
+    await pass(400);
+    expect(cover()).toBeInTheDocument();
+    await pass(500);
+    expect(cover()).toBeNull();
+    expect(screen.getByRole('heading', { name: 'Home page' })).toBeInTheDocument();
+  });
+
   it('covers nothing when the page stays the same or only opens a sheet', async () => {
     const { router } = setup([{ path: 'agents', element: <h1>Agents page</h1>, handle: { view: 'agents' } }]);
     await act(async () => { void router.navigate('/?city=Tirana'); });

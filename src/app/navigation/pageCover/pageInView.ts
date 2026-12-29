@@ -1,4 +1,4 @@
-/** Whether the part of the page the user is about to see is finished. */
+/** Whether the part of the page the user is about to see is finished, and in place. */
 
 /** What pages show in place of content that is still loading. */
 const PLACEHOLDERS = '.animate-shimmer, .animate-pulse, .be-circle-spinner';
@@ -21,4 +21,16 @@ export function pageInViewReady(root: ParentNode): boolean {
     .some((img) => !img.complete && !img.hasAttribute('data-has-preview') && isInView(img));
   return !loadingPhoto
     && !Array.from(root.querySelectorAll(PLACEHOLDERS)).some((el) => isInView(el, MIN_PLACEHOLDER_WIDTH));
+}
+
+/**
+ * The page's layout in short. While it differs from one look to the next, parts
+ * are still being added or the scroll position is still being restored.
+ */
+export function pageLayout(root: HTMLElement): string {
+  const scrollers = [root, ...Array.from(root.querySelectorAll('[data-scroll-container]'))];
+  return [
+    root.getElementsByTagName('*').length,
+    ...scrollers.map((el) => `${Math.round(el.scrollTop)}/${el.scrollHeight}`),
+  ].join(' ');
 }

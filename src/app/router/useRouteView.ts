@@ -20,6 +20,8 @@ export interface RouteHandle {
   view: AppView;
   /** Set on detail pages. */
   detail?: DetailKind;
+  /** Tells apart two screens of one page (a residence and its developer). */
+  screen?: string;
   /** Ask search engines not to index the page. */
   noindex?: boolean;
   /** Render without the app chrome (sidebar, header). */

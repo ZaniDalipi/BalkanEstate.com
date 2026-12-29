@@ -9,7 +9,9 @@
 /** Phones and tablets; matches the media query in index.css (Tailwind's `lg`). */
 export const COVERED_PAGES_QUERY = '(max-width: 1023.98px)';
 /** Shorter than this it would be a flash, not a step from one page to the next. */
-export const MIN_MS = 350;
+export const MIN_MS = 500;
+/** The page must have stopped moving for this long: nothing jumps once it is seen. */
+export const STILL_MS = 150;
 /** Requests that change nothing in view (reviews, similar homes) hold it no longer than this. */
 export const REQUESTS_MAX_MS = 600;
 /** A page still loading after this shows itself, with its own placeholders. */
@@ -25,13 +27,16 @@ export interface CoverState {
   arrivedAt: number | null;
   /** Something is still being fetched, wherever on the page it belongs. */
   fetching: boolean;
+  /** When the page last changed its layout or scroll position (`pageLayout`). */
+  movedAt: number;
   /** No photo or placeholder in view is still loading (`pageInViewReady`). */
   inViewReady: boolean;
 }
 
-export function coverDone({ now, since, arrivedAt, fetching, inViewReady }: CoverState): boolean {
+export function coverDone({ now, since, arrivedAt, movedAt, fetching, inViewReady }: CoverState): boolean {
   if (arrivedAt === null) return now - since >= GIVE_UP_MS;
   if (now - since < MIN_MS) return false;
   const waited = now - arrivedAt;
-  return (inViewReady && (!fetching || waited >= REQUESTS_MAX_MS)) || waited >= PAGE_MAX_MS;
+  const inPlace = inViewReady && now - movedAt >= STILL_MS;
+  return (inPlace && (!fetching || waited >= REQUESTS_MAX_MS)) || waited >= PAGE_MAX_MS;
 }

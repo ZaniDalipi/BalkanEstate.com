@@ -76,6 +76,26 @@ test.describe('on a phone', () => {
   });
 });
 
+test.describe('every page', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
+
+  test('is covered on opening and on the browser\'s own way back', async ({ page }) => {
+    await openResults(page);
+    await page.goto('/en/about');
+    const from = (await covers(page)).length;
+    for (const [index, path] of ['terms', 'contact', 'privacy'].entries()) {
+      await page.locator(`footer a[href*="/${path}"]`).first().click();
+      await expect(page).toHaveURL(new RegExp(`/en/${path}`));
+      await expect(page.getByTestId('page-cover')).toHaveCount(0);
+      expect((await covers(page)).slice(from).filter((step) => step === 'up')).toHaveLength(index * 2 + 1);
+      await page.goBack();
+      await expect(page).toHaveURL(/\/en\/about/);
+      await expect(page.getByTestId('page-cover')).toHaveCount(0);
+      expect((await covers(page)).slice(from).filter((step) => step === 'up')).toHaveLength(index * 2 + 2);
+    }
+  });
+});
+
 test.describe('on a desktop', () => {
   test.use({ viewport: { width: 1280, height: 800 } });
 
