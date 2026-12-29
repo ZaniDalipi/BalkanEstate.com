@@ -111,3 +111,78 @@ test('text shrinks a little as the user zooms in, and is restored on zoom out', 
     .toBe(false);
   expect((await measure(page)).rootFontSize).toBe(unzoomed.rootFontSize);
 });
+
+/** Opens the login as the browser shows it at `zoom`, with Google and Apple on offer. */
+async function openLogin(
+  page: import('@playwright/test').Page,
+  screen: { width: number; height: number },
+  zoom: number,
+) {
+  await page.route('**/api/auth/oauth/providers', (route) =>
+    route.fulfill({ json: { providers: { google: true, facebook: false, apple: true } } }));
+  await applyZoom(page, screen, zoom);
+  await page.goto('/en/login');
+  await page.getByRole('button', { name: /google/i }).waitFor({ timeout: 20000 });
+  await page.waitForTimeout(600);
+}
+
+/** The card's proportions, and whether all of it is on screen. */
+async function measureLoginCard(page: import('@playwright/test').Page) {
+  return page.evaluate(() => {
+    const card = document.querySelector('form')!.closest('[role="dialog"]')!;
+    const width = card.clientWidth;
+    const field = card.querySelector('input')!.getBoundingClientRect().height;
+    return {
+      shape: card.scrollHeight / width,
+      field: field / width,
+      fieldHeight: field,
+      scrolls: card.scrollHeight > card.clientHeight + 1,
+    };
+  });
+}
+
+test.describe('login card under browser zoom', () => {
+  test.skip(({ isMobile }) => isMobile, 'browser zoom is a desktop feature');
+
+  // Tall enough for the roomy card at 100%, but not in CSS pixels once zoomed; and a laptop.
+  for (const screen of [{ width: 1795, height: 1038 }, { width: 1920, height: 970 }, { width: 1440, height: 810 }]) {
+    test(`keeps its design from 100% to 150% (${screen.width}×${screen.height})`, async ({ page }) => {
+      await openLogin(page, screen, 1);
+      const normal = await measureLoginCard(page);
+
+      for (const zoom of [1.1, 1.25, 1.5]) {
+        await page.setViewportSize({
+          width: Math.round(screen.width / zoom),
+          height: Math.round(screen.height / zoom),
+        });
+        // Sizes animate to their new value, so check until they have settled.
+        await expect(async () => {
+          const zoomed = await measureLoginCard(page);
+          expect(Math.abs(zoomed.shape / normal.shape - 1), `same shape at ${zoom}`).toBeLessThan(0.06);
+          expect(Math.abs(zoomed.field / normal.field - 1), `same fields at ${zoom}`).toBeLessThan(0.06);
+          expect(zoomed.fieldHeight * zoom, `never smaller on screen at ${zoom}`)
+            .toBeGreaterThanOrEqual(normal.fieldHeight * 0.97);
+          expect(zoomed.scrolls, `all on screen at ${zoom}`).toBe(false);
+        }).toPass({ timeout: 5000 });
+      }
+    });
+  }
+});
+
+/** What a phone does with a larger font size in its own settings. */
+test('the page follows the font size set on the device, up to 1.3×', async ({ browser, browserName }) => {
+  test.skip(browserName !== 'chromium', 'set through the Chrome DevTools protocol');
+  const context = await browser.newContext({ viewport: { width: 412, height: 915 }, hasTouch: true, isMobile: true });
+  const page = await context.newPage();
+  const devtools = await context.newCDPSession(page);
+  await page.goto('/en/agents');
+  await settle(page);
+
+  for (const [scale, expected] of [[1, 16], [1.3, 20.8], [2, 20.8]]) {
+    // Newer than the protocol types shipped with this Playwright version
+    await devtools.send('Emulation.setEmulatedOSTextScale' as never, { scale } as never);
+    await expect.poll(async () => Math.abs((await measure(page)).rootFontSize - expected)).toBeLessThan(0.6);
+    expect((await measure(page)).horizontalOverflow, `no sideways scroll at ${scale}`).toBeLessThanOrEqual(2);
+  }
+  await context.close();
+});

@@ -2055,6 +2055,12 @@ Height is handled separately:
   the screen, not fixed. Form fields follow it too (`maximum-scale=1` in the
   viewport meta stops iOS zooming on focus), and touch targets drop from 44px to 32px minimum in
   landscape.
+- **Text size** follows both the browser zoom and the visitor's own font size.
+  The root (`html` in `src/index.css`) multiplies the fluid size, the zoom trim
+  (`useZoomCompensation`) and the device's text size (the `text-scale` meta tag
+  in Chrome, `useDeviceTextScale` on iOS), the last capped at 1.3×. Px font
+  sizes such as `text-[11px]` grow with it too: `config/scalableText.ts` turns
+  them into `max(11px, 0.6875rem)` when the CSS is built.
 - **Search controls are one toolbar row** on a sideways phone (mode switch,
   Filters, Search, Reset, Save; the filter panel opens as a full-width row
   below) and fold away on the first move down the results.
@@ -2104,7 +2110,8 @@ Height is handled separately:
   from 700px a centred card (`tablet:`). Up to 960px tall the card uses a small
   logo and tight gaps (`compact:`), so on every tablet, either way up, all
   fields and buttons show without scrolling. Both variants are in
-  `src/index.css`.
+  `src/index.css`. Zooming in never swaps the card's design: a zoomed window that is tall at
+  100% keeps the roomy card (`data-tall-screen`), scaled to fit (`.auth-card`).
 - **Centred dialogs** use `.dialog-fit` (`src/index.css`): capped at the visible
   height (minus notch and backdrop padding) and scrolling inside, so their
   buttons stay reachable at 360px tall. `Modal.tsx` already caps itself.

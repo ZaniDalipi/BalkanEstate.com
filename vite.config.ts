@@ -3,6 +3,7 @@ import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
+import { scalableText } from './config/scalableText';
 
 export default defineConfig(({ mode }) => {
     // Load env file based on `mode` in the current working directory.
@@ -314,9 +315,9 @@ export default defineConfig(({ mode }) => {
         })
       ],
       css: {
-        // Disable Vite's built-in PostCSS processing - let @tailwindcss/vite handle it
+        // Tailwind is handled by @tailwindcss/vite; this only runs on its output
         postcss: {
-          plugins: [],
+          plugins: [scalableText()],
         },
       },
       define: {

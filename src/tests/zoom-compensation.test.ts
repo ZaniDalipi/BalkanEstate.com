@@ -12,6 +12,7 @@ import {
   computeTextScale,
   detectZoomRatio,
   snapZoomRatio,
+  tallScreenQuery,
   MIN_TEXT_SCALE,
   ZOOM_THRESHOLD,
 } from '../app/hooks/useZoomCompensation';
@@ -80,6 +81,13 @@ describe('computeTextScale', () => {
     for (const ratio of [1.1, 1.25, 1.5, 2]) {
       expect(computeTextScale(ratio) * ratio).toBeGreaterThan(1);
     }
+  });
+});
+
+describe('tallScreenQuery', () => {
+  it('asks for the height the window has at 100% zoom', () => {
+    expect(tallScreenQuery(1)).toBe('(min-height: 60.000rem)');
+    expect(tallScreenQuery(1.25)).toBe('(min-height: 48.000rem)');
   });
 });
 
