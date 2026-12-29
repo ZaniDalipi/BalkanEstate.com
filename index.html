@@ -47,6 +47,9 @@
          index.css → Fluid root size). iOS still allows pinch-zoom with it;
          elsewhere pinch-zoom is already off (html { touch-action } below). -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, viewport-fit=cover" />
+    <!-- Rem sizes follow the text size set in the device's own settings (Chrome;
+         iOS is handled by useDeviceTextScale). Capped in index.css. -->
+    <meta name="text-scale" content="scale" />
 
     <!-- Per-page head. Replaced for every prerendered page (scripts/prerender.mjs)
          and every server-rendered detail page (functions/), and taken over by
@@ -395,7 +398,7 @@
         input,
         select,
         textarea {
-          font-size: 16px !important;
+          font-size: max(16px, 1rem) !important;
         }
       }
 

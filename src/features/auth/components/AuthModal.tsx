@@ -960,7 +960,7 @@ const AuthPage: React.FC = () => {
                     aria-label={dialogLabel}
                     tabIndex={-1}
                     onKeyDown={trapTab}
-                    className="relative outline-none bg-white/80 backdrop-blur-md w-full min-h-screen
+                    className="auth-card relative outline-none bg-white/80 backdrop-blur-md w-full min-h-screen
                                tablet:min-h-0 tablet:max-w-lg tablet:max-h-[calc(100dvh-2rem)]
                                tablet:rounded-2xl tablet:shadow-lg tablet:shadow-black/20
                                tablet:border tablet:border-white/50
