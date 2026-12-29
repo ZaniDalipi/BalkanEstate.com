@@ -33,6 +33,7 @@ import { useRouteView } from './src/app/router/useRouteView';
 import { OpenSidebarContext } from './src/app/router/layoutContext';
 import { lazyWithRetry } from './src/app/router/lazyWithRetry';
 import { useZoomCompensation } from './src/app/hooks/useZoomCompensation';
+import { useDeviceTextScale } from './src/app/hooks/useDeviceTextScale';
 import { usePWALinkInterceptor } from './src/shared/hooks/usePWALinkInterceptor';
 import { useCookieConsent } from './src/shared/utils/cookieConsent';
 // Lazy load SEO components (don't block initial render)
@@ -820,6 +821,8 @@ const router = createAppRouter(<AppShell />);
 const App: React.FC = () => {
   // Compensate for browser zoom so UI remains usable at 125%+
   useZoomCompensation();
+  // Follow the text size set on an iPhone or iPad (Chrome does this by itself)
+  useDeviceTextScale();
 
   return (
     <ErrorBoundary level="app">

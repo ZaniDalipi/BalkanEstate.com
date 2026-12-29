@@ -12,6 +12,8 @@
  *     slightly smaller root font-size, so text and every rem-based Tailwind
  *     spacing/size shrinks a little and more content fits on screen
  *   - Sets data-zoom (the zoom percentage) for CSS targeting and debugging
+ *   - Sets data-tall-screen when the zoomed window is tall at 100%, so the
+ *     sign-in card keeps its design (see `compact:` in index.css)
  *
  * Why font-size and not `zoom`:
  *   The CSS `zoom` property used to be applied to #root. It scaled the whole app
@@ -85,6 +87,14 @@ export function detectZoomRatio(win: Window = window): number {
   return snapZoomRatio(outer / inner);
 }
 
+/** Window height from which the sign-in card is roomy: `compact:` in index.css. */
+const TALL_SCREEN_REM = 60;
+
+/** Media query for "this window, zoomed by `ratio`, is a tall one at 100% zoom". */
+export function tallScreenQuery(ratio: number): string {
+  return `(min-height: ${(TALL_SCREEN_REM / ratio).toFixed(3)}rem)`;
+}
+
 export function useZoomCompensation() {
   useEffect(() => {
     // Only mouse-driven devices. On phones and tablets outerWidth can report
@@ -98,6 +108,7 @@ export function useZoomCompensation() {
     const clear = () => {
       root.style.removeProperty('--zoom-scale');
       root.removeAttribute('data-zoom');
+      root.removeAttribute('data-tall-screen');
     };
 
     const update = () => {
@@ -107,6 +118,7 @@ export function useZoomCompensation() {
       if (scale < 1) {
         root.style.setProperty('--zoom-scale', scale.toFixed(3));
         root.setAttribute('data-zoom', Math.round(ratio * 100).toString());
+        root.toggleAttribute('data-tall-screen', window.matchMedia(tallScreenQuery(ratio)).matches);
       } else {
         // Covers zooming back to 100% and zooming out below it
         clear();

@@ -626,8 +626,18 @@ html.is-webkit .thumb-glass {
    their browser settings keeps that preference — it is scaled, not replaced.
    ============================================================================ */
 
-html[data-zoom] {
-  font-size: calc(100% * var(--zoom-scale, 1));
+/* Device text size: the font size set on the phone, tablet or computer itself
+   scales the whole interface too, up to 1.3× (beyond that a phone screen holds
+   too little to use). Two sources, never both:
+   - Chrome: `<meta name="text-scale">` in index.html makes 100% follow it, and
+     `preferred-text-scale` says by how much, so here it is only capped.
+   - iPhone/iPad: useDeviceTextScale measures it into --device-text-scale. */
+html {
+  --device-text-cap: min(1, 1.3 / env(preferred-text-scale, 1));
+  font-size: calc(
+    var(--fluid-root, 100%) * var(--zoom-scale, 1) *
+    clamp(1, var(--device-text-scale, 1), 1.3) * var(--device-text-cap)
+  );
 }
 
 /* Fluid root size: text follows the screen, not a fixed number.
@@ -650,19 +660,11 @@ html[data-zoom] {
 @media (orientation: landscape) and (max-height: 500px) and (min-width: 568px) {
   html {
     --fluid-root: clamp(75%, 3.1dvh, 87.5%);
-    font-size: var(--fluid-root);
-  }
-  html[data-zoom] {
-    font-size: calc(var(--fluid-root) * var(--zoom-scale, 1));
   }
 }
 @media (orientation: portrait) and (max-width: 400px) {
   html {
     --fluid-root: clamp(93.75%, 4.1vw, 100%);
-    font-size: var(--fluid-root);
-  }
-  html[data-zoom] {
-    font-size: calc(var(--fluid-root) * var(--zoom-scale, 1));
   }
 }
 
@@ -1266,9 +1268,36 @@ html[data-zoom] {
 @custom-variant tablet-landscape (@media (orientation: landscape) and (min-width: 768px) and (max-width: 1024px));
 /* The sign-in window. `tablet:` = wide enough for a centred card (the smallest tablet is 744px
    wide). `compact:` = that card on a screen too low for its roomy spacing: tablets held sideways,
-   upright ones with the browser bars showing, laptops. */
+   upright ones with the browser bars showing, laptops. The height is in rem, so it follows a
+   larger default text size (60rem = 960px).
+   Zooming in makes the window "lower" in CSS pixels, which used to swap a tall screen to the
+   compact card at 110%. `data-tall-screen` (useZoomCompensation) marks a zoomed window that is
+   tall enough at 100%, and keeps the card it has there. */
 @custom-variant tablet (@media (min-width: 700px));
-@custom-variant compact (@media (min-width: 700px) and (max-height: 960px));
+@custom-variant compact {
+  @media (min-width: 700px) and (max-height: 60rem) {
+    &:where(html:not([data-tall-screen]) *) {
+      @slot;
+    }
+  }
+}
+
+/* The roomy sign-in card on a zoomed window: every size in it follows one unit, a 62nd of the
+   window height, so the same card still fits instead of changing design. Past about 150% zoom
+   the unit stops shrinking, so the text keeps growing with the zoom, and the card scrolls. */
+@media (min-width: 700px) {
+  html[data-tall-screen] .auth-card {
+    --auth-unit: clamp(0.75rem, 100dvh / 62, 1rem);
+    --spacing: calc(var(--auth-unit) * 0.25);
+    --container-lg: calc(var(--auth-unit) * 32);
+    --text-xs: calc(var(--auth-unit) * 0.75);
+    --text-sm: calc(var(--auth-unit) * 0.875);
+    --text-base: var(--auth-unit);
+    --text-lg: calc(var(--auth-unit) * 1.125);
+    --text-xl: calc(var(--auth-unit) * 1.25);
+    --text-2xl: calc(var(--auth-unit) * 1.5);
+  }
+}
 
 /* Leaflet Map Popup Styling */
 .leaflet-popup-content-wrapper {
