@@ -1,10 +1,9 @@
-import { describe, it, expect, vi, afterEach } from 'vitest';
+import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';
 import React, { lazy } from 'react';
 import { act, render, screen } from '@testing-library/react';
 import { createMemoryRouter, Outlet, RouterProvider, useLocation } from 'react-router-dom';
 import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query';
-import { registerRouter } from '@/src/app/router/navigation';
-import { setNavigationDirection } from '@/src/app/navigation/navHistory';
+import { navigate, registerRouter } from '@/src/app/router/navigation';
 import { RouteLoader } from '@/src/shared/components/ui/RouteLoader';
 import { PageStage } from './PageStage';
 
@@ -36,7 +35,7 @@ const Shell: React.FC = () => {
   );
 };
 
-function setup(extraRoutes: { path: string; element: React.ReactNode }[] = []) {
+function setup(extraRoutes: { path: string; element: React.ReactNode; handle?: unknown }[] = []) {
   const listings = deferredPage('Listings page');
   const router = createMemoryRouter(
     [{ path: '/', element: <Shell />, children: [
@@ -146,23 +145,58 @@ describe('PageStage', () => {
   });
 });
 
-describe('PageStage entrance', () => {
-  const motion = (text: string) => screen.getByText(text).closest<HTMLElement>('.be-page-fade')?.dataset.motion;
+describe('PageStage on a phone', () => {
+  const cover = () => screen.queryByTestId('page-cover');
+  /** Time passing in real-sized steps, so React can render in between. */
+  const pass = async (ms: number) => { for (let t = 0; t < ms; t += 50) await wait(50); };
+  beforeEach(() => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    vi.spyOn(window, 'matchMedia').mockImplementation((query) => ({ matches: query.includes('max-width') }) as MediaQueryList);
+  });
+  afterEach(() => vi.restoreAllMocks());
 
-  it('slides forward into a page and back out of it, and leaves the first page alone', async () => {
-    const { router } = setup([{ path: 'agents', element: <h1>Agents page</h1> }]);
-    expect(motion('Home page')).toBeUndefined();
-    await act(async () => { await router.navigate('/agents'); });
-    expect(motion('Agents page')).toBe('forward');
-    await act(async () => { setNavigationDirection('back'); await router.navigate('/'); });
-    expect(motion('Home page')).toBe('back');
+  it('covers the change from the tap until the next page has its data', async () => {
+    const request = deferredRequest();
+    const ListingPage: React.FC = () => <h1>{useQuery({ queryKey: ['listing', 8], queryFn: request.fetcher }).data ?? 'Listing'}</h1>;
+    const { router } = setup([{ path: 'listing', element: <ListingPage />, handle: { view: 'search', detail: 'property' } }]);
+    expect(cover()).toBeNull();
+
+    await act(async () => { void router.navigate('/listing'); });
+    expect(cover()).toBeInTheDocument();
+    expect(pending()).toBeNull();
+    await pass(450);
+    expect(cover()).toBeInTheDocument();
+
+    await request.answer();
+    await pass(700);
+    expect(cover()).toBeNull();
+    expect(screen.getByRole('heading', { name: 'Sea view, 3 rooms' })).toBeInTheDocument();
   });
 
-  it('plays nothing when only the query changes, and forgets that direction', async () => {
-    const { router } = setup([{ path: 'agents', element: <h1>Agents page</h1> }]);
-    await act(async () => { setNavigationDirection('back'); await router.navigate('/?city=Tirana'); });
-    expect(motion('Home page')).toBeUndefined();
-    await act(async () => { await router.navigate('/agents'); });
-    expect(motion('Agents page')).toBe('forward');
+  it('shows a page that keeps loading rather than hiding it for good', async () => {
+    const SlowPage: React.FC = () => { useQuery({ queryKey: ['slow'], queryFn: () => new Promise<string>(() => undefined) }); return <><h1>Slow page</h1><i className="animate-shimmer" ref={(el) => { if (el) el.getBoundingClientRect = () => new DOMRect(0, 0, 300, 20); }} /></>; };
+    const { router } = setup([{ path: 'slow', element: <SlowPage />, handle: { view: 'agents' } }]);
+    await act(async () => { void router.navigate('/slow'); });
+    await pass(2000);
+    expect(cover()).toBeInTheDocument();
+    await pass(1200);
+    expect(cover()).toBeNull();
+    expect(pending()).toBeNull();
+    expect(screen.getByRole('heading', { name: 'Slow page' })).toBeInTheDocument();
   });
+
+  it('covers nothing when the page stays the same or only opens a sheet', async () => {
+    const { router } = setup([{ path: 'agents', element: <h1>Agents page</h1>, handle: { view: 'agents' } }]);
+    await act(async () => { void router.navigate('/?city=Tirana'); });
+    expect(cover()).toBeNull();
+    await act(async () => { navigate('/en?unit=1', { inPage: true }); });
+    expect(cover()).toBeNull();
+  });
+});
+
+it('never covers the page on a desktop', async () => {
+  vi.spyOn(window, 'matchMedia').mockImplementation(() => ({ matches: false }) as MediaQueryList);
+  const { router } = setup([{ path: 'agents', element: <h1>Agents page</h1>, handle: { view: 'agents' } }]);
+  await act(async () => { void router.navigate('/agents'); });
+  expect(screen.queryByTestId('page-cover')).toBeNull();
 });

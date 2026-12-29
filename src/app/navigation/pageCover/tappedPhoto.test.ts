@@ -1,5 +1,5 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { findCardPhoto, noteTappedPhoto, takeTappedPhoto, watchTaps } from './tappedPhoto';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { findCardPhoto, forgetTappedPhoto, noteTappedPhoto, photoIdentity, tappedCopyOf, watchTaps } from './tappedPhoto';
 
 /** jsdom neither loads nor lays out images: say what a loaded one looks like. */
 function loaded(id: string, { width = 180, height = 135, natural = 640 } = {}) {
@@ -25,10 +25,7 @@ beforeEach(() => {
   ['blur', 'slide', 'photo', 'other'].forEach((id) => loaded(id));
 });
 
-afterEach(() => {
-  vi.unstubAllGlobals();
-  takeTappedPhoto();
-});
+afterEach(forgetTappedPhoto);
 
 describe('findCardPhoto', () => {
   it('finds the showing photo of the card, wherever on the card the tap lands', () => {
@@ -47,27 +44,21 @@ describe('findCardPhoto', () => {
   });
 });
 
-describe('noteTappedPhoto', () => {
-  const onPhone = (phone: boolean) =>
-    vi.spyOn(window, 'matchMedia').mockImplementation((query) => ({ matches: phone && query.includes('max-width') }) as MediaQueryList);
-
-  beforeEach(() => {
+describe('tappedCopyOf', () => {
+  it('gives the listing the copy its card was showing, and only that one', () => {
     watchTaps();
-    Element.prototype.animate = vi.fn();
-  });
-
-  it('notes the tapped photo once', () => {
-    onPhone(true);
+    const photo = document.getElementById('photo') as HTMLImageElement;
+    photo.src = 'https://media.example.com/photos/abc/w640.webp';
     el('address').click();
     noteTappedPhoto();
-    expect(takeTappedPhoto()).toMatchObject({ src: expect.stringContaining('/1.webp'), box: { left: 10, top: 200, width: 180, height: 135 } });
-    expect(takeTappedPhoto()).toBeNull();
+    expect(tappedCopyOf('https://media.example.com/photos/abc/w1280.webp')).toBe(photo.src);
+    expect(tappedCopyOf('https://media.example.com/photos/xyz/w1280.webp')).toBeNull();
+    forgetTappedPhoto();
+    expect(tappedCopyOf('https://media.example.com/photos/abc/w1280.webp')).toBeNull();
   });
 
-  it('notes nothing on a desktop', () => {
-    onPhone(false);
-    el('address').click();
-    noteTappedPhoto();
-    expect(takeTappedPhoto()).toBeNull();
+  it('knows one external photo by its original address, whatever the size', () => {
+    const proxied = (w: number) => `https://api.example.com/api/image-proxy?url=${encodeURIComponent('https://feed.example.com/1.jpg')}&w=${w}`;
+    expect(photoIdentity(proxied(480))).toBe(photoIdentity(proxied(1280)));
   });
 });

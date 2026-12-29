@@ -26,7 +26,7 @@
  * and the index is already correct when it routes.
  */
 
-import { browserAnimatedStep } from './pageMotion/pageMotion';
+import { browserAnimatedStep } from './browserAnimatedStep';
 
 export type NavigationDirection = 'forward' | 'back' | 'up' | 'morph';
 

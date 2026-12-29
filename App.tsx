@@ -111,7 +111,7 @@ const PageLoader: React.FC = () => <RouteLoader />;
  */
 const PageOutlet: React.FC = () => {
   const { state } = useAppContext();
-  const { pageKey, motionKey, scrollKey, noindex } = useRouteView();
+  const { pageKey, scrollKey, noindex } = useRouteView();
 
   // In PWA standalone mode, intercept <a href> clicks to internal pages so the
   // OS never opens a second browser window — navigation stays within the app.
@@ -167,7 +167,7 @@ const PageOutlet: React.FC = () => {
   // flash between screens) and moves the new one in — see its doc comment.
   return (
     <ViewTransition>
-      <PageStage pageKey={pageKey} motionKey={motionKey}>
+      <PageStage pageKey={pageKey}>
         <RouteNoindexContext.Provider value={!!noindex}>
           {/* Defaults for this URL (canonical, robots). Mounted before the
               page, so the page's own <SEO> takes precedence; pages without

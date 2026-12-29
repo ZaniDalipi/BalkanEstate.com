@@ -98,20 +98,24 @@ src/app/router/
   rewritten with `replaceQueryString()`, which does not re-render the tree.
 - `navHistory.ts` sits underneath the router on `window.history`: back/forward
   direction and per-entry scroll restoration.
-- **Page motion** (`src/app/navigation/pageMotion/`). On phones and tablets the
-  arriving page slides a short way in the direction the user is going
-  (`forward`, `back`, `up`); desktops only fade. `usePageMotion` sets
-  `data-motion` in the commit that swaps the pages, so it never delays a tap;
-  the keyframes are in `src/index.css` (`.be-page-fade`, transform and opacity).
-  - Opening a listing from a card flies the card's photo into the gallery:
-    `navigate()` notes the tapped photo, `flyPhoto` moves one fixed `<img>` into
-    `[data-photo-target]` and dissolves into the gallery's own photo.
-  - A moving wrapper would drag the page's `position: fixed` bars with it, so
-    `data-bars` hides them until the page lands, then fades them in.
-  - When Safari's or Android's own back gesture has already slid the pages
-    (`hasUAVisualTransition`), nothing plays on top of it.
-  - Reduced motion: no slide, no flight. The View Transitions API is not used:
-    it freezes the screen until the new page has committed.
+- **Page changes on phones and tablets** (`src/app/navigation/pageCover/`).
+  The tap puts up a plain white screen with the blue circle (`PageCover`); the
+  next page then appears once, complete. Nothing slides, flies or fades.
+  - `usePageCover` starts it when the router moves to another screen
+    (`screenKey`), before the page itself is rendered, so the tap is answered
+    at once. Filters, tabs, sheets (`inPage`) and language switches keep the
+    page in view.
+  - It ends (`coverDone`) when nothing in view is still loading: no photo, no
+    shimmer (`pageInViewReady`), after at least 350ms. Requests for parts out
+    of view hold it 600ms at most. A page still loading 3s after it arrived
+    shows itself with its own placeholders; one that never arrives gives the
+    old page back after 10s.
+  - A page must arrive complete: no entrance animations of its own on phones.
+    The gallery shows the tapped card's copy of the photo (`tappedCopyOf`)
+    until its larger one has loaded.
+  - After Safari's or Android's own back gesture (`hasUAVisualTransition`) the
+    previous page is already in view, so nothing covers it.
+  - Desktops keep the old page until the new one fades in (`.be-page-fade`).
 - **Guards** (`routeElements.tsx`): `SignedInRoute` and `AdminRoute` keep
   signed-out users out; `SignedOutRoute` wraps `/login` and `/register`, so a
   signed-in user who opens them is sent to the last page they had open
