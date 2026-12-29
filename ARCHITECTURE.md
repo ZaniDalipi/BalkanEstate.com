@@ -106,15 +106,16 @@ src/app/router/
     at once. Filters, tabs, sheets (`inPage`) and language switches keep the
     page in view.
   - It ends (`coverDone`) when nothing in view is still loading: no photo, no
-    shimmer (`pageInViewReady`), after at least 350ms. Requests for parts out
+    shimmer (`pageInViewReady`), and the layout and scroll position have stopped
+    changing (`pageLayout`), after at least 500ms. Requests for parts out
     of view hold it 600ms at most. A page still loading 3s after it arrived
     shows itself with its own placeholders; one that never arrives gives the
     old page back after 10s.
   - A page must arrive complete: no entrance animations of its own on phones.
     The gallery shows the tapped card's copy of the photo (`tappedCopyOf`)
     until its larger one has loaded.
-  - After Safari's or Android's own back gesture (`hasUAVisualTransition`) the
-    previous page is already in view, so nothing covers it.
+  - Every way back looks the same: the app's buttons and swipe, and the
+    browser's own button and gesture.
   - Desktops keep the old page until the new one fades in (`.be-page-fade`).
 - **Guards** (`routeElements.tsx`): `SignedInRoute` and `AdminRoute` keep
   signed-out users out; `SignedOutRoute` wraps `/login` and `/register`, so a

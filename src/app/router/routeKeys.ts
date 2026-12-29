@@ -12,7 +12,7 @@ export interface RouteKeys {
   handle: RouteHandle;
   /** Identity of the page: changes exactly when a different page is shown. */
   pageKey: string;
-  /** Changes when the user goes to another page or opens a detail inside this one. */
+  /** Changes when the user goes to another page, or from one detail to the next inside it. */
   screenKey: string;
   /** Changes whenever the page should scroll back to the top. */
   scrollKey: string;
@@ -29,7 +29,7 @@ export function describeRoute(handles: unknown[], params: Params): RouteKeys {
   return {
     handle,
     pageKey,
-    screenKey: `${pageKey}:${handle.detail ?? ''}`,
+    screenKey: [pageKey, handle.detail, handle.screen, pick(handle.scrollParams)].join(':'),
     scrollKey: `${pageKey}:${pick(handle.scrollParams)}`,
   };
 }
