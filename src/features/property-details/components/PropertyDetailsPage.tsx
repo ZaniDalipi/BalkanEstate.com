@@ -1077,7 +1077,7 @@ const PropertyDetailsPage: React.FC<{ property: Property }> = ({ property: cache
       <PropertySectionNav variant="thumb" />
 
       {/* Gallery — full-bleed, outside main container so it spans 100% page width */}
-      <div className="animate-slide-up w-full" style={{ animationDelay: '0ms' }}>
+      <div className="animate-slide-up animate-slide-up--photo w-full" style={{ animationDelay: '0ms' }}>
         <PropertyGallery
           property={property}
           onOpenEditor={(url) => setIsEditorOpen(true)}
@@ -1452,6 +1452,18 @@ const PropertyDetailsPage: React.FC<{ property: Property }> = ({ property: cache
         .animate-slide-up {
           animation: slide-up 0.6s ease-out forwards;
           opacity: 0;
+        }
+        /* Phones and tablets: the page itself moves in, so the sections settle together and quickly. */
+        @media (max-width: 1023.98px) {
+          .animate-slide-up {
+            animation-duration: 0.38s;
+            animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+            animation-delay: 80ms !important;
+          }
+          .animate-slide-up--photo { animation: none; opacity: 1; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .animate-slide-up { animation: none; opacity: 1; }
         }
         @keyframes avatar-ring {
           0%   { box-shadow: 0 0 0 0 rgba(59,130,246,0.45); }

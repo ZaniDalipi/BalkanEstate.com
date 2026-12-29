@@ -622,6 +622,7 @@ export const PropertyGallery: React.FC<PropertyGalleryProps> = ({
            for the vertical platforms, so a taller box round one would add letterboxing,
            not picture. An Instagram embed that reports its height overrides both. ── */}
       <div
+        data-photo-target
         className={`relative w-full bg-neutral-900 overflow-hidden ${sizedToInstagram ? '' : frameAspectClass}`}
         style={sizedToInstagram ? { height: `${instagramHeight}px`, maxHeight: '90vh' } : { maxHeight: '90vh' }}
       >

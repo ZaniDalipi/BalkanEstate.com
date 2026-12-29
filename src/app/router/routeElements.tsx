@@ -19,7 +19,7 @@ import { activateLanguage, detectPreferredLanguage } from '@/src/utils/languageR
 import { QueryErrorBoundary } from '@/src/app/components/QueryErrorBoundary';
 import { tokenService } from '@/src/shared/api/tokenService';
 import { getProperty, propertyKeys } from '@/src/features/properties/api';
-import { routeImporters } from '@/src/app/navigation/routePreload';
+import { loadedPropertyDetails, routeImporters } from '@/src/app/navigation/routePreload';
 import { lazyWithRetry } from './lazyWithRetry';
 import { localizePath } from './navigation';
 import { paths } from './paths';
@@ -77,6 +77,8 @@ export const LanguageGate: React.FC = () => {
 /** `/property/:propertyId` — the listing a card passed along, or fetched. */
 export const PropertyRoute: React.FC = () => {
   const { propertyId = '' } = useParams();
+  // Chosen once: swapping it later would remount the page.
+  const [DetailsPage] = useState(() => loadedPropertyDetails() ?? PropertyDetailsPage);
   const passed = useRouteState().property;
   // A card's copy is shown at once; the detail page refreshes it itself.
   const usePassed = !!passed && passed.id === propertyId;
@@ -104,7 +106,7 @@ export const PropertyRoute: React.FC = () => {
   return (
     <QueryErrorBoundary>
       <Suspense fallback={<DetailPageSkeleton />}>
-        <PropertyDetailsPage property={property} />
+        <DetailsPage property={property} />
       </Suspense>
     </QueryErrorBoundary>
   );

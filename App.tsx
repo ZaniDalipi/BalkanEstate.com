@@ -110,7 +110,7 @@ const PageLoader: React.FC = () => <RouteLoader />;
  */
 const PageOutlet: React.FC = () => {
   const { state } = useAppContext();
-  const { pageKey, scrollKey, noindex } = useRouteView();
+  const { pageKey, motionKey, scrollKey, noindex } = useRouteView();
 
   // In PWA standalone mode, intercept <a href> clicks to internal pages so the
   // OS never opens a second browser window — navigation stays within the app.
@@ -163,10 +163,10 @@ const PageOutlet: React.FC = () => {
   }
 
   // PageStage keeps the current page up until the next one is ready (no blank
-  // flash between screens) and fades the new one in — see its doc comment.
+  // flash between screens) and moves the new one in — see its doc comment.
   return (
     <ViewTransition>
-      <PageStage pageKey={pageKey}>
+      <PageStage pageKey={pageKey} motionKey={motionKey}>
         <RouteNoindexContext.Provider value={!!noindex}>
           {/* Defaults for this URL (canonical, robots). Mounted before the
               page, so the page's own <SEO> takes precedence; pages without
@@ -524,7 +524,7 @@ const MainLayout: React.FC = () => {
                   )}
 
                   {/* Center: Page title */}
-                  <span className="text-sm font-semibold text-neutral-800 truncate text-center">{pageTitle}</span>
+                  <span key={pageTitle} className="text-sm font-semibold text-neutral-800 truncate text-center animate-fade-in motion-reduce:animate-none">{pageTitle}</span>
 
                   {/* Right: notifications (signed in) and a home shortcut */}
                   <MobileTopBarActions isAuthenticated={state.isAuthenticated} />

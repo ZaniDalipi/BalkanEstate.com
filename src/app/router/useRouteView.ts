@@ -42,6 +42,8 @@ export interface RouteView extends RouteHandle {
   params: Readonly<Record<string, string | undefined>>;
   /** Identity of the page: changes exactly when a different page is shown. */
   pageKey: string;
+  /** Changes when the user goes to another page or opens a detail inside this one. */
+  motionKey: string;
   /** Changes whenever the page should scroll back to the top. */
   scrollKey: string;
 }
@@ -66,6 +68,7 @@ export function useRouteView(): RouteView {
     ...handle,
     params,
     pageKey,
+    motionKey: `${pageKey}:${handle.detail ?? ''}`,
     scrollKey: `${pageKey}:${pick(handle.scrollParams)}`,
   };
 }

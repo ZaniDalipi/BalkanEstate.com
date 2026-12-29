@@ -98,6 +98,20 @@ src/app/router/
   rewritten with `replaceQueryString()`, which does not re-render the tree.
 - `navHistory.ts` sits underneath the router on `window.history`: back/forward
   direction and per-entry scroll restoration.
+- **Page motion** (`src/app/navigation/pageMotion/`). On phones and tablets the
+  arriving page slides a short way in the direction the user is going
+  (`forward`, `back`, `up`); desktops only fade. `usePageMotion` sets
+  `data-motion` in the commit that swaps the pages, so it never delays a tap;
+  the keyframes are in `src/index.css` (`.be-page-fade`, transform and opacity).
+  - Opening a listing from a card flies the card's photo into the gallery:
+    `navigate()` notes the tapped photo, `flyPhoto` moves one fixed `<img>` into
+    `[data-photo-target]` and dissolves into the gallery's own photo.
+  - A moving wrapper would drag the page's `position: fixed` bars with it, so
+    `data-bars` hides them until the page lands, then fades them in.
+  - When Safari's or Android's own back gesture has already slid the pages
+    (`hasUAVisualTransition`), nothing plays on top of it.
+  - Reduced motion: no slide, no flight. The View Transitions API is not used:
+    it freezes the screen until the new page has committed.
 - **Guards** (`routeElements.tsx`): `SignedInRoute` and `AdminRoute` keep
   signed-out users out; `SignedOutRoute` wraps `/login` and `/register`, so a
   signed-in user who opens them is sent to the last page they had open

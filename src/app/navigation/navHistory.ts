@@ -14,9 +14,8 @@
  *     (`consumePageChange`), which is what tells routing that the view is
  *     swapping rather than that the same page got a new query string.
  *
- * Navigations themselves are not animated — the view swaps in the commit the
- * navigation triggers — so direction is bookkeeping about the history stack,
- * not a choice of motion.
+ * The page swaps in the commit the navigation triggers; `usePageMotion` reads
+ * the direction there to choose which way the arriving page moves.
  *
  * Everything here is module state on purpose. Direction used to live in React
  * state, which meant every navigation triggered a second full-tree render on
@@ -26,6 +25,8 @@
  * is created, so our popstate listener is registered ahead of React Router's
  * and the index is already correct when it routes.
  */
+
+import { browserAnimatedStep } from './pageMotion/pageMotion';
 
 export type NavigationDirection = 'forward' | 'back' | 'up' | 'morph';
 
@@ -80,7 +81,16 @@ let lastPath = typeof window === 'undefined' ? '' : window.location.pathname;
  */
 let directionSetSinceNavigation = false;
 
+/** Whether the browser already slid the pages for the last history step. */
+let browserAnimated = false;
+
 const hasWindow = typeof window !== 'undefined';
+
+/** iPhone, or an iPad, which presents itself as a Mac with a touch screen. */
+function isIOS(): boolean {
+  const { userAgent, maxTouchPoints } = window.navigator;
+  return /iPhone|iPad|iPod/.test(userAgent) || (/Macintosh/.test(userAgent) && maxTouchPoints > 1);
+}
 
 function readIndexFromState(state: unknown): number | null {
   if (state && typeof state === 'object' && typeof (state as Record<string, unknown>)[NAV_IDX] === 'number') {
@@ -154,7 +164,7 @@ export function installNavigationHistory(): void {
     return result;
   };
 
-  window.addEventListener('popstate', () => {
+  window.addEventListener('popstate', (event) => {
     // Read the index off `window.history.state`, never off `event.state`: a
     // synthetic `PopStateEvent` carries `state: null`, and reading that treats
     // a programmatic forward navigation as a step back, walking the index
@@ -165,6 +175,11 @@ export function installNavigationHistory(): void {
     // Anything a previous navigation left armed is stale as of this one.
     dropUnclaimedDirection();
     directionSetSinceNavigation = false;
+    browserAnimated = browserAnimatedStep({
+      hasUAVisualTransition: (event as PopStateEvent & { hasUAVisualTransition?: boolean }).hasUAVisualTransition,
+      askedByApp: directionIsExplicit,
+      isIOS: isIOS(),
+    });
 
     if (nextIndex === null || nextIndex === previousIndex) {
       // Synthetic event, or an entry we never stamped: the caller already told
@@ -234,6 +249,13 @@ export function consumeNavigationDirection(): NavigationDirection {
   directionIsExplicit = false;
   directionSetSinceNavigation = false;
   return direction;
+}
+
+/** Take (and reset) whether the browser already animated the last history step. */
+export function consumeBrowserAnimated(): boolean {
+  const animated = browserAnimated;
+  browserAnimated = false;
+  return animated;
 }
 
 /**

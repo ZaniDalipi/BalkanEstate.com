@@ -4,6 +4,7 @@ import { act, render, screen } from '@testing-library/react';
 import { createMemoryRouter, Outlet, RouterProvider, useLocation } from 'react-router-dom';
 import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query';
 import { registerRouter } from '@/src/app/router/navigation';
+import { setNavigationDirection } from '@/src/app/navigation/navHistory';
 import { RouteLoader } from '@/src/shared/components/ui/RouteLoader';
 import { PageStage } from './PageStage';
 
@@ -142,5 +143,26 @@ describe('PageStage', () => {
   it('fades the arriving page in', () => {
     setup();
     expect(screen.getByRole('heading', { name: 'Home page' }).parentElement).toHaveClass('be-page-fade');
+  });
+});
+
+describe('PageStage entrance', () => {
+  const motion = (text: string) => screen.getByText(text).closest<HTMLElement>('.be-page-fade')?.dataset.motion;
+
+  it('slides forward into a page and back out of it, and leaves the first page alone', async () => {
+    const { router } = setup([{ path: 'agents', element: <h1>Agents page</h1> }]);
+    expect(motion('Home page')).toBeUndefined();
+    await act(async () => { await router.navigate('/agents'); });
+    expect(motion('Agents page')).toBe('forward');
+    await act(async () => { setNavigationDirection('back'); await router.navigate('/'); });
+    expect(motion('Home page')).toBe('back');
+  });
+
+  it('plays nothing when only the query changes, and forgets that direction', async () => {
+    const { router } = setup([{ path: 'agents', element: <h1>Agents page</h1> }]);
+    await act(async () => { setNavigationDirection('back'); await router.navigate('/?city=Tirana'); });
+    expect(motion('Home page')).toBeUndefined();
+    await act(async () => { await router.navigate('/agents'); });
+    expect(motion('Agents page')).toBe('forward');
   });
 });

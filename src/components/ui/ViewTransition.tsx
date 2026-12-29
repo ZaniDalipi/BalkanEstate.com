@@ -1,10 +1,12 @@
 import React, { memo, useRef, useCallback } from 'react';
 import { installNavigationHistory } from '@/app/navigation/navHistory';
+import { watchTaps } from '@/app/navigation/pageMotion/tappedPhoto';
 import { useSwipeBack } from '@/app/navigation/useSwipeBack';
 
 // Patch history and start tracking direction before the router is created, so
 // our popstate listener runs ahead of React Router's own.
 installNavigationHistory();
+watchTaps();
 
 // ============================================================================
 // ViewTransition — the page wrapper
@@ -18,20 +20,12 @@ interface ViewTransitionProps {
 /**
  * Wrapper around the active page.
  *
- * It deliberately animates nothing. Pages used to arrive with an entrance
- * animation, and history steps ran through the browser's View Transitions API
- * so the outgoing page slid away under the incoming one. Both cost real time in
- * front of every navigation — the paired transition also held the document's
- * rendering suspended while it waited for the new view to commit — and a tap
- * that has visibly done nothing for a tenth of a second reads as a slow app,
- * however smooth the motion that follows. The view now swaps in the commit that
- * the navigation triggers, and nothing is played over it. The only motion is
- * a short opacity fade-in on the page that arrives (`.be-page-fade`, applied
- * in PageStage), which starts in that same commit and so costs the tap nothing.
+ * It animates nothing itself. The arriving page is moved by `usePageMotion`
+ * (in PageStage), in the commit that swaps the pages. The browser's View
+ * Transitions API is deliberately not used: it holds the document's rendering
+ * suspended until the new page has committed, so a tap visibly did nothing.
  *
- * What is left is the part that was never decoration: a stable node for the
- * edge-swipe back gesture to bind to. It takes no `viewKey` any more — with no
- * motion to resolve, nothing here needs to know which view it is holding.
+ * What it provides is a stable node for the edge-swipe back gesture to bind to.
  */
 export const ViewTransition = memo(function ViewTransition({
   children,

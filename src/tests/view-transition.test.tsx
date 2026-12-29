@@ -26,11 +26,10 @@ function wrapperOf(container: HTMLElement): HTMLElement {
 }
 
 /**
- * Navigation is instant by design: no entrance animation on the page that
- * arrives, and no paired view transition sliding the one it replaces away.
- * Both put motion in front of every tap — and the paired transition also held
- * the document's rendering suspended while it waited for the new view to commit
- * — which is the delay these tests exist to keep out.
+ * The wrapper itself never moves: it holds the swipe-back gesture. The page
+ * inside it is moved by `usePageMotion` (see PageStage.test.tsx), and never
+ * through the browser's paired view transitions, which suspend rendering while
+ * the new page commits.
  */
 describe('ViewTransition', () => {
   beforeEach(() => {

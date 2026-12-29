@@ -71,8 +71,24 @@ function warm(key: string, load: () => Promise<unknown>): void {
   load().catch(() => started.delete(key));
 }
 
+type PropertyDetailsModule = Awaited<ReturnType<typeof importers.propertyDetails>>;
+let propertyDetailsModule: PropertyDetailsModule | null = null;
+
+/**
+ * The listing page, if its code is already here. `React.lazy` suspends for a
+ * moment even on a cached chunk, which flashed the skeleton between the card
+ * and the listing; a page that has loaded is rendered directly instead.
+ */
+export function loadedPropertyDetails(): PropertyDetailsModule['default'] | null {
+  return propertyDetailsModule?.default ?? null;
+}
+
 /** Start fetching a route's chunk. Safe to call repeatedly and from events. */
 export function preloadRoute(route: PreloadableRoute): void {
+  if (route === 'propertyDetails') {
+    warm(route, async () => { propertyDetailsModule = await importers.propertyDetails(); });
+    return;
+  }
   warm(route, importers[route]);
 }
 

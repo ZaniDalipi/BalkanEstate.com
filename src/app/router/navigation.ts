@@ -16,6 +16,7 @@
 import type { DataRouter } from 'react-router-dom';
 import { buildLocalizedPath, getCurrentLanguageFromUrl, parseLanguageFromPath } from '@/src/utils/languageRouting';
 import type { LanguageCode } from '@/src/i18n';
+import { forgetTappedPhoto, noteTappedPhoto } from '@/src/app/navigation/pageMotion/tappedPhoto';
 import { canNavigateBack, setNavigationDirection, type NavigationDirection } from '@/src/app/navigation/navHistory';
 
 let router: DataRouter | null = null;
@@ -77,6 +78,9 @@ export function navigate(to: string, options: NavigateOptions = {}): void {
   }
   if (options.direction) setNavigationDirection(options.direction);
   const target = localizePath(to);
+  // The card is still on screen: its photo flies into the listing it opens.
+  if (options.direction !== 'back' && /^(\/[a-z]{2})?\/property\//.test(target)) noteTappedPhoto();
+  else forgetTappedPhoto();
   if (!router) {
     // Only reachable before the router mounts; a full load still lands right.
     window.location.assign(target);

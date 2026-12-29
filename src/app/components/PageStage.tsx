@@ -1,4 +1,5 @@
-import React, { Suspense } from 'react';
+import React, { Suspense, useRef } from 'react';
+import { usePageMotion } from '@/src/app/navigation/pageMotion/usePageMotion';
 import { ErrorBoundary } from './ErrorBoundary';
 import { NavigationPendingIndicator } from './NavigationPendingIndicator';
 import { RouteLoader } from '@/src/shared/components/ui/RouteLoader';
@@ -6,6 +7,8 @@ import { RouteLoader } from '@/src/shared/components/ui/RouteLoader';
 interface PageStageProps {
   /** The page's identity; a new key gives the page a clean mount. */
   pageKey: string;
+  /** What is on screen: a change plays the page entrance. Defaults to `pageKey`. */
+  motionKey?: string;
   children: React.ReactNode;
 }
 
@@ -21,15 +24,21 @@ interface PageStageProps {
  * a loader blinked, then the page appeared. That blink was the flicker
  * between screens. Now only a cold start, with nothing to keep on screen,
  * shows the fallback; a slow navigation gets the small top spinner instead.
+ *
+ * The page that arrives moves in the direction the user is going (phones and
+ * tablets) or fades in (desktop): see `usePageMotion` and `.be-page-fade`.
  */
-export const PageStage: React.FC<PageStageProps> = ({ pageKey, children }) => (
-  <>
-    <NavigationPendingIndicator />
-    <Suspense fallback={<RouteLoader />}>
-      <ErrorBoundary level="route" key={pageKey}>
-        {/* Fades the arriving page in (opacity only, see .be-page-fade). */}
-        <div className="be-page-fade h-full">{children}</div>
-      </ErrorBoundary>
-    </Suspense>
-  </>
-);
+export const PageStage: React.FC<PageStageProps> = ({ pageKey, motionKey = pageKey, children }) => {
+  const pageRef = useRef<HTMLDivElement>(null);
+  usePageMotion(pageRef, motionKey);
+  return (
+    <>
+      <NavigationPendingIndicator />
+      <Suspense fallback={<RouteLoader />}>
+        <ErrorBoundary level="route" key={pageKey}>
+          <div ref={pageRef} className="be-page-fade h-full">{children}</div>
+        </ErrorBoundary>
+      </Suspense>
+    </>
+  );
+};
