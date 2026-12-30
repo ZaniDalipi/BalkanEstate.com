@@ -418,7 +418,8 @@ const MainLayout: React.FC = () => {
   const listingTierName = isListingSubscriber
     ? (listingTier === 'pro' ? 'Pro' : 'Agency')
     : 'Free';
-  const listingTierLimit = isListingSubscriber ? (listingSubscription?.listingsLimit || 20) : 3;
+  // The free limit can be raised by an admin too, so it is read from the account
+  const listingTierLimit = listingSubscription?.listingsLimit || (isListingSubscriber ? 20 : 3);
 
   return (
     <div className="min-h-screen bg-white font-sans overflow-x-hidden max-w-full" style={{ height: '100dvh', WebkitTapHighlightColor: 'transparent' }}>

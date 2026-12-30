@@ -34,6 +34,20 @@ export const isAgencyAgentProduct = (productId?: string | null): boolean =>
 export const agencyAgentListingLimit = (product?: { listingsLimit?: number } | null): number =>
   product?.listingsLimit || AGENCY_AGENT_LIMITS.LISTINGS_PER_MONTH;
 
+/**
+ * Active listings an account without a paid plan may have: its stored limit,
+ * which an admin can raise or lower by hand, or the free default when none is
+ * stored (new agents start with 0). A paid tier whose plan is gone gets the
+ * default, so a limit left from that plan never outlives it.
+ */
+export const freeListingLimit = (
+  subscription?: { tier?: string; listingsLimit?: number | null } | null,
+): number => {
+  const tier = subscription?.tier || 'free';
+  if (tier !== 'free' && tier !== 'buyer') return FREE_TIER_LIMITS.LISTINGS;
+  return subscription?.listingsLimit || FREE_TIER_LIMITS.LISTINGS;
+};
+
 /** The limit a paid user really has: their plan's, unless one was set by hand. */
 export const effectiveListingLimit = (input: {
   tier: string;

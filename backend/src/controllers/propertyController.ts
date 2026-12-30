@@ -24,6 +24,7 @@ import {
 } from '../services/mediaService';
 import { recordPriceChange, processInstantAlertsForProperty, processInstantPriceDropForProperty } from '../jobs/propertyAlertsJob';
 import { FREE_TIER_LIMITS, PRO_TIER_LIMITS } from '../config/subscriptionConstants';
+import { freeListingLimit } from '../utils/planListingLimit';
 import ArchivedListing from '../models/ArchivedListing';
 import { notifyAdmins } from '../services/adminNotificationService';
 import { archiveDeletedListing, archiveThumbnailPublicId as archiveThumbnailPublicIdOf } from '../services/listingArchiveService';
@@ -467,6 +468,7 @@ export const createProperty = async (
     // Check listing limits based on subscription tier
     const tier = user.subscription.tier || 'free';
     const isProUser = !!(user.subscriptionPlan && (tier === 'pro' || tier === 'agency_agent' || tier === 'agency_owner'));
+    const freeLimit = freeListingLimit(user.subscription);
     let monthlyAllowance = 0;
 
     if (isProUser) {
@@ -534,7 +536,6 @@ export const createProperty = async (
       };
     } else {
       // Free tier: atomically check and increment total active count
-      const freeLimit = FREE_TIER_LIMITS.LISTINGS;
       atomicFilter = {
         _id: user._id,
         'subscription.activeListingsCount': { $lt: freeLimit },
@@ -559,10 +560,9 @@ export const createProperty = async (
           monthlyAllowance,
         });
       } else {
-        const freeLimit = FREE_TIER_LIMITS.LISTINGS;
         const currentCount = freshUser?.subscription?.activeListingsCount || 0;
         res.status(403).json({
-          message: `You have reached your free tier limit of ${freeLimit} active listings. Upgrade to Pro for more listings!`,
+          message: `You have reached your limit of ${freeLimit} active listings. Upgrade your plan for more listings!`,
           code: 'FREE_LISTING_LIMIT_REACHED',
           tier,
           limit: freeLimit,

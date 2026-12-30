@@ -884,7 +884,7 @@
     "listingLimitReached": "Limita de Anunțuri Atinsă",
     "listingLimitMessage": "Ați atins limita {{tierName}} de {{limit}} anunțuri.",
     "freeListingLimitReached": "Limita de Anunțuri Gratuite Atinsă",
-    "freeListingLimitMessage": "Ați atins limita gratuită de 3 anunțuri active. Abonați-vă la Pro pentru 30 de anunțuri active!",
+    "freeListingLimitMessage": "Ați atins limita de anunțuri active ({{limit}}). Alegeți un plan pentru a publica mai multe.",
     "proListingLimitReached": "Limita de Anunțuri Pro Atinsă",
     "proSubscriptionRequired": "Abonament Pro Necesar",
     "agentProRequiredMessage": "Agenții trebuie să aibă un abonament Pro activ pentru a posta anunțuri. Abonați-vă acum pentru 30 de anunțuri active!",

@@ -888,7 +888,7 @@
     "listingLimitReached": "Достигнат лимит на обявите",
     "listingLimitMessage": "Достигнахте лимита от {{limit}} обяви за план {{tierName}}.",
     "freeListingLimitReached": "Достигнат безплатен лимит на обявите",
-    "freeListingLimitMessage": "Достигнахте безплатния лимит от 3 активни обяви. Абонирайте се за Pro за 30 активни обяви!",
+    "freeListingLimitMessage": "Достигнахте своя лимит на активни обяви ({{limit}}). Изберете план, за да публикувате повече.",
     "proListingLimitReached": "Достигнат Pro лимит на обявите",
     "proSubscriptionRequired": "Необходим е Pro абонамент",
     "agentProRequiredMessage": "Агентите трябва да имат активен Pro абонамент, за да публикуват обяви. Абонирайте се сега и получете 30 активни обяви!",

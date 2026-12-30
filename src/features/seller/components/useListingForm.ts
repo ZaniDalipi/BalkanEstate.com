@@ -1668,7 +1668,10 @@ export const useListingForm = (
 
                 showWarning(
                     t('seller:errors.freeListingLimitReached', 'Free Listing Limit Reached'),
-                    t('seller:errors.freeListingLimitMessage', 'You have reached your free limit of 3 active listings. Subscribe to Pro for 30 active listings!'),
+                    t('seller:errors.freeListingLimitMessage', {
+                        limit: err.details?.limit ?? (currentUser?.subscription?.listingsLimit || 3),
+                        defaultValue: 'You have reached your limit of active listings ({{limit}}). Choose a plan to post more.',
+                    }),
                     [
                         {
                             label: t('modals:listingLimit.viewPlans', 'View plans'),

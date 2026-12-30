@@ -888,7 +888,7 @@
     "listingLimitReached": "Listing Limit Reached",
     "listingLimitMessage": "You've reached your {{tierName}} listing limit of {{limit}}.",
     "freeListingLimitReached": "Free Listing Limit Reached",
-    "freeListingLimitMessage": "You have reached your free limit of 3 active listings. Subscribe to Pro for 30 active listings!",
+    "freeListingLimitMessage": "You have reached your limit of active listings ({{limit}}). Choose a plan to post more.",
     "proListingLimitReached": "Pro Listing Limit Reached",
     "proSubscriptionRequired": "Pro Subscription Required",
     "agentProRequiredMessage": "Agents must have an active Pro subscription to post listings. Subscribe now to get 30 active listings!",

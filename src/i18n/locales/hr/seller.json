@@ -884,7 +884,7 @@
     "listingLimitReached": "Dosegnut Limit Oglasa",
     "listingLimitMessage": "Dosegli ste svoj {{tierName}} limit od {{limit}} oglasa.",
     "freeListingLimitReached": "Dosegnut Limit Besplatnih Oglasa",
-    "freeListingLimitMessage": "Dosegli ste besplatni limit od 3 aktivna oglasa. Pretplatite se na Pro za 30 aktivnih oglasa!",
+    "freeListingLimitMessage": "Dosegnuli ste svoje ograničenje aktivnih oglasa ({{limit}}). Odaberite plan kako biste objavili više.",
     "proListingLimitReached": "Dosegnut Pro Limit Oglasa",
     "proSubscriptionRequired": "Potrebna Pro Pretplata",
     "agentProRequiredMessage": "Agenti moraju imati aktivnu Pro pretplatu za objavljivanje oglasa. Pretplatite se sada za 30 aktivnih oglasa!",
