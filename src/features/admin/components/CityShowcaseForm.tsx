@@ -7,6 +7,8 @@ import { optimizeImageUrl } from '@/config/mediaConfig';
 import { validateCityShowcase } from '@/src/shared/utils/validation';
 import type { CityDirectoryEntry } from '../api/adminApi';
 import { buildCityPickerOptions } from './cityShowcaseOptions';
+import { useAskBeforeClosing } from '@/src/shared/hooks/useAskBeforeClosing';
+import { useChangedSinceOpen } from '@/src/shared/hooks/useChangedSinceOpen';
 
 /**
  * `displayOrder` is held as a string while editing so a half-typed "-" or "1."
@@ -90,6 +92,8 @@ const CityShowcaseForm: React.FC<Props> = ({
     draft, saving, onChange, onCancel, onSave, onUploadImage, citySuggestions, existingPanels,
 }) => {
     const { t } = useTranslation(['admin']);
+  const { changed } = useChangedSinceOpen(draft);
+  const { requestClose, question } = useAskBeforeClosing(changed, onCancel);
     const [uploading, setUploading] = useState(false);
     const [uploadError, setUploadError] = useState<string | null>(null);
 
@@ -148,7 +152,7 @@ const CityShowcaseForm: React.FC<Props> = ({
                     </h2>
                     <button
                         type="button"
-                        onClick={onCancel}
+                        onClick={requestClose}
                         className="rounded-lg p-1.5 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
                         aria-label={t('admin:cityShowcase.cancel', 'Cancel')}
                     >
@@ -290,12 +294,13 @@ const CityShowcaseForm: React.FC<Props> = ({
                         >
                             {saving ? t('admin:cityShowcase.saving', 'Saving…') : t('admin:cityShowcase.save', 'Save')}
                         </button>
-                        <button type="button" onClick={onCancel} className="rounded-lg bg-neutral-100 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-neutral-200">
+                        <button type="button" onClick={requestClose} className="rounded-lg bg-neutral-100 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-neutral-200">
                             {t('admin:cityShowcase.cancel', 'Cancel')}
                         </button>
                     </div>
                 </form>
             </div>
+          {question}
         </div>,
         document.body,
     );

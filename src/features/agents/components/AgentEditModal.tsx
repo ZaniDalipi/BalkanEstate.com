@@ -12,6 +12,8 @@ import ServiceAreaMapPicker from './ServiceAreaMapPicker';
 import DialogButtons from '@/src/shared/components/ui/DialogButtons';
 import DialogFrame from '@/src/shared/components/ui/DialogFrame';
 import PhoneInput from '@/src/shared/components/ui/PhoneInput';
+import { useAskBeforeClosing } from '@/src/shared/hooks/useAskBeforeClosing';
+import { useChangedSinceOpen } from '@/src/shared/hooks/useChangedSinceOpen';
 
 // Shared input classes (module-level to avoid recreation)
 const inputCls =
@@ -133,16 +135,18 @@ const AgentEditModal: React.FC<AgentEditModalProps> = ({
     centerLng,
 }) => {
     const { t } = useTranslation(['agents']);
+    const { changed } = useChangedSinceOpen(editForm, isOpen);
+  const { requestClose, question } = useAskBeforeClosing(changed, onClose);
 
     if (!isOpen) return null;
 
     return (
         <DialogFrame
             busy={isSavingProfile}
-            onClose={onClose}
+            onClose={requestClose}
             title={t('profilePage.editModal.title')}
             subtitle={t('profilePage.editModal.subtitle', 'Update your agent profile details')}
-            footer={<DialogButtons onCancel={onClose} onSave={(event) => onSaveProfile(event)} saving={isSavingProfile} saveLabel={t('profilePage.editModal.saveChanges')} />}
+            footer={<DialogButtons onCancel={requestClose} onSave={(event) => onSaveProfile(event)} saving={isSavingProfile} saveLabel={t('profilePage.editModal.saveChanges')} />}
         >
                 <div className="space-y-6">
                     {/* Bio */}
@@ -302,6 +306,7 @@ const AgentEditModal: React.FC<AgentEditModalProps> = ({
                     </section>
 
                     <AchievementsSection owner={{ kind: 'user', id: agentUserId }} canEdit className="border-t border-gray-200 pt-6" />
+                  {question}
                 </div>
         </DialogFrame>
     );

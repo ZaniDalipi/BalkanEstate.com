@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ImportedDraftDetail } from '../../api/importReviewApi';
 import { useDraftForm } from '../../hooks/useDraftForm';
@@ -22,6 +22,8 @@ interface DraftReviewContentProps {
   onDecision: (decision: ReviewDecision) => void;
   /** Open this (new) draft in the full create-listing form. */
   onEditInForm: () => void;
+  /** Whether there are changes that are not saved yet. */
+  onEdited?: (edited: boolean) => void;
 }
 
 /**
@@ -29,7 +31,7 @@ interface DraftReviewContentProps {
  * mode — the form beside a preview that follows every keystroke.
  */
 const DraftReviewContent: React.FC<DraftReviewContentProps> = ({
-  draft, position, initialMode, busy, error, onPrev, onNext, onDecision, onEditInForm,
+  draft, position, initialMode, busy, error, onPrev, onNext, onDecision, onEditInForm, onEdited,
 }) => {
   const { t } = useTranslation('listingFeeds');
   // New drafts are edited in the create-listing form; the quick editor is for feed updates.
@@ -38,6 +40,12 @@ const DraftReviewContent: React.FC<DraftReviewContentProps> = ({
   const [saveError, setSaveError] = useState<string | null>(null);
   const form = useDraftForm(draft);
   const { edit } = useImportReviewActions();
+
+  const { isDirty } = form;
+  useEffect(() => {
+    onEdited?.(isDirty);
+    return () => onEdited?.(false);
+  }, [isDirty, onEdited]);
 
   const property = useMemo(() => toPreviewProperty(draft, form.patch), [draft, form.patch]);
   const blocked = !String(form.values.title).trim() || !String(form.values.city).trim();

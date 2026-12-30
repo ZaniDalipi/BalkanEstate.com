@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Modal from '@/src/shared/components/ui/Modal';
 import PromotionSelector from './PromotionSelector';
 
+import { useAskBeforeClosing } from '@/src/shared/hooks/useAskBeforeClosing';
 import { useTranslation } from 'react-i18next';
 interface PromotionModalProps {
   isOpen: boolean;
@@ -43,9 +44,8 @@ const PromotionModal: React.FC<PromotionModalProps> = ({
     onClose();
   };
 
-  const handleSkip = () => {
-    onClose();
-  };
+  const [couponTyped, setCouponTyped] = useState(false);
+  const { requestClose, question } = useAskBeforeClosing(couponTyped, onClose);
 
   if (!isOpen) return null;
 
@@ -53,9 +53,10 @@ const PromotionModal: React.FC<PromotionModalProps> = ({
   if (elevated) {
     return (
       <div className="fixed inset-0 z-[5000] bg-[#f5f5f7] overflow-y-auto">
+        {question}
         {/* Close button */}
         <button
-          onClick={onClose}
+          onClick={requestClose}
           className="fixed top-4 right-4 z-[5001] min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full bg-white/80 backdrop-blur-md hover:bg-white text-neutral-500 hover:text-neutral-800 transition-all shadow-lg shadow-black/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
           aria-label={t('common:ui.promotionModal.closeModal', 'Close modal')}
         >
@@ -70,7 +71,8 @@ const PromotionModal: React.FC<PromotionModalProps> = ({
             <PromotionSelector
               propertyId={propertyId}
               onSuccess={handleSuccess}
-              onSkip={handleSkip}
+              onCouponTyped={setCouponTyped}
+              onSkip={requestClose}
               inModal={false}
               isExtension={isExtension}
               promotionId={promotionId}
@@ -89,14 +91,15 @@ const PromotionModal: React.FC<PromotionModalProps> = ({
   return (
     <Modal
       isOpen={isOpen}
-      onClose={onClose}
+      onClose={requestClose}
       size="5xl"
       fullScreenBreakpoint="always"
     >
       <PromotionSelector
         propertyId={propertyId}
         onSuccess={handleSuccess}
-        onSkip={handleSkip}
+        onCouponTyped={setCouponTyped}
+        onSkip={requestClose}
         inModal={false}
         isExtension={isExtension}
         promotionId={promotionId}
@@ -105,6 +108,7 @@ const PromotionModal: React.FC<PromotionModalProps> = ({
         focusUrgent={focusUrgent}
         hasUrgentBadge={hasUrgentBadge}
       />
+      {question}
     </Modal>
   );
 };

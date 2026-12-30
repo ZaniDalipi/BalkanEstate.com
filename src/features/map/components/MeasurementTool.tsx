@@ -8,6 +8,7 @@ import { replaceQueryString } from '@/src/app/router/navigation';
 
 import { useTranslation } from 'react-i18next';
 import { SoftIcon } from '@/src/shared/illustrations';
+import { useAskBeforeClosing } from '@/src/shared/hooks/useAskBeforeClosing';
 interface MeasurementPoint {
   lat: number;
   lng: number;
@@ -175,6 +176,10 @@ const MeasurementTool: React.FC<MeasurementToolProps> = ({ enabled, onSave, onCl
   const [showSaveDialog, setShowSaveDialog] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
+  const { requestClose, question } = useAskBeforeClosing(
+    !isSaving && (measurementName !== '' || address !== '' || notes !== ''),
+    () => { setShowSaveDialog(false); setSaveError(null); setMeasurementName(''); setAddress(''); setNotes(''); },
+  );
   const [cursorPosition, setCursorPosition] = useState<MeasurementPoint | null>(null);
   const [isNearFirstPoint, setIsNearFirstPoint] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -614,6 +619,7 @@ const MeasurementTool: React.FC<MeasurementToolProps> = ({ enabled, onSave, onCl
       </div>
 
       {/* Save Modal - Portal to body for proper z-index stacking */}
+      {question}
       {showSaveDialog && createPortal(
         <div
           className="fixed inset-0 z-[99999] flex items-center justify-center"
@@ -622,10 +628,7 @@ const MeasurementTool: React.FC<MeasurementToolProps> = ({ enabled, onSave, onCl
           {/* Backdrop */}
           <div
             className="absolute inset-0 bg-black/50 backdrop-blur-sm"
-            onClick={() => {
-              setShowSaveDialog(false);
-              setSaveError(null);
-            }}
+            onClick={requestClose}
           />
 
           {/* Modal content */}
@@ -637,10 +640,7 @@ const MeasurementTool: React.FC<MeasurementToolProps> = ({ enabled, onSave, onCl
                 {t('search:ui.measurementTool.saveMeasurement', 'Save Measurement')}
               </h3>
               <button
-                onClick={() => {
-                  setShowSaveDialog(false);
-                  setSaveError(null);
-                }}
+                onClick={requestClose}
                 className="text-gray-400 hover:text-gray-600 text-xl leading-none w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100"
               >
                 ×
@@ -725,10 +725,7 @@ const MeasurementTool: React.FC<MeasurementToolProps> = ({ enabled, onSave, onCl
             {/* Buttons */}
             <div className="flex gap-3 mt-5">
               <button
-                onClick={() => {
-                  setShowSaveDialog(false);
-                  setSaveError(null);
-                }}
+                onClick={requestClose}
                 disabled={isSaving}
                 className="flex-1 px-4 py-2.5 text-sm font-medium rounded-lg bg-gray-100 text-gray-700 hover:bg-gray-200 disabled:opacity-50 transition-colors"
               >

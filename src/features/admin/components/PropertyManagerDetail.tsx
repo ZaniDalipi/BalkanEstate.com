@@ -6,6 +6,8 @@ import { type Property, type PropertyEditForm, getAllPropertyImages } from './us
 import AdminPropertyLocationEditor from './AdminPropertyLocationEditor';
 import { resolveConstruction } from '@/shared/property/construction';
 import UserAvatar from '@/components/shared/UserAvatar';
+import { useAskBeforeClosing } from '@/src/shared/hooks/useAskBeforeClosing';
+import { useChangedSinceOpen } from '@/src/shared/hooks/useChangedSinceOpen';
 
 interface PropertyViewModalProps {
   property: Property;
@@ -207,6 +209,8 @@ export const PropertyEditModal: React.FC<PropertyEditModalProps> = ({
   onSubmit,
 }) => {
   const { t } = useTranslation(['admin']);
+  const { changed } = useChangedSinceOpen(editForm);
+  const { requestClose, question } = useAskBeforeClosing(changed, onClose);
   return (
     <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
       <div className="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col">
@@ -216,7 +220,7 @@ export const PropertyEditModal: React.FC<PropertyEditModalProps> = ({
             <p className="text-sm text-gray-500">{property.title}</p>
           </div>
           <button
-            onClick={onClose}
+            onClick={requestClose}
             className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
           >
             <XMarkIcon className="w-6 h-6 text-gray-500" />
@@ -394,7 +398,7 @@ export const PropertyEditModal: React.FC<PropertyEditModalProps> = ({
           <div className="p-6 border-t border-gray-200 flex gap-3 flex-shrink-0 bg-gray-50">
             <button
               type="button"
-              onClick={onClose}
+              onClick={requestClose}
               className="flex-1 px-6 py-3 border border-gray-300 text-gray-700 rounded-xl hover:bg-gray-100 font-medium transition-colors"
             >
               {t('admin:confirmations.cancel')}
@@ -408,6 +412,7 @@ export const PropertyEditModal: React.FC<PropertyEditModalProps> = ({
           </div>
         </form>
       </div>
+      {question}
     </div>
   );
 };

@@ -8,6 +8,8 @@ import { useEntranceKindLabel } from '../../shared/entranceKind';
 import { ENTRANCE_KINDS, type DevelopmentEntrance, type EntranceKind } from '../../../types';
 import { ENTRANCE_LIMITS } from '../../../validation/entranceValidation';
 import { useEntranceForm } from './useEntranceForm';
+import { useAskBeforeClosing } from '@/src/shared/hooks/useAskBeforeClosing';
+import { useChangedSinceOpen } from '@/src/shared/hooks/useChangedSinceOpen';
 
 interface EntranceDialogProps {
   developmentId: string;
@@ -36,6 +38,8 @@ export const EntranceDialog: React.FC<EntranceDialogProps> = ({ developmentId, b
   const noteId = React.useId();
   const switchId = React.useId();
   const formId = React.useId();
+  const { changed } = useChangedSinceOpen(form);
+  const { requestClose, question } = useAskBeforeClosing(changed && !isSaving, onClose);
   const title = entrance
     ? t('entrance.editTitle', { name: entrance.name, defaultValue: 'Edit {{name}}' })
     : t('entrance.addTitle', { building: buildingName, defaultValue: 'Add an entrance to {{building}}' });
@@ -48,7 +52,7 @@ export const EntranceDialog: React.FC<EntranceDialogProps> = ({ developmentId, b
       submitLabel={t('entrance.save', 'Save entrance')}
       submitting={isSaving}
       submittingLabel={t('entrance.saving', 'Saving…')}
-      onClose={onClose}
+      onClose={requestClose}
     >
       <form
         id={formId}
@@ -100,6 +104,7 @@ export const EntranceDialog: React.FC<EntranceDialogProps> = ({ developmentId, b
           </div>
         </FormSheetGroup>
         {formError && <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800">{formError}</p>}
+        {question}
       </form>
     </FormSheet>
   );

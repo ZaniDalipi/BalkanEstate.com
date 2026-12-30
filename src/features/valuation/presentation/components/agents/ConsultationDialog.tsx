@@ -11,6 +11,8 @@ import { GLASS_BUTTON, GLASS_SHELL, PRIMARY_BUTTON } from '../styles';
 import { ConsentFields } from './ConsentFields';
 import { ContactFields } from './ContactFields';
 import { consultationErrorKey } from './consultationErrors';
+import { useAskBeforeClosing } from '@/src/shared/hooks/useAskBeforeClosing';
+import { useChangedSinceOpen } from '@/src/shared/hooks/useChangedSinceOpen';
 
 interface Props {
   valuationId: string;
@@ -25,7 +27,6 @@ export const ConsultationDialog: React.FC<Props> = ({ valuationId, recipients, c
   const { t } = useTranslation('valuation');
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
-  useEscapeLayer(ref, onClose);
   const track = useValuationAnalytics();
   const [key] = useState(() => (typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`));
   const [draft, setDraft] = useState<ConsultationDraft>(() => ({
@@ -33,6 +34,9 @@ export const ConsultationDialog: React.FC<Props> = ({ valuationId, recipients, c
   }));
   const [problem, setProblem] = useState<{ field?: string; text: string } | null>(null);
   const send = useRequestConsultation(valuationId);
+  const { changed } = useChangedSinceOpen(draft);
+  const { requestClose, question } = useAskBeforeClosing(changed && !send.isPending, onClose);
+  useEscapeLayer(ref, requestClose);
   const update = (p: Partial<ConsultationDraft>) => { setDraft((d) => ({ ...d, ...p })); setProblem(null); };
   const err = (f: keyof ConsultationDraft) => (problem?.field === f ? problem.text : null);
 
@@ -66,13 +70,14 @@ export const ConsultationDialog: React.FC<Props> = ({ valuationId, recipients, c
           {problem && !problem.field && <p role="alert" className="rounded-2xl bg-red-50 p-3 text-sm text-red-700 ring-1 ring-red-200">{problem.text}</p>}
           {problem?.field === 'agentIds' && <p role="alert" className="text-sm text-red-700">{problem.text}</p>}
           <div className="flex justify-end gap-2">
-            <button type="button" className={GLASS_BUTTON} onClick={onClose}>{t('v2.common.cancel', 'Cancel')}</button>
+            <button type="button" className={GLASS_BUTTON} onClick={requestClose}>{t('v2.common.cancel', 'Cancel')}</button>
             <button type="submit" className={PRIMARY_BUTTON} disabled={send.isPending} aria-busy={send.isPending}>
               {send.isPending ? t('v2.lead.sending', 'Sending…') : t('v2.lead.send', 'Send request')}
             </button>
           </div>
         </form>
       </motion.div>
+      {question}
     </div>,
     document.body,
   );

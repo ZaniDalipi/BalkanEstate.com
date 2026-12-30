@@ -16,6 +16,7 @@ import type { AttachmentConflict, DashboardUnit } from '../../../types';
 import { ConflictList } from './ConflictList';
 import { useApiErrorText } from '../../../hooks/useApiErrorText';
 import { SkeletonList } from '../../shared/States';
+import { useAskBeforeClosing } from '@/src/shared/hooks/useAskBeforeClosing';
 
 interface AttachListingDialogProps {
   developmentId: string;
@@ -41,6 +42,7 @@ export const AttachListingDialog: React.FC<AttachListingDialogProps> = ({ develo
   const [force, setForce] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const linked = new Set((unit.linkedListings ?? []).map((l) => l.id));
+  const { requestClose, question } = useAskBeforeClosing(!!picked && !isAttaching, onClose);
 
   const preview = useMutation({
     mutationFn: (listingId: string) => previewAttachment(developmentId, unit.id, listingId),
@@ -70,7 +72,7 @@ export const AttachListingDialog: React.FC<AttachListingDialogProps> = ({ develo
   };
 
   return (
-    <Modal isOpen onClose={onClose} title={t('manage.listings.attachTitle', 'Attach a listing to unit {{number}}', { number: unit.unitNumber })} size="xl">
+    <Modal isOpen onClose={requestClose} title={t('manage.listings.attachTitle', 'Attach a listing to unit {{number}}', { number: unit.unitNumber })} size="xl">
       <div className="space-y-3">
         <div className="relative">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
@@ -124,11 +126,12 @@ export const AttachListingDialog: React.FC<AttachListingDialogProps> = ({ develo
         {picked && <ConflictList conflicts={conflicts} isLoading={preview.isPending} force={force} onForce={setForce} />}
         {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
         <div className="flex justify-end gap-2 border-t border-slate-200 pt-3">
-          <Button type="button" variant="outline" onClick={onClose}>{t('wizard.cancel', 'Cancel')}</Button>
+          <Button type="button" variant="outline" onClick={requestClose}>{t('wizard.cancel', 'Cancel')}</Button>
           <Button type="button" onClick={onConfirm} disabled={!picked || preview.isPending || isAttaching || blocking || (needsForce && !force)}>
             {isAttaching ? t('attach.attaching', 'Attaching…') : t('attach.confirm', 'Attach')}
           </Button>
         </div>
+        {question}
       </div>
     </Modal>
   );

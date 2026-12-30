@@ -66,6 +66,8 @@ export interface PromotionSelectorProps {
   onPaymentSuccess?: (promotionData: { tier: string; duration: number; hasUrgent: boolean; couponCode?: string }) => void;
   onSkip: () => void;
   onBack?: () => void;
+  /** Whether a coupon was typed that would be lost by closing. */
+  onCouponTyped?: (typed: boolean) => void;
   isSubmitting?: boolean;
   initialTier?: 'featured' | 'highlight' | 'premium';
   initialDuration?: PromotionDays;
@@ -89,6 +91,7 @@ export function usePromotionSelector({
   onSuccess,
   onPaymentSuccess,
   onSkip,
+  onCouponTyped,
   isSubmitting: externalSubmitting = false,
   initialTier,
   initialDuration = 30,
@@ -121,6 +124,8 @@ export function usePromotionSelector({
   const [wantsTierUpgrade, setWantsTierUpgrade] = useState(false);
   const [useAgencyAllocation, setUseAgencyAllocation] = useState(false);
   const [couponCode, setCouponCode] = useState(initialCoupon);
+  const couponTyped = couponCode.trim() !== '' && couponCode !== initialCoupon;
+  useEffect(() => { onCouponTyped?.(couponTyped); return () => onCouponTyped?.(false); }, [couponTyped, onCouponTyped]);
   const [couponValidation, setCouponValidation] = useState<api.CouponValidationResult | null>(null);
   const [validatingCoupon, setValidatingCoupon] = useState(false);
   // State to show "online payment coming soon" message

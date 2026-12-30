@@ -7,6 +7,7 @@ import DraftRestoredNotice from '@/src/shared/components/ui/DraftRestoredNotice'
 import { focusFirstMistake } from '@/src/shared/utils/focusFirstMistake';
 import { useConsultationForm } from '../../hooks/useConsultationForm';
 import ConsultationFields from './ConsultationFields';
+import { useAskBeforeClosingDraft } from '@/src/shared/hooks/useAskBeforeClosingDraft';
 
 interface Props {
   agent: Agent;
@@ -20,7 +21,8 @@ const ConsultationDialog: React.FC<Props> = ({ agent, ownProfile, onClose }) => 
   const { t } = useTranslation(['agents']);
   const formId = useId();
   const element = useRef<HTMLFormElement>(null);
-  const { form, change, errors, problem, sending, submit, restoredAt, startOver } = useConsultationForm(agent, ownProfile, onClose);
+  const { form, filledIn, change, errors, problem, sending, submit, restoredAt, startOver } = useConsultationForm(agent, ownProfile, onClose);
+  const { requestClose, question } = useAskBeforeClosingDraft(filledIn && !sending, startOver, onClose);
 
   const send = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -29,14 +31,15 @@ const ConsultationDialog: React.FC<Props> = ({ agent, ownProfile, onClose }) => 
   };
 
   return (
-    <DialogFrame compact busy={sending} onClose={onClose} subtitle={agent.name}
+    <DialogFrame compact busy={sending} onClose={requestClose} subtitle={agent.name}
       title={t('profilePage.consultationModal.title', 'Schedule Consultation')}
-      footer={<DialogButtons onCancel={onClose} form={formId} saving={sending} problem={problem}
+      footer={<DialogButtons onCancel={requestClose} form={formId} saving={sending} problem={problem}
         saveLabel={t('profilePage.consultationModal.scheduleConsultation', 'Schedule Consultation')}
         savingLabel={t('profilePage.consultationModal.scheduling', 'Scheduling...')} />}>
       <form ref={element} id={formId} noValidate onSubmit={(e) => void send(e)} className="space-y-4">
         <DraftRestoredNotice savedAt={restoredAt} onDiscard={startOver} />
         <ConsultationFields form={form} errors={errors} onChange={change} disabled={sending} />
+        {question}
       </form>
     </DialogFrame>
   );

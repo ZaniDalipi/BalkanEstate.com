@@ -11,6 +11,8 @@ import { PayByArrangement } from './PayByArrangement';
 import { formatCharge } from '../../../utils/format';
 import { useCheckout } from './useCheckout';
 import { CodeAppliedNote } from './CodeAppliedNote';
+import { useAskBeforeClosing } from '@/src/shared/hooks/useAskBeforeClosing';
+import { useChangedSinceOpen } from '@/src/shared/hooks/useChangedSinceOpen';
 
 interface BuyResidenceDialogProps {
   developmentId: string;
@@ -35,10 +37,12 @@ export const BuyResidenceDialog: React.FC<BuyResidenceDialogProps> = ({ developm
     );
     onClose();
   });
+  const { changed } = useChangedSinceOpen({ code: form.code, quantity: form.quantity });
+  const { requestClose, question } = useAskBeforeClosing(changed && !form.isLoading, onClose);
   const title = kind === 'pass' ? t('billing.buyPass', 'Buy Project Pass') : t('billing.unlockBuildings', 'Unlock more buildings');
 
   return (
-    <Modal isOpen onClose={onClose} title={title} size="md">
+    <Modal isOpen onClose={requestClose} title={title} size="md">
       <form onSubmit={form.submit} noValidate className="space-y-4">
         {kind === 'extra_building' && (
           <Input
@@ -76,13 +80,14 @@ export const BuyResidenceDialog: React.FC<BuyResidenceDialogProps> = ({ developm
           </p>
         )}
         <div className="flex justify-end gap-2">
-          <Button type="button" variant="outline" onClick={onClose}>
+          <Button type="button" variant="outline" onClick={requestClose}>
             {t('wizard.cancel', 'Cancel')}
           </Button>
           <Button type="submit" disabled={form.isLoading}>
             {form.isLoading ? t('billing.working', 'Unlocking…') : t('billing.unlock', 'Unlock')}
           </Button>
         </div>
+        {question}
       </form>
     </Modal>
   );

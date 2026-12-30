@@ -17,6 +17,7 @@ import { MyListingCard } from '@/src/features/seller/components/myListings/MyLis
 import { useMyListingMutations } from '@/src/features/seller/hooks/useMyListingMutations';
 import { renewalStatusOf, type ListingActionId, type RenewalStatus } from '@/src/features/seller/utils/listingActions';
 import { validateNotPastDate } from '@/src/shared/utils/validation';
+import { useAskBeforeClosing } from '@/src/shared/hooks/useAskBeforeClosing';
 
 const MyListings: React.FC<{ sellerId: string }> = ({ sellerId }) => {
     const { t } = useTranslation(['rental', 'common', 'seller', 'account']);
@@ -230,6 +231,7 @@ const MyListings: React.FC<{ sellerId: string }> = ({ sellerId }) => {
         setRentedUntilDate('');
         setRentedUntilError(null);
     };
+    const { requestClose: requestCloseRented, question: askAboutRented } = useAskBeforeClosing(rentedUntilDate !== '', closeRentedModal);
 
     const confirmMarkAsRented = () => {
         if (!propertyToMarkSold) return;
@@ -408,9 +410,10 @@ const MyListings: React.FC<{ sellerId: string }> = ({ sellerId }) => {
             </Modal>
 
             {/* Mark as Rented with date picker */}
+            {askAboutRented}
             <Modal
                 isOpen={showRentedModal}
-                onClose={closeRentedModal}
+                onClose={requestCloseRented}
                 title={t('rental:status.markAsRented')}
             >
                 <div className="space-y-4">
@@ -435,7 +438,7 @@ const MyListings: React.FC<{ sellerId: string }> = ({ sellerId }) => {
                         <p className="text-xs text-neutral-400 mt-1">{t('rental:status.leaveEmptyHint')}</p>
                     </div>
                     <div className="flex justify-center gap-4 pt-2">
-                        <button onClick={closeRentedModal} className="px-6 py-2 border border-neutral-300 text-neutral-700 font-semibold rounded-lg hover:bg-neutral-100">{t('common:cancel')}</button>
+                        <button onClick={requestCloseRented} className="px-6 py-2 border border-neutral-300 text-neutral-700 font-semibold rounded-lg hover:bg-neutral-100">{t('common:cancel')}</button>
                         <button onClick={confirmMarkAsRented} className="px-6 py-2 bg-primary text-white font-semibold rounded-lg hover:bg-primary">{t('rental:status.markAsRented')}</button>
                     </div>
                 </div>

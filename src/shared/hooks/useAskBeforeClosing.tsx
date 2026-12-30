@@ -19,17 +19,20 @@ export const useAskBeforeClosing = (filledIn: boolean, onClose: () => void) => {
   }, []);
 
   const question: React.ReactNode = asking && createPortal(
-    <ConfirmationModal
-      isOpen
-      onClose={() => setAsking(false)}
-      onConfirm={() => { setAsking(false); latest.current.onClose(); }}
-      title={t('common:ui.agencyCreationModal.discardChanges', 'Discard Changes?')}
-      message={t('common:ui.agencyCreationModal.youHaveUnsavedChangesAre', 'You have unsaved changes. Are you sure you want to close this form?')}
-      confirmLabel={t('common:ui.agencyCreationModal.discard', 'Discard')}
-      cancelLabel={t('common:ui.agencyCreationModal.keepEditing', 'Keep Editing')}
-      type="danger"
-      cancelPrimary
-    />,
+    // Above every window, and its clicks don't reach the page around the form
+    <div className="relative z-[100000]" onClick={(e) => e.stopPropagation()}>
+      <ConfirmationModal
+        isOpen
+        onClose={() => setAsking(false)}
+        onConfirm={() => { setAsking(false); latest.current.onClose(); }}
+        title={t('common:ui.agencyCreationModal.discardChanges', 'Discard Changes?')}
+        message={t('common:ui.agencyCreationModal.youHaveUnsavedChangesAre', 'You have unsaved changes. Are you sure you want to close this form?')}
+        confirmLabel={t('common:ui.agencyCreationModal.discard', 'Discard')}
+        cancelLabel={t('common:ui.agencyCreationModal.keepEditing', 'Keep Editing')}
+        type="danger"
+        cancelPrimary
+      />
+    </div>,
     document.body,
   );
 

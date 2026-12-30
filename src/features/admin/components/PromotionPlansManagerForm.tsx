@@ -10,6 +10,8 @@ import {
 } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { PromotionPlan } from '../api/adminApi';
+import { useAskBeforeClosing } from '@/src/shared/hooks/useAskBeforeClosing';
+import { useChangedSinceOpen } from '@/src/shared/hooks/useChangedSinceOpen';
 
 // ============================================================================
 // PlanCard Component
@@ -234,6 +236,8 @@ export const EditPlanModal: React.FC<{
   isSaving?: boolean;
 }> = ({ plan, onChange, onSave, onClose, newFeature, setNewFeature, onAddFeature, onRemoveFeature, onApplyPreset, showPreview, setShowPreview, isSaving }) => {
   const { t } = useTranslation(['admin', 'common']);
+  const { changed } = useChangedSinceOpen({ plan, newFeature });
+  const { requestClose, question } = useAskBeforeClosing(changed, onClose);
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
@@ -252,7 +256,7 @@ export const EditPlanModal: React.FC<{
             >
               <EyeIcon className="w-5 h-5" />
             </button>
-            <button onClick={onClose} className="p-2 hover:bg-white/10 rounded-lg">
+            <button onClick={requestClose} className="p-2 hover:bg-white/10 rounded-lg">
               <XMarkIcon className="w-5 h-5" />
             </button>
           </div>
@@ -622,7 +626,7 @@ export const EditPlanModal: React.FC<{
         {/* Footer */}
         <div className="flex justify-end gap-3 p-6 border-t bg-gray-50">
           <button
-            onClick={onClose}
+            onClick={requestClose}
             className="px-5 py-2.5 text-gray-700 bg-white border rounded-xl hover:bg-gray-50 transition-colors"
           >
             {t('common:cancel', 'Cancel')}
@@ -644,6 +648,7 @@ export const EditPlanModal: React.FC<{
             )}
           </button>
         </div>
+        {question}
       </div>
     </div>
   );

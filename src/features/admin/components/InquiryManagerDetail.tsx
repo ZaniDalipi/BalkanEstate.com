@@ -10,6 +10,7 @@ import { SoftIcon } from '@/src/shared/illustrations';
 import type { Inquiry } from './useInquiryManager';
 import UserAvatar from '@/components/shared/UserAvatar';
 import { externalHref } from '@/src/shared/utils/externalUrl';
+import { useAskBeforeClosing } from '@/src/shared/hooks/useAskBeforeClosing';
 
 interface InquiryDetailProps {
   inquiry: Inquiry;
@@ -37,6 +38,7 @@ const InquiryManagerDetail: React.FC<InquiryDetailProps> = ({
   getTypeBadgeColor,
 }) => {
   const { t } = useTranslation(['admin', 'common']);
+  const { requestClose, question } = useAskBeforeClosing(adminNotes !== (inquiry.adminNotes || ''), onClose);
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
       <div className="bg-white rounded-lg max-w-3xl w-full max-h-[90vh] flex flex-col">
@@ -50,7 +52,7 @@ const InquiryManagerDetail: React.FC<InquiryDetailProps> = ({
               {inquiry.status}
             </span>
           </div>
-          <button onClick={onClose}>
+          <button onClick={requestClose}>
             <XMarkIcon className="w-6 h-6 text-gray-500 hover:text-gray-700" />
           </button>
         </div>
@@ -274,6 +276,7 @@ const InquiryManagerDetail: React.FC<InquiryDetailProps> = ({
             {t('admin:inquiries.delete')}
           </button>
         </div>
+        {question}
       </div>
     </div>
   );

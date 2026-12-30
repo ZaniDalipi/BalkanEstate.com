@@ -26,7 +26,7 @@ export function useConsultationForm(agent: Agent, ownProfile: boolean, onSent: (
   const [form, setForm] = useState(() => changeConsultation(EMPTY_CONSULTATION, draft.restored ?? {}, new Date()));
   const [errors, setErrors] = useState<Partial<Record<ConsultationField, string>>>({});
   const [failure, setFailure] = useState<ConsultationFailure>();
-  useDraftAutosave(draft, form, EMPTY_CONSULTATION);
+  const filledIn = useDraftAutosave(draft, form, EMPTY_CONSULTATION);
 
   const change = (next: Partial<ConsultationForm>) => {
     setForm((current) => changeConsultation(current, next, new Date()));
@@ -70,5 +70,5 @@ export function useConsultationForm(agent: Agent, ownProfile: boolean, onSent: (
     sendFailed: t('profilePage.consultationModal.sendFailed', 'Your request was not sent. Check your connection and try again; what you entered is still here.'),
   };
 
-  return { form, change, errors, problem: failure && problems[failure], sending: isSubmitting, submit, restoredAt: draft.restoredAt, startOver };
+  return { form, filledIn, change, errors, problem: failure && problems[failure], sending: isSubmitting, submit, restoredAt: draft.restoredAt, startOver };
 }

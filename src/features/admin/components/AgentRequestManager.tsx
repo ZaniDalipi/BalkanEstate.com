@@ -7,6 +7,8 @@ import {
 } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { apiRequest } from '@/src/shared/api';
+import { useAskBeforeClosing } from '@/src/shared/hooks/useAskBeforeClosing';
+import { useChangedSinceOpen } from '@/src/shared/hooks/useChangedSinceOpen';
 
 interface AgentRequest {
   _id: string;
@@ -65,6 +67,8 @@ const AgentRequestManager: React.FC = () => {
   const [selectedRequest, setSelectedRequest] = useState<AgentRequest | null>(null);
   const [adminNotes, setAdminNotes] = useState('');
   const [selectedOutcome, setSelectedOutcome] = useState<string>('pending');
+  const { changed } = useChangedSinceOpen({ adminNotes, selectedOutcome }, isDetailModalOpen && !!selectedRequest);
+  const { requestClose, question } = useAskBeforeClosing(changed, () => setIsDetailModalOpen(false));
 
   // Pagination
   const [currentPage, setCurrentPage] = useState(1);
@@ -396,7 +400,7 @@ const AgentRequestManager: React.FC = () => {
             <div className="flex items-center justify-between p-6 border-b">
               <h2 className="text-xl font-bold">{t('agentConnections.requestDetails')}</h2>
               <button
-                onClick={() => setIsDetailModalOpen(false)}
+                onClick={requestClose}
                 className="p-2 hover:bg-gray-100 rounded-lg"
               >
                 <XMarkIcon className="w-5 h-5" />
@@ -502,7 +506,7 @@ const AgentRequestManager: React.FC = () => {
               {/* Actions */}
               <div className="flex justify-end gap-3 pt-4 border-t">
                 <button
-                  onClick={() => setIsDetailModalOpen(false)}
+                  onClick={requestClose}
                   className="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50"
                 >
                   {t('confirmations.cancel')}
@@ -518,6 +522,7 @@ const AgentRequestManager: React.FC = () => {
           </div>
         </div>
       )}
+      {question}
     </div>
   );
 };

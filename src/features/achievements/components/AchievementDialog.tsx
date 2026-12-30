@@ -12,6 +12,8 @@ import { ACHIEVEMENT_TYPES, type Achievement, type AchievementInput, type Achiev
 import { earliestExpiry } from '../utils/achievementForm';
 import { TYPE_LOOK } from '../utils/typeLook';
 import CertificateField from './CertificateField';
+import { useAskBeforeClosing } from '@/src/shared/hooks/useAskBeforeClosing';
+import { useChangedSinceOpen } from '@/src/shared/hooks/useChangedSinceOpen';
 
 interface Props {
   owner: AchievementOwner;
@@ -27,6 +29,8 @@ const AchievementDialog: React.FC<Props> = ({ owner, achievement, onSave, onClos
   const formId = useId();
   const element = useRef<HTMLFormElement>(null);
   const { form, change, file, keepsFile, preparing, chooseFile, removeFile, errors, problem, saving, submit } = useAchievementForm(achievement, onSave, onClose);
+  const { changed } = useChangedSinceOpen({ form, file: file?.name, keepsFile });
+  const { requestClose, question } = useAskBeforeClosing(changed, onClose);
   const storedAt = achievement && keepsFile ? documentAddress(owner, { ...achievement, documentUrl: undefined }) : undefined;
 
   const send = (event: React.FormEvent) => {
@@ -39,9 +43,9 @@ const AchievementDialog: React.FC<Props> = ({ owner, achievement, onSave, onClos
   };
 
   return (
-    <DialogFrame above busy={saving} onClose={onClose}
+    <DialogFrame above busy={saving} onClose={requestClose}
       title={achievement ? t('common:achievements.editTitle', 'Edit Achievement') : t('common:achievements.addTitle', 'Add Achievement')}
-      footer={<DialogButtons onCancel={onClose} form={formId} saving={saving} problem={problem} saveLabel={achievement ? t('common:saveChanges', 'Save Changes') : t('common:achievements.addButton', 'Add Achievement')} />}>
+      footer={<DialogButtons onCancel={requestClose} form={formId} saving={saving} problem={problem} saveLabel={achievement ? t('common:saveChanges', 'Save Changes') : t('common:achievements.addButton', 'Add Achievement')} />}>
       <form ref={element} id={formId} onSubmit={send} noValidate className="space-y-4">
         <fieldset disabled={saving}>
           <legend className="mb-1 text-sm font-medium text-neutral-700">{t('common:achievements.form.type', 'Type')}</legend>
@@ -74,6 +78,7 @@ const AchievementDialog: React.FC<Props> = ({ owner, achievement, onSave, onClos
             className="w-full resize-y rounded-lg border border-neutral-300 px-3 py-2 text-base text-neutral-900 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
         </label>
       </form>
+      {question}
     </DialogFrame>
   );
 };

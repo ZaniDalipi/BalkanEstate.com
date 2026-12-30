@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import Modal from '@/shared/components/ui/Modal';
+import { useAskBeforeClosing } from '@/src/shared/hooks/useAskBeforeClosing';
 import { useImportDraft } from '../../hooks/useImportReview';
 import type { ReviewDecision, ReviewMode } from '../../types/review';
 import DraftReviewContent from './DraftReviewContent';
@@ -24,9 +25,11 @@ const ImportDraftDetail: React.FC<ImportDraftDetailProps> = ({
 }) => {
   const { t } = useTranslation(['listingFeeds', 'common']);
   const { data: draft, isLoading, isError } = useImportDraft(draftId);
+  const [edited, setEdited] = useState(false);
+  const { requestClose, question } = useAskBeforeClosing(edited, onClose);
 
   return (
-    <Modal isOpen onClose={onClose} fullScreenBreakpoint="always">
+    <Modal isOpen onClose={requestClose} fullScreenBreakpoint="always">
       {isLoading ? (
         <div className="flex justify-center py-24" role="status" aria-label={t('common:loading')}>
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
@@ -46,8 +49,10 @@ const ImportDraftDetail: React.FC<ImportDraftDetailProps> = ({
           onNext={onNext}
           onDecision={onDecision}
           onEditInForm={onEditInForm}
+          onEdited={setEdited}
         />
       )}
+      {question}
     </Modal>
   );
 };

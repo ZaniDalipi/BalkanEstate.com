@@ -5,6 +5,8 @@ import { convertToUploadableImage } from '@/shared/utils/imageConversion';
 import { SoftIcon } from '@/src/shared/illustrations';
 
 import { useTranslation } from 'react-i18next';
+import { useAskBeforeClosing } from '@/src/shared/hooks/useAskBeforeClosing';
+import { useChangedSinceOpen } from '@/src/shared/hooks/useChangedSinceOpen';
 interface ArticleManagerFormProps {
   articleId: string | null;
   onClose: () => void;
@@ -79,6 +81,12 @@ const ArticleManagerForm: React.FC<ArticleManagerFormProps> = ({ articleId, onCl
   const [previewContent, setPreviewContent] = useState('');
   const [htmlMode, setHtmlMode] = useState(false);
   const [htmlSource, setHtmlSource] = useState('');
+  const [contentTyped, setContentTyped] = useState(false);
+  const { changed } = useChangedSinceOpen(
+    { title, excerpt, category, country, tags, tagInput, coverImageUrl, coverImageFit, status, isFeatured },
+    !fetchingArticle,
+  );
+  const { requestClose, question } = useAskBeforeClosing((changed || contentTyped) && !loading && !saveSuccess, onClose);
 
   const editorRef = useRef<HTMLDivElement>(null);
   const coverInputRef = useRef<HTMLInputElement>(null);
@@ -353,7 +361,7 @@ const ArticleManagerForm: React.FC<ArticleManagerFormProps> = ({ articleId, onCl
       <div className="flex items-center justify-between bg-white border-b border-neutral-200 px-4 sm:px-6 py-3 flex-shrink-0">
         <div className="flex items-center gap-4">
           <button
-            onClick={onClose}
+            onClick={requestClose}
             className="text-slate-500 hover:text-slate-900 transition-colors p-1"
             aria-label={t('admin:ui.articleManagerForm.close', 'Close')}
           >
@@ -588,6 +596,7 @@ const ArticleManagerForm: React.FC<ArticleManagerFormProps> = ({ articleId, onCl
                     value={htmlSource}
                     onChange={e => {
                       setHtmlSource(e.target.value);
+                      setContentTyped(true);
                       if (fieldErrors.content) setFieldErrors(p => ({ ...p, content: undefined }));
                     }}
                     spellCheck={false}
@@ -608,7 +617,7 @@ const ArticleManagerForm: React.FC<ArticleManagerFormProps> = ({ articleId, onCl
                     ref={editorRef}
                     contentEditable
                     suppressContentEditableWarning
-                    onInput={() => { handleEditorInput(); if (fieldErrors.content) setFieldErrors(p => ({ ...p, content: undefined })); }}
+                    onInput={() => { setContentTyped(true); handleEditorInput(); if (fieldErrors.content) setFieldErrors(p => ({ ...p, content: undefined })); }}
                     onMouseUp={saveSelection}
                     onKeyUp={saveSelection}
                     data-placeholder="Start writing your article…"
@@ -870,6 +879,7 @@ const ArticleManagerForm: React.FC<ArticleManagerFormProps> = ({ articleId, onCl
 
           </div>
         </aside>
+        {question}
       </div>
     </div>
   );

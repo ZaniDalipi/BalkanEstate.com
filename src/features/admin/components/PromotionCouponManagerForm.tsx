@@ -2,6 +2,8 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { XMarkIcon } from '@/constants';
 import type { PromotionCoupon, CreateCouponData } from './usePromotionCouponManager';
+import { useAskBeforeClosing } from '@/src/shared/hooks/useAskBeforeClosing';
+import { useChangedSinceOpen } from '@/src/shared/hooks/useChangedSinceOpen';
 
 // ============================================================================
 // Create Coupon Modal
@@ -33,12 +35,15 @@ export const CreateCouponModal: React.FC<CreateCouponModalProps> = ({
   isCreating,
 }) => {
   const { t } = useTranslation(['admin']);
+  const { changed, start } = useChangedSinceOpen(newCoupon);
+  // What was typed is held outside this window, so it is put back too
+  const { requestClose, question } = useAskBeforeClosing(changed, () => { setNewCoupon(start); onClose(); });
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
       <div className="bg-white rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto">
         <div className="p-6 border-b border-gray-200 flex items-center justify-between sticky top-0 bg-white">
           <h3 className="text-xl font-bold">{t('admin:promotionCoupons.createCoupon', 'Create Promotion Coupon')}</h3>
-          <button onClick={onClose}>
+          <button onClick={requestClose}>
             <XMarkIcon className="w-6 h-6 text-gray-500 hover:text-gray-700" />
           </button>
         </div>
@@ -312,7 +317,7 @@ export const CreateCouponModal: React.FC<CreateCouponModalProps> = ({
           <div className="flex gap-3 pt-4">
             <button
               type="button"
-              onClick={onClose}
+              onClick={requestClose}
               className="flex-1 px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 font-medium"
             >
               {t('admin:common.cancel', 'Cancel')}
@@ -327,6 +332,7 @@ export const CreateCouponModal: React.FC<CreateCouponModalProps> = ({
           </div>
         </form>
       </div>
+      {question}
     </div>
   );
 };

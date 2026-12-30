@@ -18,6 +18,8 @@ import {
   convertToYouTubeEmbedUrl,
   isYouTubeUrl,
 } from './useHowItWorksManager';
+import { useAskBeforeClosing } from '@/src/shared/hooks/useAskBeforeClosing';
+import { useChangedSinceOpen } from '@/src/shared/hooks/useChangedSinceOpen';
 
 interface ContentTypeOption {
   id: string;
@@ -71,6 +73,8 @@ const HowItWorksManagerForm: React.FC<HowItWorksManagerFormProps> = ({
   removeFeature,
 }) => {
   const { t } = useTranslation(['admin', 'common']);
+  const { changed } = useChangedSinceOpen(formData);
+  const { requestClose, question } = useAskBeforeClosing(changed, onClose);
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
       <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
@@ -534,7 +538,7 @@ const HowItWorksManagerForm: React.FC<HowItWorksManagerFormProps> = ({
           <div className="flex gap-3 pt-4 border-t border-gray-200">
             <button
               type="button"
-              onClick={onClose}
+              onClick={requestClose}
               className="flex-1 px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50"
             >
               {t('common:cancel')}
@@ -555,6 +559,7 @@ const HowItWorksManagerForm: React.FC<HowItWorksManagerFormProps> = ({
           </div>
         </form>
       </div>
+      {question}
     </div>
   );
 };

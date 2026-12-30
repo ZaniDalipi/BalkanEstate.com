@@ -7,16 +7,20 @@ import { useKeepListings } from '../hooks/useKeepListings';
 import KeepListingRow from './KeepListingRow';
 import LoadFailed from './LoadFailed';
 import Shimmer from './Shimmer';
+import { useAskBeforeClosing } from '@/src/shared/hooks/useAskBeforeClosing';
+import { useChangedSinceOpen } from '@/src/shared/hooks/useChangedSinceOpen';
 
 /** The person picks which listings stay online; without a choice the newest ones do. */
 const KeepListingsDialog: React.FC<{ hiding: Hiding; onClose: () => void }> = ({ hiding, onClose }) => {
   const { t } = useTranslation(['myPlan', 'common']);
   const { listings, chosen, isLoading, loadFailed, retry, toggle, isFull, save, isSaving, saveFailed } = useKeepListings(hiding, onClose);
+  const { changed } = useChangedSinceOpen(chosen);
+  const { requestClose, question } = useAskBeforeClosing(changed, onClose);
   const counted = t('myPlan:hiding.chosen', { defaultValue: '{{chosen}} of {{limit}} chosen', chosen: chosen.length, limit: hiding.limit });
 
   return (
-    <DialogFrame title={t('myPlan:hiding.choose', 'Choose what stays online')} subtitle={counted} onClose={onClose} busy={isSaving}
-      footer={<DialogButtons onCancel={onClose} onSave={save} saving={isSaving} saveLabel={t('common:save', 'Save')}
+    <DialogFrame title={t('myPlan:hiding.choose', 'Choose what stays online')} subtitle={counted} onClose={requestClose} busy={isSaving}
+      footer={<DialogButtons onCancel={requestClose} onSave={save} saving={isSaving} saveLabel={t('common:save', 'Save')}
         problem={saveFailed ? t('myPlan:hiding.saveFailed', 'Your choice was not saved. Try again.') : undefined} />}>
       <p className="mb-3 text-sm text-neutral-600">{t('myPlan:hiding.hint', { defaultValue: 'You can choose {{limit}}. If you choose none, the newest ones stay online.', limit: hiding.limit })}</p>
       <p role="status" className="sr-only">{counted}</p>
@@ -29,6 +33,7 @@ const KeepListingsDialog: React.FC<{ hiding: Hiding; onClose: () => void }> = ({
           ))}
         </ul>
       )}
+      {question}
     </DialogFrame>
   );
 };

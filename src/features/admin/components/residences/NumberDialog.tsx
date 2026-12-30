@@ -2,6 +2,8 @@ import React, { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import Modal from '@/src/shared/components/ui/Modal';
 import { useApiErrorText } from '@/src/features/developments/hooks/useApiErrorText';
+import { useAskBeforeClosing } from '@/src/shared/hooks/useAskBeforeClosing';
+import { useChangedSinceOpen } from '@/src/shared/hooks/useChangedSinceOpen';
 
 interface NumberDialogProps {
   title: string;
@@ -33,6 +35,8 @@ export const NumberDialog: React.FC<NumberDialogProps> = (p) => {
   const [fieldError, setFieldError] = useState<string | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const { changed } = useChangedSinceOpen({ raw, note });
+  const { requestClose, question } = useAskBeforeClosing(changed && !busy, p.onClose);
 
   const run = async (action: () => Promise<void>) => {
     setBusy(true);
@@ -58,7 +62,7 @@ export const NumberDialog: React.FC<NumberDialogProps> = (p) => {
   };
 
   return (
-    <Modal isOpen onClose={p.onClose} title={p.title} size="md">
+    <Modal isOpen onClose={requestClose} title={p.title} size="md">
       <form onSubmit={submit} noValidate className="space-y-4">
         <div>
           <label htmlFor={id} className="block text-sm font-medium text-gray-800">{p.label}</label>
@@ -97,13 +101,14 @@ export const NumberDialog: React.FC<NumberDialogProps> = (p) => {
               {p.secondary.label}
             </button>
           )}
-          <button type="button" onClick={p.onClose} className="min-h-[44px] rounded-lg border border-gray-300 px-4 text-sm font-medium text-gray-700 hover:bg-gray-50">
+          <button type="button" onClick={requestClose} className="min-h-[44px] rounded-lg border border-gray-300 px-4 text-sm font-medium text-gray-700 hover:bg-gray-50">
             {t('admin:residences.cancel', 'Cancel')}
           </button>
           <button type="submit" disabled={busy} className="min-h-[44px] rounded-lg bg-primary px-4 text-sm font-semibold text-white hover:bg-primary disabled:opacity-60">
             {busy ? t('admin:residences.saving', 'Saving…') : p.submitLabel}
           </button>
         </div>
+        {question}
       </form>
     </Modal>
   );

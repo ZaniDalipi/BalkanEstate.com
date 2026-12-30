@@ -50,6 +50,7 @@ import ScheduleViewingModal from '@/src/features/rental/components/ScheduleViewi
 import ListingEventBanner from '@/src/features/listing-events/components/ListingEventBanner';
 import OriginalListingLink from '@/src/features/properties/components/OriginalListingLink';
 import { originalListingUrl } from '@/src/features/properties/utils/originalListingUrl';
+import { useAskBeforeClosing } from '@/src/shared/hooks/useAskBeforeClosing';
 import { useNotification } from '@/src/shared/hooks/useNotification';
 import { getSellerDisplayName, getSellerRoleLabel } from '@/src/shared/utils/seller';
 import { buildMapFocusTarget, resolveMapDestination } from '@/shared/map/mapDestination';
@@ -167,6 +168,7 @@ const PropertyDetailsPage: React.FC<{ property: Property }> = ({ property: cache
   const [rentedUntilDate, setRentedUntilDate] = useState('');
   const [tenantName, setTenantName] = useState('');
   const [rentalNotes, setRentalNotes] = useState('');
+  const rented = useAskBeforeClosing(!!(rentedUntilDate || tenantName || rentalNotes), () => { setShowRentedModal(false); setRentedUntilDate(''); setTenantName(''); setRentalNotes(''); });
   // Auto-release: if rentedUntil date has fully passed (the day after), treat as active
   // e.g. rentedUntil = March 22 → stays rented on March 22, becomes active on March 23
   const isRentalExpired = (() => {
@@ -767,9 +769,10 @@ const PropertyDetailsPage: React.FC<{ property: Property }> = ({ property: cache
       )}
 
       {/* Mark as Rented Modal */}
+      {rented.question}
       <Modal
         isOpen={showRentedModal}
-        onClose={() => { setShowRentedModal(false); setRentedUntilDate(''); setTenantName(''); setRentalNotes(''); }}
+        onClose={rented.requestClose}
         title={t('rental:status.markAsRented')}
       >
         <div className="space-y-4">
@@ -817,7 +820,7 @@ const PropertyDetailsPage: React.FC<{ property: Property }> = ({ property: cache
             />
           </div>
           <div className="flex justify-center gap-4 pt-2">
-            <button onClick={() => { setShowRentedModal(false); setRentedUntilDate(''); setTenantName(''); setRentalNotes(''); }} className="px-6 py-2 border border-neutral-300 text-neutral-700 font-semibold rounded-lg hover:bg-neutral-100">{t('common:cancel')}</button>
+            <button onClick={rented.requestClose} className="px-6 py-2 border border-neutral-300 text-neutral-700 font-semibold rounded-lg hover:bg-neutral-100">{t('common:cancel')}</button>
             <button
               onClick={handleMarkAsRented}
               disabled={!!(rentedUntilDate && new Date(rentedUntilDate) < new Date(new Date().toISOString().split('T')[0]))}

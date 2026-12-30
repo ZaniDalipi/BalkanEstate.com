@@ -7,6 +7,8 @@ import DialogFrame from '@/src/shared/components/ui/DialogFrame';
 import { focusFirstMistake } from '@/src/shared/utils/focusFirstMistake';
 import { useAgencyForm } from '../../hooks/useAgencyForm';
 import { BasicPart, ExpertisePart, HoursPart, LocationPart, SocialPart } from './AgencyFormParts';
+import { useAskBeforeClosing } from '@/src/shared/hooks/useAskBeforeClosing';
+import { useChangedSinceOpen } from '@/src/shared/hooks/useChangedSinceOpen';
 
 interface Props {
   agency: Agency;
@@ -18,6 +20,8 @@ interface Props {
 const EditAgencyDialog: React.FC<Props> = ({ agency, onSaved, onClose }) => {
   const { t } = useTranslation(['agencyDetails']);
   const { form, change, errors, problem, saving, save } = useAgencyForm(agency, onSaved);
+  const { changed } = useChangedSinceOpen(form);
+  const { requestClose, question } = useAskBeforeClosing(changed, onClose);
   const parts = { form, errors, change };
   const body = useRef<HTMLDivElement>(null);
 
@@ -29,8 +33,8 @@ const EditAgencyDialog: React.FC<Props> = ({ agency, onSaved, onClose }) => {
   }, [problem]);
 
   return (
-    <DialogFrame wide busy={saving} onClose={onClose} title={t('agencyDetails:editModal.title', 'Edit Agency')} subtitle={t('agencyDetails:editModal.subtitle', 'Update your agency information')}
-      footer={<DialogButtons onCancel={onClose} onSave={() => void save()} saving={saving} problem={problem} saveLabel={t('agencyDetails:editModal.saveChanges', 'Save Changes')} />}>
+    <DialogFrame wide busy={saving} onClose={requestClose} title={t('agencyDetails:editModal.title', 'Edit Agency')} subtitle={t('agencyDetails:editModal.subtitle', 'Update your agency information')}
+      footer={<DialogButtons onCancel={requestClose} onSave={() => void save()} saving={saving} problem={problem} saveLabel={t('agencyDetails:editModal.saveChanges', 'Save Changes')} />}>
       <div ref={body} className="space-y-8">
         <BasicPart {...parts} />
         <LocationPart {...parts} />
@@ -38,6 +42,7 @@ const EditAgencyDialog: React.FC<Props> = ({ agency, onSaved, onClose }) => {
         <ExpertisePart {...parts} />
         <HoursPart {...parts} />
         <AchievementsSection owner={{ kind: 'agency', id: String(agency._id) }} canEdit className="border-t border-slate-100 pt-6" />
+        {question}
       </div>
     </DialogFrame>
   );

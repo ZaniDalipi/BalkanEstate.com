@@ -16,6 +16,8 @@ import { convertToUploadableImage } from '@/shared/utils/imageConversion';
 import { submitLicense, getLicenseFormatHint } from '../api/licenseApi';
 import { autoFormatDate, fromISODate, toISODate } from '@/src/shared/utils/dmyDate';
 import { externalHref } from '@/src/shared/utils/externalUrl';
+import { useAskBeforeClosing } from '@/src/shared/hooks/useAskBeforeClosing';
+import { useChangedSinceOpen } from '@/src/shared/hooks/useChangedSinceOpen';
 
 interface CredentialsSectionProps {
   credentials: Credential[];
@@ -315,6 +317,8 @@ const CredentialsSection: React.FC<CredentialsSectionProps> = ({
     setSubmitError(null);
     if (fileInputRef.current) fileInputRef.current.value = '';
   }, []);
+  const { changed } = useChangedSinceOpen(formData, showModal);
+  const { requestClose, question } = useAskBeforeClosing(changed || !!selectedFile, () => { setShowModal(false); resetForm(); });
 
   const openAdd = () => {
     resetForm();
@@ -850,7 +854,7 @@ const CredentialsSection: React.FC<CredentialsSectionProps> = ({
           className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[70]
                      flex items-end sm:items-center justify-center
                      sm:p-4"
-          onClick={() => { if (!isSubmitting) { setShowModal(false); resetForm(); } }}
+          onClick={() => { if (!isSubmitting) requestClose(); }}
         >
           <div
             className="
@@ -878,7 +882,7 @@ const CredentialsSection: React.FC<CredentialsSectionProps> = ({
               </div>
               <button
                 type="button"
-                onClick={() => { if (!isSubmitting) { setShowModal(false); resetForm(); } }}
+                onClick={() => { if (!isSubmitting) requestClose(); }}
                 disabled={isSubmitting}
                 className="p-2 hover:bg-gray-100 rounded-xl transition-colors disabled:opacity-40 ml-3 flex-shrink-0"
               >
@@ -1111,7 +1115,7 @@ const CredentialsSection: React.FC<CredentialsSectionProps> = ({
             <div className="flex gap-3 px-5 py-4 border-t border-gray-100 bg-white rounded-b-3xl sm:rounded-b-2xl flex-shrink-0">
               <button
                 type="button"
-                onClick={() => { setShowModal(false); resetForm(); }}
+                onClick={requestClose}
                 disabled={isSubmitting}
                 className="flex-1 px-4 py-3 border border-gray-200 text-gray-600 font-semibold rounded-xl hover:bg-gray-50 transition-colors text-sm disabled:opacity-40"
               >
@@ -1144,6 +1148,7 @@ const CredentialsSection: React.FC<CredentialsSectionProps> = ({
           </div>
         </div>
       )}
+      {question}
     </div>
   );
 };

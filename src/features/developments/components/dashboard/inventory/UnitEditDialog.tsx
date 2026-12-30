@@ -12,6 +12,7 @@ import { UnitMediaSections } from './UnitMediaSections';
 import { roleCan } from './permissions';
 import { useUnitEditor } from './useUnitEditor';
 import { useApiErrorText } from '../../../hooks/useApiErrorText';
+import { useAskBeforeClosing } from '@/src/shared/hooks/useAskBeforeClosing';
 
 interface UnitEditDialogProps {
   developmentId: string;
@@ -40,6 +41,7 @@ export const UnitEditDialog: React.FC<UnitEditDialogProps> = ({ developmentId, u
   const { perms } = editor;
   const canSave = editor.dirty || mediaChanged || !!pendingFloorplan;
   const disabled = { unit: !perms.unit, price: !perms.price, availability: !perms.availability };
+  const { requestClose, question } = useAskBeforeClosing(canSave && !editor.isSaving && !uploading, onClose);
 
   const onSave = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -78,7 +80,7 @@ export const UnitEditDialog: React.FC<UnitEditDialogProps> = ({ developmentId, u
   };
 
   return (
-    <Modal isOpen onClose={onClose} title={t('inventory.edit.title', 'Edit unit {{number}}', { number: unit.unitNumber })} size="3xl" fullScreenBreakpoint="md">
+    <Modal isOpen onClose={requestClose} title={t('inventory.edit.title', 'Edit unit {{number}}', { number: unit.unitNumber })} size="3xl" fullScreenBreakpoint="md">
       <form onSubmit={onSave} noValidate className="space-y-4">
         {editor.formError && (
           <div role="alert" className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800">
@@ -105,7 +107,7 @@ export const UnitEditDialog: React.FC<UnitEditDialogProps> = ({ developmentId, u
             </Button>
           )}
           <div className="ml-auto flex gap-2">
-            <Button type="button" variant="outline" onClick={onClose}>
+            <Button type="button" variant="outline" onClick={requestClose}>
               {t('wizard.cancel', 'Cancel')}
             </Button>
             <Button type="submit" disabled={editor.isSaving || uploading || !canSave}>
@@ -114,6 +116,7 @@ export const UnitEditDialog: React.FC<UnitEditDialogProps> = ({ developmentId, u
           </div>
         </div>
       </form>
+      {question}
     </Modal>
   );
 };

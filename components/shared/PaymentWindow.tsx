@@ -17,6 +17,7 @@ import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { recordVisitorEvent } from '@/src/shared/analytics/visitorEvents';
 import { planProductId } from '@/src/features/subscription/utils/planProductId';
+import { useAskBeforeClosing } from '@/src/shared/hooks/useAskBeforeClosing';
 
 // ====== Encrypted Session Storage ======
 // AES-256-GCM encryption for payment data stored in sessionStorage.
@@ -255,6 +256,7 @@ const PaymentWindow: React.FC<PaymentWindowProps> = ({
   const [isPolling, setIsPolling] = useState(false);
   const [pollingMessage, setPollingMessage] = useState('');
   const [showCouponInput, setShowCouponInput] = useState(false);
+  const { requestClose, question } = useAskBeforeClosing(discountCode.trim() !== '' && !isProcessing, onClose);
   const pollingIntervalRef = React.useRef<NodeJS.Timeout | null>(null);
 
   // Dynamically detect user country
@@ -831,7 +833,7 @@ const PaymentWindow: React.FC<PaymentWindowProps> = ({
     }
 
     return (
-      <Modal isOpen={isOpen} onClose={onClose} title="" fullScreenOnMobile>
+      <Modal isOpen={isOpen} onClose={requestClose} title="" fullScreenOnMobile>
         <div className="max-w-md mx-auto">
           <div className="space-y-4 sm:space-y-5">
             {/* Header with illustration */}
@@ -1116,13 +1118,14 @@ const PaymentWindow: React.FC<PaymentWindowProps> = ({
 
             {/* Close */}
             <button
-              onClick={onClose}
+              onClick={requestClose}
               className="w-full py-2 sm:py-3 text-neutral-600 hover:text-neutral-800 font-medium text-sm sm:text-base transition-colors"
             >
               {t('common:close')}
             </button>
           </div>
         </div>
+        {question}
       </Modal>
     );
   }
@@ -1224,7 +1227,7 @@ const PaymentWindow: React.FC<PaymentWindowProps> = ({
 
   // Original payment UI (will be shown when PAYMENTS_COMING_SOON = false)
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title="" fullScreenOnMobile>
+    <Modal isOpen={isOpen} onClose={requestClose} title="" fullScreenOnMobile>
       <div className="max-w-md mx-auto">
         {showError ? (
           <div className="text-center py-6 sm:py-8">
@@ -1253,7 +1256,7 @@ const PaymentWindow: React.FC<PaymentWindowProps> = ({
                 {t('common:tryAgain')}
               </button>
               <button
-                onClick={onClose}
+                onClick={requestClose}
                 className="px-6 py-2.5 border border-neutral-300 text-neutral-700 rounded-lg font-medium text-sm hover:bg-neutral-50 transition-colors"
               >
                 {t('common:close')}
@@ -1546,7 +1549,7 @@ const PaymentWindow: React.FC<PaymentWindowProps> = ({
 
             {/* Cancel */}
             <button
-              onClick={onClose}
+              onClick={requestClose}
               disabled={isProcessing}
               className="w-full py-2 sm:py-3 text-neutral-600 hover:text-neutral-800 font-medium text-sm sm:text-base transition-colors disabled:opacity-50"
             >
@@ -1572,6 +1575,7 @@ const PaymentWindow: React.FC<PaymentWindowProps> = ({
           </div>
         )}
       </div>
+      {question}
     </Modal>
   );
 };

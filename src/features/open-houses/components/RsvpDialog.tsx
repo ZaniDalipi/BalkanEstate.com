@@ -6,6 +6,8 @@ import { useEscapeLayer } from '@/src/features/developments/components/public/ex
 import { validateRsvp, type RsvpErrors, type RsvpField } from '../utils/validateRsvp';
 import type { RsvpInput } from '../types';
 import Field from './FormField';
+import { useAskBeforeClosing } from '@/src/shared/hooks/useAskBeforeClosing';
+import { useChangedSinceOpen } from '@/src/shared/hooks/useChangedSinceOpen';
 
 interface RsvpDialogProps {
   open: boolean;
@@ -26,7 +28,9 @@ const RsvpDialog: React.FC<RsvpDialogProps> = ({ open, whenLabel, defaults, subm
   const panelRef = useRef<HTMLDivElement>(null);
   const [values, setValues] = useState<RsvpInput>(defaults);
   const [errors, setErrors] = useState<RsvpErrors>({});
-  useEscapeLayer(panelRef, onClose, open && !submitting);
+  const { changed } = useChangedSinceOpen(values, open);
+  const { requestClose, question } = useAskBeforeClosing(changed, onClose);
+  useEscapeLayer(panelRef, requestClose, open && !submitting);
 
   const set = (field: RsvpField) => (e: React.ChangeEvent<HTMLInputElement>) => {
     setValues((v) => ({ ...v, [field]: e.target.value }));
@@ -47,7 +51,7 @@ const RsvpDialog: React.FC<RsvpDialogProps> = ({ open, whenLabel, defaults, subm
   };
 
   if (typeof document === 'undefined') return null;
-  return createPortal(
+  return <>{question}{createPortal(
     <AnimatePresence>
       {open && (
         <motion.div
@@ -55,7 +59,7 @@ const RsvpDialog: React.FC<RsvpDialogProps> = ({ open, whenLabel, defaults, subm
           initial={reduceMotion ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={reduceMotion ? { opacity: 1 } : { opacity: 0 }}
-          onClick={submitting ? undefined : onClose}
+          onClick={submitting ? undefined : requestClose}
         >
           <motion.div
             ref={panelRef}
@@ -82,7 +86,7 @@ const RsvpDialog: React.FC<RsvpDialogProps> = ({ open, whenLabel, defaults, subm
                 {t('openHouse.rsvpPrivacy', { defaultValue: 'Only the host sees your details. We email you a confirmation and a reminder.' })}
               </p>
               <div className="flex flex-col-reverse gap-2 pt-1 sm:flex-row sm:justify-end">
-                <button type="button" onClick={onClose} disabled={submitting} className="min-h-[44px] rounded-xl px-4 text-sm font-semibold text-neutral-700 hover:bg-neutral-100">
+                <button type="button" onClick={requestClose} disabled={submitting} className="min-h-[44px] rounded-xl px-4 text-sm font-semibold text-neutral-700 hover:bg-neutral-100">
                   {t('openHouse.notNow', { defaultValue: 'Not now' })}
                 </button>
                 <button type="submit" disabled={submitting} className="min-h-[44px] rounded-xl bg-primary px-5 text-sm font-semibold text-white hover:bg-primary disabled:opacity-60">
@@ -95,7 +99,7 @@ const RsvpDialog: React.FC<RsvpDialogProps> = ({ open, whenLabel, defaults, subm
       )}
     </AnimatePresence>,
     document.body,
-  );
+  )}</>;
 };
 
 export default RsvpDialog;

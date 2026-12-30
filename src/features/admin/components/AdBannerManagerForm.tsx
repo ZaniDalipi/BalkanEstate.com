@@ -6,6 +6,8 @@ import { SoftIcon } from '@/src/shared/illustrations';
 import type { AdBannerAdmin } from '@/src/features/promo/types';
 import { AdBannerFormData, PLACEMENT_OPTIONS, PAGE_OPTIONS } from './useAdBannerManager';
 import AdLocationPreview, { buildAdPreviewUrl } from './AdLocationPreview';
+import { useAskBeforeClosing } from '@/src/shared/hooks/useAskBeforeClosing';
+import { useChangedSinceOpen } from '@/src/shared/hooks/useChangedSinceOpen';
 
 interface Props {
   editingItem: AdBannerAdmin | null;
@@ -47,6 +49,8 @@ const AdBannerManagerForm: React.FC<Props> = ({
   onSubmit,
   onFileUpload,
 }) => {
+  const { changed } = useChangedSinceOpen(formData);
+  const { requestClose, question } = useAskBeforeClosing(changed, onClose);
   const { t, i18n } = useTranslation(['admin']);
   const set = <K extends keyof AdBannerFormData>(key: K, value: AdBannerFormData[K]) =>
     setFormData((prev) => ({ ...prev, [key]: value }));
@@ -79,7 +83,7 @@ const AdBannerManagerForm: React.FC<Props> = ({
               ? t('admin:adBanners.editBanner', 'Edit Ad Banner')
               : t('admin:adBanners.addBanner', 'Add Banner')}
           </h2>
-          <button onClick={onClose} className="p-2 text-gray-400 hover:text-gray-600 rounded-lg">
+          <button onClick={requestClose} className="p-2 text-gray-400 hover:text-gray-600 rounded-lg">
             <XMarkIcon className="w-5 h-5" />
           </button>
         </div>
@@ -395,7 +399,7 @@ const AdBannerManagerForm: React.FC<Props> = ({
           <div className="flex items-center justify-end gap-3 pt-4 border-t border-gray-200">
             <button
               type="button"
-              onClick={onClose}
+              onClick={requestClose}
               className="px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
             >
               {t('admin:adBanners.cancel', 'Cancel')}
@@ -414,6 +418,7 @@ const AdBannerManagerForm: React.FC<Props> = ({
           </div>
         </form>
       </div>
+      {question}
     </div>
   );
 };

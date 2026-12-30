@@ -67,11 +67,11 @@ const LeaveFormDialog: React.FC<LeaveFormDialogProps> = ({ open, onStay, onKeepD
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-[10000] flex items-end sm:items-center justify-center bg-black/50 p-4"
+          className="fixed inset-0 z-[100000] flex items-end sm:items-center justify-center bg-black/50 p-4"
           initial={reduceMotion ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={reduceMotion ? { opacity: 1 } : { opacity: 0 }}
-          onClick={onStay}
+          onClick={e => { e.stopPropagation(); onStay(); }}
         >
           <motion.div
             ref={panelRef}

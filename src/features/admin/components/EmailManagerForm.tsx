@@ -7,6 +7,8 @@ import {
 } from '@/constants';
 import { EmailConfig } from '../hooks/useEmailConfigData';
 import { sanitizeHtml } from '@/src/shared/utils/sanitize';
+import { useAskBeforeClosing } from '@/src/shared/hooks/useAskBeforeClosing';
+import { useChangedSinceOpen } from '@/src/shared/hooks/useChangedSinceOpen';
 
 // ============================================================================
 // Edit Email Modal
@@ -30,6 +32,8 @@ export const EditEmailModal: React.FC<EditEmailModalProps> = ({
   isSaving,
 }) => {
   const { t } = useTranslation(['admin', 'common']);
+  const { changed } = useChangedSinceOpen(editForm);
+  const { requestClose, question } = useAskBeforeClosing(changed, onClose);
   return createPortal(
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
       <div className="bg-white rounded-2xl shadow-md max-w-4xl w-full max-h-[90vh] overflow-y-auto">
@@ -39,7 +43,7 @@ export const EditEmailModal: React.FC<EditEmailModalProps> = ({
             <p className="text-sm text-gray-500">{selectedEmail.name}</p>
           </div>
           <button
-            onClick={onClose}
+            onClick={requestClose}
             className="p-2 hover:bg-gray-100 rounded-lg"
           >
             <XMarkIcon className="w-5 h-5" />
@@ -237,7 +241,7 @@ export const EditEmailModal: React.FC<EditEmailModalProps> = ({
 
         <div className="sticky bottom-0 bg-white border-t border-gray-200 px-6 py-4 flex justify-end gap-3">
           <button
-            onClick={onClose}
+            onClick={requestClose}
             className="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50"
           >
             {t('common:cancel')}
@@ -257,6 +261,7 @@ export const EditEmailModal: React.FC<EditEmailModalProps> = ({
             )}
           </button>
         </div>
+        {question}
       </div>
     </div>,
     document.body
@@ -410,6 +415,8 @@ export const TestEmailModal: React.FC<TestEmailModalProps> = ({
   isSending,
 }) => {
   const { t } = useTranslation(['admin', 'common']);
+  const { changed } = useChangedSinceOpen(testEmail);
+  const { requestClose, question } = useAskBeforeClosing(changed, onClose);
   return createPortal(
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
       <div className="bg-white rounded-2xl shadow-md max-w-md w-full">
@@ -419,7 +426,7 @@ export const TestEmailModal: React.FC<TestEmailModalProps> = ({
             <p className="text-sm text-gray-500">{selectedEmail.name}</p>
           </div>
           <button
-            onClick={onClose}
+            onClick={requestClose}
             className="p-2 hover:bg-gray-100 rounded-lg"
           >
             <XMarkIcon className="w-5 h-5" />
@@ -447,7 +454,7 @@ export const TestEmailModal: React.FC<TestEmailModalProps> = ({
 
         <div className="border-t border-gray-200 px-6 py-4 flex justify-end gap-3">
           <button
-            onClick={onClose}
+            onClick={requestClose}
             className="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50"
           >
             {t('common:cancel')}
@@ -470,6 +477,7 @@ export const TestEmailModal: React.FC<TestEmailModalProps> = ({
             )}
           </button>
         </div>
+        {question}
       </div>
     </div>,
     document.body

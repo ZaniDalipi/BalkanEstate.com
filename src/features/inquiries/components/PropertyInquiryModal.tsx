@@ -14,6 +14,7 @@ import { SoftIcon } from '@/src/shared/illustrations';
 import { optimizeImageUrl } from '@/config/mediaConfig';
 import { handleFormEnterKey } from '@/src/shared/utils/formEnterKey';
 import SubmitShortcutHint from '@/src/shared/components/forms/SubmitShortcutHint';
+import { useAskBeforeClosingDraft } from '@/src/shared/hooks/useAskBeforeClosingDraft';
 
 interface PropertyInquiryModalProps {
   property: Property;
@@ -52,6 +53,7 @@ const PropertyInquiryModal: React.FC<PropertyInquiryModalProps> = ({
   };
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
+  const { requestClose, question } = useAskBeforeClosingDraft(isDirty && !success && !isSubmitting, discardDraft, onClose);
   const [error, setError] = useState<string | null>(null);
   const [mounted, setMounted] = useState(false);
 
@@ -125,6 +127,7 @@ const PropertyInquiryModal: React.FC<PropertyInquiryModalProps> = ({
 
   const modalContent = (
     <>
+      {question}
       <style>{`
         @keyframes inquiry-modal-fade-in {
           from { opacity: 0; }
@@ -147,7 +150,7 @@ const PropertyInquiryModal: React.FC<PropertyInquiryModalProps> = ({
           backgroundColor: 'rgba(0, 0, 0, 0.6)',
           backdropFilter: 'blur(4px)',
         }}
-        onClick={onClose}
+        onClick={requestClose}
       >
         <div
           className="inquiry-modal-content bg-white w-full sm:max-w-lg sm:rounded-2xl rounded-t-2xl shadow-lg max-h-[90vh] overflow-y-auto"
@@ -164,7 +167,7 @@ const PropertyInquiryModal: React.FC<PropertyInquiryModalProps> = ({
             </p>
           </div>
           <button
-            onClick={onClose}
+            onClick={requestClose}
             className="text-white/80 hover:text-white p-1 flex-shrink-0"
             aria-label={t('common:ui.propertyInquiryModal.close', 'Close')}
           >
@@ -183,7 +186,7 @@ const PropertyInquiryModal: React.FC<PropertyInquiryModalProps> = ({
                 {t('property:inquiry.successMessage', 'Your message has been sent to the property owner. They will contact you soon.')}
               </p>
               <button
-                onClick={onClose}
+                onClick={requestClose}
                 className="px-6 py-2 bg-primary text-white rounded-lg font-semibold hover:bg-primary-dark transition-colors"
               >
                 {t('common:close', 'Close')}

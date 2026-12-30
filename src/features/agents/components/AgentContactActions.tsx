@@ -16,6 +16,8 @@ import UserAvatar from '@/components/shared/UserAvatar';
 import AgentInquiryModal from '@/src/features/inquiries/components/AgentInquiryModal';
 import { Agency } from '@/types';
 import { AppraisalFormData, MarketInsights } from './useAgentProfile';
+import { useAskBeforeClosing } from '@/src/shared/hooks/useAskBeforeClosing';
+import { useChangedSinceOpen } from '@/src/shared/hooks/useChangedSinceOpen';
 
 interface AgentContactActionsProps {
     agent: Agent;
@@ -67,6 +69,8 @@ const AgentContactActions: React.FC<AgentContactActionsProps> = ({
     marketInsights,
 }) => {
     const { t } = useTranslation(['agents']);
+    const { changed, start } = useChangedSinceOpen(appraisalForm, showAppraisalModal);
+    const { requestClose, question } = useAskBeforeClosing(changed && !isSubmitting, () => { setAppraisalForm(start); setShowAppraisalModal(false); });
 
     return (
         <>
@@ -396,7 +400,7 @@ const AgentContactActions: React.FC<AgentContactActionsProps> = ({
                         <div className="p-6 border-b border-gray-200 flex items-center justify-between">
                             <h3 className="text-xl font-bold text-gray-900">{t('profilePage.appraisalModal.title')}</h3>
                             <button
-                                onClick={() => setShowAppraisalModal(false)}
+                                onClick={requestClose}
                                 className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
                             >
                                 <XMarkIcon className="w-5 h-5 text-gray-500" />
@@ -450,7 +454,7 @@ const AgentContactActions: React.FC<AgentContactActionsProps> = ({
                             <div className="flex gap-3 pt-4">
                                 <button
                                     type="button"
-                                    onClick={() => setShowAppraisalModal(false)}
+                                    onClick={requestClose}
                                     className="flex-1 px-4 py-3 border border-gray-300 text-gray-700 font-semibold rounded-xl hover:bg-gray-50 transition-colors"
                                 >
                                     {t('profilePage.appraisalModal.cancel')}
@@ -475,6 +479,7 @@ const AgentContactActions: React.FC<AgentContactActionsProps> = ({
                 </div>,
                 document.body,
             )}
+          {question}
         </>
     );
 };

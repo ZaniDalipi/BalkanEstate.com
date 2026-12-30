@@ -12,6 +12,7 @@ import { navigate } from '@/src/app/router/navigation';
 // Aliased: this file's own `paths` are the strokes drawn on the image.
 import { paths as appPaths } from '@/src/app/router/paths';
 import { saveImage } from '@/src/shared/utils/pwa';
+import { useAskBeforeClosing } from '@/src/shared/hooks/useAskBeforeClosing';
 
 type Point = { x: number; y: number };
 type Path = { points: Point[]; color: string; lineWidth: number };
@@ -44,6 +45,7 @@ export const ImageEditorModal: React.FC<ImageEditorModalProps> = ({ imageUrl, pr
   const [showSuccessDialog, setShowSuccessDialog] = useState(false);
   const [sentConversationId, setSentConversationId] = useState<string | null>(null);
   const [imageLoaded, setImageLoaded] = useState(false);
+  const { requestClose, question } = useAskBeforeClosing(paths.length > 0, onClose);
 
   const draw = useCallback(() => {
     const canvas = canvasRef.current;
@@ -251,7 +253,7 @@ export const ImageEditorModal: React.FC<ImageEditorModalProps> = ({ imageUrl, pr
       >
         {/* Close button */}
         <button
-          onClick={onClose}
+          onClick={requestClose}
           className="p-2 text-white hover:bg-gray-800 rounded-lg transition-colors"
         >
           <XMarkIcon className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -393,6 +395,7 @@ export const ImageEditorModal: React.FC<ImageEditorModalProps> = ({ imageUrl, pr
           </div>
         </div>
       )}
+      {question}
     </div>
   );
 };

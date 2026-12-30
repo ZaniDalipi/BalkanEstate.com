@@ -6,6 +6,8 @@ import { optimizeImageUrl } from '@/config/mediaConfig';
 import { SEEDED_CITY_IMAGES, SEEDED_COUNTRIES } from '@/config/seededCityImages';
 import { validateVillaDestination } from '@/src/shared/utils/validation';
 import { findCityCentre, findCountryCentre } from '@/shared/geo';
+import { useAskBeforeClosing } from '@/src/shared/hooks/useAskBeforeClosing';
+import { useChangedSinceOpen } from '@/src/shared/hooks/useChangedSinceOpen';
 
 // Leaflet and its tile layers are a heavy import, and an admin who only
 // renames a destination or swaps its photo never needs them, so the picker is
@@ -90,6 +92,8 @@ interface Props {
  */
 const VillaDestinationForm: React.FC<Props> = ({ draft, saving, onChange, onCancel, onSave }) => {
     const { t } = useTranslation(['admin']);
+    const { changed } = useChangedSinceOpen(draft);
+    const { requestClose, question } = useAskBeforeClosing(changed, onCancel);
     const panelRef = useRef<HTMLDivElement>(null);
     const firstFieldRef = useRef<HTMLInputElement>(null);
     const [uploading, setUploading] = useState(false);
@@ -150,11 +154,11 @@ const VillaDestinationForm: React.FC<Props> = ({ draft, saving, onChange, onCanc
     // Escape closes, unless a save is already in flight.
     useEffect(() => {
         const onKey = (e: KeyboardEvent) => {
-            if (e.key === 'Escape' && !saving) onCancel();
+            if (e.key === 'Escape' && !saving) requestClose();
         };
         document.addEventListener('keydown', onKey);
         return () => document.removeEventListener('keydown', onKey);
-    }, [onCancel, saving]);
+    }, [requestClose, saving]);
 
     /**
      * Uploads straight into the draft rather than saving the row.
@@ -199,7 +203,7 @@ const VillaDestinationForm: React.FC<Props> = ({ draft, saving, onChange, onCanc
             onMouseDown={e => {
                 // Only a click that starts on the backdrop closes; a drag that
                 // begins inside the panel and ends outside must not.
-                if (e.target === e.currentTarget && !saving) onCancel();
+                if (e.target === e.currentTarget && !saving) requestClose();
             }}
         >
             <div
@@ -218,7 +222,7 @@ const VillaDestinationForm: React.FC<Props> = ({ draft, saving, onChange, onCanc
                         </h3>
                         <button
                             type="button"
-                            onClick={onCancel}
+                            onClick={requestClose}
                             disabled={saving}
                             aria-label={t('admin:villaDestinations.cancel', 'Cancel')}
                             className="rounded-lg p-2 text-gray-400 hover:bg-neutral-100 hover:text-gray-700 disabled:opacity-50"
@@ -465,7 +469,7 @@ const VillaDestinationForm: React.FC<Props> = ({ draft, saving, onChange, onCanc
                     </div>
 
                     <div className="flex justify-end gap-2 border-t border-gray-100 px-5 py-4">
-                        <button type="button" onClick={onCancel} disabled={saving} className="rounded-lg bg-neutral-100 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-neutral-200 disabled:opacity-50">
+                        <button type="button" onClick={requestClose} disabled={saving} className="rounded-lg bg-neutral-100 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-neutral-200 disabled:opacity-50">
                             {t('admin:villaDestinations.cancel', 'Cancel')}
                         </button>
                         <button
@@ -478,6 +482,7 @@ const VillaDestinationForm: React.FC<Props> = ({ draft, saving, onChange, onCanc
                     </div>
                 </form>
             </div>
+          {question}
         </div>,
         document.body,
     );

@@ -2,6 +2,8 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { PlusIcon, XMarkIcon } from '@/constants';
 import type { NewCodeForm, BulkForm } from './useDiscountCodeManager';
+import { useAskBeforeClosing } from '@/src/shared/hooks/useAskBeforeClosing';
+import { useChangedSinceOpen } from '@/src/shared/hooks/useChangedSinceOpen';
 
 // ============================================================================
 // Create Discount Code Modal
@@ -23,12 +25,15 @@ export const CreateCodeModal: React.FC<CreateCodeModalProps> = ({
   onClose,
 }) => {
   const { t } = useTranslation(['admin']);
+  const { changed, start } = useChangedSinceOpen(newCode);
+  // What was typed is held outside this window, so it is put back too
+  const { requestClose, question } = useAskBeforeClosing(changed, () => { setNewCode(start); onClose(); });
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
       <div className="bg-white rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto">
         <div className="p-6 border-b border-gray-200 flex items-center justify-between sticky top-0 bg-white">
           <h3 className="text-xl font-bold">{t('admin:discountCodes.createCode', 'Create Discount Code')}</h3>
-          <button onClick={onClose}>
+          <button onClick={requestClose}>
             <XMarkIcon className="w-6 h-6 text-gray-500 hover:text-gray-700" />
           </button>
         </div>
@@ -194,7 +199,7 @@ export const CreateCodeModal: React.FC<CreateCodeModalProps> = ({
           <div className="flex gap-3 pt-4">
             <button
               type="button"
-              onClick={onClose}
+              onClick={requestClose}
               className="flex-1 px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 font-medium"
             >
               {t('admin:common.cancel', 'Cancel')}
@@ -208,6 +213,7 @@ export const CreateCodeModal: React.FC<CreateCodeModalProps> = ({
           </div>
         </form>
       </div>
+      {question}
     </div>
   );
 };
@@ -232,12 +238,15 @@ export const BulkGenerateModal: React.FC<BulkGenerateModalProps> = ({
   onClose,
 }) => {
   const { t } = useTranslation(['admin']);
+  const { changed, start } = useChangedSinceOpen(bulkForm);
+  // What was typed is held outside this window, so it is put back too
+  const { requestClose, question } = useAskBeforeClosing(changed, () => { setBulkForm(start); onClose(); });
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
       <div className="bg-white rounded-lg max-w-lg w-full">
         <div className="p-6 border-b border-gray-200 flex items-center justify-between">
           <h3 className="text-xl font-bold">{t('admin:discountCodes.bulkGenerate', 'Bulk Generate Codes')}</h3>
-          <button onClick={onClose}>
+          <button onClick={requestClose}>
             <XMarkIcon className="w-6 h-6 text-gray-500 hover:text-gray-700" />
           </button>
         </div>
@@ -340,7 +349,7 @@ export const BulkGenerateModal: React.FC<BulkGenerateModalProps> = ({
           <div className="flex gap-3 pt-4">
             <button
               type="button"
-              onClick={onClose}
+              onClick={requestClose}
               className="flex-1 px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 font-medium"
             >
               {t('admin:common.cancel', 'Cancel')}
@@ -354,6 +363,7 @@ export const BulkGenerateModal: React.FC<BulkGenerateModalProps> = ({
           </div>
         </form>
       </div>
+      {question}
     </div>
   );
 };

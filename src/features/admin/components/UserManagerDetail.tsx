@@ -15,6 +15,8 @@ import { RoleSelect } from './roles/RoleSelect';
 import { UserPlanPanel } from './plans/UserPlanPanel';
 import type { UserPlanForm } from '../hooks/useUserPlanForm';
 import { UserTwoStep } from './roles/UserTwoStep';
+import { useAskBeforeClosing } from '@/src/shared/hooks/useAskBeforeClosing';
+import { useChangedSinceOpen } from '@/src/shared/hooks/useChangedSinceOpen';
 
 interface UserManagerDetailProps {
   // Detail modal
@@ -57,6 +59,8 @@ const UserManagerDetail: React.FC<UserManagerDetailProps> = ({
   editError,
 }) => {
   const { t } = useTranslation('admin');
+  const { changed } = useChangedSinceOpen(editForm, isEditModalOpen && !!editingUser);
+  const { requestClose, question } = useAskBeforeClosing(changed || planForm.isDirty, () => setIsEditModalOpen(false));
 
   return (
     <>
@@ -253,7 +257,7 @@ const UserManagerDetail: React.FC<UserManagerDetailProps> = ({
           <div className="bg-white rounded-lg max-w-2xl w-full max-h-[90vh] flex flex-col">
             <div className="p-6 border-b border-gray-200 flex items-center justify-between flex-shrink-0">
               <h3 className="text-xl font-bold">{t('userDetail.editTitle')}</h3>
-              <button onClick={() => setIsEditModalOpen(false)}>
+              <button onClick={requestClose}>
                 <XMarkIcon className="w-6 h-6 text-gray-500 hover:text-gray-700" />
               </button>
             </div>
@@ -404,7 +408,7 @@ const UserManagerDetail: React.FC<UserManagerDetailProps> = ({
               <div className="p-6 border-t border-gray-200 flex gap-3 flex-shrink-0">
                 <button
                   type="button"
-                  onClick={() => setIsEditModalOpen(false)}
+                  onClick={requestClose}
                   className="flex-1 px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 font-medium"
                 >
                   {t('userDetail.cancel')}
@@ -421,6 +425,7 @@ const UserManagerDetail: React.FC<UserManagerDetailProps> = ({
           </div>
         </div>
       )}
+      {question}
     </>
   );
 };

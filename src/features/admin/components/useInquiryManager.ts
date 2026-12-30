@@ -163,6 +163,7 @@ export function useInquiryManager() {
         requiresAuth: true,
       });
 
+      setSelectedInquiry(now => now && { ...now, adminNotes });
       await fetchInquiries();
       setSuccessMessage('Notes saved successfully');
       setTimeout(() => setSuccessMessage(null), 3000);

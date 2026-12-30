@@ -13,6 +13,7 @@ import PhoneInput from '@/src/shared/components/ui/PhoneInput';
 import UserAvatar from '@/components/shared/UserAvatar';
 import { handleFormEnterKey } from '@/src/shared/utils/formEnterKey';
 import SubmitShortcutHint from '@/src/shared/components/forms/SubmitShortcutHint';
+import { useAskBeforeClosingDraft } from '@/src/shared/hooks/useAskBeforeClosingDraft';
 
 interface Agent {
   id: string;
@@ -70,6 +71,7 @@ const AgentInquiryModal: React.FC<AgentInquiryModalProps> = ({
   };
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
+  const { requestClose, question } = useAskBeforeClosingDraft(isDirty && !success && !isSubmitting, discardDraft, onClose);
   const [error, setError] = useState<string | null>(null);
   const firstInputRef = useRef<HTMLInputElement>(null);
 
@@ -191,7 +193,7 @@ const AgentInquiryModal: React.FC<AgentInquiryModalProps> = ({
       aria-label={t('agents:inquiry.title', 'Contact Agent')}
       className="fixed inset-0 z-[5000] flex flex-col justify-end sm:items-center sm:justify-center bg-black/50"
       style={{ WebkitTapHighlightColor: 'transparent' }}
-      onClick={onClose}
+      onClick={requestClose}
     >
       {/*
         Mobile  : full-width bottom sheet, rounded top corners, safe-area bottom padding
@@ -247,7 +249,7 @@ const AgentInquiryModal: React.FC<AgentInquiryModalProps> = ({
           </div>
           {/* Close — min 44×44 touch target */}
           <button
-            onClick={onClose}
+            onClick={requestClose}
             className="flex-shrink-0 flex items-center justify-center w-11 h-11 -mr-2 text-white/70 hover:text-white rounded-xl hover:bg-white/10 active:bg-white/20 transition-colors"
             aria-label={t('common:close', 'Close')}
             style={{ touchAction: 'manipulation' }}
@@ -272,7 +274,7 @@ const AgentInquiryModal: React.FC<AgentInquiryModalProps> = ({
                 {t('agents:inquiry.successMessage', 'Your message has been sent to the agent. They will contact you soon.')}
               </p>
               <button
-                onClick={onClose}
+                onClick={requestClose}
                 className="px-6 py-3 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700 active:bg-blue-800 transition-colors text-sm min-h-[44px]"
                 style={{ touchAction: 'manipulation' }}
               >
@@ -437,6 +439,7 @@ const AgentInquiryModal: React.FC<AgentInquiryModalProps> = ({
           )}
         </div>
       </div>
+      {question}
     </div>,
     document.body,
   );

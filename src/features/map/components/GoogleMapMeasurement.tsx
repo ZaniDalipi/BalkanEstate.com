@@ -15,6 +15,7 @@ import {
   type LocalMeasurement,
 } from '../hooks';
 import { SoftIcon } from '@/src/shared/illustrations';
+import { useAskBeforeClosing } from '@/src/shared/hooks/useAskBeforeClosing';
 
 export interface GoogleMapMeasurementProps {
   showMeasurement: boolean;
@@ -84,6 +85,17 @@ const GoogleMapMeasurement: React.FC<GoogleMapMeasurementProps> = ({
   isAtMeasurementLimit,
 }) => {
   const { t } = useTranslation(['search', 'common']);
+  const { requestClose, question } = useAskBeforeClosing(
+    !savingMeasurement && (measurementName !== '' || measurementAddress !== '' || measurementNotes !== ''),
+    () => {
+      setShowSaveModal(false);
+      setPendingMeasurement(null);
+      setMeasurementSaveError(null);
+      setMeasurementName('');
+      setMeasurementAddress('');
+      setMeasurementNotes('');
+    },
+  );
 
   return (
     <>
@@ -207,6 +219,7 @@ const GoogleMapMeasurement: React.FC<GoogleMapMeasurementProps> = ({
       )}
 
       {/* Save Measurement Modal - Portal to body for proper z-index */}
+      {question}
       {showSaveModal && pendingMeasurement && createPortal(
         <div className="fixed inset-0 z-[99999] flex items-center justify-center bg-black/50 backdrop-blur-sm animate-fade-in">
           <div
@@ -228,7 +241,7 @@ const GoogleMapMeasurement: React.FC<GoogleMapMeasurementProps> = ({
                   </div>
                 </div>
                 <button
-                  onClick={() => { setShowSaveModal(false); setPendingMeasurement(null); }}
+                  onClick={requestClose}
                   className="p-1 rounded-full hover:bg-white/20 transition-colors"
                 >
                   <XCircleIcon className="w-5 h-5" />
@@ -340,11 +353,7 @@ const GoogleMapMeasurement: React.FC<GoogleMapMeasurementProps> = ({
             {/* Actions */}
             <div className="px-5 py-4 bg-gray-50 flex items-center justify-end gap-3">
               <button
-                onClick={() => {
-                  setShowSaveModal(false);
-                  setPendingMeasurement(null);
-                  setMeasurementSaveError(null);
-                }}
+                onClick={requestClose}
                 className="px-4 py-2 text-sm font-semibold text-gray-600 hover:text-gray-800 transition-colors"
               >
                 {t('common:cancel', 'Cancel')}

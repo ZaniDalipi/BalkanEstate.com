@@ -16,6 +16,7 @@ import { optimizeImageUrl } from '@/config/mediaConfig';
 import { validateName, validateEmail, validatePhone, sanitizeText } from '@/shared/utils/validation';
 import { handleFormEnterKey } from '@/src/shared/utils/formEnterKey';
 import SubmitShortcutHint from '@/src/shared/components/forms/SubmitShortcutHint';
+import { useAskBeforeClosingDraft } from '@/src/shared/hooks/useAskBeforeClosingDraft';
 
 interface VillaBookingModalProps {
   property: Property;
@@ -79,6 +80,7 @@ const VillaBookingModal: React.FC<VillaBookingModalProps> = ({
   };
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
+  const { requestClose, question } = useAskBeforeClosingDraft(isDirty && !success && !isSubmitting, discardDraft, onClose);
   const [error, setError] = useState<string | null>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
@@ -115,7 +117,7 @@ const VillaBookingModal: React.FC<VillaBookingModalProps> = ({
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.stopPropagation();
-        onClose();
+        requestClose();
         return;
       }
       if (e.key !== 'Tab') return;
@@ -138,7 +140,7 @@ const VillaBookingModal: React.FC<VillaBookingModalProps> = ({
       document.body.style.overflow = previousOverflow;
       previouslyFocused?.focus?.();
     };
-  }, [isOpen, onClose]);
+  }, [isOpen, requestClose]);
 
   const nights = useMemo(() => nightsBetween(form.checkIn, form.checkOut), [form.checkIn, form.checkOut]);
   const showEstimate = !property.isNegotiable && property.price > 0 && nights > 0;
@@ -219,6 +221,7 @@ const VillaBookingModal: React.FC<VillaBookingModalProps> = ({
 
   const content = (
     <>
+      {question}
       <style>{`
         @keyframes vbk-fade { from { opacity:0 } to { opacity:1 } }
         @keyframes vbk-pop { from { opacity:0; transform: scale(0.97) translateY(12px) } to { opacity:1; transform: scale(1) translateY(0) } }
@@ -226,7 +229,7 @@ const VillaBookingModal: React.FC<VillaBookingModalProps> = ({
       <div
         className="fixed inset-0 z-[99999] flex items-end sm:items-center justify-center p-0 sm:p-4"
         style={{ backgroundColor: 'rgba(0,0,0,0.28)', backdropFilter: 'blur(14px) saturate(120%)', WebkitBackdropFilter: 'blur(14px) saturate(120%)', animation: 'vbk-fade 0.25s ease-out' }}
-        onClick={(e) => { e.stopPropagation(); onClose(); }}
+        onClick={(e) => { e.stopPropagation(); requestClose(); }}
         onMouseDown={(e) => e.stopPropagation()}
         onKeyDown={(e) => e.stopPropagation()}
       >
@@ -257,7 +260,7 @@ const VillaBookingModal: React.FC<VillaBookingModalProps> = ({
               <p className="text-[13px] text-neutral-400 line-clamp-1 mt-0.5">{property.title}</p>
             </div>
             <button
-              onClick={onClose}
+              onClick={requestClose}
               className="flex items-center justify-center w-8 h-8 rounded-full text-neutral-500 hover:text-neutral-800 flex-shrink-0 -mr-1 transition-colors"
               style={{ background: 'rgba(120,120,128,0.12)' }}
               aria-label={t('common:close', 'Close')}
@@ -279,7 +282,7 @@ const VillaBookingModal: React.FC<VillaBookingModalProps> = ({
                     : t('villas:booking.enquirySuccessBody', 'The villa owner will call you on {{phone}} with the details and to arrange a viewing.', { phone: form.phone })}
                 </p>
                 <button
-                  onClick={onClose}
+                  onClick={requestClose}
                   className="w-full py-3.5 rounded-2xl font-semibold text-[16px] text-white transition-transform active:scale-[0.98]"
                   style={{ background: '#1d1d1f', boxShadow: '0 1px 2px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.12)' }}
                 >

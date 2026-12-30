@@ -7,6 +7,7 @@ import { API_URL } from '../../src/shared/api/config';
 import { csrfHeaders, ensureCsrfToken } from '../../src/shared/api/httpClient';
 import { AGENCY_FEATURE_DAYS, type AgencyFeatureDays } from '@/src/features/promotions';
 import { tokenService } from '../../src/shared/api/tokenService';
+import { useAskBeforeClosing } from '@/src/shared/hooks/useAskBeforeClosing';
 
 interface FeaturedProduct {
   productId: string;
@@ -43,6 +44,7 @@ const FeaturedSubscriptionDialog: React.FC<FeaturedSubscriptionDialogProps> = ({
   const [discountAmount, setDiscountAmount] = useState(0);
   const [validatingCoupon, setValidatingCoupon] = useState(false);
   const [featuredProducts, setFeaturedProducts] = useState<FeaturedProduct[]>([]);
+  const { requestClose, question } = useAskBeforeClosing(couponCode.trim() !== '' && !success, () => { setCouponCode(''); setCouponApplied(false); setFinalPrice(null); setDiscountAmount(0); setError(null); onClose(); });
 
   // Fetch featured agency products from database
   useEffect(() => {
@@ -187,7 +189,7 @@ const FeaturedSubscriptionDialog: React.FC<FeaturedSubscriptionDialogProps> = ({
   return (
     <Modal
       isOpen={isOpen}
-      onClose={onClose}
+      onClose={requestClose}
       title={t('agencies:featuredDialog.title', 'Featured Agency Subscription')}
       maxWidth="max-w-2xl"
     >
@@ -351,7 +353,7 @@ const FeaturedSubscriptionDialog: React.FC<FeaturedSubscriptionDialogProps> = ({
             {/* Actions */}
             <div className="flex gap-3">
               <button
-                onClick={onClose}
+                onClick={requestClose}
                 className="flex-1 px-6 py-3 border border-gray-300 text-neutral-700 font-semibold rounded-lg hover:bg-gray-50 transition-colors"
               >
                 {t('common:cancel', 'Cancel')}
@@ -377,6 +379,7 @@ const FeaturedSubscriptionDialog: React.FC<FeaturedSubscriptionDialogProps> = ({
             </p>
           </>
         )}
+        {question}
       </div>
     </Modal>
   );

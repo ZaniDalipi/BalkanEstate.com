@@ -12,6 +12,7 @@ import { ImportReview } from './ImportReview';
 import { RowsPreview } from './RowsPreview';
 import { useCsvSheet } from './useCsvSheet';
 import { useApiErrorText } from '../../../../hooks/useApiErrorText';
+import { useAskBeforeClosing } from '@/src/shared/hooks/useAskBeforeClosing';
 
 interface ImportUnitsDialogProps {
   developmentId: string;
@@ -40,16 +41,17 @@ export const ImportUnitsDialog: React.FC<ImportUnitsDialogProps> = ({ developmen
   const { preview, run } = useUnitImport(developmentId, rows, sheet.updateExisting);
   const missing = missingRequired(sheet.columns);
   const result = run.data;
+  const { requestClose, question } = useAskBeforeClosing(!!sheet.prepared && !result && !run.isPending, onClose);
 
   return (
     <Modal
       isOpen
-      onClose={onClose}
+      onClose={requestClose}
       title={forBuilding ? t('import.titleFor', { building: forBuilding, defaultValue: 'Import units into {{building}}' }) : t('import.title', 'Import units from a spreadsheet')}
       size="4xl"
     >
       {result ? (
-        <ImportDone result={result} onClose={onClose} />
+        <ImportDone result={result} onClose={requestClose} />
       ) : !sheet.prepared ? (
         <ImportFilePicker onFile={sheet.load} error={sheet.error} />
       ) : (
@@ -88,13 +90,14 @@ export const ImportUnitsDialog: React.FC<ImportUnitsDialogProps> = ({ developmen
           <ImportReview prepared={sheet.prepared} preview={preview.data} previewError={errorText(preview.error)} isChecking={preview.isFetching} />
           {run.error && <p role="alert" className="text-sm text-red-700">{errorText(run.error)}</p>}
           <div className="flex justify-end gap-2 border-t border-slate-200 pt-4">
-            <Button type="button" variant="ghost" onClick={onClose}>{t('wizard.cancel', 'Cancel')}</Button>
+            <Button type="button" variant="ghost" onClick={requestClose}>{t('wizard.cancel', 'Cancel')}</Button>
             <Button type="button" onClick={() => run.mutate()} disabled={rows.length === 0 || missing.length > 0 || !preview.data || !!preview.data.buildingLimit || preview.isFetching || run.isPending}>
               {run.isPending ? t('import.importing', 'Importing…') : t('import.confirm', { n: (preview.data?.unitsCreated ?? 0) + (preview.data?.unitsUpdated ?? 0), defaultValue: 'Import ({{n}})' })}
             </Button>
           </div>
         </div>
       )}
+      {question}
     </Modal>
   );
 };

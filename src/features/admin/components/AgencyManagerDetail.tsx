@@ -9,6 +9,8 @@ import PhoneInput from '@/src/shared/components/ui/PhoneInput';
 import ListingAmountCard from './listings/ListingAmountCard';
 import { AgencyAllowanceCard } from './residences/AgencyAllowanceCard';
 import { externalHref } from '@/src/shared/utils/externalUrl';
+import { useAskBeforeClosing } from '@/src/shared/hooks/useAskBeforeClosing';
+import { useChangedSinceOpen } from '@/src/shared/hooks/useChangedSinceOpen';
 
 const MapLocationPicker = lazy(() => import('@/src/features/seller/components/MapLocationPicker'));
 
@@ -54,6 +56,8 @@ const AgencyManagerDetail: React.FC<AgencyManagerDetailProps> = ({
   formatDate,
 }) => {
   const { t } = useTranslation(['admin', 'common']);
+  const { changed } = useChangedSinceOpen(editForm, isEditModalOpen && !!editingAgency);
+  const { requestClose, question } = useAskBeforeClosing(changed, () => setIsEditModalOpen(false));
   return (
     <>
       {/* View Modal */}
@@ -324,7 +328,7 @@ const AgencyManagerDetail: React.FC<AgencyManagerDetailProps> = ({
           <div className="bg-white rounded-lg max-w-3xl w-full max-h-[90vh] overflow-y-auto">
             <div className="p-6 border-b border-gray-200 flex items-center justify-between sticky top-0 bg-white z-10">
               <h3 className="text-xl font-bold">{t('admin:agencyManager.editAgency')}</h3>
-              <button onClick={() => setIsEditModalOpen(false)}>
+              <button onClick={requestClose}>
                 <XMarkIcon className="w-6 h-6 text-gray-500 hover:text-gray-700" />
               </button>
             </div>
@@ -612,7 +616,7 @@ const AgencyManagerDetail: React.FC<AgencyManagerDetailProps> = ({
               <div className="flex gap-3 pt-4">
                 <button
                   type="button"
-                  onClick={() => setIsEditModalOpen(false)}
+                  onClick={requestClose}
                   className="flex-1 px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 font-medium"
                 >
                   {t('common:cancel')}
@@ -628,6 +632,7 @@ const AgencyManagerDetail: React.FC<AgencyManagerDetailProps> = ({
           </div>
         </div>
       )}
+      {question}
     </>
   );
 };
