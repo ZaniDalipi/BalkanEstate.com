@@ -7,13 +7,10 @@ import Product from '../../models/Product';
 import Property from '../../models/Property';
 import PromotionPlan from '../../models/PromotionPlan';
 import User, { type IUser } from '../../models/User';
-import SecondFactor from '../../modules/identity/infrastructure/models/SecondFactor';
 import { joinAgency, openAgency } from '../../modules/agencies';
 import { changeListings, reserveListing, type PostingRole } from '../../modules/billing';
 import { uploadImage } from '../../services/mediaService';
 import { processSubscriptionPayment, type ProcessPaymentResult } from '../../services/subscriptionPaymentService';
-import { encryptField } from '../../utils/fieldEncryption';
-import { createTotpSecret } from '../../modules/identity/domain/totp';
 import { PRODUCTS } from '../seedProducts';
 import { PROMOTION_PLANS } from '../seedPromotionPlans';
 import { endPlans } from './passDays';
@@ -48,7 +45,6 @@ const makePerson = async ({ account, name, role }: Account, position: number): P
     ...(isAgent ? { availableRoles: ['agent', 'private_seller'], activeRole: 'agent', primaryRole: 'agent', agencyName: 'Independent Agent', agentId: `AG-TRY-${1000 + position}` } : {}),
   });
   if (isAgent) await Agent.create({ userId: person._id, agencyName: 'Independent Agent', agentId: person.agentId, languages: ['English'], isActive: true });
-  if (role === 'super_admin') await SecondFactor.create({ userId: person._id, secret: encryptField(createTotpSecret()), confirmedAt: new Date() });
   return person;
 };
 

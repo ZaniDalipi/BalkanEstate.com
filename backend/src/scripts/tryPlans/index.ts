@@ -22,6 +22,19 @@ const sendMailAtOnce = async (): Promise<void> => {
   MailQueue.prototype.add = (send) => send();
 };
 
+/** The admin here signs in with the password alone. Only this process does so: the real site keeps its second step. */
+const signInWithoutSecondStep = async (): Promise<void> => {
+  const [entry, { startSession, deviceOf }, { setRefreshTokenCookie }] = await Promise.all([
+    import('../../modules/identity/presentation/openSession'), import('../../modules/identity/application/sessions'), import('../../utils/cookieUtils'),
+  ]);
+  const openSession: typeof entry.openSession = async (user, req, res) => {
+    const tokens = await startSession(user, deviceOf(req), { secondStep: true });
+    setRefreshTokenCookie(res, tokens.refreshToken);
+    return { ok: true, accessToken: tokens.accessToken };
+  };
+  Object.assign(entry, { openSession });
+};
+
 const say = (text: string): void => { process.stdout.write(`${text}\n`); };
 
 const prepareSite = async () => {
@@ -37,6 +50,7 @@ const prepareSite = async () => {
 const start = async (): Promise<void> => {
   say('Preparing the test site …');
   const { ACCOUNTS, PASSWORD } = await quietly(prepareSite);
+  await signInWithoutSecondStep();
   await import('../../server');
   setTimeout(() => {
     say(`\nReady. ${ACCOUNTS.length} accounts; everybody's password is ${PASSWORD}`);

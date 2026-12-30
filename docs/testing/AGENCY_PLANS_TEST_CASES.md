@@ -27,7 +27,6 @@ Stop with Ctrl+C. The next start begins again from zero, so **start again before
 | `npm run try:plans -- used free searches 2` | sets what was used: `searches`, `insights`, `chat`, `photos`, `styles` |
 | `npm run try:plans -- promoted five 90` | an old, long promotion on the newest listing |
 | `npm run try:plans -- codes adria` | invitation, agent and promotion codes |
-| `npm run try:plans -- code` | the second-step code when you sign in as `admin` |
 
 `days`, `end` and `pay` also show every message people got. Below, only the part after `--` is written.
 
@@ -54,11 +53,12 @@ Stop with Ctrl+C. The next start begins again from zero, so **start again before
 | `full-monthly1`, `full-monthly2` | its agents with their own Pro monthly |
 | `ended` | owner of **Ended Estates**, whose plan has ended; agents `ended-code`, `ended-yearly` |
 | `moving` | owner of **Moving Agency**: no agents, 5 unused codes, 2 drafts |
-| `admin` | staff |
+| `admin` | staff; signs in with the password alone here, on the real site a second step is asked |
 
 **Where things are**
 - *Agency page*: `/en/agencies/montenegro/adria-homes` (`full-house`, `ended-estates`, `moving-agency`). Join, manage join requests, remove agents.
 - *Agency dashboard*: `/en/agency-dashboard/agents`, for the owner. Seats, shared listings, plans of the team, "Give code".
+- *Change a plan's dates*: as `admin`, Admin → *Users & Agents* → the person → Start Date and Expiration Date → *Update plan*. It asks for the password again.
 - *My Account* → **My Listings**, **Subscription**, **Profile Settings** (with "Leave Agency").
 
 ---
@@ -69,8 +69,8 @@ Stop with Ctrl+C. The next start begins again from zero, so **start again before
   **Expected:** refused; the message says you need Pro or an agent code.
 - [ ] **2. Pro monthly** · `monthly`. The same; then `adria` → agency page → *Manage Join Requests* → *Approve*. Then `show monthly`.
   **Expected:** in the agency as "pro", the plan and its end date unchanged, the agency's total 30 higher.
-- [ ] **3. Pro yearly** · `yearly`. The same.
-  **Expected:** in the agency, end date unchanged, the total 500 higher.
+- [ ] **3. Pro yearly** · `yearly`. `pay adria agency_yearly` first, so that the agency's plan ends a year after the agent's. Then the same.
+  **Expected:** in the agency; the agent's plan still ends in one year, the agency's in two. The total 500 higher.
 - [ ] **4. Agent code** · `free`. Agency page → *Request to Join Agency* → *Agent Coupon* → an available code from `codes adria` → *Redeem Coupon*. Then `show free`.
   **Expected:** in at once, plan until the agency's end date, one more seat taken.
 - [ ] **5. Pro agent with an agent code** · `yearly100`. Redeem an available code. Then `codes adria`.
@@ -136,7 +136,7 @@ Stop with Ctrl+C. The next start begins again from zero, so **start again before
   **Expected:** the agency works again and has 5 codes, not 10.
 - [ ] **29. Never more than 5** · `full` → dashboard. Then new start, `end adria-monthly`, and press *Give code* twice quickly.
   **Expected:** Full House has no *Make new codes*. One code is used, not two.
-- [ ] **30. Deleted by staff** · `admin` (code from `code`) → Admin → *Agencies* → delete Adria Homes. `show adria-code1`, `show adria-yearly`; then `days 8`.
+- [ ] **30. Deleted by staff** · `admin` → Admin → *Agencies* → delete Adria Homes. `show adria-code1`, `show adria-yearly`; then `days 8`.
   **Expected:** agents with a code have 7 more days, then free. Pro agents keep Pro, with their own yearly amount.
 - [ ] **31. Pro owner makes an agency** · `pay yearly agency_yearly`, then `/en/create-agency` as `yearly`; `show yearly`.
   **Expected:** "Agency Created!" is shown, then the page of the new agency opens. They own the agency and their Pro yearly is still listed as active.

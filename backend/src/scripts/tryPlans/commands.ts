@@ -6,9 +6,6 @@ import SavedSearch from '../../models/SavedSearch';
 import Subscription from '../../models/Subscription';
 import User from '../../models/User';
 import { getNextMonthStart, type QuotaField } from '../../utils/monthlyQuota';
-import { decryptField } from '../../utils/fieldEncryption';
-import SecondFactor from '../../modules/identity/infrastructure/models/SecondFactor';
-import { codeForStep, stepAt } from '../../modules/identity/domain/totp';
 import { changeListings } from '../../modules/billing';
 import { myPlan } from '../../modules/agencies/application/myMembership';
 import Agency from '../../models/Agency';
@@ -76,13 +73,6 @@ const show = async (say: Say, [account]: string[]) => {
   for (const plan of plans) say(`  plan ${plan.productId}: ${plan.status}, until ${day(plan.expirationDate)}`);
 };
 
-/** The code from the authenticator app that the admin does not have. */
-const code = async (say: Say) => {
-  const factor = await SecondFactor.findOne({ userId: (await findPerson('admin'))._id });
-  if (!factor) throw new Error('The admin has no second step');
-  say(`Code for the admin's second step: ${codeForStep(decryptField(factor.secret), stepAt(Date.now()))} (works about a minute, once)`);
-};
-
 /** The codes somebody can hand out or use, so nobody has to look for them in an email. */
 const codes = async (say: Say, [account]: string[]) => {
   const person = await findPerson(account ?? '');
@@ -137,5 +127,4 @@ export const COMMANDS: Record<string, { does: string; run: (say: Say, args: stri
   used: { does: 'used <account> <what> <n>      sets how much was used: searches, insights, chat, photos, styles', run: used },
   promoted: { does: 'promoted <account> <days>      a promotion that runs so many days, on their newest listing', run: promoted },
   codes: { does: 'codes <account>                invitation, agent and promotion codes of somebody or their agency', run: codes },
-  code: { does: "code                           the code for the admin's second step", run: code },
 };
