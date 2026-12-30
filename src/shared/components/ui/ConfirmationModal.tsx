@@ -42,11 +42,13 @@ const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
   // Lock body scroll when modal is open
   useEffect(() => {
     if (isOpen) {
+      const before = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
       // Focus cancel button by default for safety
       cancelButtonRef.current?.focus();
       return () => {
-        document.body.style.overflow = 'unset';
+        // A form underneath may still need the page held still
+        document.body.style.overflow = before;
       };
     }
   }, [isOpen]);
@@ -55,6 +57,7 @@ const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && isOpen && !isLoading) {
+        e.stopPropagation(); // the form underneath listens on the window and must stay open
         onClose();
       }
     };

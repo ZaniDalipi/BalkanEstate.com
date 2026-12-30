@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { X, ShieldCheck, Building2, KeyRound, Globe, ChevronDown, BadgeCheck, AlertCircle, Phone, MapPin } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { useAskBeforeClosing } from '../../src/shared/hooks/useAskBeforeClosing';
 import { getAgencies } from '../../services/apiService';
 import { ALL_PHONE_COUNTRY_CODES, BALKAN_PHONE_CODES, formatPhoneNumber, getPhonePlaceholder } from '../../constants/phoneCountryCodes';
 
@@ -109,9 +110,13 @@ const AgentLicenseModal: React.FC<AgentLicenseModalProps> = ({
   const [languages, setLanguages] = useState<string[]>(['English']);
   const [noLicense, setNoLicense] = useState(false);
 
+  const [changed, setChanged] = useState(false);
+  const { requestClose, question } = useAskBeforeClosing(changed && !isSubmitting, () => handleClose());
+
   const isJoiningAgency = Boolean(currentLicenseNumber && currentAgentId);
 
   const handleLanguageToggle = (language: string) => {
+    setChanged(true);
     setLanguages(prev =>
       prev.includes(language)
         ? prev.filter(l => l !== language)
@@ -128,6 +133,10 @@ const AgentLicenseModal: React.FC<AgentLicenseModalProps> = ({
   }, [isOpen]);
 
   useEffect(() => {
+    if (!isOpen) setChanged(false);
+  }, [isOpen]);
+
+  useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden';
       return () => { document.body.style.overflow = ''; };
@@ -138,12 +147,11 @@ const AgentLicenseModal: React.FC<AgentLicenseModalProps> = ({
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && !isSubmitting) handleClose();
+      if (e.key === 'Escape' && !isSubmitting) requestClose();
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isOpen, isSubmitting]);
+  }, [isOpen, isSubmitting, requestClose]);
 
   const fetchAgencies = async () => {
     try {
@@ -272,14 +280,15 @@ const AgentLicenseModal: React.FC<AgentLicenseModalProps> = ({
 
   const titleId = 'agent-license-modal-title';
 
-  return createPortal(
+  return <>{createPortal(
     <div
       className="fixed inset-0 z-[5000] flex items-start sm:items-center justify-center bg-black/50 backdrop-blur-sm p-0 sm:p-6"
-      onClick={handleClose}
+      onClick={requestClose}
     >
       <div
         className="bg-white w-full flex flex-col rounded-b-[2rem] sm:rounded-2xl max-h-[96dvh] sm:max-h-[85vh] sm:max-w-lg shadow-lg"
         onClick={e => e.stopPropagation()}
+        onChangeCapture={() => setChanged(true)}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
@@ -310,7 +319,7 @@ const AgentLicenseModal: React.FC<AgentLicenseModalProps> = ({
             </p>
           </div>
           <button
-            onClick={handleClose}
+            onClick={requestClose}
             disabled={isSubmitting}
             className="w-8 h-8 flex items-center justify-center rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors disabled:opacity-40 flex-shrink-0"
             aria-label={t('common:close')}
@@ -690,7 +699,7 @@ const AgentLicenseModal: React.FC<AgentLicenseModalProps> = ({
           <div className="flex items-center gap-3 px-6 pt-3 pb-3">
             <button
               type="button"
-              onClick={handleClose}
+              onClick={requestClose}
               disabled={isSubmitting}
               className="px-4 py-2.5 text-sm font-medium text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors disabled:opacity-40"
             >
@@ -729,7 +738,7 @@ const AgentLicenseModal: React.FC<AgentLicenseModalProps> = ({
       </div>
     </div>,
     document.body
-  );
+  )}{question}</>;
 };
 
 export default AgentLicenseModal;

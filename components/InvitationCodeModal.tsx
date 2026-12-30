@@ -1,6 +1,7 @@
 import React, { useState, useCallback, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import Modal from './shared/Modal';
+import { useAskBeforeClosing } from '@/src/shared/hooks/useAskBeforeClosing';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 
@@ -154,6 +155,8 @@ const InvitationCodeModal: React.FC<InvitationCodeModalProps> = ({
     onClose();
   };
 
+  const { requestClose, question } = useAskBeforeClosing(code.trim() !== '' && !isSubmitting, handleClose);
+
   const handleTypeChange = (type: CodeType) => {
     setCodeType(type);
     setCode('');
@@ -166,7 +169,8 @@ const InvitationCodeModal: React.FC<InvitationCodeModalProps> = ({
   const isCodeValid = code.trim().length >= (codeType === 'invitation' ? INVITATION_CODE_MIN_LENGTH : COUPON_CODE_MIN_LENGTH);
 
   return (
-    <Modal isOpen={isOpen} onClose={handleClose} size="md">
+    <>
+    <Modal isOpen={isOpen} onClose={requestClose} size="md">
       <div className="pt-2 sm:pt-4">
         {/* Header - Mobile responsive */}
         <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-1 sm:mb-2 pr-8">
@@ -307,7 +311,7 @@ const InvitationCodeModal: React.FC<InvitationCodeModalProps> = ({
           <div className="flex flex-col-reverse sm:flex-row gap-2 sm:gap-3 pt-2">
             <button
               type="button"
-              onClick={handleClose}
+              onClick={requestClose}
               className="w-full sm:flex-1 px-4 sm:px-6 py-2.5 sm:py-3 border border-gray-300 text-gray-700 font-semibold rounded-xl hover:bg-gray-50 transition-colors disabled:opacity-50"
               disabled={isSubmitting}
             >
@@ -334,6 +338,8 @@ const InvitationCodeModal: React.FC<InvitationCodeModalProps> = ({
         </form>
       </div>
     </Modal>
+    {question}
+    </>
   );
 };
 
