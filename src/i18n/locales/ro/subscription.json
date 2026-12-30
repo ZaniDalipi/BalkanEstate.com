@@ -127,7 +127,7 @@
       "keepPremium": "Până atunci vei păstra toate funcțiile premium",
       "noChargeAfter": "Nu vei fi taxat după încheierea perioadei de probă",
       "revertToFree": "După expirare vei reveni la planul gratuit (max. 3 anunțuri)",
-      "trialNote": "Dacă nu anulezi, la sfârșitul perioadei de probă vei fi abonat automat la planul plătit, iar metoda de plată va fi debitată.",
+      "nothingToRefund": "Nu ai plătit nimic pentru acest plan, deci nu există rambursare. Se încheie de la sine și nu vei fi taxat.",
       "keepAccessUntil": "Vei avea acces până pe {{date}}",
       "listingsActive": "Anunțurile tale vor rămâne active în această perioadă",
       "revertToFreePaid": "După aceea vei reveni la planul gratuit (max. 3 anunțuri)",
@@ -139,9 +139,7 @@
       "processing": "Se procesează...",
       "cancelNowWithRefund": "Anulează acum și primește €{{amount}} rambursare",
       "cancellingAction": "Se anulează...",
-      "yesCancelAutoRenewal": "Da, anulează reînnoirea automată",
       "yesCancel": "Da, anulează",
-      "keepAutoRenewal": "Păstrează reînnoirea automată",
       "keepSub": "Păstrează abonamentul"
     },
     "whatsIncluded": {
@@ -277,7 +275,7 @@
     "payAmount": "Plătește €{{price}}",
     "cancelFreeTrial": "Anulezi perioada de probă gratuită?",
     "cancelSubscriptionQuestion": "Anulezi abonamentul?",
-    "cancelConfirmMessage": "Sigur vrei să anulezi {{type}} {{plan}}?",
+    "cancelConfirmMessage": "Sigur vrei să anulezi {{plan}}?",
     "status": {
       "active": "ACTIV",
       "expired": "EXPIRAT",

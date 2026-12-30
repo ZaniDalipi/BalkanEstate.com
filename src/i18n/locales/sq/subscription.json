@@ -127,7 +127,7 @@
       "keepPremium": "Do t'i mbani të gjitha veçoritë premium deri atëherë",
       "noChargeAfter": "Nuk do të tarifoheni pas përfundimit të provës",
       "revertToFree": "Pas skadimit, do të ktheheni në planin falas (maks. 3 shpallje)",
-      "trialNote": "Nëse nuk anuloni, do të abonoheni automatikisht në planin me pagesë në fund të provës dhe metoda juaj e pagesës do të tarifohet.",
+      "nothingToRefund": "Nuk keni paguar asgjë për këtë plan, prandaj nuk ka rimbursim. Ai përfundon vetë dhe nuk do t'ju tarifohet asgjë.",
       "keepAccessUntil": "Do të keni qasje deri më {{date}}",
       "listingsActive": "Shpalljet tuaja do të mbeten aktive gjatë kësaj kohe",
       "revertToFreePaid": "Pas kësaj, do të ktheheni në planin falas (maks. 3 shpallje)",
@@ -139,9 +139,7 @@
       "processing": "Duke u përpunuar...",
       "cancelNowWithRefund": "Anulo tani dhe merr rimbursim €{{amount}}",
       "cancellingAction": "Po anulohet...",
-      "yesCancelAutoRenewal": "Po, anulo rinovimin automatik",
       "yesCancel": "Po, anulo",
-      "keepAutoRenewal": "Mbaj rinovimin automatik",
       "keepSub": "Mbaj abonimin"
     },
     "whatsIncluded": {
@@ -276,7 +274,7 @@
     "payAmount": "Paguaj €{{price}}",
     "cancelFreeTrial": "Të anulohet prova falas?",
     "cancelSubscriptionQuestion": "Të anulohet abonimi?",
-    "cancelConfirmMessage": "Jeni i sigurt që doni të anuloni {{type}} {{plan}}?",
+    "cancelConfirmMessage": "Jeni i sigurt që doni të anuloni {{plan}}?",
     "status": {
       "active": "AKTIV",
       "expired": "SKADUAR",

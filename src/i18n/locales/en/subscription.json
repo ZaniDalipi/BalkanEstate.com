@@ -198,7 +198,7 @@
     "cancelling": "CANCELLING",
     "cancelFreeTrial": "Cancel Free Trial?",
     "cancelSubscriptionQuestion": "Cancel Subscription?",
-    "cancelConfirmMessage": "Are you sure you want to cancel your {{plan}} {{type}}?",
+    "cancelConfirmMessage": "Are you sure you want to cancel your {{plan}}?",
     "features": {
       "prioritySupport": "Priority Support",
       "advancedAnalytics": "Advanced Analytics",
@@ -218,7 +218,7 @@
       "keepPremium": "You'll keep all premium features until then",
       "noChargeAfter": "You won't be charged after the trial ends",
       "revertToFree": "After expiration, you'll revert to the free plan (3 listings max)",
-      "trialNote": "If you don't cancel, you'll automatically be subscribed to the paid plan at the end of your trial and your payment method will be charged.",
+      "nothingToRefund": "You paid nothing for this plan, so there is no refund. It ends by itself and nothing will be charged.",
       "keepAccessUntil": "You'll keep access until {{date}}",
       "listingsActive": "Your listings will remain active during this time",
       "revertToFreePaid": "After that, you'll revert to the free plan (3 listings max)",
@@ -230,9 +230,7 @@
       "processing": "Processing...",
       "cancelNowWithRefund": "Cancel now & get €{{amount}} refund",
       "cancellingAction": "Cancelling...",
-      "yesCancelAutoRenewal": "Yes, Cancel Auto-Renewal",
       "yesCancel": "Yes, Cancel",
-      "keepAutoRenewal": "Keep Auto-Renewal",
       "keepSub": "Keep Subscription"
     },
     "status": {

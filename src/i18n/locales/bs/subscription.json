@@ -127,7 +127,7 @@
       "keepPremium": "Do tada zadržavate sve premium funkcije",
       "noChargeAfter": "Nećete biti naplaćeni nakon isteka probnog perioda",
       "revertToFree": "Nakon isteka prelazite na besplatni plan (maks. 3 oglasa)",
-      "trialNote": "Ako ne otkažete, na kraju probnog perioda automatski ćete biti pretplaćeni na plaćeni plan i vaš način plaćanja bit će zadužen.",
+      "nothingToRefund": "Za ovaj plan niste ništa platili, pa nema povrata novca. Završava sam od sebe i ništa vam neće biti naplaćeno.",
       "keepAccessUntil": "Imat ćete pristup do {{date}}",
       "listingsActive": "Vaši oglasi ostaju aktivni u tom periodu",
       "revertToFreePaid": "Nakon toga prelazite na besplatni plan (maks. 3 oglasa)",
@@ -139,9 +139,7 @@
       "processing": "Obrađuje se...",
       "cancelNowWithRefund": "Otkaži sada i dobij povrat od €{{amount}}",
       "cancellingAction": "Otkazuje se...",
-      "yesCancelAutoRenewal": "Da, otkaži automatsko obnavljanje",
       "yesCancel": "Da, otkaži",
-      "keepAutoRenewal": "Zadrži automatsko obnavljanje",
       "keepSub": "Zadrži pretplatu"
     },
     "whatsIncluded": {
@@ -276,7 +274,7 @@
     "payAmount": "Plati €{{price}}",
     "cancelFreeTrial": "Otkazati besplatni probni period?",
     "cancelSubscriptionQuestion": "Otkazati pretplatu?",
-    "cancelConfirmMessage": "Jeste li sigurni da želite otkazati {{type}} {{plan}}?",
+    "cancelConfirmMessage": "Jeste li sigurni da želite otkazati {{plan}}?",
     "status": {
       "active": "AKTIVNA",
       "expired": "ISTEKLA",

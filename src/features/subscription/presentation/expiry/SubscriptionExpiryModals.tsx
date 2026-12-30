@@ -71,6 +71,7 @@ const SubscriptionExpiryModals: React.FC<Props> = ({
         <ExpiredDialog
           expiryInfo={expiryInfo}
           expiryStr={expiryStr}
+          memberId={user?.agencyId ? user.id : undefined}
           isFinalPhase={expiredPhase === 3}
           loadingProduct={reactivation.loadingProduct}
           onDismiss={onDismissExpired}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { planLevel, withOwnPlan } from './ownPlan';
+import { planLevel, withOwnPlan } from '@/components/shared/subscription/ownPlan';
 
 describe('ownPlan', () => {
   it('places known plans and plans staff made themselves', () => {

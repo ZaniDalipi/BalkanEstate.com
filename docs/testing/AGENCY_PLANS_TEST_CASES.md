@@ -75,7 +75,8 @@ Stop with Ctrl+C. The next start begins again from zero, so **start again before
   **Expected:** in at once, plan until the agency's end date, one more seat taken.
 - [ ] **5. Pro agent with an agent code** · `yearly100`. Redeem an available code. Then `codes adria`.
   **Expected:** in the agency with their own Pro; the code is still "available".
-- [ ] **6. Wrong codes** · `seller` or a new agent. Redeem `ABC-12345678`, then a code that is "used".
+- [ ] **6. Wrong codes** · `five`. Agency page → *Request to Join Agency* → *Agent Coupon*. Redeem `ABC-12345678`, then a "used" code from `codes adria`.
+  A private seller like `seller` can't join: joining is for agents, so they don't see the button.
   **Expected:** two different, clear messages; nothing changes. *(An expired code: case 20.)*
 - [ ] **7. Agency whose plan ended** · `monthly` after a new start. Agency page `ended-estates`, invitation code from `codes ended`.
   **Expected:** refused, because the agency has no running plan.
@@ -87,7 +88,8 @@ Stop with Ctrl+C. The next start begins again from zero, so **start again before
 ## B. An agent's plan ends
 
 - [ ] **10. A seat is free** · `end adria-monthly`, then `show adria-monthly`; reload the site a few times as that agent.
-  **Expected:** stays in the agency on a seat. Agent and owner are told. No free plan appears after reloading.
+  **Expected:** stays in the agency on a seat. Agent and owner are told. The agent sees "Your Subscription Has Expired", with
+  below it that they are in Adria Homes on one of its seats. No free plan appears after reloading.
 - [ ] **11. What they can do now** · `adria-monthly`. *New Listing*, once for the agency and once as private seller.
   **Expected:** for the agency it works. Private is refused, because they have 5 online and 3 are allowed; the message offers Pro. *(With fewer than 3 online: case 32.)*
 - [ ] **12. They buy Pro monthly** · `pay adria-monthly pro_monthly`, `show adria-monthly`, then the owner's dashboard.
@@ -251,6 +253,8 @@ Stop with Ctrl+C. The next start begins again from zero, so **start again before
   **Expected:** the new number is shown and applies to new payments.
 - [ ] **77. Asking for more** · `posted yearly 500`; `yearly` → My Account → Subscription → *Ask for more listings* → send.
   **Expected:** "Request sent". On the real site the team gets an email; here it is only written in the first terminal. Staff add them as in case 35.
+- [ ] **78. A free coupon gives no money back** · `admin` → Admin → *Discount Codes* → *Create Code*, value 100 %. `five` → pricing page → Pro Monthly → the code → *Activate Free Subscription*; then My Account → Subscription → *Cancel Plan*.
+  **Expected:** the window says that nothing was paid, so there is no refund. No amount and no refund button.
 
 ---
 

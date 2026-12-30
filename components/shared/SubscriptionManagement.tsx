@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { CheckCircleIcon, XCircleIcon } from '../../constants';
 import { SoftIcon } from '@/src/shared/illustrations';
@@ -7,6 +8,7 @@ import { User } from '../../types';
 import PaymentWindow from './PaymentWindow';
 import { planLevel, withOwnPlan } from './subscription/ownPlan';
 import { OwnPlanFailed, OwnPlanLoading } from './subscription/OwnPlanStates';
+import { paidValue } from '@/src/features/my-plan';
 import { PlanTimeLeft } from '@/src/features/subscription';
 import { UpgradeOptionsGrid, useUpgradeOptions } from './upgrade-plan-card';
 import { RoomStylerUsageCard } from '../../src/features/room-styler';
@@ -605,15 +607,12 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
       : rawPlanKey;
     const currentPlan = plans[currentPlanKey] || FREE_PLAN;
 
-    // Calculate daily rate based on actual subscription price and days
-    const actualPrice = subscription.price || currentPlan.price;
-    const dailyRate = totalDays > 0 ? actualPrice / totalDays : 0;
-    const usedValue = dailyRate * Math.min(daysUsed, totalDays);
-    const remainingValue = Math.max(0, actualPrice - usedValue);
+    // What was really paid counts, never the list price: a free coupon leaves nothing to give back
+    const { dailyRate, usedValue, remainingValue } = paidValue(subscription.price, daysUsed, totalDays);
     const progressPercent = totalDays > 0 ? Math.min(100, (daysUsed / totalDays) * 100) : 0;
 
     // Check if this is a coupon/free subscription
-    const isCoupon = subscription.price === 0 && currentPlanKey !== 'free';
+    const isCoupon = !(subscription.price > 0) && currentPlanKey !== 'free';
 
     return {
       daysRemaining,
@@ -1820,16 +1819,16 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
       )}
 
       {/* Cancel Subscription Confirmation Modal */}
-      {showCancelModal && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+      {showCancelModal && createPortal(
+        <div role="dialog" aria-modal="true" aria-labelledby="cancel-plan-title" className="fixed inset-0 bg-black/50 flex items-center justify-center z-[9999] p-4">
           <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-lg max-h-[90vh] overflow-y-auto">
             <div className="text-center mb-6">
               <SoftIcon name={subscriptionDetails?.isCoupon ? 'ticket' : 'warning'} className="w-16 h-16 mx-auto mb-4" />
-              <h3 className="text-xl font-bold text-neutral-800 mb-2">
+              <h3 id="cancel-plan-title" className="text-xl font-bold text-neutral-800 mb-2">
                 {subscriptionDetails?.isCoupon ? t('management.cancelFreeTrial', 'Cancel Free Trial?') : t('management.cancelSubscriptionQuestion', 'Cancel Subscription?')}
               </h3>
               <p className="text-neutral-600">
-                {t('management.cancelConfirmMessage', { plan: subscriptionDetails?.currentPlan.name, type: subscriptionDetails?.isCoupon ? t('management.freeTrial', 'free trial').toLowerCase() : t('management.cancelSubscription', 'subscription').toLowerCase(), defaultValue: 'Are you sure you want to cancel your {{plan}} {{type}}?' })}
+                {t('management.cancelConfirmMessage', { plan: subscriptionDetails?.currentPlan.name, defaultValue: 'Are you sure you want to cancel your {{plan}}?' })}
               </p>
             </div>
 
@@ -1858,7 +1857,7 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
                 </ul>
                 <div className="mt-3 pt-3 border-t border-yellow-200">
                   <p className="text-xs text-yellow-600">
-                    <span className="font-semibold">{t('subscription:ui.subscriptionManagement.note', 'Note:')}</span> {t('management.cancelModal.trialNote', "If you don't cancel, you'll automatically be subscribed to the paid plan at the end of your trial and your payment method will be charged.")}
+                    <span className="font-semibold">{t('subscription:ui.subscriptionManagement.note', 'Note:')}</span> {t('management.cancelModal.nothingToRefund', 'You paid nothing for this plan, so there is no refund. It ends by itself and nothing will be charged.')}
                   </p>
                 </div>
               </div>
@@ -1963,7 +1962,7 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
                       {t('management.cancelModal.cancellingAction', 'Cancelling...')}
                     </>
                   ) : (
-                    subscriptionDetails?.isCoupon ? t('management.cancelModal.yesCancelAutoRenewal', 'Yes, Cancel Auto-Renewal') : t('management.cancelModal.yesCancel', 'Yes, Cancel')
+                    t('management.cancelModal.yesCancel', 'Yes, Cancel')
                   )}
                 </button>
               )}
@@ -1974,11 +1973,12 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
                 }}
                 className="w-full py-2.5 rounded-lg font-semibold text-neutral-600 hover:text-neutral-800 hover:bg-neutral-50 transition-colors"
               >
-                {subscriptionDetails?.isCoupon ? t('management.cancelModal.keepAutoRenewal', 'Keep Auto-Renewal') : t('management.cancelModal.keepSub', 'Keep Subscription')}
+                {t('management.cancelModal.keepSub', 'Keep Subscription')}
               </button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
 
       {/* Payment Window for Upgrades */}
