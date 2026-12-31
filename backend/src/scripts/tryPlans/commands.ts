@@ -48,8 +48,14 @@ const payFor = async (say: Say, [account, plan]: string[]) => withMessages(say, 
 /** Ends the plans of these accounts today, as if they were not renewed; everybody else's time stays as it is. */
 const end = async (say: Say, accounts: string[]) => withMessages(say, async () => {
   if (accounts.length === 0) throw new Error('Whose plan should end? For example: end adria-monthly');
-  await endPlans(await Promise.all(accounts.map(findPerson)));
-  say(`Ended today: ${accounts.join(', ')}`);
+  const people = await Promise.all(accounts.map(findPerson));
+  const running = (await Subscription.distinct('userId', { userId: { $in: people.map(({ _id }) => _id) }, expirationDate: { $gt: new Date() } })).map(String);
+  await endPlans(people);
+  const without = accounts.filter((_, index) => !running.includes(String(people[index]?._id)));
+  const ended = accounts.filter((account) => !without.includes(account));
+  if (ended.length > 0) say(`Ended today: ${ended.join(', ')}`);
+  // Without this, a missing message looks like a mistake of the site
+  if (without.length > 0) say(`Had no running plan any more: ${without.join(', ')}. Nothing new happens for them. For a new start, stop the server and start it again.`);
 });
 
 const posted = async (say: Say, [account, count, side]: string[]) => {

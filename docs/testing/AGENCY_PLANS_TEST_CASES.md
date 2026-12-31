@@ -106,8 +106,8 @@ Stop with Ctrl+C. The next start begins again from zero, so **start again before
   **Expected:** no longer in the agency; agent and owner are told. The account and its listings still work.
 - [ ] **18. Coming back** · `pay full-monthly2 pro_monthly`, then ask to join Full House and approve as `full`.
   **Expected:** in again.
-- [ ] **19. Two at once, one seat** · new start. `full-code1` leaves. Then `end full-monthly1 full-monthly2`.
-  **Expected:** one gets the seat, the other 7 days.
+- [ ] **19. Two at once, one seat** · new start (stop the server and start it again, otherwise the plan from case 15 has already ended). `full-code1` leaves. Then `end full-monthly1 full-monthly2`, `show full-monthly1`, `show full-monthly2`.
+  **Expected:** `full-monthly1` gets the seat ("seat"), `full-monthly2` has 7 days ("waiting"). Both agents and the owner are told.
 - [ ] **20. Unused codes don't block a seat** · new start. `end adria-monthly`, `codes adria`.
   **Expected:** one code that was "available" is now "expired", and the owner is told. Redeeming it as `free` is refused.
 - [ ] **20b. New codes for free seats** · `pay adria-monthly pro_monthly`, then `adria` → dashboard → *Make new codes (1)*.
