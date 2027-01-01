@@ -145,12 +145,12 @@ Stop with Ctrl+C. The next start begins again from zero, so **start again before
 
 ## E. Listings on your own
 
-- [ ] **32. Free** · `seller`. Post one listing (the third online), then a fourth; delete one and try again.
-  **Expected:** the fourth is refused with what helps, and what you typed is kept. After deleting one it works.
-- [ ] **33. Pro monthly** · `posted monthly 29`; post two. Then `days 20` and look again; then `days 11`, `pay monthly pro_monthly`.
-  **Expected:** one works, the next is refused with the date of the new ones. Nothing new on the 1st, 30 new ones after the payment.
-- [ ] **34. Pro yearly** · `posted yearly 499`; post two. Then `days 40`. Then `days 326`, `pay yearly pro_yearly`, `show yearly`.
-  **Expected:** one works, the next is refused, also 40 days later. 500 new ones after renewing.
+- [ ] **32. Free** · `seller`. Post one listing (the third online) and open *New Listing* again; delete one and look once more.
+  **Expected:** with 3 online, "Private Seller" is greyed out and says why. After deleting one you can post again.
+- [ ] **33. Pro monthly** · `posted monthly 29`; post one, then open *New Listing* again. Then `days 20` and look again; then `days 11`, `pay monthly pro_monthly`.
+  **Expected:** one works. After it both choices under "Post Listing As" are greyed out, with 30 of 30 used, the reason and the date of the new ones. Nothing new on the 1st, 30 new ones after the payment.
+- [ ] **34. Pro yearly** · `posted yearly 499`; post one, then open *New Listing* again. Then `days 40` and look again. Then `days 326`, `pay yearly pro_yearly`, `show yearly`.
+  **Expected:** one works. After it both choices under "Post Listing As" are greyed out, with 500 of 500 used, the reason and the date of the new ones. The same 40 days later. 500 new ones after renewing.
 - [ ] **35. Staff add 100** · `admin` → Admin → *Users & Agents* → Yann Yearly → *Listings* → 100. After that, a year later as in 34.
   **Expected:** 600 this year, 500 in the next.
 - [ ] **36. From monthly to yearly** · `posted monthly 10`, `pay monthly pro_yearly`, `show monthly`.
@@ -170,8 +170,8 @@ Stop with Ctrl+C. The next start begins again from zero, so **start again before
   **Expected:** each one takes 1 from the same total. The dashboard shows who posted how many.
 - [ ] **42. No limit per agent** · `posted adria 1000 agency`; post for the agency as `adria-code1`.
   **Expected:** works.
-- [ ] **43. Private and agency are separate** · `posted adria-code1 29`; post privately twice, then for the agency.
-  **Expected:** the second private one is refused, the one for the agency works.
+- [ ] **43. Private and agency are separate** · `posted adria-code1 29`; post privately once, open *New Listing* again, then post for the agency.
+  **Expected:** "Private Seller" is greyed out and says why. Posting for the agency still works.
 - [ ] **44. Pro monthly pays again** · new start. `show adria`, `pay adria-monthly pro_monthly`, `days 31`, `show adria`.
   **Expected:** the total still counts 30 from this agent: new ones; what was left of the old 30 is gone.
 - [ ] **45. Pro monthly doesn't pay again** · new start. `days 31`, `show adria`.
