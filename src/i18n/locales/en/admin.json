@@ -2472,7 +2472,9 @@
       "amount": "Amount to send back (€)",
       "reason": "Reason (only you see it)",
       "byHand": "This site does not move the money. Send it from your bank to the account the customer paid from.",
-      "amountHint": "{{amount}} was paid."
+      "amountHint": "{{amount}} was paid.",
+      "askedOn": "Asked for it on",
+      "askedOnHint": "The day their email arrived. The refund policy counts this day."
     },
     "seller": {
       "intro": "Printed on every new invoice. Invoices you already wrote stay as they are. Ask your accountant what your invoices must show.",

@@ -10,7 +10,7 @@ import { currentSubscriptionOf } from './currentSubscription';
 
 const PAID = { amount: { $gt: 0 }, transactionType: 'charge' };
 
-/** What the refund policy says about one payment. */
+/** What the refund policy says about one payment. The day they asked counts, not the day staff answer. */
 export const refundVerdictOf = async (payment: IPaymentRecord, now = new Date()): Promise<RefundVerdict> => {
   const others = { ...PAID, userId: payment.userId, _id: { $ne: payment._id } };
   const [product, paidBefore, refundedBefore] = await Promise.all([
@@ -21,7 +21,7 @@ export const refundVerdictOf = async (payment: IPaymentRecord, now = new Date())
   return refundVerdict({
     paidMinor: toMinor(payment.amount), boughtAt: payment.transactionDate, billingPeriod: product?.billingPeriod,
     paidBefore: paidBefore !== null, refundedBefore: refundedBefore !== null,
-  }, now);
+  }, payment.refundRequestedAt ?? now);
 };
 
 export interface RefundOffer {

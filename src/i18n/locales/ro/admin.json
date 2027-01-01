@@ -2450,7 +2450,9 @@
       "amount": "Suma de returnat (€)",
       "reason": "Motiv (îl vedeți doar dvs.)",
       "byHand": "Acest site nu mută banii. Trimiteți-i din banca dvs. în contul din care a plătit clientul.",
-      "amountHint": "S-au plătit {{amount}}."
+      "amountHint": "S-au plătit {{amount}}.",
+      "askedOn": "A cerut la",
+      "askedOnHint": "Ziua în care a sosit emailul. Politica de rambursare ia în calcul această zi."
     },
     "seller": {
       "intro": "Apar pe fiecare factură nouă. Facturile deja scrise rămân așa cum sunt. Întrebați contabilul ce trebuie să conțină facturile dvs.",

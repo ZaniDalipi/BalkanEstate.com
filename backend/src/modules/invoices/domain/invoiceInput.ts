@@ -27,5 +27,6 @@ export const newInvoiceShape = (now: Date) => ({
 });
 
 export const paidShape = (now: Date) => ({ paidOn: paidDay(now), paymentReference: optional(line(80)) });
-export const refundShape = { amount: optional(amount), reason: text({ min: 3, max: 300 }), outsidePolicy: optional(flag()) };
+/** `askedOn`: the day their email arrived, when they did not ask on the site. */
+export const refundShape = (now: Date) => ({ askedOn: optional(paidDay(now)), amount: optional(amount), reason: text({ min: 3, max: 300 }), outsidePolicy: optional(flag()) });
 export const freeCodeShape = { name: line(120), email: email(), productId: planId, validDays: optional(integer({ min: 1, max: 365 })) };

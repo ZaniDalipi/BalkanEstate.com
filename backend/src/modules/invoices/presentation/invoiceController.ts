@@ -48,7 +48,7 @@ export const postSendInvoice = handle(async (req, res) => {
 export const postCancelInvoice = handle(async (req, res) => { res.json(await answer(await cancelInvoice(idOf(req)))); }, 'Error cancelling the invoice');
 
 export const postRefundInvoice = handle(async (req, res) => {
-  res.json(await answer(await refundInvoice(idOf(req), readFields(req.body, refundShape))));
+  res.json(await answer(await refundInvoice(idOf(req), readFields(req.body, refundShape(new Date())))));
 }, 'Error saving the refund');
 
 export const getInvoicePdf = handle(async (req, res) => {

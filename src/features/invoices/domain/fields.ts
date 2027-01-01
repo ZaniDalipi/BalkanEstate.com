@@ -50,7 +50,7 @@ export const INVOICE_CHECKS = {
 };
 export const PAID_CHECKS = { paidOn: INVOICE_CHECKS.paidOn, paymentReference: INVOICE_CHECKS.paymentReference };
 export const FREE_CODE_CHECKS = { ...CUSTOMER_CHECKS, productId: required(), validDays: required(wholeFrom(1, 365, 'days')) };
-export const refundChecks = (paid: number) => ({ amount: required(amountUpTo(paid)), reason: required((value) => (value.trim().length < 3 ? 'short' : upTo(300)(value))) });
+export const refundChecks = (paid: number) => ({ askedOn: required(pastDay), amount: required(amountUpTo(paid)), reason: required((value) => (value.trim().length < 3 ? 'short' : upTo(300)(value))) });
 export const SELLER_CHECKS = {
   companyName: required(upTo(120)), address: required(upTo(200)), country: required(upTo(60)), registrationNumber: optional(upTo(40)), taxNumber: optional(upTo(40)),
   email: required(isEmail), phone: optional(upTo(40)), bankName: required(upTo(80)), accountHolder: required(upTo(120)),

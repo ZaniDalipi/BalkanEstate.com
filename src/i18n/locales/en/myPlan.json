@@ -192,6 +192,7 @@
       "too_late": "The time for a refund ended on {{date}}.",
       "not_first_purchase": "A refund is only for the first plan you buy, so this one has none.",
       "refunded_before": "You already had a refund. Everybody can have one."
-    }
+    },
+    "email": "Or email us: {{address}}"
   }
 }

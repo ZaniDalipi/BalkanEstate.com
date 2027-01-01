@@ -31,13 +31,17 @@ export const cancelInvoice = async (id: string): Promise<IInvoice> => {
   throw wrongState();
 };
 
-export interface Refund { amount?: number; reason: string; outsidePolicy?: boolean }
+export interface Refund { askedOn?: Date; amount?: number; reason: string; outsidePolicy?: boolean }
 
-const checkPolicy = async (number: string, now: Date): Promise<void> => {
+const DAY = 86_400_000;
+
+const checkPolicy = async (number: string, askedOn: Date): Promise<void> => {
   const payment = await PaymentRecord.findOne({ storeTransactionId: paymentOfInvoice(number) });
   // Nothing was used yet: the time for a refund starts with the plan
   if (!payment) return;
-  const verdict = await refundVerdictOf(payment, now);
+  // A day without a time: it may be the day the plan started
+  if (askedOn.getTime() + DAY < payment.transactionDate.getTime()) throw AppError.badRequest('INVALID_FIELD', 'They cannot ask before the plan started.', 'askedOn');
+  const verdict = await refundVerdictOf(payment, askedOn);
   if (verdict.possible === false) throw new AppError(409, 'OUTSIDE_POLICY', 'The refund policy does not cover this payment.', undefined, { reason: verdict.reason });
 };
 
@@ -49,14 +53,14 @@ const takeBack = async (invoice: IInvoice, amount: number, reason: string, now: 
 };
 
 /** Writes the credit note and ends the plan. It moves no money: staff send it from their bank. */
-export const refundInvoice = async (id: string, { amount, reason, outsidePolicy }: Refund, now = new Date()): Promise<IInvoice> => {
+export const refundInvoice = async (id: string, { askedOn, amount, reason, outsidePolicy }: Refund, now = new Date()): Promise<IInvoice> => {
   const invoice = await findInvoice(id);
   if (invoice.status !== 'paid') throw wrongState();
   const amountMinor = amount === undefined ? invoice.amountMinor : toMinor(amount);
   if (amountMinor > invoice.amountMinor) throw AppError.badRequest('REFUND_TOO_HIGH', 'You cannot refund more than was paid.', 'amount');
-  if (!outsidePolicy) await checkPolicy(invoice.number, now);
+  if (!outsidePolicy) await checkPolicy(invoice.number, askedOn ?? now);
   await takeBack(invoice, fromMinor(amountMinor), reason, now);
-  const refund = { number: creditNoteNumber(invoice.number), at: now, amountMinor, reason };
+  const refund = { number: creditNoteNumber(invoice.number), at: now, askedOn, amountMinor, reason };
   const refunded = await Invoice.findOneAndUpdate({ _id: id, status: 'paid' }, { $set: { status: 'refunded', refund } }, { new: true });
   if (!refunded) throw wrongState();
   return refunded;

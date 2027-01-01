@@ -44,5 +44,11 @@ export interface Seller {
 /** What to tell staff after a change: whether something was emailed, and what they can send themselves. */
 export interface MailReport { mailed: Mailed; to: string; code?: string; pdf?: { invoice: Invoice; document: 'invoice' | 'credit-note' } }
 
+/** Whether the refund policy covers somebody who asked on this day (YYYY-MM-DD). The day they asked counts, not the day of the answer. */
+export const isRefundCovered = ({ plan }: Pick<Invoice, 'plan'>, askedOn: string): boolean => {
+  if (!plan || plan.refundPossible) return true;
+  return plan.noRefund === 'too_late' && !plan.refundRequestedAt && !!plan.refundUntil && !!askedOn && askedOn <= plan.refundUntil.slice(0, 10);
+};
+
 export const pagesOf = ({ total, pageSize }: Page<unknown>): number => Math.max(1, Math.ceil(total / pageSize));
 export const isOverdue = ({ status, dueAt }: Pick<Invoice, 'status' | 'dueAt'>, now = new Date()): boolean => status === 'open' && new Date(dueAt) < now;

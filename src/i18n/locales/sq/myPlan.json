@@ -192,6 +192,7 @@
       "too_late": "Koha për rimbursim mbaroi më {{date}}.",
       "not_first_purchase": "Rimbursimi vlen vetëm për planin e parë që blini, prandaj ky nuk ka.",
       "refunded_before": "Keni marrë tashmë një rimbursim. Secili mund të marrë vetëm një."
-    }
+    },
+    "email": "Ose na shkruani: {{address}}"
   }
 }

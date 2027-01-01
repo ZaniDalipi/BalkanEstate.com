@@ -275,7 +275,7 @@ Saving as `admin` asks for the password once more.
 - [ ] **84. Giving it back** · `admin` → *Answer the refund* → *Refund and end the plan*.
   **Expected:** the invoice says "Refunded", there is a credit note as PDF, and `free` has no plan any more. The site moves no money: you send it from your bank.
 - [ ] **85. Too late** · new start, 79 to 82 again, then `days 8`. `free` → *Cancel Plan*; `admin` → *Refund*.
-  **Expected:** `free` is told that the time is over and can't ask. The admin is told the same and can only refund with *Refund it anyway*.
+  **Expected:** `free` is told that the time is over and can't ask. The admin is told the same and can only refund with *Refund it anyway*, unless *Asked for it on* is set to a day within the 7 days (they emailed in time).
 - [ ] **86. A free code** · `admin` → *Free codes* → *New free code* for `buyer@try.test`, Buyer Pro Monthly. Use it as `buyer`.
   **Expected:** a code to copy; nothing was sent. The plan starts. *Cancel Plan* says nothing was paid, so there is no refund.
 - [ ] **87. Not the first plan** · `five` already paid for a plan. Make and use a code for `five` as in 80 to 82, then *Cancel Plan*.

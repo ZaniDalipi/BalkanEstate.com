@@ -1,7 +1,7 @@
 import mongoose, { Schema, type Document } from 'mongoose';
 import { INVOICE_STATUSES, type Customer, type InvoiceStatus, type Seller } from '../../domain/invoice';
 
-export interface InvoiceRefund { number: string; at: Date; amountMinor: number; reason: string }
+export interface InvoiceRefund { number: string; at: Date; askedOn?: Date; amountMinor: number; reason: string }
 
 /** One invoice, with everything that is printed on it as it was on that day. */
 export interface IInvoice extends Document<mongoose.Types.ObjectId> {
@@ -43,7 +43,7 @@ const customerSchema = new Schema<Customer>({
 }, { _id: false });
 
 const refundSchema = new Schema<InvoiceRefund>({
-  number: requiredText, at: { type: Date, required: true }, amountMinor: { type: Number, required: true, min: 1 }, reason: requiredText,
+  number: requiredText, at: { type: Date, required: true }, askedOn: Date, amountMinor: { type: Number, required: true, min: 1 }, reason: requiredText,
 }, { _id: false });
 
 const invoiceSchema = new Schema<IInvoice>({

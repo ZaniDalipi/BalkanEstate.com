@@ -12,7 +12,8 @@ While the website takes no online payments, people pay by bank transfer. Staff w
 
 The rules of the public refund policy are in `backend/src/modules/billing/domain/refundPolicy.ts`: the whole price within
 7 days (monthly) or 30 days (yearly), for the first plan somebody buys, once per person. Customers ask in the window that
-cancels a plan; staff get an alert and see the request on the invoice. Staff can refund outside the policy on purpose.
+cancels a plan; staff get an alert and see the request on the invoice. They can also email the refunds
+address; staff then enter the day the email arrived in *Refund*. The day they asked counts, not the day of the answer. Staff can refund outside the policy on purpose.
 
 A refund writes a credit note (`BE-<year>-0001-C`) and ends the plan, or stops a code nobody used. **It moves no money**:
 staff send it from the bank.

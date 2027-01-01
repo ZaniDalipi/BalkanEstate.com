@@ -47,7 +47,7 @@ describe('the rules of the forms', () => {
     const { name, email, dueDays, paidOn } = INVOICE_CHECKS;
     expect(problemsWith({ name: '', email: 'x', dueDays: '91', paidOn: '2999-01-01' }, { name, email, dueDays, paidOn })).toEqual({ name: 'required', email: 'email', dueDays: 'days', paidOn: 'date' });
     expect(paidOn(today())).toBeNull();
-    expect(problemsWith({ amount: '26', reason: 'ab' }, refundChecks(25))).toEqual({ amount: 'tooMuch', reason: 'short' });
+    expect(problemsWith({ askedOn: today(), amount: '26', reason: 'ab' }, refundChecks(25))).toEqual({ amount: 'tooMuch', reason: 'short' });
     expect(['0', '18', '31'].map(SELLER_CHECKS.vatRate)).toEqual([null, null, 'percent']);
   });
   it('knows when an open invoice is late', () => {
@@ -148,6 +148,21 @@ describe('Invoices & codes', () => {
     press('Refund and end the plan', dialog);
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
     expect(sent()[1][1].body).toEqual({ amount: 25, reason: 'Too expensive', outsidePolicy: true });
+  });
+
+  it('goes by the day their email arrived', async () => {
+    list = [paid({ plan: { startedAt: '2026-12-20T00:00:00Z', refundPossible: false, refundUntil: '2026-12-27T00:00:00Z', noRefund: 'too_late' } })];
+    change = () => ({ invoice: paid({ status: 'refunded' }), mailed: 'not_asked' });
+    show();
+    press('Refund', within(await screen.findByRole('listitem')));
+    expect(screen.getByLabelText('Refund it anyway')).toBeInTheDocument();
+    type(/Asked for it on/, '2026-12-27');
+    expect(screen.queryByLabelText('Refund it anyway')).toBeNull();
+    expect(screen.getByText(/The refund policy covers this payment until/)).toBeInTheDocument();
+    type(/Reason/, 'By email');
+    press('Refund and end the plan');
+    await waitFor(() => expect(sent()).toHaveLength(1));
+    expect(sent()[0][1].body).toEqual({ askedOn: '2026-12-27', amount: 25, reason: 'By email' });
   });
 
   it('makes a free code to copy', async () => {

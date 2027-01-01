@@ -50,7 +50,7 @@ describe('a code for a plan', () => {
 });
 
 describe('a refund', () => {
-  const offer: RefundOffer = { possible: true, amount: 25, currency: 'EUR', until: '2027-01-08T12:00:00Z' };
+  const offer: RefundOffer = { possible: true, amount: 25, currency: 'EUR', invoice: 'BE-2027-0001', until: '2027-01-08T12:00:00Z' };
 
   it('can be asked for while the policy allows it', async () => {
     apiRequest.mockResolvedValueOnce({ data: offer }).mockResolvedValueOnce({ data: { ...offer, requestedAt: '2027-01-02T12:00:00Z' } });
@@ -58,6 +58,8 @@ describe('a refund', () => {
     expect(screen.getByTestId('refund-loading')).toBeInTheDocument();
     expect(await screen.findByText(/You can get €25.00 back until/)).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText('Why? (optional)'), { target: { value: 'Not for me' } });
+    const mail = decodeURIComponent(screen.getByRole('link', { name: /Or email us: refunds@/ }).getAttribute('href') ?? '');
+    expect(mail).toMatch(/^mailto:refunds@.+subject=Refund Request BE-2027-0001&body=[^]*Amount: 25.00 EUR[^]*Reason: Not for me$/);
     fireEvent.click(screen.getByRole('button', { name: 'Ask for my money back' }));
     expect(await screen.findByRole('status')).toHaveTextContent('You asked for €25.00 back');
     expect(apiRequest).toHaveBeenLastCalledWith('/payments/refund-request', expect.objectContaining({ body: { note: 'Not for me' } }));

@@ -2,7 +2,9 @@ import React, { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { paths } from '@/src/app/router/paths';
 import { Button } from '@/src/shared/components/ui/Button';
+import { CONTACT_CONFIG } from '@/src/shared/config/contact';
 import { toIntlLocale } from '@/src/shared/utils/intlLocale';
+import { refundEmailLink } from '../../domain/refundEmail';
 import type { NoRefund } from '../../domain/refundOffer';
 import { usePlanDate } from '../hooks/usePlanDate';
 import { useRefund } from '../hooks/useRefund';
@@ -47,6 +49,9 @@ const RefundSection: React.FC<{ userId: string }> = ({ userId }) => {
           </div>
           {couldNotAsk && <p role="alert" className="text-red-700">{t('myPlan:refund.failed', 'This could not be sent. Try again in a moment.')}</p>}
           <Button type="button" fullWidth isLoading={isAsking} className="sm:min-h-[44px]" onClick={() => ask(note.trim())}>{t('myPlan:refund.ask', 'Ask for my money back')}</Button>
+          <a href={refundEmailLink(CONTACT_CONFIG.email.refunds, offer, note)} className="flex min-h-[44px] items-center justify-center text-center font-medium [overflow-wrap:anywhere] underline">
+            {t('myPlan:refund.email', { address: CONTACT_CONFIG.email.refunds, defaultValue: 'Or email us: {{address}}' })}
+          </a>
         </div>
       )}
       <a href={paths.refund()} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-[44px] items-center font-medium underline">{t('myPlan:refund.policy', 'Read the refund policy')}</a>

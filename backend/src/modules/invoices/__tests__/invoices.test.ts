@@ -162,6 +162,22 @@ describe('a refund', () => {
     expect((await asAdmin('post', `/${id}/refund`, { reason: 'Kind', amount: 10, outsidePolicy: true })).body.invoice.refund.amount).toBe(10);
   });
 
+  it('counts the day they asked, not the day staff answer', async () => {
+    const { id } = await started();
+    const ago = (days: number) => new Date(Date.now() - days * DAY).toISOString();
+    await PaymentRecord.updateOne({}, { $set: { transactionDate: new Date(ago(9)) } });
+    expect((await asAdmin('post', `/${id}/refund`, { reason: 'By email', askedOn: ago(12) })).body).toMatchObject({ code: 'INVALID_FIELD', field: 'askedOn' });
+    expect((await asAdmin('post', `/${id}/refund`, { reason: 'By email', askedOn: ago(1) })).body.code).toBe('OUTSIDE_POLICY');
+    expect((await asAdmin('post', `/${id}/refund`, { reason: 'By email', askedOn: ago(4) })).body.invoice.status).toBe('refunded');
+  });
+
+  it('keeps a request made on the site in time, however late the answer', async () => {
+    const { id } = await started();
+    await PaymentRecord.updateOne({}, { $set: { transactionDate: new Date(Date.now() - 9 * DAY), refundRequestedAt: new Date(Date.now() - 4 * DAY) } });
+    expect((await asAdmin('get', '')).body.items[0].plan).toMatchObject({ refundPossible: true });
+    expect((await asAdmin('post', `/${id}/refund`, { reason: 'Asked in time' })).body.invoice.status).toBe('refunded');
+  });
+
   it('stops a code nobody used', async () => {
     const { id, code } = await paidInvoice();
     expect((await asAdmin('post', `/${id}/refund`, { reason: 'Changed their mind' })).status).toBe(200);

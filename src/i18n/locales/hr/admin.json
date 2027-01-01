@@ -2457,7 +2457,9 @@
       "amount": "Iznos za povrat (€)",
       "reason": "Razlog (vidite ga samo vi)",
       "byHand": "Ova stranica ne prebacuje novac. Pošaljite ga iz svoje banke na račun s kojeg je kupac platio.",
-      "amountHint": "Plaćeno je {{amount}}."
+      "amountHint": "Plaćeno je {{amount}}.",
+      "askedOn": "Zatraženo dana",
+      "askedOnHint": "Dan kad je stigla njihova e-poruka. Pravila o povratu računaju taj dan."
     },
     "seller": {
       "intro": "Ispisuje se na svakom novom računu. Već napisani računi ostaju isti. Pitajte svog računovođu što vaši računi moraju sadržavati.",

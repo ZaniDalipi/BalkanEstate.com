@@ -192,6 +192,7 @@
       "too_late": "Timpul pentru rambursare s-a încheiat la {{date}}.",
       "not_first_purchase": "Rambursarea este doar pentru primul plan cumpărat, deci acesta nu are.",
       "refunded_before": "Ați primit deja o rambursare. Fiecare poate primi una."
-    }
+    },
+    "email": "Sau scrieți-ne: {{address}}"
   }
 }

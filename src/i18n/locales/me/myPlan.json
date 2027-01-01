@@ -192,6 +192,7 @@
       "too_late": "Vrijeme za povraćaj novca završilo je {{date}}.",
       "not_first_purchase": "Novac se vraća samo za prvi plan koji kupite, pa za ovaj nema povrata.",
       "refunded_before": "Već ste dobili povraćaj novca. Svako ga može dobiti jednom."
-    }
+    },
+    "email": "Ili nam pišite: {{address}}"
   }
 }

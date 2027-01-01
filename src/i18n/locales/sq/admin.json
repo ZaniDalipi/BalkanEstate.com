@@ -2465,7 +2465,9 @@
       "amount": "Shuma për t'u kthyer (€)",
       "reason": "Arsyeja (e shihni vetëm ju)",
       "byHand": "Kjo faqe nuk i lëviz paratë. Dërgojini nga banka juaj në llogarinë nga e cila pagoi klienti.",
-      "amountHint": "U paguan {{amount}}."
+      "amountHint": "U paguan {{amount}}.",
+      "askedOn": "E kërkoi më",
+      "askedOnHint": "Dita kur mbërriti emaili. Politika e rimbursimit e llogarit këtë ditë."
     },
     "seller": {
       "intro": "Shtypen në çdo faturë të re. Faturat e shkruara mbeten siç janë. Pyesni kontabilistin tuaj se çfarë duhet të kenë faturat tuaja.",
