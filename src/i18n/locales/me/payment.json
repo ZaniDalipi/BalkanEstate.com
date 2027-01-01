@@ -62,7 +62,7 @@
     "secureCheckout": "Sigurno plaćanje",
     "secureCheckoutDescription": "Završite kupovinu na našem sigurnom partneru za plaćanje",
     "secureExternalPayment": "Sigurno eksterno plaćanje",
-    "secureExternalPaymentDescription": "You'll be redirected to our secure payment partner to complete your purchase. We never store your card details - they're handled entirely by our certified payment processor.",
+    "secureExternalPaymentDescription": "Bićete preusmjereni na našeg sigurnog partnera za plaćanje da završite kupovinu. Nikada ne čuvamo podatke o vašoj kartici.",
     "freeSubscriptionActivated": "Besplatna pretplata aktivirana",
     "freeSubscriptionDescription": "Vaš kod za popust daje 100% popusta! Kliknite dugme ispod da odmah aktivirate besplatnu pretplatu. Nije potrebno plaćanje.",
     "continueToPayment": "Nastavi na plaćanje",
@@ -132,7 +132,7 @@
     "waitingTitle": "Čeka se plaćanje",
     "waitingMessage": "Završite plaćanje u iskačućem prozoru. Stranica će se automatski ažurirati nakon potvrde.",
     "subscriptionInfo": "Informacije o pretplati",
-    "autoRenewal": "Pretplata će se automatski obnavljati na kraju svakog obračunskog perioda",
+    "autoRenewal": "Vaš plan se ne obnavlja automatski: završava se ako ne platite novi period",
     "renewalReminder": "Dobićete podsjetnik e-mailom 7 dana prije obnove",
     "cancelAnytime": "Možete otkazati u bilo kom trenutku u podešavanjima naloga",
     "cancel": "Otkaži i zatvori",
@@ -147,7 +147,7 @@
   },
   "taxNotice": {
     "title": "Mogu se primijeniti porezi",
-    "description": "Konačna cijena može uključivati PDV/poreze prema vašoj lokaciji. Paysera automatski obrađuje poreske obaveze."
+    "description": "Konačna cijena može uključivati PDV/poreze prema vašoj lokaciji."
   },
   "ui": {
     "paymentSuccess": {

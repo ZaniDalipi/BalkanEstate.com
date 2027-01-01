@@ -28,7 +28,7 @@
       "emailLabel": "Διεύθυνση Email",
       "emailPlaceholder": "εσείς@παράδειγμα.com",
       "continueToPayment": "Συνέχεια στην Πληρωμή",
-      "securePayment": "Ασφαλής πληρωμή μέσω Stripe"
+      "securePayment": "Ασφαλής πληρωμή"
     }
   },
   "sellerPlan": {
@@ -372,7 +372,7 @@
     "processing": "Επεξεργασία πληρωμής...",
     "success": "Επιτυχής πληρωμή!",
     "error": "Αποτυχία πληρωμής",
-    "securePayment": "Ασφαλής πληρωμή μέσω Stripe",
+    "securePayment": "Ασφαλής πληρωμή",
     "cardDetails": "Στοιχεία Κάρτας",
     "payNow": "Πληρωμή Τώρα",
     "cancel": "Ακύρωση"

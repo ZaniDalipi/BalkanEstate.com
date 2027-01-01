@@ -62,7 +62,7 @@
     "secureCheckout": "Secure Checkout",
     "secureCheckoutDescription": "Complete your purchase on our secure payment partner",
     "secureExternalPayment": "Secure External Payment",
-    "secureExternalPaymentDescription": "You'll be redirected to our secure payment partner (Paysera) to complete your purchase. We never store your card details - they're handled entirely by our certified payment processor.",
+    "secureExternalPaymentDescription": "You'll be redirected to our secure payment partner to complete your purchase. We never store your card details.",
     "freeSubscriptionActivated": "Free Subscription Activated",
     "freeSubscriptionDescription": "Your discount code provides 100% off! Click the button below to activate your free subscription immediately. No payment required.",
     "freeSubscriptionReady": "Free Subscription Ready",
@@ -125,7 +125,7 @@
     "waitingTitle": "Waiting for Payment",
     "waitingMessage": "Complete your payment in the popup window. This page will update automatically once your payment is confirmed.",
     "subscriptionInfo": "Subscription Information",
-    "autoRenewal": "Your subscription will automatically renew at the end of each billing period",
+    "autoRenewal": "Your plan does not renew automatically: it ends unless you pay for a new period",
     "renewalReminder": "You will receive a reminder email 7 days before renewal",
     "cancelAnytime": "You can cancel anytime from your account settings",
     "cancel": "Cancel and Close",
@@ -140,7 +140,7 @@
   },
   "taxNotice": {
     "title": "Taxes May Apply",
-    "description": "The final price at checkout may include applicable VAT/taxes based on your location. Paysera handles all tax compliance automatically."
+    "description": "The final price may include applicable VAT/taxes based on your location."
   },
   "termsAcceptance": {
     "text": "I agree to the",

@@ -285,11 +285,11 @@
   },
   "legal": {
     "title": "Sigurna plaćanja i politike",
-    "description": "Sva plaćanja se sigurno obrađuju preko Paysera. Pretplatom prihvatate naše politike:",
+    "description": "Plaćate bankovnim transferom, prema fakturi koju vam pošaljemo. Pretplatom prihvatate naše politike:",
     "termsOfService": "Uslovi korišćenja",
     "privacyPolicy": "Politika privatnosti",
     "refundPolicy": "Politika povrata",
-    "providerNote": "Plaćanja obrađuje Paysera. PDV/porezi uključeni đe je primjenjivo."
+    "providerNote": "Plaćanja i povraćaje obrađujemo sami. PDV/porezi uključeni đe je primjenjivo."
   },
   "duration": {
     "7days": "7 dana",

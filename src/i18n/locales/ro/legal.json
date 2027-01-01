@@ -93,7 +93,6 @@
     "thirdParty": {
       "title": "Servicii ale terților",
       "text": "Utilizăm următoarele servicii ale terților:",
-      "stripe": "Procesare plăți prin procesatorul nostru de plăți.",
       "analytics": "Analiză web pentru înțelegerea comportamentului utilizatorilor.",
       "cloudflare": "Servicii de securitate și performanță.",
       "aws": "Găzduire cloud și servicii de stocare.",
@@ -172,11 +171,6 @@
       "cancel": "Puteți anula abonamentul în orice moment prin setările contului",
       "refund": "Rambursările sunt disponibile în termen de 7 zile (lunar) sau 30 de zile (anual) de la cumpărare dacă nu sunteți mulțumit (consultați Politica noastră de rambursare)",
       "price": "Putem modifica prețurile abonamentelor cu preaviz de 30 de zile",
-      "paysera": {
-        "title": "Procesarea plăților",
-        "text": "Când faceți o achiziție, efectuați o tranzacție cu furnizorul nostru de servicii de plată Paysera, care gestionează procesarea plăților, facturarea, conformitatea TVA/impozite și rambursările.",
-        "buyerTerms": "Prin efectuarea unei achiziții, acceptați și Termenii de utilizare Paysera."
-      },
       "provider": {
         "title": "Plăți și rambursări",
         "howToPay": "Îți plătești planul prin transfer bancar, pe baza facturii pe care ți-o trimitem. Când plata ta a ajuns, îți trimitem un cod care pornește planul.",

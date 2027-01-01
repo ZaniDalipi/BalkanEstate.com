@@ -28,7 +28,7 @@
       "emailLabel": "Е-пошта",
       "emailPlaceholder": "вие@пример.com",
       "continueToPayment": "Продолжи на Плаќање",
-      "securePayment": "Безбедно плаќање преку Stripe"
+      "securePayment": "Безбедно плаќање"
     }
   },
   "sellerPlan": {
@@ -372,7 +372,7 @@
     "processing": "Обработка на плаќање...",
     "success": "Плаќањето успешно!",
     "error": "Плаќањето неуспешно",
-    "securePayment": "Безбедно плаќање преку Stripe",
+    "securePayment": "Безбедно плаќање",
     "cardDetails": "Детали за Картичка",
     "payNow": "Плати Сега",
     "cancel": "Откажи"

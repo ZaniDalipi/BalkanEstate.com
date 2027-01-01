@@ -69,7 +69,7 @@
     "secureCheckout": "Finalizare securizată",
     "secureCheckoutDescription": "Finalizează achiziția prin partenerul nostru de plăți securizat",
     "secureExternalPayment": "Plată externă securizată",
-    "secureExternalPaymentDescription": "Vei fi redirecționat către partenerul nostru de plăți securizat (Paysera) pentru a finaliza achiziția. Nu stocăm niciodată datele cardului tău - sunt gestionate integral de procesatorul nostru de plăți certificat.",
+    "secureExternalPaymentDescription": "Vei fi redirecționat către partenerul nostru de plăți securizat pentru a finaliza achiziția. Nu stocăm niciodată datele cardului tău.",
     "freeSubscriptionActivated": "Abonament gratuit activat",
     "freeSubscriptionDescription": "Codul tău de reducere oferă 100% reducere! Apasă butonul de mai jos pentru a-ți activa imediat abonamentul gratuit. Nu este necesară plata.",
     "freeSubscriptionReady": "Abonament gratuit pregătit",
@@ -132,7 +132,7 @@
     "waitingTitle": "Se așteaptă plata",
     "waitingMessage": "Finalizează plata în fereastra pop-up. Această pagină se va actualiza automat după confirmarea plății.",
     "subscriptionInfo": "Informații despre abonament",
-    "autoRenewal": "Abonamentul tău se va reînnoi automat la sfârșitul fiecărei perioade de facturare",
+    "autoRenewal": "Planul tău nu se reînnoiește automat: se încheie dacă nu plătești pentru o nouă perioadă",
     "renewalReminder": "Vei primi un email de reamintire cu 7 zile înainte de reînnoire",
     "cancelAnytime": "Poți anula oricând din setările contului",
     "cancel": "Anulează și închide",
@@ -147,7 +147,7 @@
   },
   "taxNotice": {
     "title": "Se pot aplica taxe",
-    "description": "Prețul final poate include TVA/taxe aplicabile în funcție de locația ta. Paysera gestionează automat conformitatea fiscală."
+    "description": "Prețul final poate include TVA/taxe aplicabile în funcție de locația ta."
   },
   "ui": {
     "paymentSuccess": {

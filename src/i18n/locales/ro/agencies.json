@@ -295,7 +295,6 @@
     "fullAnalytics": "Analiză completă",
     "payNow": "Plătește",
     "processing": "Se procesează...",
-    "stripeSecure": "Plățile sunt procesate în siguranță de Stripe",
     "error": "Inițierea plății a eșuat. Te rugăm să încerci din nou.",
     "activateFree": "Activează gratuit"
   },

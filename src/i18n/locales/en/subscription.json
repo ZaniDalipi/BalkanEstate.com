@@ -28,7 +28,7 @@
       "emailLabel": "Email Address",
       "emailPlaceholder": "you@example.com",
       "continueToPayment": "Continue to Payment",
-      "securePayment": "Secure payment powered by Paysera"
+      "securePayment": "Secure payment"
     }
   },
   "sellerPlan": {
@@ -370,7 +370,7 @@
     "processing": "Processing payment...",
     "success": "Payment successful!",
     "error": "Payment failed",
-    "securePayment": "Secure payment powered by Paysera",
+    "securePayment": "Secure payment",
     "cardDetails": "Card Details",
     "payNow": "Pay Now",
     "cancel": "Cancel"

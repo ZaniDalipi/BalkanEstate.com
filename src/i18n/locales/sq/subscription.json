@@ -28,7 +28,7 @@
       "emailLabel": "Adresa Email",
       "emailPlaceholder": "ju@shembull.com",
       "continueToPayment": "Vazhdo te Pagesa",
-      "securePayment": "Pagesë e sigurt e mundësuar nga Stripe"
+      "securePayment": "Pagesë e sigurt"
     }
   },
   "sellerPlan": {
@@ -372,7 +372,7 @@
     "processing": "Duke përpunuar pagesën...",
     "success": "Pagesa u krye me sukses!",
     "error": "Pagesa dështoi",
-    "securePayment": "Pagesë e sigurt e mundësuar nga Stripe",
+    "securePayment": "Pagesë e sigurt",
     "cardDetails": "Detajet e Kartës",
     "payNow": "Paguaj Tani",
     "cancel": "Anulo"

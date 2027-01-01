@@ -14,7 +14,7 @@
     "emailAddress": "Adresă Email",
     "emailPlaceholder": "dvs@exemplu.com",
     "continueToPayment": "Continuă către Plată",
-    "securePayment": "Plată securizată prin Stripe",
+    "securePayment": "Plată securizată",
     "loadingPlans": "Se încarcă planurile...",
     "sellerPromotion": {
       "title": "Planuri de promovare a anunțurilor",

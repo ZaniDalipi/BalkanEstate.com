@@ -33,7 +33,7 @@
       "emailLabel": "Имейл адрес",
       "emailPlaceholder": "vie@primer.com",
       "continueToPayment": "Продължи към плащане",
-      "securePayment": "Сигурно плащане чрез Paysera"
+      "securePayment": "Сигурно плащане"
     }
   },
   "sellerPlan": {

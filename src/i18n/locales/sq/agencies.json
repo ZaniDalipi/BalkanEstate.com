@@ -259,7 +259,6 @@
     "fullAnalytics": "Analitikë e plotë",
     "payNow": "Paguaj",
     "processing": "Duke u përpunuar...",
-    "stripeSecure": "Pagesat përpunohen në mënyrë të sigurt nga Stripe",
     "error": "Nisja e pagesës dështoi. Ju lutemi provoni përsëri.",
     "activateFree": "Aktivizo falas"
   },

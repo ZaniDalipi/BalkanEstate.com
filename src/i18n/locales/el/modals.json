@@ -14,7 +14,7 @@
     "emailAddress": "Διεύθυνση Email",
     "emailPlaceholder": "you@example.com",
     "continueToPayment": "Συνέχεια στην Πληρωμή",
-    "securePayment": "Ασφαλής πληρωμή μέσω Stripe",
+    "securePayment": "Ασφαλής πληρωμή",
     "loadingPlans": "Φόρτωση πλάνων...",
     "sellerPromotion": {
       "title": "Πακέτα προώθησης αγγελιών",

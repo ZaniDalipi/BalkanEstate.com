@@ -231,11 +231,11 @@
   },
   "legal": {
     "title": "Secure Payments & Policies",
-    "description": "All payments are processed securely by Paysera. By subscribing, you agree to our policies:",
+    "description": "You pay by bank transfer, using the invoice we send you. By subscribing, you agree to our policies:",
     "termsOfService": "Terms of Service",
     "privacyPolicy": "Privacy Policy",
     "refundPolicy": "Refund Policy",
-    "providerNote": "Payments handled by Paysera. VAT/taxes included where applicable."
+    "providerNote": "We handle payments and refunds ourselves. VAT/taxes included where applicable."
   },
   "duration": {
     "7days": "7 days",

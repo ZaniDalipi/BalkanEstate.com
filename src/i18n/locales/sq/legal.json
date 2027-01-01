@@ -93,7 +93,6 @@
     "thirdParty": {
       "title": "Shërbimet e Palëve të Treta",
       "text": "Përdorim shërbimet e mëposhtme të palëve të treta që mund të përpunojnë të dhënat tuaja:",
-      "stripe": "Përpunimi i pagesave. Procesori ynë i pagesave përpunon informacionin tuaj të pagesës në mënyrë të sigurt. Ne nuk ruajmë detajet e plota të kartës suaj të kreditit.",
       "analytics": "Analitika e faqes për të kuptuar sjelljen e përdoruesve dhe përmirësuar shërbimet tona. Përdorim anonimizimin e IP.",
       "cloudflare": "Shërbime sigurie dhe performancë duke përfshirë mbrojtjen DDoS dhe shpërndarjen e përmbajtjes.",
       "aws": "Shërbime pritjeje dhe ruajtjeje në cloud. Të dhënat ruhen në qendrat e të dhënave të BE.",
@@ -172,11 +171,6 @@
       "cancel": "Mund të anuloni abonimin tuaj në çdo kohë përmes cilësimeve të llogarisë",
       "refund": "Rimbursimet janë të disponueshme brenda 7 ditëve (mujore) ose 30 ditëve (vjetore) nga blerja nëse nuk jeni të kënaqur (shih Politikën tonë të Rimbursimit)",
       "price": "Mund të ndryshojmë çmimet e abonimit me 30 ditë njoftim",
-      "paysera": {
-        "title": "Përpunimi i Pagesave",
-        "text": "Kur bëni një blerje, po kryeni transaksion me ofruesin tonë të shërbimeve të pagesave Paysera, i cili menaxhon përpunimin e pagesave, faturimin, përputhshmërinë me TVSH/taksat dhe rimbursimet.",
-        "buyerTerms": "Duke bërë një blerje, pranoni gjithashtu Kushtet e Përdorimit të Paysera."
-      },
       "provider": {
         "title": "Pagesat dhe rimbursimet",
         "howToPay": "Planin e paguani me transfertë bankare, sipas faturës që ju dërgojmë. Kur pagesa juaj të ketë mbërritur, ju dërgojmë një kod që nis planin tuaj.",

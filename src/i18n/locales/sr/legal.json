@@ -93,7 +93,6 @@
     "thirdParty": {
       "title": "Usluge trećih strana",
       "text": "Koristimo sledeće usluge trećih strana koje mogu obrađivati vaše podatke:",
-      "stripe": "Obrada plaćanja. Naš procesor plaćanja bezbedno obrađuje vaše informacije o plaćanju. Mi ne čuvamo potpune detalje vaše kreditne kartice.",
       "analytics": "Veb analitika za razumevanje ponašanja korisnika i poboljšanje naših usluga. Koristimo IP anonimizaciju.",
       "cloudflare": "Bezbednosne i performansne usluge uključujući DDoS zaštitu i isporuku sadržaja.",
       "aws": "Cloud hosting i usluge skladištenja. Podaci se čuvaju u EU data centrima.",
@@ -172,11 +171,6 @@
       "cancel": "Možete otkazati pretplatu u bilo kom trenutku putem podešavanja naloga",
       "refund": "Povraćaji su dostupni u roku od 7 dana (mesečno) ili 30 dana (godišnje) od kupovine ako niste zadovoljni (pogledajte našu Politiku povraćaja)",
       "price": "Možemo promeniti cene pretplate uz obaveštenje od 30 dana",
-      "paysera": {
-        "title": "Obrada plaćanja",
-        "text": "Kada izvršite kupovinu, obavljate transakciju sa našim pružaocem usluga plaćanja Paysera, koji upravlja obradom plaćanja, fakturisanjem, usklađenošću sa PDV-om/porezima i povraćajima.",
-        "buyerTerms": "Kupovinom takođe prihvatate Uslove korišćenja usluge Paysera."
-      },
       "provider": {
         "title": "Плаћања и повраћаји",
         "howToPay": "План плаћате банковним трансфером, према фактури коју вам пошаљемо. Када ваша уплата стигне, шаљемо вам код који покреће ваш план.",

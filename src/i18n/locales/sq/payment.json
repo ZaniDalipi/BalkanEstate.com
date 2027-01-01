@@ -62,7 +62,7 @@
     "secureCheckout": "Pagesë e Sigurt",
     "secureCheckoutDescription": "Përfundoni blerjen tuaj te partneri ynë i sigurt i pagesës",
     "secureExternalPayment": "Pagesë e Jashtme e Sigurt",
-    "secureExternalPaymentDescription": "Do të ridrejtoheni te partneri ynë i sigurt i pagesës për të përfunduar blerjen tuaj. Ne nuk ruajmë kurrë detajet e kartës suaj - ato menaxhohen tërësisht nga procesori ynë i certifikuar i pagesave.",
+    "secureExternalPaymentDescription": "Do të ridrejtoheni te partneri ynë i sigurt i pagesës për të përfunduar blerjen. Ne nuk i ruajmë kurrë të dhënat e kartës suaj.",
     "freeSubscriptionActivated": "Abonimi Falas i Aktivizuar",
     "freeSubscriptionDescription": "Kodi juaj i zbritjes ofron 100% ulje! Klikoni butonin më poshtë për të aktivizuar abonimin tuaj falas menjëherë. Nuk kërkohet pagesë.",
     "continueToPayment": "Vazhdoni në Pagesë",
@@ -132,7 +132,7 @@
     "waitingTitle": "Në pritje të pagesës",
     "waitingMessage": "Përfundoni pagesën në dritaren që u hap. Kjo faqe do të përditësohet automatikisht pasi pagesa të konfirmohet.",
     "subscriptionInfo": "Informacion për abonimin",
-    "autoRenewal": "Abonimi juaj do të rinovohet automatikisht në fund të çdo periudhe faturimi",
+    "autoRenewal": "Plani juaj nuk rinovohet automatikisht: ai përfundon nëse nuk paguani për një periudhë të re",
     "renewalReminder": "Do të merrni një email kujtese 7 ditë para rinovimit",
     "cancelAnytime": "Mund ta anuloni në çdo kohë nga cilësimet e llogarisë",
     "cancel": "Anulo dhe mbyll",
@@ -147,7 +147,7 @@
   },
   "taxNotice": {
     "title": "Mund të aplikohen taksa",
-    "description": "Çmimi përfundimtar në pagesë mund të përfshijë TVSH/taksa sipas vendndodhjes suaj. Paysera menaxhon automatikisht të gjitha detyrimet tatimore."
+    "description": "Çmimi përfundimtar mund të përfshijë TVSH/taksa sipas vendndodhjes suaj."
   },
   "ui": {
     "paymentSuccess": {

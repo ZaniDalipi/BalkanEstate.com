@@ -260,7 +260,6 @@
     "fullAnalytics": "Potpuna analitika",
     "payNow": "Plati",
     "processing": "Obrađuje se...",
-    "stripeSecure": "Plaćanja bezbjedno obrađuje Stripe",
     "error": "Pokretanje plaćanja nije uspjelo. Pokušajte ponovo.",
     "activateFree": "Aktiviraj besplatno"
   },
