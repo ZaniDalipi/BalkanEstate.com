@@ -171,6 +171,7 @@ describe('a free code', () => {
     await redeem(body.code.code);
     expect(await offer()).toMatchObject({ possible: false, reason: 'nothing_paid' });
     expect((await asAdmin('get', '/free-codes')).body.items[0].state).toBe('used');
+    expect((await redeem(body.code.code)).body.code).toBe('CODE_USED_UP');
     expect((await asAdmin('post', `/free-codes/${body.code.id}/send`)).status).toBe(409);
   });
 

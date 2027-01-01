@@ -62,5 +62,6 @@ export const redeemPlanCode = async (userId: string, discountCode: string) => {
   if (code && !code.onlyPlan) throw AppError.badRequest('CODE_NEEDS_PLAN', 'Choose a plan first and enter this code there.', 'discountCode');
   // Refuses, and counts the guess
   if (!code?.onlyPlan) await usableCode(discountCode, { userId, productId: '', priceMinor: 0 });
+  if (code && code.usedCount >= code.usageLimit) throw AppError.badRequest('CODE_USED_UP', 'This code has already been used', 'discountCode');
   return startFreeSubscription(userId, { productId: code?.onlyPlan ?? '', discountCode });
 };
