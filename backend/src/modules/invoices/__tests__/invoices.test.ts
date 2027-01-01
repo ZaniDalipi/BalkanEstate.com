@@ -32,7 +32,8 @@ let mailWorks: boolean;
 const asAdmin = (method: 'get' | 'post' | 'put', path: string, body: object = {}) => request(app)[method](`/admin/invoices${path}`).set(admin.auth).send(body);
 const redeem = (discountCode: string, who = buyer) => request(app).post('/payments/redeem-code').set(who.auth).send({ discountCode });
 const offer = async (who = buyer) => (await request(app).get('/payments/refund').set(who.auth)).body.data;
-const paidInvoice = async (more: object = {}) => (await asAdmin('post', '', { ...CUSTOMER, paidOn: new Date().toISOString(), send: true, ...more })).body.invoice;
+const sendNow = (id: string) => asAdmin('post', `/${id}/send`);
+const paidInvoice = async (more: object = {}) => (await asAdmin('post', '', { ...CUSTOMER, paidOn: new Date().toISOString(), ...more })).body.invoice;
 
 beforeEach(async () => {
   await Product.create([
@@ -61,11 +62,13 @@ describe('company details', () => {
 });
 
 describe('an invoice before the payment', () => {
-  it('goes out as a PDF, without a code', async () => {
-    const { body, status } = await asAdmin('post', '', { ...CUSTOMER, send: true });
+  it('is sent only when somebody asks for it, as a PDF without a code', async () => {
+    const { body, status } = await asAdmin('post', '', CUSTOMER);
     expect(status).toBe(201);
-    expect(body).toMatchObject({ mailed: 'sent', invoice: { number: expect.stringMatching(/^BE-\d{4}-0001$/), status: 'open', amount: 25, currency: 'EUR' } });
+    expect(body).toMatchObject({ mailed: 'not_asked', invoice: { number: expect.stringMatching(/^BE-\d{4}-0001$/), status: 'open', amount: 25, currency: 'EUR' } });
     expect(body.invoice.code).toBeUndefined();
+    expect(mails).toEqual([]);
+    expect((await sendNow(body.invoice.id)).body.mailed).toBe('sent');
     const [mail] = mails;
     expect(mail.to).toBe('ana@example.com');
     expect(mail.attachments?.[0].filename).toBe(`invoice-${body.invoice.number}.pdf`);
@@ -93,15 +96,17 @@ describe('an invoice before the payment', () => {
 
   it('stays when the email fails, and says so', async () => {
     mailWorks = false;
-    const { body } = await asAdmin('post', '', { ...CUSTOMER, send: true });
+    const { body } = await sendNow((await asAdmin('post', '', CUSTOMER)).body.invoice.id);
     expect(body).toMatchObject({ mailed: 'failed', invoice: { status: 'open' } });
     expect(body.invoice.sentAt).toBeUndefined();
   });
 });
 
 describe('the code of a paid invoice', () => {
-  it('is emailed and starts the plan as paid, with one receipt only', async () => {
-    const { code, number } = await paidInvoice();
+  it('is emailed on request and starts the plan as paid, with one receipt only', async () => {
+    const { id, code, number } = await paidInvoice();
+    expect(mails).toEqual([]);
+    await sendNow(id);
     expect(mails[0].text).toContain(code);
     mails = [];
     expect((await redeem(code.toLowerCase())).body).toMatchObject({ success: true, subscription: { plan: 'pro_monthly' } });
@@ -138,8 +143,10 @@ describe('a refund', () => {
     expect(await User.findById(buyer.id)).toMatchObject({ isSubscribed: true });
 
     mails = [];
-    const { body } = await asAdmin('post', `/${id}/refund`, { reason: 'Asked in time', send: true });
-    expect(body).toMatchObject({ mailed: 'sent', invoice: { status: 'refunded', refund: { amount: 25 } } });
+    const { body } = await asAdmin('post', `/${id}/refund`, { reason: 'Asked in time' });
+    expect(body).toMatchObject({ mailed: 'not_asked', invoice: { status: 'refunded', refund: { amount: 25 } } });
+    expect(mails).toEqual([]);
+    await sendNow(id);
     expect(mails[mails.length - 1]?.attachments?.[0].filename).toMatch(/^credit-note-/);
     expect(await User.findById(buyer.id)).toMatchObject({ isSubscribed: false });
     expect((await asAdmin('post', `/${id}/refund`, { reason: 'Again' })).status).toBe(409);
@@ -164,9 +171,11 @@ describe('a refund', () => {
 });
 
 describe('a free code', () => {
-  it('is emailed without an invoice, and is never refunded', async () => {
-    const { body } = await asAdmin('post', '/free-codes', { ...CUSTOMER, send: true });
-    expect(body).toMatchObject({ mailed: 'sent', code: { state: 'ready', planName: 'Pro Monthly' } });
+  it('is emailed on request without an invoice, and is never refunded', async () => {
+    const { body } = await asAdmin('post', '/free-codes', CUSTOMER);
+    expect(body).toMatchObject({ mailed: 'not_asked', code: { state: 'ready', planName: 'Pro Monthly' } });
+    expect(mails).toEqual([]);
+    expect((await asAdmin('post', `/free-codes/${body.code.id}/send`)).body.mailed).toBe('sent');
     expect(mails[0].attachments).toBeUndefined();
     await redeem(body.code.code);
     expect(await offer()).toMatchObject({ possible: false, reason: 'nothing_paid' });

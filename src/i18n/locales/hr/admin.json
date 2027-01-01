@@ -2370,7 +2370,6 @@
     "copy": "Kopiraj kod",
     "copyFailed": "Označite kod i kopirajte ga ručno.",
     "card": {
-      "notSent": "Još nije poslano e-poštom",
       "overdue": "Rok je prošao",
       "paid": "Označi kao plaćeno",
       "answerRefund": "Odgovori na povrat",
@@ -2402,8 +2401,7 @@
       "title": "Novi besplatni kod",
       "save": "Izradi kod",
       "validDays": "Dana za korištenje koda",
-      "validDaysHint": "1 do 365 dana. Sam plan traje puno vrijeme.",
-      "send": "Pošalji kod e-poštom sada"
+      "validDaysHint": "1 do 365 dana. Sam plan traje puno vrijeme."
     },
     "noCodes": "Još nema besplatnih kodova.",
     "search": "Traži po broju, imenu ili e-pošti",
@@ -2411,7 +2409,7 @@
     "all": "Svi",
     "needSeller": "Prije prvog računa unesite podatke o tvrtki i banci. Ispisuju se na svakom računu.",
     "fillIn": "Unesi podatke",
-    "intro": "Pošaljite račun, označite ga kao plaćen kad novac stigne u banku, i kupac dobiva kod koji pokreće plan.",
+    "intro": "Izradite račun, preuzmite PDF i pošaljite ga sami. Kad novac stigne u banku, označite račun kao plaćen i pošaljite kupcu kod koji pokreće plan.",
     "new": {
       "title": "Novi račun",
       "save": "Izradi račun"
@@ -2441,11 +2439,7 @@
       "reference": "Bankovna referenca (nije obavezno)",
       "dueDays": "Dana za plaćanje",
       "dueDaysHint": "1 do 90 dana",
-      "note": "Napomena na računu (nije obavezno)",
-      "sendPaid": "Pošalji račun i kod e-poštom sada",
-      "sendOpen": "Pošalji račun e-poštom sada",
-      "message": "Vaše riječi u e-poruci (nije obavezno)",
-      "messageHint": "Ostatak e-poruke i PDF su na engleskom."
+      "note": "Napomena na računu (nije obavezno)"
     },
     "paid": {
       "title": "Novac je stigao",
@@ -2463,7 +2457,6 @@
       "amount": "Iznos za povrat (€)",
       "reason": "Razlog (vidite ga samo vi)",
       "byHand": "Ova stranica ne prebacuje novac. Pošaljite ga iz svoje banke na račun s kojeg je kupac platio.",
-      "send": "Pošalji odobrenje e-poštom sada",
       "amountHint": "Plaćeno je {{amount}}."
     },
     "seller": {
@@ -2522,7 +2515,7 @@
     },
     "mail": {
       "sent": "Spremljeno i poslano na {{to}}.",
-      "not_asked": "Spremljeno. Ništa nije poslano e-poštom.",
+      "not_asked": "Spremljeno. Kupcu ništa nije poslano; šaljete sami.",
       "failed": "Spremljeno, ali e-poruka za {{to}} nije otišla. Pokušajte ponovno ili je pošaljite sami.",
       "not_set_up": "Spremljeno, ali ova stranica još ne može slati e-poštu. Preuzmite PDF ili kopirajte kod i pošaljite ga sami."
     },
@@ -2530,6 +2523,7 @@
       "invoices": "Računi",
       "codes": "Besplatni kodovi",
       "company": "Tvrtka i banka"
-    }
+    },
+    "downloadPdf": "Preuzmi PDF"
   }
 }

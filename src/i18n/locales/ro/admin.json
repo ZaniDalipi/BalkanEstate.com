@@ -2363,7 +2363,6 @@
     "copy": "Copiază codul",
     "copyFailed": "Selectați codul și copiați-l manual.",
     "card": {
-      "notSent": "Încă netrimis pe email",
       "overdue": "Termen depășit",
       "paid": "Marchează ca plătită",
       "answerRefund": "Răspunde la rambursare",
@@ -2395,8 +2394,7 @@
       "title": "Cod gratuit nou",
       "save": "Creează codul",
       "validDays": "Zile pentru folosirea codului",
-      "validDaysHint": "Între 1 și 365 de zile. Planul în sine durează tot timpul lui.",
-      "send": "Trimite codul pe email acum"
+      "validDaysHint": "Între 1 și 365 de zile. Planul în sine durează tot timpul lui."
     },
     "noCodes": "Încă nu sunt coduri gratuite.",
     "search": "Caută după număr, nume sau email",
@@ -2404,7 +2402,7 @@
     "all": "Toate",
     "needSeller": "Înainte de prima factură, completați datele firmei și ale băncii. Ele apar pe fiecare factură.",
     "fillIn": "Completează datele",
-    "intro": "Trimiteți o factură, marcați-o ca plătită când banii sunt în bancă, iar clientul primește un cod care pornește planul.",
+    "intro": "Creați o factură, descărcați PDF-ul și trimiteți-l dvs. Când banii sunt în bancă, marcați-o ca plătită și trimiteți clientului codul care pornește planul.",
     "new": {
       "title": "Factură nouă",
       "save": "Creează factura"
@@ -2434,11 +2432,7 @@
       "reference": "Referință bancară (opțional)",
       "dueDays": "Zile pentru plată",
       "dueDaysHint": "Între 1 și 90 de zile",
-      "note": "Notă pe factură (opțional)",
-      "sendPaid": "Trimite factura și codul pe email acum",
-      "sendOpen": "Trimite factura pe email acum",
-      "message": "Cuvintele dvs. în email (opțional)",
-      "messageHint": "Restul emailului și PDF-ul sunt în engleză."
+      "note": "Notă pe factură (opțional)"
     },
     "paid": {
       "title": "Banii au sosit",
@@ -2456,7 +2450,6 @@
       "amount": "Suma de returnat (€)",
       "reason": "Motiv (îl vedeți doar dvs.)",
       "byHand": "Acest site nu mută banii. Trimiteți-i din banca dvs. în contul din care a plătit clientul.",
-      "send": "Trimite nota de credit pe email acum",
       "amountHint": "S-au plătit {{amount}}."
     },
     "seller": {
@@ -2515,7 +2508,7 @@
     },
     "mail": {
       "sent": "Salvat și trimis la {{to}}.",
-      "not_asked": "Salvat. Nu s-a trimis nimic pe email.",
+      "not_asked": "Salvat. Clientului nu i s-a trimis nimic; trimiteți dvs.",
       "failed": "Salvat, dar emailul către {{to}} nu a plecat. Încercați din nou sau trimiteți-l dvs.",
       "not_set_up": "Salvat, dar acest site nu poate trimite încă emailuri. Descărcați PDF-ul sau copiați codul și trimiteți-l dvs."
     },
@@ -2523,6 +2516,7 @@
       "invoices": "Facturi",
       "codes": "Coduri gratuite",
       "company": "Firmă și bancă"
-    }
+    },
+    "downloadPdf": "Descarcă PDF"
   }
 }

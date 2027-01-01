@@ -33,11 +33,11 @@ export const findInvoice = async (id: string): Promise<IInvoice> => {
 };
 
 /** Sends what the customer needs now: the invoice to pay, the paid one with the code, or the credit note. */
-export const mailInvoice = async (invoice: IInvoice, message?: string): Promise<Mailed> => {
+export const mailInvoice = async (invoice: IInvoice): Promise<Mailed> => {
   if (invoice.status === 'cancelled') throw AppError.conflict('INVOICE_STATE', 'A cancelled invoice is not sent');
   const kind: DocumentKind = invoice.status === 'refunded' ? 'credit-note' : 'invoice';
   const mailed = await sendPlanMail({
-    ...textFor(invoice), to: invoice.customer.email, message, attachment: { filename: documentOf(invoice, kind), content: await invoicePdf(invoice, kind) },
+    ...textFor(invoice), to: invoice.customer.email, attachment: { filename: documentOf(invoice, kind), content: await invoicePdf(invoice, kind) },
   });
   if (mailed === 'sent') {
     const now = new Date();

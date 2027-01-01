@@ -2378,7 +2378,6 @@
     "copy": "Kopjo kodin",
     "copyFailed": "Zgjidhni kodin dhe kopjojeni me dorë.",
     "card": {
-      "notSent": "Ende nuk është dërguar me email",
       "overdue": "Afati ka kaluar",
       "paid": "Shëno si të paguar",
       "answerRefund": "Përgjigju rimbursimit",
@@ -2410,8 +2409,7 @@
       "title": "Kod i ri falas",
       "save": "Krijo kodin",
       "validDays": "Ditë për ta përdorur kodin",
-      "validDaysHint": "1 deri në 365 ditë. Vetë plani zgjat kohën e plotë.",
-      "send": "Dërgo kodin me email tani"
+      "validDaysHint": "1 deri në 365 ditë. Vetë plani zgjat kohën e plotë."
     },
     "noCodes": "Ende nuk ka kode falas.",
     "search": "Kërko me numër, emër ose email",
@@ -2419,7 +2417,7 @@
     "all": "Të gjitha",
     "needSeller": "Para faturës së parë, shkruani të dhënat e kompanisë dhe të bankës. Ato shtypen në çdo faturë.",
     "fillIn": "Shkruaj të dhënat",
-    "intro": "Dërgoni një faturë, shënojeni si të paguar kur paratë mbërrijnë në bankë, dhe klienti merr një kod që nis planin.",
+    "intro": "Krijoni një faturë, shkarkoni PDF-në dhe dërgojeni vetë. Kur paratë mbërrijnë në bankë, shënojeni si të paguar dhe dërgojini klientit kodin që nis planin.",
     "new": {
       "title": "Faturë e re",
       "save": "Krijo faturën"
@@ -2449,11 +2447,7 @@
       "reference": "Referenca bankare (opsionale)",
       "dueDays": "Ditë për të paguar",
       "dueDaysHint": "1 deri në 90 ditë",
-      "note": "Shënim në faturë (opsional)",
-      "sendPaid": "Dërgo faturën dhe kodin me email tani",
-      "sendOpen": "Dërgo faturën me email tani",
-      "message": "Fjalët tuaja në email (opsionale)",
-      "messageHint": "Pjesa tjetër e emailit dhe PDF janë në anglisht."
+      "note": "Shënim në faturë (opsional)"
     },
     "paid": {
       "title": "Paratë mbërritën",
@@ -2471,7 +2465,6 @@
       "amount": "Shuma për t'u kthyer (€)",
       "reason": "Arsyeja (e shihni vetëm ju)",
       "byHand": "Kjo faqe nuk i lëviz paratë. Dërgojini nga banka juaj në llogarinë nga e cila pagoi klienti.",
-      "send": "Dërgo notën e kreditit me email tani",
       "amountHint": "U paguan {{amount}}."
     },
     "seller": {
@@ -2530,7 +2523,7 @@
     },
     "mail": {
       "sent": "U ruajt dhe u dërgua te {{to}}.",
-      "not_asked": "U ruajt. Nuk u dërgua asgjë me email.",
+      "not_asked": "U ruajt. Klientit nuk iu dërgua asgjë; e dërgoni vetë.",
       "failed": "U ruajt, por emaili te {{to}} nuk u dërgua. Provoni përsëri ose dërgojeni vetë.",
       "not_set_up": "U ruajt, por kjo faqe ende nuk mund të dërgojë emaile. Shkarkoni PDF-në ose kopjoni kodin dhe dërgojeni vetë."
     },
@@ -2538,6 +2531,7 @@
       "invoices": "Faturat",
       "codes": "Kodet falas",
       "company": "Kompania dhe banka"
-    }
+    },
+    "downloadPdf": "Shkarko PDF"
   }
 }

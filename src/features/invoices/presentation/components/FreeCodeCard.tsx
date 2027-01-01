@@ -12,8 +12,8 @@ export const FreeCodeCard: React.FC<{ code: FreeCode; busy: boolean; onSend: () 
   const facts = [
     planName,
     t('admin:invoices.code.until', { date: day(validUntil), defaultValue: 'Use by {{date}}' }),
-    sentAt ? t('admin:invoices.card.sent', { date: day(sentAt), defaultValue: 'Last emailed {{date}}' }) : t('admin:invoices.card.notSent', 'Not emailed yet'),
-  ];
+    sentAt && t('admin:invoices.card.sent', { date: day(sentAt), defaultValue: 'Last emailed {{date}}' }),
+  ].filter(Boolean);
   return (
     <li aria-label={code} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
       <div className="min-w-0 flex-1 basis-56">

@@ -8,20 +8,18 @@ import { listInvoices, viewInvoice } from '../application/listInvoices';
 import { saveSellerDetails, sellerDetails } from '../application/seller';
 import { documentOf, findInvoice, mailInvoice } from '../application/sendInvoice';
 import { INVOICE_STATUSES } from '../domain/invoice';
-import { newInvoiceShape, paidShape, refundShape, sellerShape, sendShape } from '../domain/invoiceInput';
+import { newInvoiceShape, paidShape, refundShape, sellerShape } from '../domain/invoiceInput';
 import { invoicePdf } from '../infrastructure/invoicePdf';
 import type { IInvoice } from '../infrastructure/models/Invoice';
+import type { Mailed } from '../infrastructure/planMail';
 
 /** Mounted under /api/admin/invoices, which needs `billing.read` or `billing.manage`. */
 
 export const adminOf = (req: Request): string => String((req.user as IUser)._id);
 export const idOf = (req: Request): string => readFields(req.params, { id: objectId() }).id;
 
-/** The invoice as it is now, and whether the email went out: an email that failed undoes nothing. */
-const answer = async (invoice: IInvoice, send?: boolean, message?: string) => {
-  const mailed = send ? await mailInvoice(invoice, message) : 'not_asked' as const;
-  return { invoice: await viewInvoice(invoice), mailed };
-};
+/** The invoice as it is now. Only `/send` emails anything; an email that failed undoes nothing. */
+const answer = async (invoice: IInvoice, mailed: Mailed = 'not_asked') => ({ invoice: await viewInvoice(invoice), mailed });
 
 export const getInvoices = handle(async (req, res) => {
   res.json(await listInvoices(readFields(req.query, {
@@ -30,27 +28,27 @@ export const getInvoices = handle(async (req, res) => {
 }, 'Error loading invoices');
 
 export const postInvoice = handle(async (req, res) => {
-  const { productId, amount, dueDays, note, paidOn, paymentReference, send, message, ...customer } = readFields(req.body, newInvoiceShape(new Date()));
+  const { productId, amount, dueDays, note, paidOn, paymentReference, ...customer } = readFields(req.body, newInvoiceShape(new Date()));
   const adminId = adminOf(req);
   const created = await createInvoice({ customer, productId, amount, dueDays, note, adminId });
   const invoice = paidOn ? await markPaid(String(created._id), { paidOn, paymentReference, adminId }) : created;
-  res.status(201).json(await answer(invoice, send, message));
+  res.status(201).json(await answer(invoice));
 }, 'Error creating the invoice');
 
 export const postInvoicePaid = handle(async (req, res) => {
-  const { paidOn, paymentReference, send, message } = readFields(req.body, paidShape(new Date()));
-  res.json(await answer(await markPaid(idOf(req), { paidOn, paymentReference, adminId: adminOf(req) }), send, message));
+  res.json(await answer(await markPaid(idOf(req), { ...readFields(req.body, paidShape(new Date())), adminId: adminOf(req) })));
 }, 'Error saving the payment');
 
 export const postSendInvoice = handle(async (req, res) => {
-  res.json(await answer(await findInvoice(idOf(req)), true, readFields(req.body, sendShape).message));
+  const invoice = await findInvoice(idOf(req));
+  const mailed = await mailInvoice(invoice);
+  res.json(await answer(invoice, mailed));
 }, 'Error sending the invoice');
 
 export const postCancelInvoice = handle(async (req, res) => { res.json(await answer(await cancelInvoice(idOf(req)))); }, 'Error cancelling the invoice');
 
 export const postRefundInvoice = handle(async (req, res) => {
-  const { send, ...refund } = readFields(req.body, refundShape);
-  res.json(await answer(await refundInvoice(idOf(req), refund), send));
+  res.json(await answer(await refundInvoice(idOf(req), readFields(req.body, refundShape))));
 }, 'Error saving the refund');
 
 export const getInvoicePdf = handle(async (req, res) => {

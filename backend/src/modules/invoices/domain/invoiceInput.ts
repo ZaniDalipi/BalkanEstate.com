@@ -7,8 +7,6 @@ const DAY = 86_400_000;
 const line = (max: number) => text({ max, pattern: /^[^\r\n\t]+$/ });
 const planId = text({ max: 100, pattern: /^[A-Za-z0-9_-]+$/ });
 const amount = number({ min: 0.01, max: 100_000, maxDecimals: 2 });
-/** A few lines to the customer, above the text of the email. */
-const message = optional(text({ max: 1000 }));
 const iban: Reader<string> = (raw) => (typeof raw === 'string' && isIban(raw) ? good(plainIban(raw)) : bad('is not a valid IBAN'));
 
 /** A payment can arrive "tomorrow" where the staff sits, never later. */
@@ -25,10 +23,9 @@ export const newInvoiceShape = (now: Date) => ({
   name: line(120), email: email(), company: optional(line(120)), address: optional(line(200)), country: optional(line(60)), taxNumber: optional(line(40)),
   productId: planId, amount: optional(amount), dueDays: optional(integer({ min: 1, max: 90 })), note: optional(text({ max: 500 })),
   /** Set when the money has already arrived. */
-  paidOn: optional(paidDay(now)), paymentReference: optional(line(80)), send: optional(flag()), message,
+  paidOn: optional(paidDay(now)), paymentReference: optional(line(80)),
 });
 
-export const paidShape = (now: Date) => ({ paidOn: paidDay(now), paymentReference: optional(line(80)), send: optional(flag()), message });
-export const sendShape = { message };
-export const refundShape = { amount: optional(amount), reason: text({ min: 3, max: 300 }), send: optional(flag()), outsidePolicy: optional(flag()) };
-export const freeCodeShape = { name: line(120), email: email(), productId: planId, validDays: optional(integer({ min: 1, max: 365 })), send: optional(flag()), message };
+export const paidShape = (now: Date) => ({ paidOn: paidDay(now), paymentReference: optional(line(80)) });
+export const refundShape = { amount: optional(amount), reason: text({ min: 3, max: 300 }), outsidePolicy: optional(flag()) };
+export const freeCodeShape = { name: line(120), email: email(), productId: planId, validDays: optional(integer({ min: 1, max: 365 })) };

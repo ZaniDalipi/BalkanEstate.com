@@ -40,9 +40,9 @@ export const InvoiceCard: React.FC<{ invoice: Invoice; busy: boolean; onAction: 
       <div className="mt-3 flex flex-wrap gap-2 border-t border-gray-100 pt-3">
         {isOpen && action('paid', t('admin:invoices.card.paid', 'Mark as paid'), 'primary')}
         {wantsRefund && action('refund', t('admin:invoices.card.answerRefund', 'Answer the refund'), 'primary')}
-        {invoice.status !== 'cancelled' && action('send', isPaid && !plan ? t('admin:invoices.card.sendCode', 'Email invoice and code') : invoice.status === 'refunded' ? t('admin:invoices.card.sendCredit', 'Email credit note') : t('admin:invoices.card.send', 'Email invoice'))}
         {action('invoice', t('admin:invoices.card.pdf', 'Invoice PDF'))}
         {invoice.refund && action('credit-note', t('admin:invoices.card.creditPdf', 'Credit note PDF'))}
+        {invoice.status !== 'cancelled' && action('send', isPaid && !plan ? t('admin:invoices.card.sendCode', 'Email invoice and code') : invoice.status === 'refunded' ? t('admin:invoices.card.sendCredit', 'Email credit note') : t('admin:invoices.card.send', 'Email invoice'))}
         {isPaid && !wantsRefund && action('refund', t('admin:invoices.card.refund', 'Refund'))}
         {isOpen && action('cancel', t('admin:invoices.card.cancel', 'Cancel invoice'))}
       </div>

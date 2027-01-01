@@ -34,11 +34,11 @@ export const InvoicesPanel: React.FC<{ onSeller: () => void }> = ({ onSeller }) 
         </div>
       ) : (
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="flex-1 basis-56 text-sm text-gray-600">{t('admin:invoices.intro', 'Send an invoice, mark it as paid when the money is in your bank, and the customer gets a code that starts the plan.')}</p>
+          <p className="flex-1 basis-56 text-sm text-gray-600">{t('admin:invoices.intro', 'Create an invoice, download the PDF and send it yourself. When the money is in your bank, mark it as paid and send the customer the code that starts the plan.')}</p>
           <Button disabled={!seller.data} onClick={() => setDialog({ kind: 'new' })}>{t('admin:invoices.new.title', 'New invoice')}</Button>
         </div>
       )}
-      {report && <MailNotice report={report} onClose={clearReport} />}
+      {report && <MailNotice report={report} onClose={clearReport} onPdf={report.pdf && (() => act(report.pdf!.invoice, report.pdf!.document))} />}
       {failure && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800">{failure}</p>}
       <InvoiceFilters search={search} onSearch={(text) => { setSearch(text); setPage(1); }} status={status} onStatus={(next) => { setStatus(next); setPage(1); }} />
       <ListState data={list.data} isFetching={list.isFetching} hasFailed={list.isError} onRetry={() => void list.refetch()} onPage={setPage}

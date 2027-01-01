@@ -9,8 +9,9 @@ import { INVOICE_CHECKS, isIban, problemsWith, readAmount, refundChecks, SELLER_
 import { isOverdue, type Invoice } from '../domain/invoice';
 
 vi.unmock('react-i18next');
-const { apiRequest } = vi.hoisted(() => ({ apiRequest: vi.fn() }));
-vi.mock('@/src/shared/api', async (original) => ({ ...(await original<object>()), apiRequest }));
+const { apiRequest, blobRequest } = vi.hoisted(() => ({ apiRequest: vi.fn(), blobRequest: vi.fn() }));
+vi.mock('@/src/shared/api', async (original) => ({ ...(await original<object>()), apiRequest, blobRequest }));
+vi.mock('@/src/shared/utils/pwa', async (original) => ({ ...(await original<object>()), saveImage: vi.fn() }));
 vi.mock('@/src/features/admin/hooks/useAdminData', () => ({
   useProducts: () => ({ data: [{ productId: 'pro_monthly', name: 'Pro Monthly', tier: 'pro', billingPeriod: 'monthly', price: 25, isActive: true }] }),
 }));
@@ -60,7 +61,8 @@ describe('Invoices & codes', () => {
   beforeEach(() => {
     list = [invoice()];
     seller = { companyName: 'Balkan Estate' };
-    change = () => ({ invoice: paid(), mailed: 'sent' });
+    change = () => ({ invoice: paid(), mailed: 'not_asked' });
+    blobRequest.mockReset().mockResolvedValue({ blob: new Blob(['%PDF-']) });
     apiRequest.mockReset().mockImplementation(async (path: string, options: Options = {}) => {
       if (options.method) return change(path, options);
       if (path.endsWith('/seller')) return { seller };
@@ -78,8 +80,8 @@ describe('Invoices & codes', () => {
     expect(await screen.findByText('No invoices yet.')).toBeInTheDocument();
   });
 
-  it('writes an invoice with the price of the plan, and says when the email failed', async () => {
-    change = () => ({ invoice: invoice(), mailed: 'failed' });
+  it('writes an invoice with the price of the plan, sends nothing, and offers the PDF', async () => {
+    change = () => ({ invoice: invoice(), mailed: 'not_asked' });
     show();
     await waitFor(() => expect(screen.getByRole('button', { name: 'New invoice' })).toBeEnabled());
     press('New invoice');
@@ -93,9 +95,20 @@ describe('Invoices & codes', () => {
     expect(screen.getByLabelText(/Amount to pay/)).toHaveValue('25');
     press('Create invoice', dialog);
     await waitFor(() => expect(sent()).toHaveLength(1));
-    expect(sent()[0]).toEqual(['/admin/invoices', expect.objectContaining({ body: { name: 'Ana', email: 'ana@example.com', productId: 'pro_monthly', amount: 25, dueDays: 14, send: true } })]);
-    expect(await screen.findByText(/did not go out/)).toBeInTheDocument();
+    expect(sent()[0]).toEqual(['/admin/invoices', expect.objectContaining({ body: { name: 'Ana', email: 'ana@example.com', productId: 'pro_monthly', amount: 25, dueDays: 14 } })]);
+    expect(await screen.findByText(/Nothing was sent to the customer/)).toBeInTheDocument();
+    press('Download PDF');
+    await waitFor(() => expect(blobRequest).toHaveBeenCalledWith('/admin/invoices/i1/pdf?document=invoice', { method: 'GET' }));
+    expect(sent()).toHaveLength(1);
     expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('emails only when that button is pressed, and says when it failed', async () => {
+    change = () => ({ invoice: invoice(), mailed: 'failed' });
+    show();
+    press('Email invoice', within(await screen.findByRole('listitem')));
+    expect(await screen.findByText(/did not go out/)).toBeInTheDocument();
+    expect(sent()[0][0]).toBe('/admin/invoices/i1/send');
   });
 
   it('asks before closing a form somebody typed in', async () => {
@@ -113,9 +126,9 @@ describe('Invoices & codes', () => {
     show();
     press('Mark as paid', within(await screen.findByRole('listitem')));
     press('Mark as paid', within(screen.getByRole('dialog')));
-    expect(await screen.findByText('Saved and emailed to ana@example.com.')).toBeInTheDocument();
+    expect(await screen.findByText(/Nothing was sent to the customer/)).toBeInTheDocument();
     expect(screen.getByText(code)).toBeInTheDocument();
-    expect(sent()[0]).toEqual(['/admin/invoices/i1/paid', expect.objectContaining({ body: { paidOn: today(), send: true } })]);
+    expect(sent()[0]).toEqual(['/admin/invoices/i1/paid', expect.objectContaining({ body: { paidOn: today() } })]);
   });
 
   it('refunds outside the policy only on purpose', async () => {
@@ -134,18 +147,18 @@ describe('Invoices & codes', () => {
     fireEvent.click(dialog.getByLabelText('Refund it anyway'));
     press('Refund and end the plan', dialog);
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
-    expect(sent()[1][1].body).toEqual({ amount: 25, reason: 'Too expensive', send: true, outsidePolicy: true });
+    expect(sent()[1][1].body).toEqual({ amount: 25, reason: 'Too expensive', outsidePolicy: true });
   });
 
-  it('sends a free code', async () => {
-    change = () => ({ code: { id: 'c', code, to: { name: 'Ana', email: 'ana@example.com' }, planName: 'Pro Monthly', validUntil: '2099-01-01', state: 'ready' }, mailed: 'not_set_up' });
+  it('makes a free code to copy', async () => {
+    change = () => ({ code: { id: 'c', code, to: { name: 'Ana', email: 'ana@example.com' }, planName: 'Pro Monthly', validUntil: '2099-01-01', state: 'ready' }, mailed: 'not_asked' });
     show('/en/admin/invoices?tab=codes');
     press('New free code');
     type(/^Name/, 'Ana');
     type(/^Email\*?$/, 'ana@example.com');
     type(/^Plan$/, 'pro_monthly');
     press('Create code');
-    expect(await screen.findByText(/cannot send emails yet/)).toBeInTheDocument();
+    expect(await screen.findByText(/Nothing was sent to the customer/)).toBeInTheDocument();
     expect(screen.getByText(code)).toBeInTheDocument();
     expect(sent()[0][0]).toBe('/admin/invoices/free-codes');
   });

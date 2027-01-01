@@ -7,9 +7,8 @@ import { useInvoiceTexts } from '../hooks/useInvoiceTexts';
 import { Field, TextField, Tick } from './Field';
 import { FormDialog } from './FormDialog';
 import { PlanField } from './PlanField';
-import { SendFields } from './SendFields';
 
-const START = { name: '', email: '', company: '', address: '', country: '', taxNumber: '', productId: '', amount: '', dueDays: '14', paidOn: '', paymentReference: '', note: '', message: '' };
+const START = { name: '', email: '', company: '', address: '', country: '', taxNumber: '', productId: '', amount: '', dueDays: '14', paidOn: '', paymentReference: '', note: '' };
 
 /** A new invoice, for a customer who will pay or has already paid by bank transfer. */
 export const NewInvoiceDialog: React.FC<{ onClose: () => void; onDone: (answer: InvoiceAnswer) => void }> = ({ onClose, onDone }) => {
@@ -17,21 +16,20 @@ export const NewInvoiceDialog: React.FC<{ onClose: () => void; onDone: (answer: 
   const { create } = useInvoiceActions();
   const { values, problems, failure, isSending, edit, submit } = useInvoiceForm(START);
   const [isPaid, setIsPaid] = useState(false);
-  const [send, setSend] = useState(true);
   const line = (key: keyof typeof START, label: string, more: Partial<React.ComponentProps<typeof Field>> = {}) =>
     <Field label={label} value={values[key]} onValue={(value) => edit({ [key]: value })} problem={problems[key]} disabled={isSending} {...more} />;
 
   const { dueDays, paidOn, ...always } = INVOICE_CHECKS;
   const save = () => submit({ ...always, ...(isPaid ? { paidOn } : { dueDays }) }, async () => {
-    const { amount, dueDays: days, paidOn: day, paymentReference, message, ...rest } = filledIn(values);
+    const { amount, dueDays: days, paidOn: day, paymentReference, ...rest } = filledIn(values);
     onDone(await create({
-      ...rest, amount: readAmount(amount) ?? 0, send, ...(send && message ? { message } : {}),
+      ...rest, amount: readAmount(amount) ?? 0,
       ...(isPaid ? { paidOn: day, ...(paymentReference ? { paymentReference } : {}) } : { dueDays: Number(days) }),
     }));
   });
 
   return (
-    <FormDialog title={t('admin:invoices.new.title', 'New invoice')} saveLabel={t('admin:invoices.new.save', 'Create invoice')} content={{ values, isPaid, send }} isSending={isSending} failure={failure} onSubmit={() => void save()} onClose={onClose}>
+    <FormDialog title={t('admin:invoices.new.title', 'New invoice')} saveLabel={t('admin:invoices.new.save', 'Create invoice')} content={{ values, isPaid }} isSending={isSending} failure={failure} onSubmit={() => void save()} onClose={onClose}>
       <div className="grid gap-4 sm:grid-cols-2">
         {line('name', t('admin:invoices.form.name', 'Customer name'), { required: true })}
         {line('email', t('admin:invoices.form.email', 'Email'), { required: true, type: 'email' })}
@@ -50,8 +48,6 @@ export const NewInvoiceDialog: React.FC<{ onClose: () => void; onDone: (answer: 
         </div>
       ) : line('dueDays', t('admin:invoices.form.dueDays', 'Days to pay'), { inputMode: 'numeric', hint: t('admin:invoices.form.dueDaysHint', '1 to 90 days') })}
       <TextField label={t('admin:invoices.form.note', 'Note on the invoice (optional)')} value={values.note} onValue={(note) => edit({ note })} problem={problems.note} disabled={isSending} />
-      <SendFields send={send} onSend={setSend} message={values.message} onMessage={(message) => edit({ message })} problem={problems.message} disabled={isSending}
-        label={isPaid ? t('admin:invoices.form.sendPaid', 'Email the invoice and the code now') : t('admin:invoices.form.sendOpen', 'Email the invoice now')} />
     </FormDialog>
   );
 };

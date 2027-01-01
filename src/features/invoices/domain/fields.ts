@@ -46,11 +46,10 @@ export const CUSTOMER_CHECKS = { name: required(upTo(120)), email: required(isEm
 export const INVOICE_CHECKS = {
   ...CUSTOMER_CHECKS, company: optional(upTo(120)), address: optional(upTo(200)), country: optional(upTo(60)), taxNumber: optional(upTo(40)),
   productId: required(), amount: required(amountUpTo(MAX_AMOUNT)), dueDays: required(wholeFrom(1, 90, 'days')), paidOn: required(pastDay), paymentReference: optional(upTo(80)),
-  note: optional(upTo(500)), message: optional(upTo(1000)),
+  note: optional(upTo(500)),
 };
-export const PAID_CHECKS = { paidOn: INVOICE_CHECKS.paidOn, paymentReference: INVOICE_CHECKS.paymentReference, message: INVOICE_CHECKS.message };
-export const MESSAGE_CHECKS = { message: INVOICE_CHECKS.message };
-export const FREE_CODE_CHECKS = { ...CUSTOMER_CHECKS, productId: required(), validDays: required(wholeFrom(1, 365, 'days')), message: INVOICE_CHECKS.message };
+export const PAID_CHECKS = { paidOn: INVOICE_CHECKS.paidOn, paymentReference: INVOICE_CHECKS.paymentReference };
+export const FREE_CODE_CHECKS = { ...CUSTOMER_CHECKS, productId: required(), validDays: required(wholeFrom(1, 365, 'days')) };
 export const refundChecks = (paid: number) => ({ amount: required(amountUpTo(paid)), reason: required((value) => (value.trim().length < 3 ? 'short' : upTo(300)(value))) });
 export const SELLER_CHECKS = {
   companyName: required(upTo(120)), address: required(upTo(200)), country: required(upTo(60)), registrationNumber: optional(upTo(40)), taxNumber: optional(upTo(40)),

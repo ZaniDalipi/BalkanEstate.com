@@ -2385,7 +2385,6 @@
     "copy": "Copy code",
     "copyFailed": "Select the code and copy it by hand.",
     "card": {
-      "notSent": "Not emailed yet",
       "overdue": "Overdue",
       "paid": "Mark as paid",
       "answerRefund": "Answer the refund",
@@ -2417,8 +2416,7 @@
       "title": "New free code",
       "save": "Create code",
       "validDays": "Days to use the code",
-      "validDaysHint": "1 to 365 days. The plan itself runs its full time.",
-      "send": "Email the code now"
+      "validDaysHint": "1 to 365 days. The plan itself runs its full time."
     },
     "noCodes": "No free codes yet.",
     "search": "Find by number, name or email",
@@ -2426,7 +2424,7 @@
     "all": "All",
     "needSeller": "Before the first invoice, enter your company and bank details. They are printed on every invoice.",
     "fillIn": "Enter details",
-    "intro": "Send an invoice, mark it as paid when the money is in your bank, and the customer gets a code that starts the plan.",
+    "intro": "Create an invoice, download the PDF and send it yourself. When the money is in your bank, mark it as paid and send the customer the code that starts the plan.",
     "new": {
       "title": "New invoice",
       "save": "Create invoice"
@@ -2456,11 +2454,7 @@
       "reference": "Bank reference (optional)",
       "dueDays": "Days to pay",
       "dueDaysHint": "1 to 90 days",
-      "note": "Note on the invoice (optional)",
-      "sendPaid": "Email the invoice and the code now",
-      "sendOpen": "Email the invoice now",
-      "message": "Your own words in the email (optional)",
-      "messageHint": "The rest of the email and the PDF are in English."
+      "note": "Note on the invoice (optional)"
     },
     "paid": {
       "title": "The money has arrived",
@@ -2478,7 +2472,6 @@
       "amount": "Amount to send back (€)",
       "reason": "Reason (only you see it)",
       "byHand": "This site does not move the money. Send it from your bank to the account the customer paid from.",
-      "send": "Email the credit note now",
       "amountHint": "{{amount}} was paid."
     },
     "seller": {
@@ -2537,7 +2530,7 @@
     },
     "mail": {
       "sent": "Saved and emailed to {{to}}.",
-      "not_asked": "Saved. Nothing was emailed.",
+      "not_asked": "Saved. Nothing was sent to the customer; you send it yourself.",
       "failed": "Saved, but the email to {{to}} did not go out. Try again, or send it yourself.",
       "not_set_up": "Saved, but this site cannot send emails yet. Download the PDF or copy the code and send it yourself."
     },
@@ -2545,6 +2538,7 @@
       "invoices": "Invoices",
       "codes": "Free codes",
       "company": "Company & bank"
-    }
+    },
+    "downloadPdf": "Download PDF"
   }
 }

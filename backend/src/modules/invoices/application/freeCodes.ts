@@ -35,11 +35,11 @@ export const findFreeCode = async (id: string): Promise<IDiscountCode> => {
   return code;
 };
 
-export const mailFreeCode = async (code: IDiscountCode, message?: string): Promise<Mailed> => {
+export const mailFreeCode = async (code: IDiscountCode): Promise<Mailed> => {
   const { state, planName } = await viewFreeCode(code);
   if (state !== 'ready' || !code.sentTo) throw AppError.conflict('CODE_ENDED', 'This code does not work any more');
   const mailed = await sendPlanMail({
-    to: code.sentTo.email, subject: `Your free ${planName}`, message, code: code.code,
+    to: code.sentTo.email, subject: `Your free ${planName}`, code: code.code,
     lines: [`Hello ${code.sentTo.name},`, `Here is a code for ${planName}. It costs you nothing, and nothing is charged afterwards.`, `Please use it by ${day(code.validUntil)}.`],
   });
   if (mailed === 'sent') { code.sentAt = new Date(); await markCodeSent(code.code, code.sentAt); }

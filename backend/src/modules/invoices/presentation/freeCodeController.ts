@@ -1,7 +1,7 @@
 import { handle } from '../../../shared/http';
 import { integer, optional, readFields } from '../../../shared/validation';
 import { createFreeCode, findFreeCode, listFreeCodes, mailFreeCode, viewFreeCode } from '../application/freeCodes';
-import { freeCodeShape, sendShape } from '../domain/invoiceInput';
+import { freeCodeShape } from '../domain/invoiceInput';
 import { adminOf, idOf } from './invoiceController';
 
 export const getFreeCodes = handle(async (req, res) => {
@@ -9,14 +9,12 @@ export const getFreeCodes = handle(async (req, res) => {
 }, 'Error loading the free codes');
 
 export const postFreeCode = handle(async (req, res) => {
-  const { send, message, ...input } = readFields(req.body, freeCodeShape);
-  const code = await createFreeCode({ ...input, adminId: adminOf(req) });
-  const mailed = send ? await mailFreeCode(code, message) : 'not_asked';
-  res.status(201).json({ code: await viewFreeCode(code), mailed });
+  const code = await createFreeCode({ ...readFields(req.body, freeCodeShape), adminId: adminOf(req) });
+  res.status(201).json({ code: await viewFreeCode(code), mailed: 'not_asked' });
 }, 'Error creating the code');
 
 export const postSendFreeCode = handle(async (req, res) => {
   const code = await findFreeCode(idOf(req));
-  const mailed = await mailFreeCode(code, readFields(req.body, sendShape).message);
+  const mailed = await mailFreeCode(code);
   res.json({ code: await viewFreeCode(code), mailed });
 }, 'Error sending the code');

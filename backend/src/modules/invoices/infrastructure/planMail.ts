@@ -10,8 +10,6 @@ export interface PlanMail {
   subject: string;
   /** Plain sentences, one paragraph each. */
   lines: string[];
-  /** Written by staff for this person, shown first. */
-  message?: string;
   code?: string;
   attachment?: { filename: string; content: Buffer };
 }
@@ -30,14 +28,14 @@ const codeHtml = (code: string): string => `
   <p style="text-align:center;"><a class="ec-cta" href="${escapeHtml(codeLink(code))}" style="display:inline-block;background-color:#2563eb;color:#ffffff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:bold;">Start my plan</a></p>
   ${paragraph('Or sign in, open My Account, then Subscription, and enter the code there. It works once.')}`;
 
-export const planMailHtml = ({ subject, lines, message, code }: PlanMail): string => emailService.wrapEmailHtml(`
+export const planMailHtml = ({ subject, lines, code }: PlanMail): string => emailService.wrapEmailHtml(`
   <div class="ec-card" style="max-width:600px;margin:0 auto;padding:24px;background-color:#ffffff;">
     <h1 class="ec-text" style="font-size:22px;">${escapeHtml(subject)}</h1>
-    ${message ? paragraph(message) : ''}${lines.map(paragraph).join('')}${code ? codeHtml(code) : ''}
+    ${lines.map(paragraph).join('')}${code ? codeHtml(code) : ''}
   </div>`);
 
-export const planMailText = ({ lines, message, code }: PlanMail): string =>
-  [message, ...lines, code && `Your code: ${code}`, code && codeLink(code)].filter(Boolean).join('\n\n');
+export const planMailText = ({ lines, code }: PlanMail): string =>
+  [...lines, code && `Your code: ${code}`, code && codeLink(code)].filter(Boolean).join('\n\n');
 
 /** Sent at once, so staff see whether it worked. */
 export const sendPlanMail = async (mail: PlanMail): Promise<Mailed> => {

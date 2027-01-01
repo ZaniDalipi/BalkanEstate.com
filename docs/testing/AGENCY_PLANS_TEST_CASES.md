@@ -258,26 +258,26 @@ Stop with Ctrl+C. The next start begins again from zero, so **start again before
 
 ## L. Invoices, codes and refunds
 
-Emails are not sent here. Each one is saved in `backend/.try-mails`, as a page and its PDF; the first terminal shows the
+Saving never sends anything. Only *Email invoice* and *Email code* do; here such an email is saved in `backend/.try-mails`, as a page and its PDF; the first terminal shows the
 names. Use made-up company details. This IBAN passes the check: `DE89 3704 0044 0532 0130 00`.
 Saving as `admin` asks for the password once more.
 
 - [ ] **79. Company details first** · new start. `admin` → Admin → *Invoices & codes* → *Enter details*. Try an IBAN with one wrong digit, then the right one.
   **Expected:** the wrong one is refused next to the field. After saving, *New invoice* can be pressed.
 - [ ] **80. An invoice to pay** · *New invoice*: name, `free@try.test`, Pro Monthly (`pro_monthly`), *Create invoice*.
-  **Expected:** the price fills itself in. The list shows it as "Waiting for payment". The folder has the email and a PDF with your bank details and no code.
+  **Expected:** the price fills itself in. The list shows it as "Waiting for payment". Nothing was sent. *Download PDF* gives a PDF with your bank details and no code.
 - [ ] **81. The money arrives** · *Mark as paid* on it.
-  **Expected:** a new email with the paid invoice and a code. The code is also on the page, to copy.
+  **Expected:** a code, to copy, and the paid invoice as PDF. Nothing was sent.
 - [ ] **82. Using the code** · `free` → My Account → Subscription → enter the code → *Start my plan*.
   **Expected:** "… is yours until …". The same code a second time is refused. The invoice shows who started the plan and when.
 - [ ] **83. Asking for the money back** · `free` → *Cancel Plan*.
   **Expected:** the whole price until 7 days after the start (30 for a yearly plan), and *Ask for my money back*. After asking, the plan still runs.
 - [ ] **84. Giving it back** · `admin` → *Answer the refund* → *Refund and end the plan*.
-  **Expected:** the invoice says "Refunded", there is a credit note as PDF and by email, and `free` has no plan any more. The site moves no money: you send it from your bank.
+  **Expected:** the invoice says "Refunded", there is a credit note as PDF, and `free` has no plan any more. The site moves no money: you send it from your bank.
 - [ ] **85. Too late** · new start, 79 to 82 again, then `days 8`. `free` → *Cancel Plan*; `admin` → *Refund*.
   **Expected:** `free` is told that the time is over and can't ask. The admin is told the same and can only refund with *Refund it anyway*.
 - [ ] **86. A free code** · `admin` → *Free codes* → *New free code* for `buyer@try.test`, Buyer Pro Monthly. Use it as `buyer`.
-  **Expected:** an email with a code and without a PDF. The plan starts. *Cancel Plan* says nothing was paid, so there is no refund.
+  **Expected:** a code to copy; nothing was sent. The plan starts. *Cancel Plan* says nothing was paid, so there is no refund.
 - [ ] **87. Not the first plan** · `five` already paid for a plan. Make and use a code for `five` as in 80 to 82, then *Cancel Plan*.
   **Expected:** a refund is only for the first plan somebody buys, so there is none. The days are added to the running plan.
 - [ ] **88. Closing a half-filled invoice** · type a name in *New invoice*, then close it.
