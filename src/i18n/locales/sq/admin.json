@@ -2429,7 +2429,7 @@
       "keep": "Mbaje",
       "text": "{{number}} e mban numrin, por askush nuk mund ta paguajë më."
     },
-    "loadFailed": "Lista nuk u ngarkua. Kontrolloni lidhjen.",
+    "loadFailed": "Serveri nuk përgjigjet. Kontrolloni lidhjen dhe që serveri është i ndezur, pastaj provoni përsëri.",
     "retry": "Provo përsëri",
     "ok": "Në rregull",
     "form": {
@@ -2534,6 +2534,8 @@
       "codes": "Kodet falas",
       "company": "Kompania dhe banka"
     },
-    "downloadPdf": "Shkarko PDF"
+    "downloadPdf": "Shkarko PDF",
+    "oldServer": "Serveri ende nuk e njeh këtë faqe: ai ka një version më të vjetër. Rinisni ose përditësoni serverin, pastaj provoni përsëri.",
+    "notAllowed": "Kjo llogari nuk ka leje t’i shohë faturat. Hyni përsëri me një llogari që ka leje."
   }
 }

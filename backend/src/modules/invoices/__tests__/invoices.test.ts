@@ -94,6 +94,21 @@ describe('an invoice before the payment', () => {
     expect((await asAdmin('post', `/${id}/send`)).status).toBe(409);
   });
 
+  it('is found under its status and under no other', async () => {
+    const open = (await asAdmin('post', '', CUSTOMER)).body.invoice;
+    const paid = await paidInvoice();
+    const numbers = async (status: string) => {
+      const { status: http, body } = await asAdmin('get', `?page=1${status && `&status=${status}`}`);
+      expect(http).toBe(200);
+      return body.items.map((item: { number: string }) => item.number);
+    };
+    expect(await numbers('')).toEqual([paid.number, open.number]);
+    expect(await numbers('open')).toEqual([open.number]);
+    expect(await numbers('paid')).toEqual([paid.number]);
+    expect(await numbers('refunded')).toEqual([]);
+    expect(await numbers('cancelled')).toEqual([]);
+  });
+
   it('stays when the email fails, and says so', async () => {
     mailWorks = false;
     const { body } = await sendNow((await asAdmin('post', '', CUSTOMER)).body.invoice.id);

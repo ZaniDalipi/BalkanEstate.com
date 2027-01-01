@@ -9,6 +9,7 @@ import { useInvoiceTexts } from '../hooks/useInvoiceTexts';
 import { InvoiceCard } from './InvoiceCard';
 import { InvoiceFilters } from './InvoiceFilters';
 import { ListState } from './ListState';
+import { LoadFailed } from './LoadFailed';
 import { MailNotice } from './MailNotice';
 import { NewInvoiceDialog } from './NewInvoiceDialog';
 import { PaidDialog } from './PaidDialog';
@@ -24,6 +25,10 @@ export const InvoicesPanel: React.FC<{ onSeller: () => void }> = ({ onSeller }) 
   const seller = useSeller();
   const { dialog, setDialog, report, clearReport, failure, busyId, act, cancel, done } = useInvoiceSteps();
   const close = () => setDialog(null);
+  const sellerFailed = !!seller.error && seller.data === undefined;
+  const listFailed = !!list.error && !list.data;
+  /** Without the company details nobody can write an invoice, so trying again loads both. */
+  const retry = () => { void list.refetch(); if (sellerFailed) void seller.refetch(); };
 
   return (
     <div className="space-y-4">
@@ -38,10 +43,11 @@ export const InvoicesPanel: React.FC<{ onSeller: () => void }> = ({ onSeller }) 
           <Button disabled={!seller.data} onClick={() => setDialog({ kind: 'new' })}>{t('admin:invoices.new.title', 'New invoice')}</Button>
         </div>
       )}
+      {sellerFailed && !listFailed && <LoadFailed error={seller.error} onRetry={retry} isRetrying={seller.isFetching} />}
       {report && <MailNotice report={report} onClose={clearReport} onPdf={report.pdf && (() => act(report.pdf!.invoice, report.pdf!.document))} />}
       {failure && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800">{failure}</p>}
       <InvoiceFilters search={search} onSearch={(text) => { setSearch(text); setPage(1); }} status={status} onStatus={(next) => { setStatus(next); setPage(1); }} />
-      <ListState data={list.data} isFetching={list.isFetching} hasFailed={list.isError} onRetry={() => void list.refetch()} onPage={setPage}
+      <ListState data={list.data} isFetching={list.isFetching} error={list.error} onRetry={retry} onPage={setPage}
         empty={search || status ? t('admin:invoices.noMatch', 'No invoice matches.') : t('admin:invoices.empty', 'No invoices yet.')}>
         {(invoice) => <InvoiceCard key={invoice.id} invoice={invoice} busy={busyId === invoice.id} onAction={(action) => act(invoice, action)} />}
       </ListState>

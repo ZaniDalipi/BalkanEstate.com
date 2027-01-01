@@ -34,7 +34,7 @@ export const FreeCodesPanel: React.FC = () => {
       </div>
       {report && <MailNotice report={report} onClose={() => setReport(null)} />}
       {failure && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800">{failure}</p>}
-      <ListState data={list.data} isFetching={list.isFetching} hasFailed={list.isError} onRetry={() => void list.refetch()} onPage={setPage} empty={t('admin:invoices.noCodes', 'No free codes yet.')}>
+      <ListState data={list.data} isFetching={list.isFetching} error={list.error} onRetry={() => void list.refetch()} onPage={setPage} empty={t('admin:invoices.noCodes', 'No free codes yet.')}>
         {(code) => <FreeCodeCard key={code.id} code={code} busy={busyId === code.id} onSend={() => void send(code)} />}
       </ListState>
       {isNew && <NewFreeCodeDialog onClose={() => setIsNew(false)} onDone={(answer) => { setPage(1); done(answer); }} />}

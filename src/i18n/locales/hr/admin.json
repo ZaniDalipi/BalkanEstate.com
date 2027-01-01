@@ -2421,7 +2421,7 @@
       "keep": "Zadrži ga",
       "text": "{{number}} zadržava svoj broj, ali ga nitko više ne može platiti."
     },
-    "loadFailed": "Popis se nije mogao učitati. Provjerite vezu.",
+    "loadFailed": "Poslužitelj ne odgovara. Provjerite vezu i radi li poslužitelj, pa pokušajte ponovno.",
     "retry": "Pokušaj ponovno",
     "ok": "U redu",
     "form": {
@@ -2526,6 +2526,8 @@
       "codes": "Besplatni kodovi",
       "company": "Tvrtka i banka"
     },
-    "downloadPdf": "Preuzmi PDF"
+    "downloadPdf": "Preuzmi PDF",
+    "oldServer": "Poslužitelj još ne poznaje ovu stranicu: na njemu je starija verzija. Ponovno pokrenite ili ažurirajte poslužitelj, pa pokušajte ponovno.",
+    "notAllowed": "Ovaj korisnički račun ne smije vidjeti račune. Prijavite se ponovno onim koji smije."
   }
 }

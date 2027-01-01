@@ -2414,7 +2414,7 @@
       "keep": "Păstreaz-o",
       "text": "{{number}} își păstrează numărul, dar nimeni nu o mai poate plăti."
     },
-    "loadFailed": "Lista nu s-a putut încărca. Verificați conexiunea.",
+    "loadFailed": "Serverul nu răspunde. Verificați conexiunea și dacă serverul funcționează, apoi încercați din nou.",
     "retry": "Încearcă din nou",
     "ok": "OK",
     "form": {
@@ -2519,6 +2519,8 @@
       "codes": "Coduri gratuite",
       "company": "Firmă și bancă"
     },
-    "downloadPdf": "Descarcă PDF"
+    "downloadPdf": "Descarcă PDF",
+    "oldServer": "Serverul nu cunoaște încă această pagină: rulează o versiune mai veche. Reporniți sau actualizați serverul, apoi încercați din nou.",
+    "notAllowed": "Acest cont nu are voie să vadă facturile. Conectați-vă din nou cu un cont care are voie."
   }
 }

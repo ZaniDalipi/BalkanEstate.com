@@ -2436,7 +2436,7 @@
       "keep": "Keep it",
       "text": "{{number}} keeps its number, but nobody can pay it any more."
     },
-    "loadFailed": "The list could not be loaded. Check your connection.",
+    "loadFailed": "The server does not answer. Check your connection and that the server is running, then try again.",
     "retry": "Try again",
     "ok": "OK",
     "form": {
@@ -2541,6 +2541,8 @@
       "codes": "Free codes",
       "company": "Company & bank"
     },
-    "downloadPdf": "Download PDF"
+    "downloadPdf": "Download PDF",
+    "oldServer": "The server does not know this page yet: it runs an older version. Restart or update the server, then try again.",
+    "notAllowed": "This account may not see invoices. Sign in again with an account that may."
   }
 }

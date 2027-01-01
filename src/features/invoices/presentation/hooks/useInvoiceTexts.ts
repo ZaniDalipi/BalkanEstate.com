@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { readApiError } from '@/src/features/developments/utils/apiError';
+import { readApiError, statusTextKey } from '@/src/features/developments/utils/apiError';
 import { toIntlLocale } from '@/src/shared/utils/intlLocale';
 import type { Problem } from '../../domain/fields';
 import type { InvoiceStatus, NoRefund } from '../../domain/invoice';
@@ -44,8 +44,15 @@ export function useInvoiceTexts() {
     const { code } = readApiError(error);
     return code && REFUSALS[code] ? t(`admin:invoices.refusals.${code}`, REFUSALS[code]) : t('admin:invoices.refusals.other', OTHER);
   }, [t]);
+  const loadProblem = (error: unknown): string => {
+    const { status, network } = readApiError(error);
+    const cause = statusTextKey(status, network);
+    if (cause === 'notFound') return t('admin:invoices.oldServer', 'The server does not know this page yet: it runs an older version. Restart or update the server, then try again.');
+    if (cause === 'forbidden') return t('admin:invoices.notAllowed', 'This account may not see invoices. Sign in again with an account that may.');
+    return t('admin:invoices.loadFailed', 'The server does not answer. Check your connection and that the server is running, then try again.');
+  };
   return {
-    t, refusal,
+    t, refusal, loadProblem,
     problem: (problem?: Problem): string | undefined => problem && t(`admin:invoices.problems.${problem}`, PROBLEMS[problem]),
     status: (status: InvoiceStatus): string => t(`admin:invoices.status.${status}`, STATUS[status]),
     noRefund: (reason: NoRefund): string => t(`admin:invoices.noRefund.${reason}`, NO_REFUND[reason]),

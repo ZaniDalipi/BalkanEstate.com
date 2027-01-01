@@ -70,6 +70,60 @@ describe('Invoices & codes', () => {
     });
   });
 
+  describe('when the server does not give the list', () => {
+    const failing = (error: () => Error) => apiRequest.mockImplementation(async () => { throw error(); });
+    const answered = (statusCode: number) => () => Object.assign(new Error('no'), { statusCode });
+    it.each([
+      ['an older server', answered(404), /older version.*Restart or update the server/],
+      ['an account without the right', answered(403), /may not see invoices/],
+      ['a server with a problem', answered(500), /server does not answer/],
+      ['no connection', () => new TypeError('Failed to fetch'), /server does not answer/],
+    ])('names the reason: %s', async (_who, error, text) => {
+      failing(error);
+      show();
+      expect(await screen.findByRole('alert')).toHaveTextContent(text);
+      expect(screen.getAllByRole('alert')).toHaveLength(1);
+      expect(screen.getByRole('button', { name: 'New invoice' })).toBeDisabled();
+    });
+
+    it.each(['All', 'Waiting for payment', 'Paid', 'Refunded', 'Cancelled'])('works again after "Try again", with %s chosen', async (filter) => {
+      const works = apiRequest.getMockImplementation()!;
+      failing(answered(404));
+      show();
+      fireEvent.click(screen.getByRole('button', { name: filter }));
+      const again = await screen.findByRole('button', { name: 'Try again' });
+      apiRequest.mockImplementation(works);
+      fireEvent.click(again);
+      expect(await screen.findByText('BE-2027-0001')).toBeInTheDocument();
+      await waitFor(() => expect(screen.getByRole('button', { name: 'New invoice' })).toBeEnabled());
+      expect(screen.queryByRole('alert')).toBeNull();
+    });
+
+    it('offers to try again when only the company details are missing', async () => {
+      const works = apiRequest.getMockImplementation()!;
+      apiRequest.mockImplementation(async (path: string, options?: Options) => { if (path.endsWith('/seller')) throw answered(500)(); return works(path, options); });
+      show();
+      expect(await screen.findByText('BE-2027-0001')).toBeInTheDocument();
+      const again = await screen.findByRole('button', { name: 'Try again' });
+      apiRequest.mockImplementation(works);
+      fireEvent.click(again);
+      await waitFor(() => expect(screen.getByRole('button', { name: 'New invoice' })).toBeEnabled());
+    });
+
+    it.each(['codes', 'company'])('says so on the %s tab too', async (tab) => {
+      failing(answered(404));
+      show(`/en/admin/invoices?tab=${tab}`);
+      expect(await screen.findByRole('alert')).toHaveTextContent(/older version/);
+    });
+  });
+
+  it('asks the server for the chosen status only', async () => {
+    show();
+    await screen.findByRole('listitem');
+    press('Waiting for payment');
+    await waitFor(() => expect(apiRequest).toHaveBeenCalledWith('/admin/invoices?page=1&status=open', { requiresAuth: true }));
+  });
+
   it('asks for the company details before the first invoice', async () => {
     seller = null;
     list = [];
