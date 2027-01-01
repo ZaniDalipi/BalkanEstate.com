@@ -160,5 +160,38 @@
       "AGENCY_SUBSCRIPTION_INACTIVE": "Your agency's plan has ended. Renew it first.",
       "other": "The code was not given. Check your connection and try again."
     }
+  },
+  "planCode": {
+    "label": "Did you get a code for a plan?",
+    "hint": "We email it after your bank transfer, or as a gift.",
+    "use": "Start my plan",
+    "started": "{{plan}} is yours until {{date}}.",
+    "errors": {
+      "empty": "Enter the code from your email.",
+      "format": "A code has only letters, numbers and dashes. Check it and try again.",
+      "CODE_INVALID": "We do not know this code, or it does not work any more. Check it and try again.",
+      "CODE_USED_UP": "This code has already been used.",
+      "CODE_OTHER_ACCOUNT": "This code belongs to another account.",
+      "CODE_NEEDS_PLAN": "This is a discount code. Choose a plan first and enter it there.",
+      "CODE_NOT_FULL": "This code does not cover the whole price of its plan. Write to us and we will help.",
+      "ALREADY_SUBSCRIBED": "You already have this plan. Use the code when it has ended.",
+      "TOO_MANY_ATTEMPTS": "Too many wrong codes. Try again later.",
+      "other": "The code could not be used. Try again in a moment."
+    }
+  },
+  "refund": {
+    "title": "Refund",
+    "note": "Why? (optional)",
+    "failed": "This could not be sent. Try again in a moment.",
+    "ask": "Ask for my money back",
+    "policy": "Read the refund policy",
+    "asked": "You asked for {{amount}} back on {{date}}. We answer by email. Your plan ends when we send the money.",
+    "possible": "You can get {{amount}} back until {{date}}. We send it to the account you paid from, and your plan ends then.",
+    "no": {
+      "nothing_paid": "You paid nothing for this plan, so there is no refund.",
+      "too_late": "The time for a refund ended on {{date}}.",
+      "not_first_purchase": "A refund is only for the first plan you buy, so this one has none.",
+      "refunded_before": "You already had a refund. Everybody can have one."
+    }
   }
 }

@@ -15,6 +15,7 @@ import InteractionHeatmap from './InteractionHeatmap';
 import PropertyManager from './PropertyManager';
 import { ArchivedListingsManager } from './archive/ArchivedListingsManager';
 import AgencyManager from './AgencyManager';
+import { InvoicesAdmin } from '@/src/features/invoices';
 import { ResidencesAdmin } from './residences/ResidencesAdmin';
 import PricingManager from './PricingManager';
 import InquiryManager from './InquiryManager';
@@ -53,6 +54,7 @@ const urlToAdminView: Record<AdminSection, AdminView> = {
   'archived-listings': 'archivedListings',
   'agencies': 'agencies',
   'residences': 'residences',
+  'invoices': 'invoices',
   'pricing': 'pricing',
   'activity': 'activity',
   'settings': 'settings',
@@ -83,6 +85,7 @@ const adminViewToUrl: Record<AdminView, string> = {
   'archivedListings': 'archived-listings',
   'agencies': 'agencies',
   'residences': 'residences',
+  'invoices': 'invoices',
   'pricing': 'pricing',
   'activity': 'activity',
   'settings': 'settings',
@@ -256,6 +259,8 @@ const AdminDashboard: React.FC = () => {
         return <AgencyManager />;
       case 'residences':
         return <ResidencesAdmin />;
+      case 'invoices':
+        return <InvoicesAdmin />;
       case 'settings':
         return <SystemSettings />;
       case 'howItWorks':

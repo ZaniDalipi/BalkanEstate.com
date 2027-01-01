@@ -19,7 +19,7 @@ export const usableCode = async (rawCode: string, { userId, productId, priceMino
     await countUnknownCode(userId);
     return refuse('CODE_INVALID', 'Invalid discount code');
   }
-  const problem = ownershipProblem(code, userId);
+  const problem = ownershipProblem(code, userId, productId);
   if (problem) return refuse(problem.code, problem.message);
   const validity = code.isValid(userId, productId, fromMinor(priceMinor));
   if (!validity.valid) return refuse('CODE_INVALID', validity.reason ?? 'Invalid discount code');

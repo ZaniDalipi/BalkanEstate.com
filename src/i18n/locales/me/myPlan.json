@@ -160,5 +160,38 @@
       "AGENCY_SUBSCRIPTION_INACTIVE": "Plan vaše agencije je istekao. Prvo ga obnovite.",
       "other": "Kod nije dodijeljen. Provjerite internet vezu i pokušajte ponovo."
     }
+  },
+  "planCode": {
+    "label": "Da li ste dobili kod za plan?",
+    "hint": "Šaljemo ga e-mailom nakon bankovne uplate ili kao poklon.",
+    "use": "Pokreni moj plan",
+    "started": "{{plan}} je vaš do {{date}}.",
+    "errors": {
+      "empty": "Unesite kod iz e-maila.",
+      "format": "Kod ima samo slova, brojeve i crtice. Provjerite ga i pokušajte ponovo.",
+      "CODE_INVALID": "Ne poznajemo ovaj kod ili više ne vrijedi. Provjerite ga i pokušajte ponovo.",
+      "CODE_USED_UP": "Ovaj kod je već iskorišćen.",
+      "CODE_OTHER_ACCOUNT": "Ovaj kod pripada drugom nalogu.",
+      "CODE_NEEDS_PLAN": "Ovo je kod za popust. Prvo izaberite plan i unesite ga tamo.",
+      "CODE_NOT_FULL": "Ovaj kod ne pokriva cijelu cijenu plana. Pišite nam i pomoći ćemo.",
+      "ALREADY_SUBSCRIBED": "Već imate ovaj plan. Iskoristite kod kada završi.",
+      "TOO_MANY_ATTEMPTS": "Previše pogrešnih kodova. Pokušajte ponovo kasnije.",
+      "other": "Kod se nije mogao iskoristiti. Pokušajte ponovo za koji trenutak."
+    }
+  },
+  "refund": {
+    "title": "Povraćaj novca",
+    "note": "Zašto? (nije obavezno)",
+    "failed": "Slanje nije uspjelo. Pokušajte ponovo za koji trenutak.",
+    "ask": "Zatraži povraćaj novca",
+    "policy": "Pročitajte pravila o povratu novca",
+    "asked": "Zatražili ste povrat {{amount}}, {{date}}. Odgovaramo e-mailom. Vaš plan završava kada pošaljemo novac.",
+    "possible": "Možete dobiti {{amount}} nazad do {{date}}. Šaljemo ih na račun sa kojeg ste platili, i tada vaš plan završava.",
+    "no": {
+      "nothing_paid": "Za ovaj plan nijeste ništa platili, pa nema povraćaja novca.",
+      "too_late": "Vrijeme za povraćaj novca završilo je {{date}}.",
+      "not_first_purchase": "Novac se vraća samo za prvi plan koji kupite, pa za ovaj nema povrata.",
+      "refunded_before": "Već ste dobili povraćaj novca. Svako ga može dobiti jednom."
+    }
   }
 }

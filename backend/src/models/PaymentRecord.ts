@@ -56,6 +56,9 @@ export interface IPaymentRecord extends Document {
   // Refund tracking
   refundDate?: Date;
   refundReason?: string;
+  /** The person asked for their money back; staff decide and send it. */
+  refundRequestedAt?: Date;
+  refundRequestNote?: string;
   refundAmount?: number;
   originalTransactionId?: string; // For refunds
 
@@ -174,6 +177,8 @@ const PaymentRecordSchema: Schema = new Schema(
     refundDate: {
       type: Date,
     },
+    refundRequestedAt: { type: Date },
+    refundRequestNote: { type: String },
     refundReason: {
       type: String,
     },

@@ -4,7 +4,7 @@ import User from '../../../models/User';
 import { COUNTRY_PROVIDER_MAP, paymentProviderFactory } from '../../../services/paymentProviderFactory';
 import { AppError, handle } from '../../../shared/http';
 import { number, oneOf, optional, readFields, text, type Reader } from '../../../shared/validation';
-import { startFreeSubscription } from '../application/freeSubscription';
+import { redeemPlanCode, startFreeSubscription } from '../application/freeSubscription';
 import { startCheckout } from '../application/startCheckout';
 
 const COUNTRIES = Object.keys(COUNTRY_PROVIDER_MAP);
@@ -36,18 +36,24 @@ export const createPayment = handle(async (req, res) => {
   });
 }, 'Error creating payment');
 
+const started = ({ plan, code, subscription }: Awaited<ReturnType<typeof startFreeSubscription>>) => ({
+  success: true,
+  message: 'Free subscription activated successfully',
+  subscriptionId: String(subscription._id),
+  subscription: {
+    id: subscription._id, plan: plan.productId, productName: plan.name, source: 'web', couponCode: code,
+    expiresAt: subscription.expirationDate, status: subscription.status,
+  },
+});
+
 /** POST /api/payments/apply-free-subscription */
 export const applyFreeSubscription = handle(async (req, res) => {
   const input = readFields(req.body, { productId, discountCode });
-  const user = await accountOf(req);
-  const { plan, code, subscription } = await startFreeSubscription(String(user._id), input);
-  res.status(200).json({
-    success: true,
-    message: 'Free subscription activated successfully',
-    subscriptionId: String(subscription._id),
-    subscription: {
-      id: subscription._id, plan: plan.productId, productName: plan.name, source: 'web', couponCode: code,
-      expiresAt: subscription.expirationDate, status: subscription.status,
-    },
-  });
+  res.status(200).json(started(await startFreeSubscription(String((await accountOf(req))._id), input)));
 }, 'Error applying free subscription');
+
+/** POST /api/payments/redeem-code — for a code that belongs to one plan, such as the one sent after a bank transfer. */
+export const redeemCode = handle(async (req, res) => {
+  const input = readFields(req.body, { discountCode });
+  res.status(200).json(started(await redeemPlanCode(String((await accountOf(req))._id), input.discountCode)));
+}, 'Error using this code');

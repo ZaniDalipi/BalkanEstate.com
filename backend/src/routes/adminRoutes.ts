@@ -57,6 +57,7 @@ import {
 import emailService, { sendProSubscriptionWelcomeEmail, sendMonthlyCouponEmail, sendSubscriptionInvoice } from '../services/emailService';
 import { proCoupons } from '../modules/promotions';
 import PaymentRecord from '../models/PaymentRecord';
+import { invoiceAdminRouter } from '../modules/invoices';
 import Product from '../models/Product';
 import User from '../models/User';
 import Subscription from '../models/Subscription';
@@ -154,6 +155,7 @@ router.use(requireConfirmedAdminChange);
 
 // ===== Valuation & Referral Intelligence =====
 router.use(valuationAdminRouter);
+router.use(invoiceAdminRouter);
 
 // ===== Dashboard & Statistics =====
 router.get('/stats', logAdminAction('VIEW_ADMIN_STATS'), getAdminStats);

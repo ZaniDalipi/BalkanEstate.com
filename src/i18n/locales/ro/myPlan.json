@@ -160,5 +160,38 @@
       "AGENCY_SUBSCRIPTION_INACTIVE": "Planul agenției tale s-a încheiat. Reînnoiește-l mai întâi.",
       "other": "Codul nu a fost oferit. Verifică conexiunea și încearcă din nou."
     }
+  },
+  "planCode": {
+    "label": "Ați primit un cod pentru un plan?",
+    "hint": "Îl trimitem pe email după transferul bancar sau ca un cadou.",
+    "use": "Pornește planul meu",
+    "started": "{{plan}} este al dvs. până la {{date}}.",
+    "errors": {
+      "empty": "Introduceți codul din email.",
+      "format": "Un cod are doar litere, cifre și liniuțe. Verificați-l și încercați din nou.",
+      "CODE_INVALID": "Nu cunoaștem acest cod sau nu mai merge. Verificați-l și încercați din nou.",
+      "CODE_USED_UP": "Acest cod a fost deja folosit.",
+      "CODE_OTHER_ACCOUNT": "Acest cod aparține altui cont.",
+      "CODE_NEEDS_PLAN": "Acesta este un cod de reducere. Alegeți întâi un plan și introduceți-l acolo.",
+      "CODE_NOT_FULL": "Acest cod nu acoperă tot prețul planului. Scrieți-ne și vă ajutăm.",
+      "ALREADY_SUBSCRIBED": "Aveți deja acest plan. Folosiți codul când se încheie.",
+      "TOO_MANY_ATTEMPTS": "Prea multe coduri greșite. Încercați din nou mai târziu.",
+      "other": "Codul nu a putut fi folosit. Încercați din nou imediat."
+    }
+  },
+  "refund": {
+    "title": "Rambursare",
+    "note": "De ce? (opțional)",
+    "failed": "Nu s-a putut trimite. Încercați din nou imediat.",
+    "ask": "Cer banii înapoi",
+    "policy": "Citiți politica de rambursare",
+    "asked": "Ați cerut {{amount}} înapoi la {{date}}. Răspundem pe email. Planul se încheie când trimitem banii.",
+    "possible": "Puteți primi {{amount}} înapoi până la {{date}}. Trimitem banii în contul din care ați plătit, iar atunci planul se încheie.",
+    "no": {
+      "nothing_paid": "Nu ați plătit nimic pentru acest plan, deci nu există rambursare.",
+      "too_late": "Timpul pentru rambursare s-a încheiat la {{date}}.",
+      "not_first_purchase": "Rambursarea este doar pentru primul plan cumpărat, deci acesta nu are.",
+      "refunded_before": "Ați primit deja o rambursare. Fiecare poate primi una."
+    }
   }
 }

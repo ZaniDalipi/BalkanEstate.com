@@ -70,7 +70,7 @@ export const validateDiscountCode = handle(async (req, res) => {
   const product = planId ? await Product.findOne({ productId: planId }).select('price').lean() : null;
   const price = product?.price ?? purchaseAmount;
   const userId = req.user ? String((req.user as IUser)._id) : undefined;
-  const reason = ownershipProblem(code, userId)?.message ?? code.isValid(userId, planId, price).reason;
+  const reason = ownershipProblem(code, userId, planId)?.message ?? code.isValid(userId, planId, price).reason;
   if (reason) { res.status(400).json({ valid: false, message: reason }); return; }
   const discountAmount = price ? code.calculateDiscount(price) : 0;
   res.json({
@@ -93,7 +93,7 @@ export const redeemDiscountCode = handle(async () => {
 
 export const getAllDiscountCodes = handle(async (req, res) => {
   const { source, isActive, page = 1, limit = 50 } = readFields(req.query, {
-    source: optional(oneOf(['admin', 'promotion', 'referral', 'seasonal', 'gamification', 'residence'] as const)), isActive: optional(flag()),
+    source: optional(oneOf(['admin', 'promotion', 'referral', 'seasonal', 'gamification', 'residence', 'invoice', 'gift'] as const)), isActive: optional(flag()),
     page: optional(integer({ min: 1, max: 100_000 })), limit: optional(integer({ min: 1, max: 200 })),
   });
   const filter = { ...(source ? { source } : {}), ...(isActive === undefined ? {} : { isActive }) };
@@ -131,9 +131,9 @@ export const markDiscountCodeSent = handle(async (req, res) => {
 
 /** Only a code nobody used can go; the condition is part of the deletion. */
 export const deleteDiscountCode = handle(async (req, res) => {
-  const { deletedCount } = await DiscountCode.deleteOne({ _id: idOf(req), usedCount: { $lte: 0 } });
+  const { deletedCount } = await DiscountCode.deleteOne({ _id: idOf(req), usedCount: { $lte: 0 }, source: { $ne: 'invoice' } });
   if (deletedCount === 0) {
-    await byId(req);
+    if ((await byId(req)).source === 'invoice') throw AppError.badRequest('CODE_OF_INVOICE', 'Somebody paid for this code. Refund its invoice instead.');
     throw AppError.badRequest('CODE_IN_USE', 'Cannot delete a discount code that has been used. Deactivate it instead.');
   }
   res.json({ message: 'Discount code deleted successfully' });

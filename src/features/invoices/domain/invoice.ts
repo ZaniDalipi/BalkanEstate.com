@@ -1,0 +1,48 @@
+/** Invoices for plans paid by bank transfer, as the server sends them. */
+export const INVOICE_STATUSES = ['open', 'paid', 'refunded', 'cancelled'] as const;
+export type InvoiceStatus = (typeof INVOICE_STATUSES)[number];
+export type NoRefund = 'nothing_paid' | 'too_late' | 'not_first_purchase' | 'refunded_before';
+/** Whether the email went out. The invoice or code exists in every case. */
+export type Mailed = 'sent' | 'failed' | 'not_set_up' | 'not_asked';
+
+export interface Invoice {
+  id: string;
+  number: string;
+  status: InvoiceStatus;
+  customer: { name: string; email: string; company?: string };
+  planName: string;
+  amount: number;
+  currency: string;
+  issuedAt: string;
+  dueAt: string;
+  paidOn?: string;
+  code?: string;
+  sentAt?: string;
+  refund?: { number: string; at: string; amount: number; reason: string };
+  /** Set once the customer started the plan with the code. */
+  plan?: { startedAt: string; by?: string; refundRequestedAt?: string; refundNote?: string; refundPossible: boolean; refundUntil?: string; noRefund?: NoRefund };
+}
+
+export interface FreeCode {
+  id: string;
+  code: string;
+  to?: { name: string; email: string };
+  planName: string;
+  validUntil: string;
+  sentAt?: string;
+  state: 'ready' | 'used' | 'ended';
+}
+
+export interface Page<T> { items: T[]; total: number; page: number; pageSize: number }
+export interface InvoiceFilter { status?: InvoiceStatus; search: string; page: number }
+
+export interface Seller {
+  companyName: string; address: string; country: string; registrationNumber?: string; taxNumber?: string; email: string; phone?: string;
+  bankName: string; accountHolder: string; iban: string; swift?: string; vatRate: number; footer?: string;
+}
+
+/** What to tell staff after an email: to whom, whether it went out, and the code to send by hand when it did not. */
+export interface MailReport { mailed: Mailed; to: string; code?: string }
+
+export const pagesOf = ({ total, pageSize }: Page<unknown>): number => Math.max(1, Math.ceil(total / pageSize));
+export const isOverdue = ({ status, dueAt }: Pick<Invoice, 'status' | 'dueAt'>, now = new Date()): boolean => status === 'open' && new Date(dueAt) < now;

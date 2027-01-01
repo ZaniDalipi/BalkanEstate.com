@@ -55,7 +55,8 @@
     "emailTemplates": "Email Templates",
     "siteSettings": "Site Settings",
     "residences": "Developments & residences",
-    "archivedListings": "Archived Listings"
+    "archivedListings": "Archived Listings",
+    "invoices": "Invoices & codes"
   },
   "properties": {
     "title": "Property Manager",
@@ -2377,6 +2378,173 @@
       "nothing": "Enter how many listings to add, or how many are used.",
       "add": "Enter a whole number, at most 100,000.",
       "used": "Enter a whole number from 0 to 100,000."
+    }
+  },
+  "invoices": {
+    "copied": "Copied",
+    "copy": "Copy code",
+    "copyFailed": "Select the code and copy it by hand.",
+    "card": {
+      "notSent": "Not emailed yet",
+      "overdue": "Overdue",
+      "paid": "Mark as paid",
+      "answerRefund": "Answer the refund",
+      "sendCode": "Email invoice and code",
+      "sendCredit": "Email credit note",
+      "send": "Email invoice",
+      "pdf": "Invoice PDF",
+      "creditPdf": "Credit note PDF",
+      "refund": "Refund",
+      "cancel": "Cancel invoice",
+      "codeWaits": "Code not used yet",
+      "sent": "Last emailed {{date}}",
+      "issued": "Written {{date}}",
+      "due": "Pay by {{date}}",
+      "paidOn": "Paid {{date}}",
+      "started": "Plan started {{date}} by {{who}}",
+      "refunded": "Refunded {{amount}} on {{date}}",
+      "wantsRefund": "Asked for a refund on {{date}}"
+    },
+    "code": {
+      "send": "Email code",
+      "until": "Use by {{date}}",
+      "ready": "Not used yet",
+      "used": "Used",
+      "ended": "Ended"
+    },
+    "newCode": {
+      "intro": "The person pays nothing, so there is no invoice and never a refund. The code works once.",
+      "title": "New free code",
+      "save": "Create code",
+      "validDays": "Days to use the code",
+      "validDaysHint": "1 to 365 days. The plan itself runs its full time.",
+      "send": "Email the code now"
+    },
+    "noCodes": "No free codes yet.",
+    "search": "Find by number, name or email",
+    "filter": "Status",
+    "all": "All",
+    "needSeller": "Before the first invoice, enter your company and bank details. They are printed on every invoice.",
+    "fillIn": "Enter details",
+    "intro": "Send an invoice, mark it as paid when the money is in your bank, and the customer gets a code that starts the plan.",
+    "new": {
+      "title": "New invoice",
+      "save": "Create invoice"
+    },
+    "noMatch": "No invoice matches.",
+    "empty": "No invoices yet.",
+    "cancel": {
+      "title": "Cancel this invoice?",
+      "keep": "Keep it",
+      "text": "{{number}} keeps its number, but nobody can pay it any more."
+    },
+    "loadFailed": "The list could not be loaded. Check your connection.",
+    "retry": "Try again",
+    "ok": "OK",
+    "form": {
+      "personName": "Name",
+      "email": "Email",
+      "name": "Customer name",
+      "company": "Company (optional)",
+      "taxNumber": "Tax number (optional)",
+      "address": "Address (optional)",
+      "country": "Country (optional)",
+      "amount": "Amount to pay (€)",
+      "amountHint": "The price of the plan. Change it if you agreed something else.",
+      "alreadyPaid": "The money has already arrived",
+      "paidOn": "Arrived on",
+      "reference": "Bank reference (optional)",
+      "dueDays": "Days to pay",
+      "dueDaysHint": "1 to 90 days",
+      "note": "Note on the invoice (optional)",
+      "sendPaid": "Email the invoice and the code now",
+      "sendOpen": "Email the invoice now",
+      "message": "Your own words in the email (optional)",
+      "messageHint": "The rest of the email and the PDF are in English."
+    },
+    "paid": {
+      "title": "The money has arrived",
+      "save": "Mark as paid",
+      "intro": "Check your bank first: {{amount}} for {{plan}}. We then make a code that starts the plan. It works once."
+    },
+    "verdict": {
+      "unused": "The code was not used yet. It stops working, and the whole amount can go back.",
+      "covered": "The refund policy covers this payment until {{date}}."
+    },
+    "refund": {
+      "title": "Refund",
+      "save": "Refund and end the plan",
+      "anyway": "Refund it anyway",
+      "amount": "Amount to send back (€)",
+      "reason": "Reason (only you see it)",
+      "byHand": "This site does not move the money. Send it from your bank to the account the customer paid from.",
+      "send": "Email the credit note now",
+      "amountHint": "{{amount}} was paid."
+    },
+    "seller": {
+      "intro": "Printed on every new invoice. Invoices you already wrote stay as they are. Ask your accountant what your invoices must show.",
+      "company": "Your company",
+      "name": "Company name",
+      "address": "Address",
+      "country": "Country",
+      "registration": "Registration number (optional)",
+      "phone": "Phone (optional)",
+      "vat": "VAT in % (0 when you charge none)",
+      "vatHint": "Your plan prices already include it.",
+      "bank": "Where the money goes",
+      "holder": "Account holder",
+      "bankName": "Bank",
+      "swift": "SWIFT / BIC (optional)",
+      "footer": "Text at the bottom (optional)",
+      "footerHint": "For example why you charge no VAT.",
+      "save": "Save details",
+      "saved": "Saved"
+    },
+    "refusals": {
+      "other": "This did not work. Check your connection and try again.",
+      "SELLER_MISSING": "Enter your company and bank details first. They are printed on every invoice.",
+      "INVOICE_STATE": "This invoice has changed in the meantime. Close this window and look at the list again.",
+      "OUTSIDE_POLICY": "The refund policy does not cover this payment. Tick the box to refund it anyway.",
+      "PLAN_IS_STARTING": "The customer is starting this plan right now. Try again in a minute.",
+      "CODE_ENDED": "This code does not work any more. Make a new one.",
+      "INVALID_FIELD": "Something in the form is not right. Check the marked field."
+    },
+    "problems": {
+      "required": "Fill this in.",
+      "email": "Enter an email address, like ana@example.com.",
+      "iban": "This IBAN is not right. Check every digit.",
+      "swift": "A SWIFT code has 8 or 11 letters and digits.",
+      "amount": "Enter an amount, like 25 or 25.50.",
+      "tooMuch": "This amount is too high.",
+      "percent": "Enter a number from 0 to 30.",
+      "days": "Enter a whole number of days within the limit.",
+      "date": "Choose a day in the last year, not in the future.",
+      "short": "Write a few words.",
+      "tooLong": "This text is too long.",
+      "refused": "Check this field."
+    },
+    "status": {
+      "open": "Waiting for payment",
+      "paid": "Paid",
+      "refunded": "Refunded",
+      "cancelled": "Cancelled"
+    },
+    "noRefund": {
+      "nothing_paid": "Nothing was paid for this plan.",
+      "too_late": "The time for a refund is over: 7 days for a monthly plan, 30 days for a yearly one.",
+      "not_first_purchase": "Only the first plan somebody buys can be refunded.",
+      "refunded_before": "This customer already had a refund. Everybody can have one."
+    },
+    "mail": {
+      "sent": "Saved and emailed to {{to}}.",
+      "not_asked": "Saved. Nothing was emailed.",
+      "failed": "Saved, but the email to {{to}} did not go out. Try again, or send it yourself.",
+      "not_set_up": "Saved, but this site cannot send emails yet. Download the PDF or copy the code and send it yourself."
+    },
+    "tabs": {
+      "invoices": "Invoices",
+      "codes": "Free codes",
+      "company": "Company & bank"
     }
   }
 }

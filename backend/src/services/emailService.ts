@@ -75,6 +75,7 @@ interface EmailConfig {
   html: string;
   text?: string;
   category?: 'noreply' | 'alerts' | 'support' | 'inquiries';
+  attachments?: { filename: string; content: Buffer; contentType: string }[];
 }
 
 type EmailProvider = 'resend' | 'smtp' | 'none';
@@ -396,6 +397,7 @@ class EmailService {
           subject: config.subject,
           html,
           text: config.text,
+          attachments: config.attachments,
         });
         if (error) {
           throw new Error(error.message);
@@ -407,6 +409,7 @@ class EmailService {
           subject: config.subject,
           html,
           text: config.text || '',
+          attachments: config.attachments,
         });
       }
       emailLogger.info(`✅ Email sent (${config.category || 'noreply'}) to ${config.to}: ${config.subject}`);

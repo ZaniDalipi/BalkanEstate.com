@@ -20,6 +20,7 @@ export type AdminView =
   | 'archivedListings'
   | 'agencies'
   | 'residences'
+  | 'invoices'
   | 'inquiries'
   | 'agentRequests'
   | 'settings'

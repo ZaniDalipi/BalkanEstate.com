@@ -528,6 +528,15 @@ export const referralKeys = {
 export const myPlanKeys = {
   all: ['myPlan'] as const,
   mine: (userId: string) => [...myPlanKeys.all, userId] as const,
+  refund: (userId: string) => [...myPlanKeys.all, 'refund', userId] as const,
+};
+
+// Admin: invoices, the codes that start plans, and the company details on them
+export const invoiceKeys = {
+  all: ['admin', 'invoices'] as const,
+  list: (filter: { status?: string; search: string; page: number }) => [...invoiceKeys.all, 'list', filter] as const,
+  freeCodes: (page: number) => [...invoiceKeys.all, 'freeCodes', page] as const,
+  seller: () => [...invoiceKeys.all, 'seller'] as const,
 };
 
 // The plans, seats and shared listings of an agency's team

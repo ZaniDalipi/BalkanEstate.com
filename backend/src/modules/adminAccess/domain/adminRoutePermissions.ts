@@ -41,6 +41,7 @@ const RULES: Readonly<Record<string, Rule>> = {
   inquiries: rule('inquiries.read', 'inquiries.manage'),
   subscriptions: BILLING,
   payments: BILLING,
+  invoices: BILLING,
   'featured-subscriptions': BILLING,
   'discount-codes': PROMOTIONS,
   'ad-banners': PROMOTIONS,

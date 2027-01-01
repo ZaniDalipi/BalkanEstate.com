@@ -55,7 +55,8 @@
     "emailTemplates": "Shabllonet e email-it",
     "siteSettings": "Cilësimet e faqes",
     "residences": "Projekte & rezidenca",
-    "archivedListings": "Njoftimet e arkivuara"
+    "archivedListings": "Njoftimet e arkivuara",
+    "invoices": "Faturat dhe kodet"
   },
   "properties": {
     "title": "Menaxheri i Pronave",
@@ -2370,6 +2371,173 @@
       "nothing": "Shkruani sa shpallje të shtohen, ose sa janë përdorur.",
       "add": "Shkruani një numër të plotë, më së shumti 100.000.",
       "used": "Shkruani një numër të plotë nga 0 deri në 100.000."
+    }
+  },
+  "invoices": {
+    "copied": "U kopjua",
+    "copy": "Kopjo kodin",
+    "copyFailed": "Zgjidhni kodin dhe kopjojeni me dorë.",
+    "card": {
+      "notSent": "Ende nuk është dërguar me email",
+      "overdue": "Afati ka kaluar",
+      "paid": "Shëno si të paguar",
+      "answerRefund": "Përgjigju rimbursimit",
+      "sendCode": "Dërgo faturën dhe kodin",
+      "sendCredit": "Dërgo notën e kreditit",
+      "send": "Dërgo faturën",
+      "pdf": "PDF e faturës",
+      "creditPdf": "PDF e notës së kreditit",
+      "refund": "Rimburso",
+      "cancel": "Anulo faturën",
+      "codeWaits": "Kodi ende nuk është përdorur",
+      "sent": "Dërguar për herë të fundit më {{date}}",
+      "issued": "Shkruar më {{date}}",
+      "due": "Për t'u paguar deri më {{date}}",
+      "paidOn": "Paguar më {{date}}",
+      "started": "Plani nisi më {{date}} nga {{who}}",
+      "refunded": "U rimbursuan {{amount}} më {{date}}",
+      "wantsRefund": "Kërkoi rimbursim më {{date}}"
+    },
+    "code": {
+      "send": "Dërgo kodin",
+      "until": "Përdoreni deri më {{date}}",
+      "ready": "Ende i papërdorur",
+      "used": "I përdorur",
+      "ended": "Ka mbaruar"
+    },
+    "newCode": {
+      "intro": "Personi nuk paguan asgjë, prandaj nuk ka faturë dhe as rimbursim. Kodi vlen një herë.",
+      "title": "Kod i ri falas",
+      "save": "Krijo kodin",
+      "validDays": "Ditë për ta përdorur kodin",
+      "validDaysHint": "1 deri në 365 ditë. Vetë plani zgjat kohën e plotë.",
+      "send": "Dërgo kodin me email tani"
+    },
+    "noCodes": "Ende nuk ka kode falas.",
+    "search": "Kërko me numër, emër ose email",
+    "filter": "Statusi",
+    "all": "Të gjitha",
+    "needSeller": "Para faturës së parë, shkruani të dhënat e kompanisë dhe të bankës. Ato shtypen në çdo faturë.",
+    "fillIn": "Shkruaj të dhënat",
+    "intro": "Dërgoni një faturë, shënojeni si të paguar kur paratë mbërrijnë në bankë, dhe klienti merr një kod që nis planin.",
+    "new": {
+      "title": "Faturë e re",
+      "save": "Krijo faturën"
+    },
+    "noMatch": "Asnjë faturë nuk përputhet.",
+    "empty": "Ende nuk ka fatura.",
+    "cancel": {
+      "title": "Ta anulojmë këtë faturë?",
+      "keep": "Mbaje",
+      "text": "{{number}} e mban numrin, por askush nuk mund ta paguajë më."
+    },
+    "loadFailed": "Lista nuk u ngarkua. Kontrolloni lidhjen.",
+    "retry": "Provo përsëri",
+    "ok": "Në rregull",
+    "form": {
+      "personName": "Emri",
+      "email": "Email",
+      "name": "Emri i klientit",
+      "company": "Kompania (opsionale)",
+      "taxNumber": "Numri tatimor (opsional)",
+      "address": "Adresa (opsionale)",
+      "country": "Shteti (opsional)",
+      "amount": "Shuma për të paguar (€)",
+      "amountHint": "Çmimi i planit. Ndryshojeni nëse keni rënë dakord ndryshe.",
+      "alreadyPaid": "Paratë kanë mbërritur tashmë",
+      "paidOn": "Mbërritën më",
+      "reference": "Referenca bankare (opsionale)",
+      "dueDays": "Ditë për të paguar",
+      "dueDaysHint": "1 deri në 90 ditë",
+      "note": "Shënim në faturë (opsional)",
+      "sendPaid": "Dërgo faturën dhe kodin me email tani",
+      "sendOpen": "Dërgo faturën me email tani",
+      "message": "Fjalët tuaja në email (opsionale)",
+      "messageHint": "Pjesa tjetër e emailit dhe PDF janë në anglisht."
+    },
+    "paid": {
+      "title": "Paratë mbërritën",
+      "save": "Shëno si të paguar",
+      "intro": "Kontrolloni së pari bankën: {{amount}} për {{plan}}. Pastaj krijojmë një kod që nis planin. Ai vlen një herë."
+    },
+    "verdict": {
+      "unused": "Kodi ende nuk është përdorur. Ai nuk vlen më dhe e gjithë shuma mund të kthehet.",
+      "covered": "Politika e rimbursimit e mbulon këtë pagesë deri më {{date}}."
+    },
+    "refund": {
+      "title": "Rimbursim",
+      "save": "Rimburso dhe mbyll planin",
+      "anyway": "Rimburso gjithsesi",
+      "amount": "Shuma për t'u kthyer (€)",
+      "reason": "Arsyeja (e shihni vetëm ju)",
+      "byHand": "Kjo faqe nuk i lëviz paratë. Dërgojini nga banka juaj në llogarinë nga e cila pagoi klienti.",
+      "send": "Dërgo notën e kreditit me email tani",
+      "amountHint": "U paguan {{amount}}."
+    },
+    "seller": {
+      "intro": "Shtypen në çdo faturë të re. Faturat e shkruara mbeten siç janë. Pyesni kontabilistin tuaj se çfarë duhet të kenë faturat tuaja.",
+      "company": "Kompania juaj",
+      "name": "Emri i kompanisë",
+      "address": "Adresa",
+      "country": "Shteti",
+      "registration": "Numri i regjistrimit (opsional)",
+      "phone": "Telefoni (opsional)",
+      "vat": "TVSH në % (0 kur nuk e ngarkoni)",
+      "vatHint": "Çmimet e planeve tuaja e përfshijnë tashmë.",
+      "bank": "Ku shkojnë paratë",
+      "holder": "Mbajtësi i llogarisë",
+      "bankName": "Banka",
+      "swift": "SWIFT / BIC (opsional)",
+      "footer": "Teksti në fund (opsional)",
+      "footerHint": "Për shembull, pse nuk ngarkoni TVSH.",
+      "save": "Ruaj të dhënat",
+      "saved": "U ruajt"
+    },
+    "refusals": {
+      "other": "Kjo nuk funksionoi. Kontrolloni lidhjen dhe provoni përsëri.",
+      "SELLER_MISSING": "Shkruani së pari të dhënat e kompanisë dhe të bankës. Ato shtypen në çdo faturë.",
+      "INVOICE_STATE": "Kjo faturë ka ndryshuar ndërkohë. Mbylleni dritaren dhe shikoni listën përsëri.",
+      "OUTSIDE_POLICY": "Politika e rimbursimit nuk e mbulon këtë pagesë. Shënoni kutinë për ta rimbursuar gjithsesi.",
+      "PLAN_IS_STARTING": "Klienti po e nis këtë plan tani. Provoni përsëri pas një minute.",
+      "CODE_ENDED": "Ky kod nuk vlen më. Krijoni një të ri.",
+      "INVALID_FIELD": "Diçka në formular nuk është e saktë. Kontrolloni fushën e shënuar."
+    },
+    "problems": {
+      "required": "Plotësojeni këtë.",
+      "email": "Shkruani një adresë emaili, si ana@example.com.",
+      "iban": "Ky IBAN nuk është i saktë. Kontrolloni çdo shifër.",
+      "swift": "Një kod SWIFT ka 8 ose 11 shkronja dhe shifra.",
+      "amount": "Shkruani një shumë, si 25 ose 25.50.",
+      "tooMuch": "Kjo shumë është shumë e lartë.",
+      "percent": "Shkruani një numër nga 0 në 30.",
+      "days": "Shkruani një numër të plotë ditësh brenda kufirit.",
+      "date": "Zgjidhni një ditë në vitin e fundit, jo në të ardhmen.",
+      "short": "Shkruani disa fjalë.",
+      "tooLong": "Ky tekst është shumë i gjatë.",
+      "refused": "Kontrolloni këtë fushë."
+    },
+    "status": {
+      "open": "Në pritje të pagesës",
+      "paid": "E paguar",
+      "refunded": "E rimbursuar",
+      "cancelled": "E anuluar"
+    },
+    "noRefund": {
+      "nothing_paid": "Për këtë plan nuk u pagua asgjë.",
+      "too_late": "Koha për rimbursim ka kaluar: 7 ditë për planin mujor, 30 ditë për atë vjetor.",
+      "not_first_purchase": "Rimbursohet vetëm plani i parë që dikush blen.",
+      "refunded_before": "Ky klient ka marrë tashmë një rimbursim. Secili mund të marrë vetëm një."
+    },
+    "mail": {
+      "sent": "U ruajt dhe u dërgua te {{to}}.",
+      "not_asked": "U ruajt. Nuk u dërgua asgjë me email.",
+      "failed": "U ruajt, por emaili te {{to}} nuk u dërgua. Provoni përsëri ose dërgojeni vetë.",
+      "not_set_up": "U ruajt, por kjo faqe ende nuk mund të dërgojë emaile. Shkarkoni PDF-në ose kopjoni kodin dhe dërgojeni vetë."
+    },
+    "tabs": {
+      "invoices": "Faturat",
+      "codes": "Kodet falas",
+      "company": "Kompania dhe banka"
     }
   }
 }

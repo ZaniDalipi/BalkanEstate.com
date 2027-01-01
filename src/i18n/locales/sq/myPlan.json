@@ -160,5 +160,38 @@
       "AGENCY_SUBSCRIPTION_INACTIVE": "Plani i agjencisë suaj ka mbaruar. Rinovojeni më parë.",
       "other": "Kodi nuk u dha. Kontrolloni lidhjen dhe provoni përsëri."
     }
+  },
+  "planCode": {
+    "label": "A keni marrë një kod për një plan?",
+    "hint": "E dërgojmë me email pas transfertës bankare, ose si dhuratë.",
+    "use": "Nis planin tim",
+    "started": "{{plan}} është i juaji deri më {{date}}.",
+    "errors": {
+      "empty": "Shkruani kodin nga emaili juaj.",
+      "format": "Një kod ka vetëm shkronja, numra dhe viza. Kontrollojeni dhe provoni përsëri.",
+      "CODE_INVALID": "Nuk e njohim këtë kod, ose ai nuk vlen më. Kontrollojeni dhe provoni përsëri.",
+      "CODE_USED_UP": "Ky kod është përdorur tashmë.",
+      "CODE_OTHER_ACCOUNT": "Ky kod i përket një llogarie tjetër.",
+      "CODE_NEEDS_PLAN": "Ky është një kod zbritjeje. Zgjidhni së pari një plan dhe shkruajeni atje.",
+      "CODE_NOT_FULL": "Ky kod nuk e mbulon gjithë çmimin e planit. Na shkruani dhe do t'ju ndihmojmë.",
+      "ALREADY_SUBSCRIBED": "E keni tashmë këtë plan. Përdoreni kodin kur të ketë mbaruar.",
+      "TOO_MANY_ATTEMPTS": "Shumë kode të gabuara. Provoni përsëri më vonë.",
+      "other": "Kodi nuk u përdor dot. Provoni përsëri pas pak."
+    }
+  },
+  "refund": {
+    "title": "Rimbursim",
+    "note": "Pse? (opsionale)",
+    "failed": "Nuk u dërgua dot. Provoni përsëri pas pak.",
+    "ask": "Kërko paratë mbrapsht",
+    "policy": "Lexoni politikën e rimbursimit",
+    "asked": "Kërkuat {{amount}} mbrapsht më {{date}}. Ju përgjigjemi me email. Plani juaj mbaron kur t'i dërgojmë paratë.",
+    "possible": "Mund të merrni {{amount}} mbrapsht deri më {{date}}. I dërgojmë në llogarinë nga e cila paguat, dhe atëherë plani juaj mbaron.",
+    "no": {
+      "nothing_paid": "Nuk keni paguar asgjë për këtë plan, prandaj nuk ka rimbursim.",
+      "too_late": "Koha për rimbursim mbaroi më {{date}}.",
+      "not_first_purchase": "Rimbursimi vlen vetëm për planin e parë që blini, prandaj ky nuk ka.",
+      "refunded_before": "Keni marrë tashmë një rimbursim. Secili mund të marrë vetëm një."
+    }
   }
 }

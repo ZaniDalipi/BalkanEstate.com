@@ -55,6 +55,7 @@ There is no screen for this yet; the addresses need `billing.read` / `billing.ma
 
 - A use is claimed with one conditional write (still valid, uses left, not used by this account), so the last use goes
   to one person. It is given back when the work after it fails.
+- A code for one plan (from an invoice or a gift) starts that plan only and works once. See [INVOICES.md](../INVOICES.md).
 - A code made for somebody works for them only. Wrong codes are counted per account.
 - One free agency year per account and one free featured trial per owner, also after deleting and making a new agency.
 

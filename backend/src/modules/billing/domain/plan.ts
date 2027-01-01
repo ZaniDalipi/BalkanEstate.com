@@ -22,6 +22,12 @@ export const isSellablePlan = (product: PlanProduct): boolean =>
   && (product.tier === undefined || PLAN_TIERS.includes(product.tier))
   && !product.productId.startsWith('featured_agency_');
 
+/** The shop has some plans twice, under an old and a new name. */
+const NEW_NAME: Readonly<Record<string, string>> = {
+  seller_pro_monthly: 'pro_monthly', seller_pro_yearly: 'pro_yearly', seller_enterprise_yearly: 'agency_yearly', buyer_pro_monthly: 'buyer_monthly',
+};
+export const samePlan = (one: string, other: string): boolean => (NEW_NAME[one] ?? one) === (NEW_NAME[other] ?? other);
+
 /** Adds the paid period; 31 January plus a month is the last day of February, not 3 March. */
 export const periodEnd = (start: Date, billingPeriod?: string): Date => {
   const end = new Date(start);

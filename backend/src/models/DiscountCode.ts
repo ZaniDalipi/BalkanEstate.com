@@ -17,6 +17,12 @@ export interface IDiscountCode extends Document {
   usedBy: mongoose.Types.ObjectId[]; // Users who have used this code
   isActive: boolean;
   description?: string; // Internal note about this code
+  /** The one plan this code starts. Unlike `applicablePlans` it never opens a dearer plan of the same family. */
+  onlyPlan?: string;
+  /** Set on a code somebody gets for an invoice they paid: the plan it starts counts as paid with this. */
+  invoice?: { number: string; amountMinor: number; currency: string };
+  /** Who the code was made for. */
+  sentTo?: { name: string; email: string };
   source?: string; // Where this code came from (e.g., 'gamification', 'admin', 'promotion')
   isSent: boolean; // Whether an admin has marked this code as already sent to a recipient
   sentAt?: Date; // When the code was marked as sent
@@ -27,6 +33,11 @@ export interface IDiscountCode extends Document {
   isValid(userId?: string, planId?: string, purchaseAmount?: number): { valid: boolean; reason?: string };
   calculateDiscount(originalPrice: number): number;
 }
+
+const paidInvoiceSchema = new Schema<NonNullable<IDiscountCode['invoice']>>(
+  { number: { type: String, required: true }, amountMinor: { type: Number, required: true, min: 1 }, currency: { type: String, required: true } }, { _id: false },
+);
+const receiverSchema = new Schema<NonNullable<IDiscountCode['sentTo']>>({ name: String, email: { type: String, lowercase: true } }, { _id: false });
 
 const discountCodeSchema = new Schema<IDiscountCode>(
   {
@@ -102,9 +113,12 @@ const discountCodeSchema = new Schema<IDiscountCode>(
     },
     source: {
       type: String,
-      enum: ['gamification', 'admin', 'promotion', 'referral', 'seasonal', 'residence'],
+      enum: ['gamification', 'admin', 'promotion', 'referral', 'seasonal', 'residence', 'invoice', 'gift'],
       default: 'admin',
     },
+    onlyPlan: { type: String },
+    invoice: { type: paidInvoiceSchema },
+    sentTo: { type: receiverSchema },
     isSent: {
       type: Boolean,
       default: false,

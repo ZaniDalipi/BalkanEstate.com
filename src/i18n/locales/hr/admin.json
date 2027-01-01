@@ -55,7 +55,8 @@
     "emailTemplates": "Predlošci e-pošte",
     "siteSettings": "Postavke stranice",
     "residences": "Novogradnja i rezidencije",
-    "archivedListings": "Arhivirani oglasi"
+    "archivedListings": "Arhivirani oglasi",
+    "invoices": "Računi i kodovi"
   },
   "properties": {
     "title": "Upravljanje nekretninama",
@@ -2362,6 +2363,173 @@
       "nothing": "Unesite koliko oglasa dodati, ili koliko je iskorišteno.",
       "add": "Unesite cijeli broj, najviše 100.000.",
       "used": "Unesite cijeli broj od 0 do 100.000."
+    }
+  },
+  "invoices": {
+    "copied": "Kopirano",
+    "copy": "Kopiraj kod",
+    "copyFailed": "Označite kod i kopirajte ga ručno.",
+    "card": {
+      "notSent": "Još nije poslano e-poštom",
+      "overdue": "Rok je prošao",
+      "paid": "Označi kao plaćeno",
+      "answerRefund": "Odgovori na povrat",
+      "sendCode": "Pošalji račun i kod",
+      "sendCredit": "Pošalji odobrenje",
+      "send": "Pošalji račun",
+      "pdf": "PDF računa",
+      "creditPdf": "PDF odobrenja",
+      "refund": "Povrat novca",
+      "cancel": "Poništi račun",
+      "codeWaits": "Kod još nije iskorišten",
+      "sent": "Zadnji put poslano {{date}}",
+      "issued": "Napisano {{date}}",
+      "due": "Platiti do {{date}}",
+      "paidOn": "Plaćeno {{date}}",
+      "started": "Plan je pokrenut {{date}}, {{who}}",
+      "refunded": "Vraćeno {{amount}}, {{date}}",
+      "wantsRefund": "Zatražen povrat novca {{date}}"
+    },
+    "code": {
+      "send": "Pošalji kod",
+      "until": "Iskoristiti do {{date}}",
+      "ready": "Još nije iskorišten",
+      "used": "Iskorišten",
+      "ended": "Završio"
+    },
+    "newCode": {
+      "intro": "Osoba ne plaća ništa, pa nema ni računa ni povrata novca. Kod vrijedi jednom.",
+      "title": "Novi besplatni kod",
+      "save": "Izradi kod",
+      "validDays": "Dana za korištenje koda",
+      "validDaysHint": "1 do 365 dana. Sam plan traje puno vrijeme.",
+      "send": "Pošalji kod e-poštom sada"
+    },
+    "noCodes": "Još nema besplatnih kodova.",
+    "search": "Traži po broju, imenu ili e-pošti",
+    "filter": "Status",
+    "all": "Svi",
+    "needSeller": "Prije prvog računa unesite podatke o tvrtki i banci. Ispisuju se na svakom računu.",
+    "fillIn": "Unesi podatke",
+    "intro": "Pošaljite račun, označite ga kao plaćen kad novac stigne u banku, i kupac dobiva kod koji pokreće plan.",
+    "new": {
+      "title": "Novi račun",
+      "save": "Izradi račun"
+    },
+    "noMatch": "Nijedan račun ne odgovara.",
+    "empty": "Još nema računa.",
+    "cancel": {
+      "title": "Poništiti ovaj račun?",
+      "keep": "Zadrži ga",
+      "text": "{{number}} zadržava svoj broj, ali ga nitko više ne može platiti."
+    },
+    "loadFailed": "Popis se nije mogao učitati. Provjerite vezu.",
+    "retry": "Pokušaj ponovno",
+    "ok": "U redu",
+    "form": {
+      "personName": "Ime",
+      "email": "E-pošta",
+      "name": "Ime kupca",
+      "company": "Tvrtka (nije obavezno)",
+      "taxNumber": "Porezni broj (nije obavezno)",
+      "address": "Adresa (nije obavezno)",
+      "country": "Država (nije obavezno)",
+      "amount": "Iznos za plaćanje (€)",
+      "amountHint": "Cijena plana. Promijenite je ako ste dogovorili nešto drugo.",
+      "alreadyPaid": "Novac je već stigao",
+      "paidOn": "Stigao dana",
+      "reference": "Bankovna referenca (nije obavezno)",
+      "dueDays": "Dana za plaćanje",
+      "dueDaysHint": "1 do 90 dana",
+      "note": "Napomena na računu (nije obavezno)",
+      "sendPaid": "Pošalji račun i kod e-poštom sada",
+      "sendOpen": "Pošalji račun e-poštom sada",
+      "message": "Vaše riječi u e-poruci (nije obavezno)",
+      "messageHint": "Ostatak e-poruke i PDF su na engleskom."
+    },
+    "paid": {
+      "title": "Novac je stigao",
+      "save": "Označi kao plaćeno",
+      "intro": "Prvo provjerite banku: {{amount}} za {{plan}}. Zatim izrađujemo kod koji pokreće plan. Vrijedi jednom."
+    },
+    "verdict": {
+      "unused": "Kod još nije iskorišten. Prestaje vrijediti i može se vratiti cijeli iznos.",
+      "covered": "Pravila o povratu pokrivaju ovu uplatu do {{date}}."
+    },
+    "refund": {
+      "title": "Povrat novca",
+      "save": "Vrati novac i završi plan",
+      "anyway": "Ipak vrati novac",
+      "amount": "Iznos za povrat (€)",
+      "reason": "Razlog (vidite ga samo vi)",
+      "byHand": "Ova stranica ne prebacuje novac. Pošaljite ga iz svoje banke na račun s kojeg je kupac platio.",
+      "send": "Pošalji odobrenje e-poštom sada",
+      "amountHint": "Plaćeno je {{amount}}."
+    },
+    "seller": {
+      "intro": "Ispisuje se na svakom novom računu. Već napisani računi ostaju isti. Pitajte svog računovođu što vaši računi moraju sadržavati.",
+      "company": "Vaša tvrtka",
+      "name": "Naziv tvrtke",
+      "address": "Adresa",
+      "country": "Država",
+      "registration": "Registarski broj (nije obavezno)",
+      "phone": "Telefon (nije obavezno)",
+      "vat": "PDV u % (0 ako ga ne naplaćujete)",
+      "vatHint": "Cijene vaših planova ga već uključuju.",
+      "bank": "Kamo ide novac",
+      "holder": "Vlasnik računa u banci",
+      "bankName": "Banka",
+      "swift": "SWIFT / BIC (nije obavezno)",
+      "footer": "Tekst na dnu (nije obavezno)",
+      "footerHint": "Na primjer, zašto ne naplaćujete PDV.",
+      "save": "Spremi podatke",
+      "saved": "Spremljeno"
+    },
+    "refusals": {
+      "other": "Nije uspjelo. Provjerite vezu i pokušajte ponovno.",
+      "SELLER_MISSING": "Prvo unesite podatke o tvrtki i banci. Ispisuju se na svakom računu.",
+      "INVOICE_STATE": "Ovaj se račun u međuvremenu promijenio. Zatvorite prozor i ponovno pogledajte popis.",
+      "OUTSIDE_POLICY": "Pravila o povratu ne pokrivaju ovu uplatu. Označite kvačicom da ipak vratite novac.",
+      "PLAN_IS_STARTING": "Kupac upravo pokreće ovaj plan. Pokušajte ponovno za minutu.",
+      "CODE_ENDED": "Ovaj kod više ne vrijedi. Izradite novi.",
+      "INVALID_FIELD": "Nešto u obrascu nije ispravno. Provjerite označeno polje."
+    },
+    "problems": {
+      "required": "Ispunite ovo polje.",
+      "email": "Unesite adresu e-pošte, na primjer ana@example.com.",
+      "iban": "Ovaj IBAN nije ispravan. Provjerite svaku znamenku.",
+      "swift": "SWIFT kod ima 8 ili 11 slova i znamenki.",
+      "amount": "Unesite iznos, na primjer 25 ili 25.50.",
+      "tooMuch": "Ovaj iznos je previsok.",
+      "percent": "Unesite broj od 0 do 30.",
+      "days": "Unesite cijeli broj dana unutar granice.",
+      "date": "Odaberite dan u zadnjih godinu dana, ne u budućnosti.",
+      "short": "Napišite nekoliko riječi.",
+      "tooLong": "Tekst je predug.",
+      "refused": "Provjerite ovo polje."
+    },
+    "status": {
+      "open": "Čeka uplatu",
+      "paid": "Plaćen",
+      "refunded": "Vraćen novac",
+      "cancelled": "Poništen"
+    },
+    "noRefund": {
+      "nothing_paid": "Za ovaj plan ništa nije plaćeno.",
+      "too_late": "Vrijeme za povrat je prošlo: 7 dana za mjesečni plan, 30 dana za godišnji.",
+      "not_first_purchase": "Novac se vraća samo za prvi plan koji netko kupi.",
+      "refunded_before": "Ovaj kupac je već dobio povrat. Svatko ga može dobiti jednom."
+    },
+    "mail": {
+      "sent": "Spremljeno i poslano na {{to}}.",
+      "not_asked": "Spremljeno. Ništa nije poslano e-poštom.",
+      "failed": "Spremljeno, ali e-poruka za {{to}} nije otišla. Pokušajte ponovno ili je pošaljite sami.",
+      "not_set_up": "Spremljeno, ali ova stranica još ne može slati e-poštu. Preuzmite PDF ili kopirajte kod i pošaljite ga sami."
+    },
+    "tabs": {
+      "invoices": "Računi",
+      "codes": "Besplatni kodovi",
+      "company": "Tvrtka i banka"
     }
   }
 }

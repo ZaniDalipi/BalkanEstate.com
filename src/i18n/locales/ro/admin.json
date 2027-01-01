@@ -55,7 +55,8 @@
     "emailTemplates": "Șabloane de email",
     "siteSettings": "Setările site-ului",
     "residences": "Proiecte noi & rezidențe",
-    "archivedListings": "Anunțuri arhivate"
+    "archivedListings": "Anunțuri arhivate",
+    "invoices": "Facturi și coduri"
   },
   "properties": {
     "title": "Manager proprietăți",
@@ -2355,6 +2356,173 @@
       "nothing": "Introdu câte anunțuri se adaugă sau câte sunt folosite.",
       "add": "Introdu un număr întreg, cel mult 100.000.",
       "used": "Introdu un număr întreg de la 0 la 100.000."
+    }
+  },
+  "invoices": {
+    "copied": "Copiat",
+    "copy": "Copiază codul",
+    "copyFailed": "Selectați codul și copiați-l manual.",
+    "card": {
+      "notSent": "Încă netrimis pe email",
+      "overdue": "Termen depășit",
+      "paid": "Marchează ca plătită",
+      "answerRefund": "Răspunde la rambursare",
+      "sendCode": "Trimite factura și codul",
+      "sendCredit": "Trimite nota de credit",
+      "send": "Trimite factura",
+      "pdf": "PDF factură",
+      "creditPdf": "PDF notă de credit",
+      "refund": "Rambursează",
+      "cancel": "Anulează factura",
+      "codeWaits": "Cod încă nefolosit",
+      "sent": "Trimis ultima dată la {{date}}",
+      "issued": "Scrisă la {{date}}",
+      "due": "De plătit până la {{date}}",
+      "paidOn": "Plătită la {{date}}",
+      "started": "Plan pornit la {{date}} de {{who}}",
+      "refunded": "Rambursat {{amount}} la {{date}}",
+      "wantsRefund": "A cerut rambursarea la {{date}}"
+    },
+    "code": {
+      "send": "Trimite codul",
+      "until": "De folosit până la {{date}}",
+      "ready": "Încă nefolosit",
+      "used": "Folosit",
+      "ended": "Încheiat"
+    },
+    "newCode": {
+      "intro": "Persoana nu plătește nimic, deci nu există factură și nici rambursare. Codul merge o singură dată.",
+      "title": "Cod gratuit nou",
+      "save": "Creează codul",
+      "validDays": "Zile pentru folosirea codului",
+      "validDaysHint": "Între 1 și 365 de zile. Planul în sine durează tot timpul lui.",
+      "send": "Trimite codul pe email acum"
+    },
+    "noCodes": "Încă nu sunt coduri gratuite.",
+    "search": "Caută după număr, nume sau email",
+    "filter": "Stare",
+    "all": "Toate",
+    "needSeller": "Înainte de prima factură, completați datele firmei și ale băncii. Ele apar pe fiecare factură.",
+    "fillIn": "Completează datele",
+    "intro": "Trimiteți o factură, marcați-o ca plătită când banii sunt în bancă, iar clientul primește un cod care pornește planul.",
+    "new": {
+      "title": "Factură nouă",
+      "save": "Creează factura"
+    },
+    "noMatch": "Nicio factură nu se potrivește.",
+    "empty": "Încă nu sunt facturi.",
+    "cancel": {
+      "title": "Anulați această factură?",
+      "keep": "Păstreaz-o",
+      "text": "{{number}} își păstrează numărul, dar nimeni nu o mai poate plăti."
+    },
+    "loadFailed": "Lista nu s-a putut încărca. Verificați conexiunea.",
+    "retry": "Încearcă din nou",
+    "ok": "OK",
+    "form": {
+      "personName": "Nume",
+      "email": "Email",
+      "name": "Numele clientului",
+      "company": "Firmă (opțional)",
+      "taxNumber": "Cod fiscal (opțional)",
+      "address": "Adresă (opțional)",
+      "country": "Țară (opțional)",
+      "amount": "Suma de plată (€)",
+      "amountHint": "Prețul planului. Modificați-l dacă v-ați înțeles altfel.",
+      "alreadyPaid": "Banii au sosit deja",
+      "paidOn": "Sosiți la",
+      "reference": "Referință bancară (opțional)",
+      "dueDays": "Zile pentru plată",
+      "dueDaysHint": "Între 1 și 90 de zile",
+      "note": "Notă pe factură (opțional)",
+      "sendPaid": "Trimite factura și codul pe email acum",
+      "sendOpen": "Trimite factura pe email acum",
+      "message": "Cuvintele dvs. în email (opțional)",
+      "messageHint": "Restul emailului și PDF-ul sunt în engleză."
+    },
+    "paid": {
+      "title": "Banii au sosit",
+      "save": "Marchează ca plătită",
+      "intro": "Verificați întâi banca: {{amount}} pentru {{plan}}. Apoi creăm un cod care pornește planul. Merge o singură dată."
+    },
+    "verdict": {
+      "unused": "Codul nu a fost încă folosit. El nu mai merge și se poate returna toată suma.",
+      "covered": "Politica de rambursare acoperă această plată până la {{date}}."
+    },
+    "refund": {
+      "title": "Rambursare",
+      "save": "Rambursează și încheie planul",
+      "anyway": "Rambursează oricum",
+      "amount": "Suma de returnat (€)",
+      "reason": "Motiv (îl vedeți doar dvs.)",
+      "byHand": "Acest site nu mută banii. Trimiteți-i din banca dvs. în contul din care a plătit clientul.",
+      "send": "Trimite nota de credit pe email acum",
+      "amountHint": "S-au plătit {{amount}}."
+    },
+    "seller": {
+      "intro": "Apar pe fiecare factură nouă. Facturile deja scrise rămân așa cum sunt. Întrebați contabilul ce trebuie să conțină facturile dvs.",
+      "company": "Firma dvs.",
+      "name": "Numele firmei",
+      "address": "Adresă",
+      "country": "Țară",
+      "registration": "Număr de înregistrare (opțional)",
+      "phone": "Telefon (opțional)",
+      "vat": "TVA în % (0 dacă nu percepeți)",
+      "vatHint": "Prețurile planurilor îl includ deja.",
+      "bank": "Unde ajung banii",
+      "holder": "Titularul contului",
+      "bankName": "Bancă",
+      "swift": "SWIFT / BIC (opțional)",
+      "footer": "Text în josul paginii (opțional)",
+      "footerHint": "De exemplu, de ce nu percepeți TVA.",
+      "save": "Salvează datele",
+      "saved": "Salvat"
+    },
+    "refusals": {
+      "other": "Nu a mers. Verificați conexiunea și încercați din nou.",
+      "SELLER_MISSING": "Completați întâi datele firmei și ale băncii. Ele apar pe fiecare factură.",
+      "INVOICE_STATE": "Factura s-a schimbat între timp. Închideți fereastra și priviți din nou lista.",
+      "OUTSIDE_POLICY": "Politica de rambursare nu acoperă această plată. Bifați caseta pentru a rambursa oricum.",
+      "PLAN_IS_STARTING": "Clientul pornește acest plan chiar acum. Încercați din nou peste un minut.",
+      "CODE_ENDED": "Acest cod nu mai merge. Creați unul nou.",
+      "INVALID_FIELD": "Ceva din formular nu este corect. Verificați câmpul marcat."
+    },
+    "problems": {
+      "required": "Completați acest câmp.",
+      "email": "Scrieți o adresă de email, ca ana@example.com.",
+      "iban": "Acest IBAN nu este corect. Verificați fiecare cifră.",
+      "swift": "Un cod SWIFT are 8 sau 11 litere și cifre.",
+      "amount": "Scrieți o sumă, ca 25 sau 25.50.",
+      "tooMuch": "Această sumă este prea mare.",
+      "percent": "Scrieți un număr de la 0 la 30.",
+      "days": "Scrieți un număr întreg de zile, în limita permisă.",
+      "date": "Alegeți o zi din ultimul an, nu din viitor.",
+      "short": "Scrieți câteva cuvinte.",
+      "tooLong": "Textul este prea lung.",
+      "refused": "Verificați acest câmp."
+    },
+    "status": {
+      "open": "Așteaptă plata",
+      "paid": "Plătită",
+      "refunded": "Rambursată",
+      "cancelled": "Anulată"
+    },
+    "noRefund": {
+      "nothing_paid": "Nu s-a plătit nimic pentru acest plan.",
+      "too_late": "Timpul pentru rambursare a trecut: 7 zile pentru un plan lunar, 30 de zile pentru unul anual.",
+      "not_first_purchase": "Se rambursează doar primul plan pe care îl cumpără cineva.",
+      "refunded_before": "Acest client a primit deja o rambursare. Fiecare poate primi una."
+    },
+    "mail": {
+      "sent": "Salvat și trimis la {{to}}.",
+      "not_asked": "Salvat. Nu s-a trimis nimic pe email.",
+      "failed": "Salvat, dar emailul către {{to}} nu a plecat. Încercați din nou sau trimiteți-l dvs.",
+      "not_set_up": "Salvat, dar acest site nu poate trimite încă emailuri. Descărcați PDF-ul sau copiați codul și trimiteți-l dvs."
+    },
+    "tabs": {
+      "invoices": "Facturi",
+      "codes": "Coduri gratuite",
+      "company": "Firmă și bancă"
     }
   }
 }

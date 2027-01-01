@@ -39,6 +39,8 @@ interface ProcessPaymentParams {
   originalAmount?: number;
   /** The person ordered and paid this themselves: it always counts, also after a cancellation. */
   paidByUser?: boolean;
+  /** They got an invoice of ours for it, so no second receipt goes out. */
+  hasInvoice?: boolean;
   /** For purchases in a mobile app: what stays the same for all renewals, and the end the store gives. */
   storeKey?: string;
   periodEndsAt?: Date;
@@ -447,7 +449,7 @@ export async function processSubscriptionPayment(
     }
 
     // Send receipt/invoice email with transaction details
-    try {
+    if (!params.hasInvoice) try {
       const billingPeriod = product.billingPeriod === 'yearly' ? 'yearly' : 'monthly';
       const invoiceDescription = params.discountCode
         ? `${product.name} (Coupon: ${params.discountCode})`

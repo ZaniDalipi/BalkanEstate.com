@@ -9,7 +9,7 @@ import { hasPlanToJoinAgency } from '@/src/shared/utils/subscriptionHelpers';
 import { useAppContext } from '../../context/AppContext';
 import MyListings from './MyListings';
 import SubscriptionManagement from './SubscriptionManagement';
-import { MyPlanSection } from '@/src/features/my-plan';
+import { MyPlanSection, PlanCodeForm } from '@/src/features/my-plan';
 import ProfileStatistics from './ProfileStatistics';
 import MyPromotions from './MyPromotions';
 import MyMeasurements from './MyMeasurements';
@@ -2306,6 +2306,7 @@ const MyAccountPage: React.FC = () => {
             case 'subscription':
                  return (
                     <>
+                        <PlanCodeForm />
                         <MyPlanSection userId={state.currentUser!.id} />
                         <SubscriptionManagement userId={state.currentUser!.id} />
                     </>

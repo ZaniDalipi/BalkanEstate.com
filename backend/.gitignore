@@ -41,3 +41,6 @@ pnpm-debug.log*
 # Media migration / check reports (scripts/migrateCloudinaryToR2.ts, checkMediaLinks.ts)
 media-migration-report-*.json
 media-check-report-*.json
+
+# Emails of the test site (npm run try:plans)
+.try-mails/

@@ -9,6 +9,7 @@ import {
   BuildingOfficeIcon,
   HomeModernIcon,
   StarIcon,
+  CreditCardIcon,
   CurrencyEuroIcon,
   EnvelopeIcon,
   Cog6ToothIcon,
@@ -195,6 +196,11 @@ const AdminSidebar: React.FC<AdminSidebarProps> = ({
           id: 'pricing',
           label: t('admin:sidebar.pricing', 'Pricing & Plans'),
           icon: <CurrencyEuroIcon className="w-5 h-5" />
+        },
+        {
+          id: 'invoices',
+          label: t('admin:sidebar.invoices', 'Invoices & codes'),
+          icon: <CreditCardIcon className="w-5 h-5" />
         },
         {
           id: 'promotionPlans',

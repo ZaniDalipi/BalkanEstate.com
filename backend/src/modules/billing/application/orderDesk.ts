@@ -1,18 +1,11 @@
-import PaymentRecord from '../../../models/PaymentRecord';
-import Product from '../../../models/Product';
-import Subscription from '../../../models/Subscription';
-import User from '../../../models/User';
 import { AppError } from '../../../shared/http';
 import { fromMinor } from '../domain/money';
 import type { OrderStatus } from '../domain/orderState';
-import { periodBefore } from '../domain/plan';
-import { planKindOf } from '../domain/planAccess';
 import PaymentOrder, { type IPaymentOrder } from '../infrastructure/models/PaymentOrder';
 import { moveOrder } from '../infrastructure/orders';
-import { agencyPlanTakenBack, planChanged } from '../infrastructure/planChange';
-import { clearUserPlan } from '../infrastructure/userPlan';
 import { fulfilOrder } from './fulfilOrder';
 import { releaseOrderCode } from './releaseOrderCode';
+import { takeBackPayment } from './takeBackPayment';
 
 /** What an administrator does with orders that need a person: payments that did not fit, and refunds. */
 
@@ -59,33 +52,6 @@ export const dismissOrder = async (orderId: string, adminId: string, reason: str
 export const recordRefund = async (orderId: string, adminId: string, reason: string): Promise<IPaymentOrder> => {
   const moved = await moveOrder(orderId, 'refunded', { by: adminId, reason });
   if (!moved) { await orderOf(orderId); throw wrongState(); }
-  const amount = fromMinor(moved.amountMinor);
-  const now = new Date();
-  const paid = await PaymentRecord.findOneAndUpdate(
-    { store: 'web', storeTransactionId: orderId, status: 'completed' },
-    { $set: { status: 'refunded', refundDate: now, refundReason: reason, refundAmount: amount } },
-  );
-  if (!paid || !moved.subscriptionId) return moved;
-
-  const [subscription, product] = await Promise.all([
-    Subscription.findById(moved.subscriptionId),
-    Product.findOne({ productId: moved.productId }).select('billingPeriod').lean(),
-  ]);
-  if (!subscription) return moved;
-  const end = periodBefore(subscription.expirationDate, product?.billingPeriod);
-  const over = end <= now;
-  subscription.expirationDate = over ? now : end;
-  subscription.renewalDate = subscription.expirationDate;
-  if (over) { subscription.status = 'refunded'; subscription.refundedAt = now; subscription.autoRenewing = false; }
-  await subscription.save();
-
-  const user = await User.findById(moved.userId);
-  if (user && String(user.activeSubscriptionId) === String(subscription._id)) {
-    if (over) clearUserPlan(user);
-    user.subscriptionExpiresAt = subscription.expirationDate;
-    await user.save();
-  }
-  if (planKindOf(moved.productId) === 'agency') await agencyPlanTakenBack(moved.userId);
-  await planChanged(moved.userId);
+  await takeBackPayment({ transactionId: orderId, reason, amount: fromMinor(moved.amountMinor) });
   return moved;
 };

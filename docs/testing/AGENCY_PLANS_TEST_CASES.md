@@ -82,7 +82,7 @@ Stop with Ctrl+C. The next start begins again from zero, so **start again before
   **Expected:** refused, because the agency has no running plan.
 - [ ] **8. Already in an agency** · `adria-yearly` opens the page of Moving Agency; `moving` opens the page of Adria Homes.
   **Expected:** neither has a *Request to Join Agency* button. *(The server refuses it as well; automated test.)*
-- [ ] **9. Cancelled, but still running** · `monthly`. My Account → Subscription → *Cancel Plan* → *Cancel at end of billing period*; then ask to join.
+- [ ] **9. Cancelled, but still running** · `monthly`. My Account → Subscription → *Cancel Plan* → *Yes, Cancel*; then ask to join.
   **Expected:** possible, because the paid month still runs.
 
 ## B. An agent's plan ends
@@ -255,6 +255,33 @@ Stop with Ctrl+C. The next start begins again from zero, so **start again before
   **Expected:** "Request sent". On the real site the team gets an email; here it is only written in the first terminal. Staff add them as in case 35.
 - [ ] **78. A free coupon gives no money back** · `admin` → Admin → *Discount Codes* → *Create Code*, value 100 %. `five` → pricing page → Pro Monthly → the code → *Activate Free Subscription*; then My Account → Subscription → *Cancel Plan*.
   **Expected:** the window says that nothing was paid, so there is no refund. No amount and no refund button.
+
+## L. Invoices, codes and refunds
+
+Emails are not sent here. Each one is saved in `backend/.try-mails`, as a page and its PDF; the first terminal shows the
+names. Use made-up company details. This IBAN passes the check: `DE89 3704 0044 0532 0130 00`.
+Saving as `admin` asks for the password once more.
+
+- [ ] **79. Company details first** · new start. `admin` → Admin → *Invoices & codes* → *Enter details*. Try an IBAN with one wrong digit, then the right one.
+  **Expected:** the wrong one is refused next to the field. After saving, *New invoice* can be pressed.
+- [ ] **80. An invoice to pay** · *New invoice*: name, `free@try.test`, Pro Monthly (`pro_monthly`), *Create invoice*.
+  **Expected:** the price fills itself in. The list shows it as "Waiting for payment". The folder has the email and a PDF with your bank details and no code.
+- [ ] **81. The money arrives** · *Mark as paid* on it.
+  **Expected:** a new email with the paid invoice and a code. The code is also on the page, to copy.
+- [ ] **82. Using the code** · `free` → My Account → Subscription → enter the code → *Start my plan*.
+  **Expected:** "… is yours until …". The same code a second time is refused. The invoice shows who started the plan and when.
+- [ ] **83. Asking for the money back** · `free` → *Cancel Plan*.
+  **Expected:** the whole price until 7 days after the start (30 for a yearly plan), and *Ask for my money back*. After asking, the plan still runs.
+- [ ] **84. Giving it back** · `admin` → *Answer the refund* → *Refund and end the plan*.
+  **Expected:** the invoice says "Refunded", there is a credit note as PDF and by email, and `free` has no plan any more. The site moves no money: you send it from your bank.
+- [ ] **85. Too late** · new start, 79 to 82 again, then `days 8`. `free` → *Cancel Plan*; `admin` → *Refund*.
+  **Expected:** `free` is told that the time is over and can't ask. The admin is told the same and can only refund with *Refund it anyway*.
+- [ ] **86. A free code** · `admin` → *Free codes* → *New free code* for `buyer@try.test`, Buyer Pro Monthly. Use it as `buyer`.
+  **Expected:** an email with a code and without a PDF. The plan starts. *Cancel Plan* says nothing was paid, so there is no refund.
+- [ ] **87. Not the first plan** · `five` already paid for a plan. Make and use a code for `five` as in 80 to 82, then *Cancel Plan*.
+  **Expected:** a refund is only for the first plan somebody buys, so there is none. The days are added to the running plan.
+- [ ] **88. Closing a half-filled invoice** · type a name in *New invoice*, then close it.
+  **Expected:** it asks first. An empty one closes at once.
 
 ---
 

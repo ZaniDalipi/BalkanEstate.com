@@ -8,6 +8,8 @@ import { limitQueryTime } from '../../infrastructure/database/queryTimeout';
  * lets time pass or makes a payment. See docs/testing/AGENCY_PLANS_TEST_CASES.md.
  */
 
+const say = (text: string): void => { process.stdout.write(`${text}\n`); };
+
 /** The site's own log lines while everything is prepared or changed would hide what matters here. */
 const quietly = async <T>(work: () => Promise<T>): Promise<T> => {
   const { log, info, warn, debug } = console;
@@ -20,6 +22,13 @@ const quietly = async <T>(work: () => Promise<T>): Promise<T> => {
 const sendMailAtOnce = async (): Promise<void> => {
   const { MailQueue } = await import('../../services/mailQueue');
   MailQueue.prototype.add = (send) => send();
+};
+
+/** Invoices and codes go into a folder instead of to somebody: the email as a page, and its PDF. */
+const keepPlanMail = async (): Promise<void> => {
+  const [{ default: emailService }, { keepMail, MAIL_FOLDER }] = await Promise.all([import('../../services/emailService'), import('./mailFolder')]);
+  Object.defineProperty(emailService, 'isConfigured', { get: () => true });
+  emailService.sendEmailDirect = async (mail) => say(`\n✉ To ${mail.to}: ${mail.subject}\n  ${(await keepMail(mail)).join('\n  ')}\n  (folder ${MAIL_FOLDER})`);
 };
 
 /** The admin here signs in with the password alone. Only this process does so: the real site keeps its second step. */
@@ -35,8 +44,6 @@ const signInWithoutSecondStep = async (): Promise<void> => {
   Object.assign(entry, { openSession });
 };
 
-const say = (text: string): void => { process.stdout.write(`${text}\n`); };
-
 const prepareSite = async () => {
   await sendMailAtOnce();
   const [{ startDatabase }, { startPhotoStore }, { prepare }, { ACCOUNTS, PASSWORD }] = await Promise.all([import('./database'), import('./photoStore'), import('./prepare'), import('./accounts')]);
@@ -51,6 +58,7 @@ const start = async (): Promise<void> => {
   say('Preparing the test site …');
   const { ACCOUNTS, PASSWORD } = await quietly(prepareSite);
   await signInWithoutSecondStep();
+  await keepPlanMail();
   await import('../../server');
   setTimeout(() => {
     say(`\nReady. ${ACCOUNTS.length} accounts; everybody's password is ${PASSWORD}`);

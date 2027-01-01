@@ -173,6 +173,7 @@ export const ADMIN_SECTIONS = [
   'properties',
   'archived-listings',
   'agencies',
+  'invoices',
   'pricing',
   'activity',
   'settings',

@@ -153,10 +153,10 @@ describe('a plan given by staff', () => {
 describe('an agency and its owner', () => {
   const ownerWithAgency = async () => {
     const owner = await person();
-    const agency = await Agency.create({
+    const agency = await new Agency({
       ownerId: owner._id, name: 'Given Agency', email: 'given@example.com', phone: '+38344123456', agents: [owner._id],
       subscription: { status: 'expired', expiresAt: inDays(-3) },
-    } as never);
+    }).save();
     return { owner, agency };
   };
 

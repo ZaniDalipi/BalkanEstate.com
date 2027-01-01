@@ -35,6 +35,15 @@ export type AdminAlertEvent =
       to: string;
       /** The admin who made the change. */
       byName: string;
+    }
+  | {
+      kind: 'refund_requested';
+      name: string;
+      email: string;
+      amount: string;
+      /** Our invoice number, when they paid by bank transfer. */
+      invoice?: string;
+      note?: string;
     };
 
 export interface AdminAlert {
@@ -125,6 +134,23 @@ export function buildAdminAlert(event: AdminAlertEvent, siteUrl: string): AdminA
       message: `${name}: ${roleName(event.from)} → ${roleName(event.to)} (by ${oneLine(event.byName)})`,
       actionUrl,
       html: render(heading, rows, `${base}${actionUrl}`, 'Open users'),
+      text: textOf(heading, rows, `${base}${actionUrl}`),
+    };
+  }
+
+  if (event.kind === 'refund_requested') {
+    const who = `${oneLine(event.name) || 'Unnamed user'} (${oneLine(event.email)})`;
+    const rows: Array<[string, string]> = [
+      ['User', who], ['Paid', event.amount], ['Invoice', oneLine(event.invoice) || '-'], ['Reason', oneLine(event.note, 500) || '-'],
+    ];
+    const actionUrl = '/admin/invoices';
+    const heading = 'Refund requested';
+    return {
+      subject: `Refund requested: ${who}`,
+      title: heading,
+      message: `${who} · ${event.amount}${event.invoice ? ` · ${oneLine(event.invoice)}` : ''}`,
+      actionUrl,
+      html: render(heading, rows, `${base}${actionUrl}`, 'Open invoices'),
       text: textOf(heading, rows, `${base}${actionUrl}`),
     };
   }
