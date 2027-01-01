@@ -125,6 +125,14 @@ describe('Properties API', () => {
       expect(response.body.property.status).toBe('active');
     });
 
+    it.each([['left out', undefined], ['empty', ''], ['one word', 'Nice']])('needs no description: %s', async (_what, description) => {
+      const app = createTestApp();
+      const { accessToken } = await getAuthToken(app, { role: 'private_seller' });
+      const created = await request(app).post('/api/properties').set('Authorization', `Bearer ${accessToken}`).send({ ...validListing(), description });
+      expect(created.status).toBe(201);
+      expect(created.body.property.description).toBe(description ?? '');
+    });
+
     it('should reject property creation without auth', async () => {
       const app = createTestApp();
 

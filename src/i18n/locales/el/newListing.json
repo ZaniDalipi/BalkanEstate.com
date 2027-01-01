@@ -304,8 +304,6 @@
   "validation": {
     "titleRequired": "Ο τίτλος απαιτείται",
     "titleMinLength": "Ο τίτλος πρέπει να έχει τουλάχιστον 10 χαρακτήρες",
-    "descriptionRequired": "Η περιγραφή απαιτείται",
-    "descriptionMinLength": "Η περιγραφή πρέπει να έχει τουλάχιστον 100 χαρακτήρες",
     "priceRequired": "Η τιμή απαιτείται",
     "pricePositive": "Η τιμή πρέπει να είναι θετικός αριθμός",
     "locationRequired": "Η τοποθεσία απαιτείται",

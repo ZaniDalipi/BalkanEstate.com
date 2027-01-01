@@ -304,8 +304,6 @@
   "validation": {
     "titleRequired": "Заглавието е задължително",
     "titleMinLength": "Заглавието трябва да е поне 10 символа",
-    "descriptionRequired": "Описанието е задължително",
-    "descriptionMinLength": "Описанието трябва да е поне 100 символа",
     "priceRequired": "Цената е задължителна",
     "pricePositive": "Цената трябва да е положително число",
     "locationRequired": "Локацията е задължителна",

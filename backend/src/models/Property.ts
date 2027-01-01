@@ -564,9 +564,10 @@ const PropertySchema: Schema = new Schema(
       type: Number,
       default: 0,
     },
+    // Optional: a seller may publish without one
     description: {
       type: String,
-      required: true,
+      default: '',
     },
     specialFeatures: {
       type: [String],

@@ -134,9 +134,9 @@ describe('PROPERTY_LIMITS', () => {
     expect(PROPERTY_LIMITS.MAX_TITLE_LENGTH).toBeGreaterThan(PROPERTY_LIMITS.MIN_TITLE_LENGTH);
   });
 
-  it('should have valid description length limits', () => {
-    expect(PROPERTY_LIMITS.MIN_DESCRIPTION_LENGTH).toBeGreaterThan(0);
-    expect(PROPERTY_LIMITS.MAX_DESCRIPTION_LENGTH).toBeGreaterThan(PROPERTY_LIMITS.MIN_DESCRIPTION_LENGTH);
+  it('has no minimum for the description, which is optional', () => {
+    expect(PROPERTY_LIMITS).not.toHaveProperty('MIN_DESCRIPTION_LENGTH');
+    expect(PROPERTY_LIMITS.MAX_DESCRIPTION_LENGTH).toBeGreaterThan(0);
   });
 
   it('should have reasonable price limits', () => {

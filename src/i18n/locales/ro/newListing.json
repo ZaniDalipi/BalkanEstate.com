@@ -304,8 +304,6 @@
   "validation": {
     "titleRequired": "Titlul este obligatoriu",
     "titleMinLength": "Titlul trebuie să aibă cel puțin 10 caractere",
-    "descriptionRequired": "Descrierea este obligatorie",
-    "descriptionMinLength": "Descrierea trebuie să aibă cel puțin 100 caractere",
     "priceRequired": "Prețul este obligatoriu",
     "pricePositive": "Prețul trebuie să fie un număr pozitiv",
     "locationRequired": "Locația este obligatorie",

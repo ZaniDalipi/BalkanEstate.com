@@ -121,7 +121,7 @@ function buildOgDescription(property: PropertyOgProjection): string {
     .filter(Boolean)
     .join(' · ');
 
-  const excerpt = property.description
+  const excerpt = (property.description ?? '')
     .slice(0, 160)
     .replace(/\n/g, ' ')
     .trim();

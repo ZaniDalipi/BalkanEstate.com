@@ -304,8 +304,6 @@
   "validation": {
     "titleRequired": "Naslov je obavezan",
     "titleMinLength": "Naslov mora imati najmanje 10 znakova",
-    "descriptionRequired": "Opis je obavezan",
-    "descriptionMinLength": "Opis mora imati najmanje 100 znakova",
     "priceRequired": "Cijena je obavezna",
     "pricePositive": "Cijena mora biti pozitivan broj",
     "locationRequired": "Lokacija je obavezna",

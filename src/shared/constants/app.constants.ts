@@ -111,8 +111,6 @@ export const PROPERTY_LIMITS = {
   MIN_TITLE_LENGTH: 5,
   /** Maximum title length */
   MAX_TITLE_LENGTH: 200,
-  /** Minimum description length */
-  MIN_DESCRIPTION_LENGTH: 20,
   /** Maximum description length */
   MAX_DESCRIPTION_LENGTH: 5000,
   /** Minimum price */

@@ -538,11 +538,10 @@ export function validatePropertyTitle(title: string): ValidationResult {
 }
 
 /**
- * Validate property description
+ * Validate property description. It is optional, and may be as short as the seller likes.
  */
 export function validatePropertyDescription(description: string): ValidationResult {
   return validateTextLength(description, {
-    minLength: 20,
     maxLength: 5000,
     fieldName: 'Description',
   });

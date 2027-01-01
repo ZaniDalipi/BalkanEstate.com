@@ -53,16 +53,16 @@ describe('validateListing', () => {
 
         // Floors default to 1, so only the fields the user must fill in are flagged
         expect(Object.keys(errors).sort()).toEqual(
-            ['city', 'country', 'description', 'images', 'price', 'title'].sort()
+            ['city', 'country', 'images', 'price', 'title'].sort()
         );
     });
 
-    it('rejects a description too short to say anything about the property', () => {
+    it.each([['empty', ''], ['only spaces', '   '], ['one word', 'Nice'], ['very long', 'A bright flat. '.repeat(1000)]])('accepts a description that is %s', (_what, description) => {
         const errors = validateListing({
             ...completeListing,
-            listingData: { ...completeListing.listingData, description: 'Nice flat.' },
+            listingData: { ...completeListing.listingData, description },
         }, t);
-        expect(errors.description).toBeDefined();
+        expect(errors).toEqual({});
     });
 
     it('requires a location on the map once a city is picked', () => {

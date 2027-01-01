@@ -206,11 +206,9 @@ describe('validatePropertyDescription', () => {
     expect(validatePropertyDescription(description)).toEqual({ isValid: true });
   });
 
-  it('should reject too short descriptions', () => {
-    expect(validatePropertyDescription('Short desc')).toEqual({
-      isValid: false,
-      error: 'Description must be at least 20 characters'
-    });
+  it('accepts a short description and none at all', () => {
+    expect(validatePropertyDescription('Short desc')).toEqual({ isValid: true });
+    expect(validatePropertyDescription('')).toEqual({ isValid: true });
   });
 });
 

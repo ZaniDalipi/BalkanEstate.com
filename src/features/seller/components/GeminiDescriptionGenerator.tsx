@@ -803,9 +803,9 @@ const GeminiDescriptionGenerator: React.FC<{
                     {/* Description */}
                     <fieldset id={fieldAnchorId('description')}>
                         <label htmlFor="description" className={`block text-sm font-medium mb-1 ${fieldErrors.description ? 'text-red-600' : 'text-gray-500'}`}>
-                            {t('seller:createListing.fields.description')}<RequiredMark />
+                            {t('seller:createListing.fields.description')} <span className="font-normal text-gray-500">{t('seller:createListing.fields.optional', '(optional)')}</span>
                         </label>
-                        <textarea id="description" name="description" value={listingData.description} onChange={handleInputChange} className={`${inputBaseClasses} h-48 ${fieldErrors.description ? errorFieldClasses : ''}`} required aria-invalid={!!fieldErrors.description} />
+                        <textarea id="description" name="description" value={listingData.description} onChange={handleInputChange} className={`${inputBaseClasses} h-48 ${fieldErrors.description ? errorFieldClasses : ''}`} aria-invalid={!!fieldErrors.description} />
                         <FieldError message={fieldErrors.description} />
                     </fieldset>
 
