@@ -425,15 +425,15 @@
     },
     "processing": {
       "title": "Refund Processing",
-      "text": "Refunds are processed by our payment provider. Here is what to expect:",
+      "text": "We send refunds ourselves, by bank transfer. Here is what to expect:",
       "review": "Review time",
       "process": "Processing time",
       "bank": "Bank processing",
       "note": "Note: Refund timing may vary depending on your payment method and financial institution."
     },
     "provider": {
-      "title": "Payment Processing",
-      "text": "All payments and refunds are processed by our payment provider. Our payment provider handles payment processing, tax compliance, and refund disbursements on our behalf. When you receive a refund, it will appear on your statement from our payment provider. For any payment-related inquiries, we recommend contacting us first for the fastest resolution."
+      "title": "Payments and Refunds",
+      "text": "You pay for your plan by bank transfer, using the invoice we send you. We also send refunds ourselves, by bank transfer to the account you paid from, so on your bank statement the refund comes from us. With every refund you get a credit note for your records. If you have a question about a payment, please contact us."
     },
     "cancellation": {
       "title": "Cancellation vs. Refund",

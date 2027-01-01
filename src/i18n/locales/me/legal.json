@@ -425,15 +425,15 @@
     },
     "processing": {
       "title": "Obrada povraćaja",
-      "text": "Povraćaje obrađuje naš pružalac plaćanja. Evo šta možete očekivati:",
+      "text": "Povraćaje šaljemo sami, bankovnim transferom. Evo šta možete očekivati:",
       "review": "Vrijeme pregleda",
       "process": "Vrijeme obrade",
       "bank": "Obrada u banci",
       "note": "Napomena: Vrijeme povraćaja može varirati u zavisnosti od načina plaćanja i finansijske institucije."
     },
     "provider": {
-      "title": "Obrada plaćanja",
-      "text": "Sva plaćanja i povraćaje obrađuje naš pružalac plaćanja, koji u naše ime vodi računa o obradi, poreskoj usklađenosti i isplati povraćaja. Povraćaj će se pojaviti na vašem izvodu od našeg pružaoca plaćanja. Za pitanja u vezi sa plaćanjem preporučujemo da prvo kontaktirate nas radi najbržeg rješenja."
+      "title": "Plaćanja i povraćaji",
+      "text": "Plan plaćate bankovnim transferom, prema fakturi koju vam pošaljemo. I povraćaje šaljemo sami, bankovnim transferom na račun sa kojeg ste platili, pa na vašem bankovnom izvodu povraćaj dolazi od nas. Uz svaki povraćaj dobijate knjižno odobrenje za svoju evidenciju. Ako imate pitanje o plaćanju, kontaktirajte nas."
     },
     "cancellation": {
       "title": "Otkazivanje naspram povraćaja",

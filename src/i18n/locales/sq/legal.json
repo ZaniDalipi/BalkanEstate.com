@@ -425,15 +425,15 @@
     },
     "processing": {
       "title": "Përpunimi i rimbursimit",
-      "text": "Rimbursimet përpunohen nga ofruesi ynë i pagesave. Ja çfarë të prisni:",
+      "text": "Rimbursimet i dërgojmë vetë, me transfertë bankare. Ja çfarë të prisni:",
       "review": "Koha e shqyrtimit",
       "process": "Koha e përpunimit",
       "bank": "Përpunimi nga banka",
       "note": "Shënim: Koha e rimbursimit mund të ndryshojë sipas metodës së pagesës dhe institucionit financiar."
     },
     "provider": {
-      "title": "Përpunimi i pagesave",
-      "text": "Të gjitha pagesat dhe rimbursimet përpunohen nga ofruesi ynë i pagesave, i cili trajton përpunimin e pagesave, përputhshmërinë tatimore dhe disbursimin e rimbursimeve në emrin tonë. Kur merrni një rimbursim, ai do të shfaqet në pasqyrën tuaj nga ofruesi ynë i pagesave. Për çdo pyetje lidhur me pagesat, ju rekomandojmë të na kontaktoni fillimisht ne për zgjidhjen më të shpejtë."
+      "title": "Pagesat dhe rimbursimet",
+      "text": "Planin e paguani me transfertë bankare, sipas faturës që ju dërgojmë. Edhe rimbursimet i dërgojmë vetë, me transfertë bankare në llogarinë nga e cila keni paguar, prandaj në pasqyrën tuaj bankare rimbursimi vjen nga ne. Me çdo rimbursim merrni një notë krediti për dokumentacionin tuaj. Nëse keni pyetje për një pagesë, na kontaktoni."
     },
     "cancellation": {
       "title": "Anulimi kundrejt rimbursimit",

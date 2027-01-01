@@ -25,7 +25,7 @@ const RefundPolicyPage: React.FC = () => {
     navigate(pathForView(view as AppView) ?? paths.home(), { direction: 'forward' });
   };
 
-  const lastUpdated = 'January 12, 2026';
+  const lastUpdated = 'January 1, 2027';
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col">
@@ -196,7 +196,7 @@ const RefundPolicyPage: React.FC = () => {
               {t('legal:refund.processing.title', 'Refund Processing')}
             </h2>
             <p className="text-gray-700 leading-relaxed mb-4">
-              {t('legal:refund.processing.text', 'Refunds are processed by our payment provider. Here is what to expect:')}
+              {t('legal:refund.processing.text', 'We send refunds ourselves, by bank transfer. Here is what to expect:')}
             </p>
             <div className="bg-gray-50 rounded-lg p-4 space-y-3">
               <div className="flex justify-between items-center">
@@ -217,13 +217,13 @@ const RefundPolicyPage: React.FC = () => {
             </p>
           </section>
 
-          {/* Payment Provider */}
+          {/* Payments and refunds */}
           <section>
             <h2 className="text-xl font-semibold text-gray-900 mb-3">
-              {t('legal:refund.provider.title', 'Payment Processing')}
+              {t('legal:refund.provider.title', 'Payments and Refunds')}
             </h2>
             <p className="text-gray-700 leading-relaxed">
-              {t('legal:refund.provider.text', 'All payments and refunds are processed by our payment provider. Our payment provider handles payment processing, tax compliance, and refund disbursements on our behalf. When you receive a refund, it will appear on your statement from our payment provider. For any payment-related inquiries, we recommend contacting us first for the fastest resolution.')}
+              {t('legal:refund.provider.text', 'You pay for your plan by bank transfer, using the invoice we send you. We also send refunds ourselves, by bank transfer to the account you paid from, so on your bank statement the refund comes from us. With every refund you get a credit note for your records. If you have a question about a payment, please contact us.')}
             </p>
           </section>
 

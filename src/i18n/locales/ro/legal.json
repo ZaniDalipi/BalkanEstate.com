@@ -425,15 +425,15 @@
     },
     "processing": {
       "title": "Procesarea rambursării",
-      "text": "Rambursările sunt procesate de furnizorul nostru de plăți. Iată la ce să te aștepți:",
+      "text": "Trimitem noi înșine rambursările, prin transfer bancar. Iată la ce să te aștepți:",
       "review": "Timp de analiză",
       "process": "Timp de procesare",
       "bank": "Procesare bancară",
       "note": "Notă: Durata rambursării poate varia în funcție de metoda de plată și instituția financiară."
     },
     "provider": {
-      "title": "Procesarea plăților",
-      "text": "Toate plățile și rambursările sunt procesate de furnizorul nostru de plăți, care se ocupă în numele nostru de procesare, conformitate fiscală și plata rambursărilor. Rambursarea va apărea în extrasul tău de la furnizorul nostru de plăți. Pentru întrebări legate de plăți, îți recomandăm să ne contactezi mai întâi pe noi pentru o rezolvare rapidă."
+      "title": "Plăți și rambursări",
+      "text": "Îți plătești planul prin transfer bancar, pe baza facturii pe care ți-o trimitem. Trimitem tot noi și rambursările, prin transfer bancar în contul din care ai plătit, așa că în extrasul tău bancar rambursarea vine de la noi. La fiecare rambursare primești o notă de credit pentru evidența ta. Dacă ai o întrebare despre o plată, contactează-ne."
     },
     "cancellation": {
       "title": "Anulare vs. rambursare",
