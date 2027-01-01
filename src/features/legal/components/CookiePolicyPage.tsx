@@ -39,7 +39,7 @@ const CookiePolicyPage: React.FC = () => {
     openCookieSettings();
   };
 
-  const lastUpdated = 'October 11, 2026';
+  const lastUpdated = 'January 1, 2027';
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col">
@@ -303,7 +303,7 @@ const CookiePolicyPage: React.FC = () => {
               {t('legal:cookies.thirdParty.title', 'Third-Party Cookies')}
             </h2>
             <p className="text-gray-700 leading-relaxed">
-              {t('legal:cookies.thirdParty.text', 'Some cookies on our site are set by third-party services we use, such as Google Analytics for website analytics and our payment processor for secure transactions. These services have their own privacy policies governing how they use your data.')}
+              {t('legal:cookies.thirdParty.text', 'Some cookies on our site are set by third-party services we use, such as Google Analytics for website analytics. These services have their own privacy policies governing how they use your data.')}
             </p>
           </section>
 

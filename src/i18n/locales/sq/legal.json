@@ -167,8 +167,8 @@
     "payments": {
       "title": "Abonimet dhe Pagesat",
       "text": "Veçori të caktuara kërkojnë një abonim me pagesë:",
-      "recurring": "Abonimet faturohen në bazë të përsëritur (mujore ose vjetore)",
-      "auto": "Abonimet rinovohen automatikisht përveç nëse anulohen para datës së rinovimit",
+      "recurring": "Planet zgjasin një muaj ose një vit dhe çdo periudhë paguhet paraprakisht",
+      "auto": "Planet e paguara me transfertë bankare nuk rinovohen automatikisht: ato përfundojnë nëse nuk paguani për një periudhë të re. Planet e blera në App Store ose Google Play rinovohen automatikisht, përveç nëse i anuloni atje para datës së rinovimit",
       "cancel": "Mund të anuloni abonimin tuaj në çdo kohë përmes cilësimeve të llogarisë",
       "refund": "Rimbursimet janë të disponueshme brenda 7 ditëve (mujore) ose 30 ditëve (vjetore) nga blerja nëse nuk jeni të kënaqur (shih Politikën tonë të Rimbursimit)",
       "price": "Mund të ndryshojmë çmimet e abonimit me 30 ditë njoftim",
@@ -355,7 +355,7 @@
     },
     "thirdParty": {
       "title": "Cookies të Palëve të Treta",
-      "text": "Disa cookies në faqen tonë vendosen nga shërbime të palëve të treta që përdorim, si Google Analytics për analitikë të faqes dhe procesori ynë i pagesave për përpunim të pagesave. Këto shërbime kanë politikat e tyre të privatësisë që qeversin si i përdorin të dhënat tuaja."
+      "text": "Disa cookies në faqen tonë vendosen nga shërbime të palëve të treta që përdorim, si Google Analytics për analitikë të faqes. Këto shërbime kanë politikat e tyre të privatësisë që qeversin si i përdorin të dhënat tuaja."
     },
     "updates": {
       "title": "Përditësimet e Kësaj Politike",

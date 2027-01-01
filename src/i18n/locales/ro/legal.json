@@ -167,8 +167,8 @@
     "payments": {
       "title": "Abonamente și plăți",
       "text": "Anumite funcții necesită un abonament plătit:",
-      "recurring": "Abonamentele sunt facturate pe bază recurentă (lunar sau anual)",
-      "auto": "Abonamentele se reînnoiesc automat dacă nu sunt anulate înainte de data reînnoirii",
+      "recurring": "Planurile durează o lună sau un an, iar fiecare perioadă se plătește în avans",
+      "auto": "Planurile plătite prin transfer bancar nu se reînnoiesc automat: se încheie dacă nu plătiți pentru o nouă perioadă. Planurile cumpărate din App Store sau Google Play se reînnoiesc automat, dacă nu le anulați acolo înainte de data reînnoirii",
       "cancel": "Puteți anula abonamentul în orice moment prin setările contului",
       "refund": "Rambursările sunt disponibile în termen de 7 zile (lunar) sau 30 de zile (anual) de la cumpărare dacă nu sunteți mulțumit (consultați Politica noastră de rambursare)",
       "price": "Putem modifica prețurile abonamentelor cu preaviz de 30 de zile",

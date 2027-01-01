@@ -167,8 +167,8 @@
     "payments": {
       "title": "Pretplate i plaćanja",
       "text": "Određene značajke zahtijevaju plaćenu pretplatu:",
-      "recurring": "Pretplate se naplaćuju na ponavljajućoj osnovi (mjesečno ili godišnje)",
-      "auto": "Pretplate se automatski obnavljaju osim ako se ne otkažu prije datuma obnavljanja",
+      "recurring": "Planovi traju mjesec ili godinu dana, a svako se razdoblje plaća unaprijed",
+      "auto": "Planovi plaćeni bankovnim prijenosom ne obnavljaju se automatski: završavaju ako ne platite novo razdoblje. Planovi kupljeni u trgovini App Store ili Google Play obnavljaju se automatski, osim ako ih ondje otkažete prije datuma obnavljanja",
       "cancel": "Možete otkazati pretplatu u bilo kojem trenutku putem postavki računa",
       "refund": "Povrati su dostupni u roku od 7 dana (mjesečno) ili 30 dana (godišnje) od kupnje ako niste zadovoljni (pogledajte našu Politiku povrata)",
       "price": "Možemo promijeniti cijene pretplate uz obavijest od 30 dana",
@@ -355,7 +355,7 @@
     },
     "thirdParty": {
       "title": "Kolačići trećih strana",
-      "text": "Neki kolačići na našoj stranici postavljeni su od strane usluga trećih strana koje koristimo, kao što su Google Analytics za web analitiku i naš procesor plaćanja za obradu plaćanja. Ove usluge imaju svoje politike privatnosti koje reguliraju kako koriste vaše podatke."
+      "text": "Neki kolačići na našoj stranici postavljeni su od strane usluga trećih strana koje koristimo, kao što su Google Analytics za web analitiku. Ove usluge imaju svoje politike privatnosti koje reguliraju kako koriste vaše podatke."
     },
     "updates": {
       "title": "Ažuriranja ove politike",

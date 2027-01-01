@@ -121,8 +121,8 @@ const TermsOfServicePage: React.FC = () => {
               {t('legal:terms.payments.text', 'Certain features require a paid subscription:')}
             </p>
             <ul className="list-disc list-inside text-gray-700 space-y-2 ml-4">
-              <li>{t('legal:terms.payments.recurring', 'Subscriptions are billed on a recurring basis (monthly or yearly)')}</li>
-              <li>{t('legal:terms.payments.auto', 'Subscriptions auto-renew unless cancelled before the renewal date')}</li>
+              <li>{t('legal:terms.payments.recurring', 'Plans last one month or one year, and you pay for each period in advance')}</li>
+              <li>{t('legal:terms.payments.auto', 'Plans paid by bank transfer do not renew automatically: they end unless you pay for a new period. Plans bought in the App Store or Google Play renew automatically unless you cancel them there before the renewal date')}</li>
               <li>{t('legal:terms.payments.cancel', 'You can cancel your subscription at any time through your account settings')}</li>
               <li>{t('legal:terms.payments.refund', 'Refunds are available within 7 days (monthly) or 30 days (yearly) of purchase if you are not satisfied (see our Refund Policy)')}</li>
               <li>{t('legal:terms.payments.price', 'We may change subscription prices with 30 days notice')}</li>

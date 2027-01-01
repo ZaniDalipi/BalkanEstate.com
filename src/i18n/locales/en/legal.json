@@ -167,8 +167,8 @@
     "payments": {
       "title": "Subscriptions and Payments",
       "text": "Certain features require a paid subscription:",
-      "recurring": "Subscriptions are billed on a recurring basis (monthly or yearly)",
-      "auto": "Subscriptions auto-renew unless cancelled before the renewal date",
+      "recurring": "Plans last one month or one year, and you pay for each period in advance",
+      "auto": "Plans paid by bank transfer do not renew automatically: they end unless you pay for a new period. Plans bought in the App Store or Google Play renew automatically unless you cancel them there before the renewal date",
       "cancel": "You can cancel your subscription at any time through your account settings",
       "refund": "Refunds are available within 7 days (monthly) or 30 days (yearly) of purchase if you are not satisfied (see our Refund Policy)",
       "price": "We may change subscription prices with 30 days notice",
@@ -355,7 +355,7 @@
     },
     "thirdParty": {
       "title": "Third-Party Cookies",
-      "text": "Some cookies on our site are set by third-party services we use, such as Google Analytics for website analytics and our payment processor for payment processing. These services have their own privacy policies governing how they use your data."
+      "text": "Some cookies on our site are set by third-party services we use, such as Google Analytics for website analytics. These services have their own privacy policies governing how they use your data."
     },
     "updates": {
       "title": "Updates to This Policy",
