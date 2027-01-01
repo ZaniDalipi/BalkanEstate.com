@@ -26,7 +26,7 @@ const PrivacyPolicyPage: React.FC = () => {
     navigate(pathForView(view as AppView) ?? paths.home(), { direction: 'forward' });
   };
 
-  const lastUpdated = 'December 7, 2026';
+  const lastUpdated = 'January 1, 2027';
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col">
@@ -81,7 +81,7 @@ const PrivacyPolicyPage: React.FC = () => {
               <li>{t('legal:privacy.collect.personal.name', 'Name and contact information (email, phone number)')}</li>
               <li>{t('legal:privacy.collect.personal.account', 'Account credentials (username, password)')}</li>
               <li>{t('legal:privacy.collect.personal.profile', 'Profile information (photo, bio, preferences)')}</li>
-              <li>{t('legal:privacy.collect.personal.payment', 'Payment information (processed securely via our payment processor)')}</li>
+              <li>{t('legal:privacy.collect.personal.payment', 'Payment information (the details on your invoice, the payment date, and the bank reference)')}</li>
               <li>{t('legal:privacy.collect.personal.communication', 'Communications and messages you send through our platform')}</li>
             </ul>
 
@@ -125,7 +125,7 @@ const PrivacyPolicyPage: React.FC = () => {
             </p>
             <ul className="list-disc list-inside text-gray-700 space-y-2 ml-4">
               <li><strong>{t('legal:privacy.share.agents', 'With Property Agents:')}</strong> {t('legal:privacy.share.agentsDesc', 'When you inquire about a property, your contact information is shared with the listing agent.')}</li>
-              <li><strong>{t('legal:privacy.share.providers', 'Service Providers:')}</strong> {t('legal:privacy.share.providersDesc', 'We work with third parties for payment processing, email services, and analytics.')}</li>
+              <li><strong>{t('legal:privacy.share.providers', 'Service Providers:')}</strong> {t('legal:privacy.share.providersDesc', 'We work with third parties for email services and analytics.')}</li>
               <li><strong>{t('legal:privacy.share.legal', 'Legal Requirements:')}</strong> {t('legal:privacy.share.legalDesc', 'When required by law or to protect our rights.')}</li>
               <li><strong>{t('legal:privacy.share.business', 'Business Transfers:')}</strong> {t('legal:privacy.share.businessDesc', 'In connection with a merger, acquisition, or sale of assets.')}</li>
             </ul>
@@ -221,8 +221,8 @@ const PrivacyPolicyPage: React.FC = () => {
             </p>
             <div className="space-y-3">
               <div className="bg-gray-50 rounded-lg p-4">
-                <h4 className="font-semibold text-gray-800 mb-1">{t('legal:privacy.thirdParty.paymentTitle', 'Payment Processor')}</h4>
-                <p className="text-gray-600 text-sm">{t('legal:privacy.thirdParty.provider', 'Our payment processor handles all payment transactions, VAT/tax compliance, invoicing, and refunds on our behalf. Your payment information is processed securely and we do not store your full credit card details.')}</p>
+                <h4 className="font-semibold text-gray-800 mb-1">{t('legal:privacy.thirdParty.paymentTitle', 'Bank Transfers')}</h4>
+                <p className="text-gray-600 text-sm">{t('legal:privacy.thirdParty.provider', 'You pay us by bank transfer, and the banks involved process the transfer. We handle invoices and refunds ourselves. For this we keep your name, email address, any company details you give us, the amount, the payment date, and the bank reference. We do not store credit card details.')}</p>
               </div>
               <div className="bg-gray-50 rounded-lg p-4">
                 <h4 className="font-semibold text-gray-800 mb-1">{t('legal:ui.privacyPolicyPage.googleAnalytics', 'Google Analytics')}</h4>

@@ -14,7 +14,7 @@
         "name": "Nume și informații de contact (email, număr de telefon)",
         "account": "Acreditări de cont (nume de utilizator, parolă)",
         "profile": "Informații de profil (fotografie, biografie, preferințe)",
-        "payment": "Informații de plată (procesate în siguranță prin procesatorul nostru de plăți)",
+        "payment": "Informații de plată (datele de pe factura ta, data plății și referința bancară)",
         "communication": "Comunicări și mesaje pe care le trimiteți prin platforma noastră"
       },
       "auto": {
@@ -42,7 +42,7 @@
       "agents": "Cu agenții imobiliari:",
       "agentsDesc": "Când întrebați despre o proprietate, informațiile dumneavoastră de contact sunt partajate cu agentul anunțului.",
       "providers": "Furnizori de servicii:",
-      "providersDesc": "Lucrăm cu terțe părți pentru procesarea plăților, servicii de email și analiză.",
+      "providersDesc": "Lucrăm cu terțe părți pentru servicii de email și analiză.",
       "legal": "Cerințe legale:",
       "legalDesc": "Când este cerut de lege sau pentru a ne proteja drepturile.",
       "business": "Transferuri de afaceri:",
@@ -97,8 +97,8 @@
       "analytics": "Analiză web pentru înțelegerea comportamentului utilizatorilor.",
       "cloudflare": "Servicii de securitate și performanță.",
       "aws": "Găzduire cloud și servicii de stocare.",
-      "paymentTitle": "Procesator de plăți",
-      "provider": "Procesatorul nostru de plăți gestionează în numele nostru toate tranzacțiile, conformitatea TVA/fiscală, facturarea și rambursările. Informațiile tale de plată sunt procesate în siguranță și nu stocăm datele complete ale cardului tău."
+      "paymentTitle": "Transferuri bancare",
+      "provider": "Ne plătești prin transfer bancar, iar transferul este procesat de băncile implicate. Ne ocupăm noi înșine de facturi și rambursări. Pentru aceasta păstrăm numele tău, adresa de email, datele firmei dacă ni le oferi, suma, data plății și referința bancară. Nu stocăm date ale cardurilor de credit."
     },
     "transfers": {
       "title": "Transferuri internaționale de date",
@@ -178,10 +178,9 @@
         "buyerTerms": "Prin efectuarea unei achiziții, acceptați și Termenii de utilizare Paysera."
       },
       "provider": {
-        "title": "Procesarea plăților",
-        "morStatement": "Procesul nostru de comandă este realizat de furnizorul nostru de servicii de plată. Acesta acționează ca Merchant of Record pentru toate comenzile și gestionează solicitările clienților legate de plăți și returnări.",
-        "text": "Când faci o achiziție, tranzacționezi cu furnizorul nostru de servicii de plată, care se ocupă de procesarea plăților, facturare, conformitatea TVA/fiscală și rambursări.",
-        "buyerTerms": "Efectuând o achiziție, ești de acord și cu termenii de utilizare ai furnizorului de plăți."
+        "title": "Plăți și rambursări",
+        "howToPay": "Îți plătești planul prin transfer bancar, pe baza facturii pe care ți-o trimitem. Când plata ta a ajuns, îți trimitem un cod care pornește planul.",
+        "refunds": "Ne ocupăm noi înșine de facturi, plăți și rambursări. Poți cere o rambursare în termen de 7 zile (planuri lunare) sau 30 de zile (planuri anuale) de la cumpărare, așa cum explică Politica noastră de rambursare. O trimitem prin transfer bancar în contul din care ai plătit, împreună cu o notă de credit."
       }
     },
     "prohibited": {

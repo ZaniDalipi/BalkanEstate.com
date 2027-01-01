@@ -14,7 +14,7 @@
         "name": "Name and contact information (email, phone number)",
         "account": "Account credentials (username, password)",
         "profile": "Profile information (photo, bio, preferences)",
-        "payment": "Payment information (processed securely via our payment processor)",
+        "payment": "Payment information (the details on your invoice, the payment date, and the bank reference)",
         "communication": "Communications and messages you send through our platform"
       },
       "auto": {
@@ -42,7 +42,7 @@
       "agents": "With Property Agents:",
       "agentsDesc": "When you inquire about a property, your contact information is shared with the listing agent.",
       "providers": "Service Providers:",
-      "providersDesc": "We work with third parties for payment processing, email services, and analytics.",
+      "providersDesc": "We work with third parties for email services and analytics.",
       "legal": "Legal Requirements:",
       "legalDesc": "When required by law or to protect our rights.",
       "business": "Business Transfers:",
@@ -97,8 +97,8 @@
       "analytics": "Website analytics to understand user behavior and improve our services. We use IP anonymization.",
       "cloudflare": "Security and performance services including DDoS protection and content delivery.",
       "aws": "Cloud hosting and storage services. Data is stored in EU data centers.",
-      "paymentTitle": "Payment Processor",
-      "provider": "Our payment processor handles all payment transactions, VAT/tax compliance, invoicing, and refunds on our behalf. Your payment information is processed securely and we do not store your full credit card details."
+      "paymentTitle": "Bank Transfers",
+      "provider": "You pay us by bank transfer, and the banks involved process the transfer. We handle invoices and refunds ourselves. For this we keep your name, email address, any company details you give us, the amount, the payment date, and the bank reference. We do not store credit card details."
     },
     "transfers": {
       "title": "International Data Transfers",
@@ -178,10 +178,9 @@
         "buyerTerms": "By making a purchase, you also agree to Paysera's Terms of Service."
       },
       "provider": {
-        "title": "Payment Processing",
-        "morStatement": "Our order process is conducted by our payment service provider. They serve as the Merchant of Record for all our orders and handle customer service inquiries related to payments and returns.",
-        "text": "When you make a purchase, you are transacting with our payment service provider, who handles payment processing, invoicing, VAT/tax compliance, and refunds.",
-        "buyerTerms": "By making a purchase, you also agree to the payment provider's terms of service."
+        "title": "Payments and Refunds",
+        "howToPay": "You pay for your plan by bank transfer, using the invoice we send you. When your payment has arrived, we send you a code that starts your plan.",
+        "refunds": "We handle invoices, payments, and refunds ourselves. You can ask for a refund within 7 days (monthly plans) or 30 days (yearly plans) of purchase, as our Refund Policy explains. We send it by bank transfer to the account you paid from, with a credit note."
       }
     },
     "prohibited": {

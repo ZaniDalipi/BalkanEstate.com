@@ -25,7 +25,7 @@ const TermsOfServicePage: React.FC = () => {
     navigate(pathForView(view as AppView) ?? paths.home(), { direction: 'forward' });
   };
 
-  const lastUpdated = 'January 12, 2026';
+  const lastUpdated = 'January 1, 2027';
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col">
@@ -128,15 +128,12 @@ const TermsOfServicePage: React.FC = () => {
               <li>{t('legal:terms.payments.price', 'We may change subscription prices with 30 days notice')}</li>
             </ul>
             <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mt-4">
-              <h4 className="font-semibold text-gray-800 mb-2">{t('legal:terms.payments.provider.title', 'Payment Processing')}</h4>
+              <h4 className="font-semibold text-gray-800 mb-2">{t('legal:terms.payments.provider.title', 'Payments and Refunds')}</h4>
               <p className="text-gray-700 text-sm mb-3">
-                {t('legal:terms.payments.provider.morStatement', 'Our order process is conducted by our payment service provider. They serve as the Merchant of Record for all our orders and handle customer service inquiries related to payments and returns.')}
+                {t('legal:terms.payments.provider.howToPay', 'You pay for your plan by bank transfer, using the invoice we send you. When your payment has arrived, we send you a code that starts your plan.')}
               </p>
-              <p className="text-gray-600 text-sm mb-3">
-                {t('legal:terms.payments.provider.text', 'When you make a purchase, you are transacting with our payment service provider, who handles payment processing, invoicing, VAT/tax compliance, and refunds.')}
-              </p>
-              <p className="text-gray-600 text-sm mb-3">
-                {t('legal:terms.payments.provider.buyerTerms', 'By making a purchase, you also agree to the payment provider\'s terms of service.')}
+              <p className="text-gray-700 text-sm">
+                {t('legal:terms.payments.provider.refunds', 'We handle invoices, payments, and refunds ourselves. You can ask for a refund within 7 days (monthly plans) or 30 days (yearly plans) of purchase, as our Refund Policy explains. We send it by bank transfer to the account you paid from, with a credit note.')}
               </p>
             </div>
           </section>

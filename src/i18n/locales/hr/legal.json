@@ -14,7 +14,7 @@
         "name": "Ime i kontakt podaci (email, broj telefona)",
         "account": "Akreditivi računa (korisničko ime, lozinka)",
         "profile": "Podaci o profilu (fotografija, biografija, preferencije)",
-        "payment": "Podaci o plaćanju (sigurno obrađeni putem našeg procesora plaćanja)",
+        "payment": "Podaci o plaćanju (podaci s vašeg računa, datum uplate i bankovna referenca)",
         "communication": "Komunikacije i poruke koje šaljete putem naše platforme"
       },
       "auto": {
@@ -42,7 +42,7 @@
       "agents": "S agentima za nekretnine:",
       "agentsDesc": "Kada se raspitujete o nekretnini, vaši kontakt podaci dijele se s agentom oglasa.",
       "providers": "Pružatelji usluga:",
-      "providersDesc": "Radimo s trećim stranama za obradu plaćanja, email usluge i analitiku.",
+      "providersDesc": "Radimo s trećim stranama za email usluge i analitiku.",
       "legal": "Zakonski zahtjevi:",
       "legalDesc": "Kada je to zakonom propisano ili radi zaštite naših prava.",
       "business": "Poslovni prijenosi:",
@@ -97,8 +97,8 @@
       "analytics": "Web analitika za razumijevanje ponašanja korisnika i poboljšanje naših usluga. Koristimo IP anonimizaciju.",
       "cloudflare": "Sigurnosne i performansne usluge uključujući DDoS zaštitu i isporuku sadržaja.",
       "aws": "Cloud hosting i usluge pohrane. Podaci se pohranjuju u EU podatkovnim centrima.",
-      "paymentTitle": "Procesor plaćanja",
-      "provider": "Naš procesor plaćanja u naše ime obrađuje sve transakcije, usklađenost s PDV-om/porezima, izdavanje računa i povrate. Vaši podaci o plaćanju obrađuju se sigurno i ne pohranjujemo pune podatke vaše kartice."
+      "paymentTitle": "Bankovni prijenosi",
+      "provider": "Plaćate nam bankovnim prijenosom, a prijenos obrađuju uključene banke. Račune i povrate obrađujemo sami. Za to čuvamo vaše ime, adresu e-pošte, podatke o tvrtki ako nam ih date, iznos, datum uplate i bankovnu referencu. Ne pohranjujemo podatke o kreditnim karticama."
     },
     "transfers": {
       "title": "Međunarodni prijenosi podataka",
@@ -178,10 +178,9 @@
         "buyerTerms": "Kupnjom također prihvaćate Uvjete korištenja usluge Paysera."
       },
       "provider": {
-        "title": "Obrada plaćanja",
-        "morStatement": "Naš postupak narudžbe provodi naš pružatelj platnih usluga. On je Merchant of Record za sve naše narudžbe i obrađuje upite kupaca vezane uz plaćanja i povrate.",
-        "text": "Kada kupujete, transakciju obavljate s našim pružateljem platnih usluga, koji obrađuje plaćanje, izdavanje računa, usklađenost s PDV-om/porezima i povrate.",
-        "buyerTerms": "Kupnjom prihvaćate i uvjete korištenja pružatelja plaćanja."
+        "title": "Plaćanja i povrati",
+        "howToPay": "Plan plaćate bankovnim prijenosom, prema računu koji vam pošaljemo. Kada vaša uplata stigne, šaljemo vam kod koji pokreće vaš plan.",
+        "refunds": "Račune, plaćanja i povrate obrađujemo sami. Povrat možete zatražiti u roku od 7 dana (mjesečni planovi) ili 30 dana (godišnji planovi) od kupnje, kako je objašnjeno u našoj Politici povrata. Šaljemo ga bankovnim prijenosom na račun s kojeg ste platili, uz odobrenje."
       }
     },
     "prohibited": {
