@@ -71,7 +71,10 @@ Activity tracking, view statistics, statistics emails.
 | Tests in the module | 0 files (more in `backend/src/__tests__/`) |
 
 ### billing
-Plans, payments, entitlements (`resolvePlanLimit`: an account's monthly AI limits), webhooks, coupons, discount codes, featured agencies, bank exports, trials.
+Plans, payments, entitlements (`resolvePlanLimit`: an account's monthly AI limits), webhooks, bank exports, trials.
+Prices are worked out on the server in cents (`domain/money`, `domain/quote`); every checkout is a stored `PaymentOrder`;
+store purchases are checked with Apple and Google (`storeController`). The coupon, discount-code and featured-agency
+collections are still billing's; their rules and routes are in promotions.
 
 | | |
 |---|---|
@@ -214,7 +217,8 @@ Emails, push, in-app notifications, admin alerts, email texts, site and system s
 | Tests in the module | 0 files (more in `backend/src/__tests__/`) |
 
 ### promotions
-Listing promotions, promotion plans, ad banners.
+Listing promotions, promotion plans, ad banners; coupons, discount codes and featured agencies (routes, rules,
+the featured placement jobs in `application/promotionJobs.ts`).
 
 | | |
 |---|---|

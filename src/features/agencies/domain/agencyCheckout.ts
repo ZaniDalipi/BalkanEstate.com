@@ -39,9 +39,9 @@ export const DEFAULT_CHECKOUT_PLAN: CheckoutPlan = {
   ],
 };
 
-/** The price after a percentage coupon (never below zero). */
-export const discountedPrice = (price: number, discountPercent: number | undefined): number =>
-  discountPercent ? Math.max(0, price - (price * discountPercent) / 100) : price;
+/** How much a code takes off, in whole percent, from the price the server will charge (only for showing). */
+export const percentOff = (price: number, finalPrice: number): number =>
+  price > 0 ? Math.round((1 - finalPrice / price) * 100) : 0;
 
 interface PayingUser {
   subscription?: { tier?: string } | null;

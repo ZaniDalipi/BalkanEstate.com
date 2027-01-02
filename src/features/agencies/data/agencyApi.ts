@@ -110,15 +110,13 @@ export const redeemAgentCoupon = (couponCode: string): Promise<RedeemCouponResul
 /** The signed-in user as the server has them now. */
 export const getSignedInUser = (): Promise<{ user?: User }> => apiRequest('/auth/me', { requiresAuth: true });
 
-/** Starts the Enterprise checkout that creates the agency once paid; answers with the payment page. */
-export const startAgencyCheckout = (body: {
-  productId: string;
-  couponCode?: string;
-  successUrl: string;
-  cancelUrl: string;
-  metadata: { agencyCreation: true; agencyData: string };
-}): Promise<{ url?: string; message?: string }> =>
-  apiRequest('/payments/create-checkout-session', { method: 'POST', body, requiresAuth: true });
+/** Starts paying for Enterprise; answers with the payment page. The server works the price out itself. */
+export const startAgencyPayment = (body: { productId: string; discountCode?: string; amount: number }): Promise<{ paymentUrl?: string; message?: string }> =>
+  apiRequest('/payments/create-payment', { method: 'POST', body, requiresAuth: true });
+
+/** Starts Enterprise with a code that covers the whole price. */
+export const applyFreeAgencyPlan = (body: { productId: string; discountCode: string }): Promise<unknown> =>
+  apiRequest('/payments/apply-free-subscription', { method: 'POST', body, requiresAuth: true });
 
 // --- Members ---
 

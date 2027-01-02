@@ -51,6 +51,7 @@
     "title": "Eroare de plată",
     "loginRequired": "Te rugăm să te autentifici pentru a finaliza achiziția",
     "paymentFailed": "Inițializarea plății a eșuat",
+    "paymentNotCompleted": "Plata nu a fost finalizată. Nu s-a perceput nimic pentru acest plan. Puteți încerca din nou.",
     "whatToDo": "Ce poți face:",
     "checkConnection": "Verifică-ți conexiunea la internet",
     "tryAgain": "Încearcă din nou peste câteva momente",

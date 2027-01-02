@@ -41,12 +41,6 @@ import {
   deleteUser,
 } from './adminUserController';
 import {
-  getAllDiscountCodes,
-  createDiscountCode,
-  generateDiscountCodes,
-  deactivateDiscountCode,
-  markDiscountCodeSent,
-  deleteDiscountCode,
   getAllSubscriptions,
   getSubscriptionById,
   getAllPayments,
@@ -67,6 +61,10 @@ import {
   getProductConfig,
   getAllProducts,
   updateUserListingCounter,
+  getOrders,
+  postAcceptOrder,
+  postDismissOrder,
+  postRefund,
 } from '../../billing/module';
 import { getActivityLogs, getDailySummary, getUserActivityLogs } from './activityLogController';
 import {
@@ -91,7 +89,10 @@ import {
   listTestimonialsAdmin,
   updateTestimonialAdmin,
 } from '../../content/module';
-import { getAllAdBanners, createAdBanner, updateAdBanner, deleteAdBanner, uploadAdBannerImage } from '../../promotions/module';
+import {
+  getAllAdBanners, createAdBanner, updateAdBanner, deleteAdBanner, uploadAdBannerImage,
+  getAllDiscountCodes, createDiscountCode, generateDiscountCodes, deactivateDiscountCode, markDiscountCodeSent, deleteDiscountCode,
+} from '../../promotions/module';
 import {
   getSiteSettings,
   updateSiteSettings,
@@ -240,6 +241,10 @@ router.patch('/users/:userId/listing-counter', logAdminAction('UPDATE_LISTING_CO
 router.patch('/subscriptions/manage/:userId', logAdminAction('MANAGE_USER_SUBSCRIPTION'), manageUserSubscription);
 router.get('/payments/stats', logAdminAction('VIEW_PAYMENT_STATS'), getPaymentStats);
 router.get('/payments', logAdminAction('VIEW_PAYMENTS'), getAllPayments);
+router.get('/payments/orders', logAdminAction('VIEW_PAYMENT_ORDERS'), getOrders);
+router.post('/payments/orders/:orderId/accept', logAdminAction('ACCEPT_PAYMENT_ORDER'), postAcceptOrder);
+router.post('/payments/orders/:orderId/dismiss', logAdminAction('DISMISS_PAYMENT_ORDER'), postDismissOrder);
+router.post('/payments/orders/:orderId/refund', logAdminAction('REFUND_PAYMENT_ORDER'), postRefund);
 router.get('/payments/:id', logAdminAction('VIEW_PAYMENT'), getPaymentById);
 
 // ===== Listing carryover: test and repair =====

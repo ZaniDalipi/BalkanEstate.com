@@ -4,7 +4,7 @@ import { useAppContext } from '@/src/app/providers/AppContext';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { validatePaymentRedirectUrl } from '@/src/shared/utils/security';
-import { createAgency, getSignedInUser, startAgencyCheckout } from '../../../data/agencyApi';
+import { applyFreeAgencyPlan, createAgency, getSignedInUser, startAgencyPayment } from '../../../data/agencyApi';
 import { agencyCreatedMessage, agencyForCreate, type CheckoutPlan, type PendingAgencyData } from '../../../domain/agencyCheckout';
 import { clearAgencyDraft } from '../../drafts/agencyDraft';
 import { errorText } from '../../httpError';
@@ -36,20 +36,21 @@ export const useAgencyCheckout = (pending: PendingAgencyData | null, plan: Check
     }
   };
 
-  const pay = (couponCode: string | undefined) => once(async () => {
+  /** finalPrice is only what the page shows; the server works the price out again. */
+  const pay = (couponCode: string | undefined, finalPrice: number) => once(async () => {
     try {
-      const data = await startAgencyCheckout({
-        productId: plan.productId,
-        couponCode,
-        successUrl: `${window.location.origin}/create-agency/confirm`,
-        cancelUrl: `${window.location.origin}/create-agency/payment`,
-        metadata: { agencyCreation: true, agencyData: JSON.stringify(pending) },
-      });
-      if (!data.url) {
+      if (finalPrice === 0 && couponCode) {
+        await applyFreeAgencyPlan({ productId: plan.productId, discountCode: couponCode });
+        const me = await getSignedInUser();
+        if (me.user) dispatch({ type: 'SET_CURRENT_USER', payload: me.user });
+        return;
+      }
+      const data = await startAgencyPayment({ productId: plan.productId, discountCode: couponCode, amount: finalPrice });
+      if (!data.paymentUrl) {
         setError(data.message || t('payment.error', 'Failed to initiate payment'));
         return;
       }
-      const validated = validatePaymentRedirectUrl(data.url);
+      const validated = validatePaymentRedirectUrl(data.paymentUrl);
       if (validated) window.location.href = validated;
       else setError(t('payment:errors.redirectBlocked', 'Payment redirect was blocked for security reasons. Please try again.'));
     } catch (err) {

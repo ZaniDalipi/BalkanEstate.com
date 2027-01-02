@@ -31,19 +31,9 @@ export {
   deactivateUserSubscription,
   manageUserSubscription,
 } from './presentation/adminUserSubscriptionController';
-export { default as agencyFeaturedSubscriptionRoutes } from './presentation/agencyFeaturedSubscriptionRoutes';
 export { default as bankExportRoutes } from './presentation/bankExportRoutes';
-export { default as couponRoutes } from './presentation/couponRoutes';
-export {
-  createDiscountCode,
-  deactivateDiscountCode,
-  deleteDiscountCode,
-  generateDiscountCodes,
-  getAllDiscountCodes,
-  markDiscountCodeSent,
-} from './presentation/discountCodeController';
-export { default as discountCodeRoutes } from './presentation/discountCodeRoutes';
-export { default as paymentRoutes } from './presentation/paymentRoutes';
+export { paymentRouter as paymentRoutes, payseraWebhookRouter } from './presentation/routes';
+export { getOrders, postAcceptOrder, postDismissOrder, postRefund } from './presentation/orderDeskController';
 export { default as productRoutes } from './presentation/productRoutes';
 export { default as subscriptionRoutes } from './presentation/subscriptionRoutes';
 export { default as webhookRoutes } from './presentation/webhookRoutes';

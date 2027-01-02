@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { errorStatus, serverMessage } from '@/src/infrastructure/api/apiErrors';
-import { codeCheckPlanId, discountCodeProblem, sanitizeDiscountCode, type CodeCheck, type PlanInterval } from '../../../domain/checkout';
+import { discountCodeProblem, planProductId, sanitizeDiscountCode, type CodeCheck, type PlanInterval } from '../../../domain/checkout';
 import { validateDiscountCode } from '../../../data/paymentApi';
 
 interface Plan {
@@ -32,7 +32,7 @@ export function useDiscountCode({ planName, planInterval, planPrice, productId }
     try {
       const data = await validateDiscountCode({
         code: sanitizeDiscountCode(trimmedCode),
-        planId: codeCheckPlanId(productId, planName, planInterval),
+        planId: planProductId(planName, planInterval, productId),
         purchaseAmount: planPrice,
       });
       if (data.valid && data.discount) {

@@ -53,13 +53,14 @@ const parseCookie = (req: Request, name: string): string | undefined => {
 /**
  * Paths that are exempt from CSRF validation.
  * - Auth endpoints: user doesn't have a CSRF cookie yet during login/register
- * - Webhook endpoints: called by external services (Paysera, Stripe) with their own signature verification
+ * - Webhook endpoints: called by external services (Paysera, app stores) with their own signature verification
  * - Health check: monitoring probes
  * - GET/HEAD/OPTIONS: safe methods that don't modify state
  */
 const EXEMPT_PATHS = [
   '/auth/',
   '/webhooks/',
+  '/payments/paysera/webhook',
   '/health',
   '/view-stats/',
   // Admin routes are protected by JWT Bearer token auth, which is inherently

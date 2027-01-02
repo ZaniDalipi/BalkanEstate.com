@@ -182,7 +182,7 @@ describe('PaymentWindow: coming soon', () => {
   });
 
   it.each([
-    ['Agent Pro', 'year', 'agent_pro_yearly'],
+    ['Agent Pro', 'year', 'seller_pro_yearly'],
     ['Buyer Plus', 'month', 'buyer_monthly'],
     ['Enterprise', 'year', 'seller_enterprise_yearly'],
   ] as const)('without a product id, %s / %s is validated as %s', async (planName, planInterval, planId) => {

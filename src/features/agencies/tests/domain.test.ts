@@ -1,6 +1,6 @@
 /** Unit tests for the agencies feature's pure rules (domain/). */
 import { describe, expect, it } from 'vitest';
-import { agencyCreatedMessage, agencyForCreate, canSkipAgencyPayment, DEFAULT_CHECKOUT_PLAN, discountedPrice } from '../domain/agencyCheckout';
+import { agencyCreatedMessage, agencyForCreate, canSkipAgencyPayment, DEFAULT_CHECKOUT_PLAN, percentOff } from '../domain/agencyCheckout';
 import { isAgentCouponCode, mergePromotionCoupons, normalizeJoinCode, redeemErrorMessage, userAfterCouponRedeem } from '../domain/agencyCoupons';
 import { agencyRequest } from '../domain/agencySearch';
 import { editFormFromAgency, emptyEditForm, sanitizeEditForm, validateEditForm } from '../domain/agencyEditForm';
@@ -174,10 +174,11 @@ describe('enterprise plan and checkout', () => {
     expect(enterprisePlanFrom([{ name: 'enterprise' }], DEFAULT_CHECKOUT_PLAN).productId).toBe('seller_enterprise_yearly');
   });
 
-  it('the price after a percentage coupon, never below zero', () => {
-    expect(discountedPrice(1000, 25)).toBe(750);
-    expect(discountedPrice(1000, undefined)).toBe(1000);
-    expect(discountedPrice(1000, 150)).toBe(0);
+  // Since main's payment hardening the server says what it charges; the page only shows the percent off.
+  it('shows the percent a code takes off the price the server will charge', () => {
+    expect(percentOff(1000, 750)).toBe(25);
+    expect(percentOff(1000, 0)).toBe(100);
+    expect(percentOff(0, 0)).toBe(0);
   });
 
   it('an active Enterprise plan skips payment', () => {

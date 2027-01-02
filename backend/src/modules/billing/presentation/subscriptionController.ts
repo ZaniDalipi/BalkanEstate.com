@@ -6,6 +6,7 @@ import { User } from '../../users/models';
 import { getGooglePlayService } from '../infrastructure/googlePlayService';
 import { subscriptionLogger } from '../../../infrastructure/logging/logger';
 import { getObjectIdParam } from '../../../shared/utils/validateParams';
+import { canUndoCancellation } from '../domain/plan';
 
 /**
  * @desc    Cancel a subscription
@@ -102,6 +103,11 @@ export const restoreSubscription = async (req: Request, res: Response): Promise<
       res.status(400).json({ message: 'Subscription is not pending cancellation' });
       return;
     }
+    // Taking a cancellation back is free only while the paid time runs; a store subscription is resumed in its store.
+    if (!canUndoCancellation(subscription, new Date())) {
+      res.status(402).json({ message: 'The paid period has ended. Please subscribe again.', code: 'PAYMENT_REQUIRED' });
+      return;
+    }
 
     // Restore subscription
     subscription.status = 'active';
@@ -140,7 +146,7 @@ export const restoreSubscription = async (req: Request, res: Response): Promise<
 export const requestMoreListings = async (req: Request, res: Response): Promise<void> => {
   try {
     const userId = (req as any).user?._id;
-    const { message } = req.body;
+    const message = typeof req.body?.message === 'string' ? req.body.message.trim().slice(0, 2_000) : '';
 
     if (!userId) {
       res.status(401).json({ message: 'User not authenticated' });
@@ -165,7 +171,7 @@ export const requestMoreListings = async (req: Request, res: Response): Promise<
       userEmail: user.email,
       userName: user.name,
       userRole: user.role,
-      message: message || '',
+      message,
       currentPlan: user.subscriptionPlan || 'Free',
       currentListingLimit: user.subscription?.listingsLimit || 0,
       pricePerMonth,

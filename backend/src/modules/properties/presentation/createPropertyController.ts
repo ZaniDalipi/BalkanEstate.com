@@ -17,6 +17,7 @@ import { parseSpaceItems } from '../../../shared/listing/spaceItems';
 import { fileNewListingMedia } from '../application/fileNewListingMedia';
 import { listingRoleOf, newListingData } from '../domain/newListing';
 import { countListingsOf } from '../infrastructure/sellerListingCounts';
+import { listingNumberProblems } from '../domain/listingNumbers';
 
 // @desc    Create new property
 // @route   POST /api/properties
@@ -36,6 +37,12 @@ export const createProperty = async (
 
     if (!user) {
       res.status(404).json({ message: 'User not found' });
+      return;
+    }
+
+    const numberProblems = listingNumberProblems(req.body ?? {});
+    if (numberProblems.length > 0) {
+      res.status(400).json({ message: 'Validation failed', errors: numberProblems });
       return;
     }
 

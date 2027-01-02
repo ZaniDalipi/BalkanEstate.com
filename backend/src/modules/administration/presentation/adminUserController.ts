@@ -12,13 +12,14 @@ import type { IUser } from '../../users/models';
 import { changeUserRole, claimFirstSuperAdmin, superAdminStatus, decideAccountDeletion } from '../../users';
 import { adminActor } from './adminShared';
 import { disconnectUser } from '../../../infrastructure/realtime/rooms';
+import { pagingOf } from '../../../shared/utils/paging';
 
 // @desc    Get all users with filters
 // @route   GET /api/admin/users
 // @access  Private/Admin + VPN
 export const getAllUsers = async (req: Request, res: Response): Promise<void> => {
   try {
-    const { role, isSubscribed, licenseVerified, search, page = 1, limit = 50, sortBy = 'createdAt', order = 'desc' } = req.query;
+    const { role, isSubscribed, licenseVerified, search, sortBy = 'createdAt', order = 'desc' } = req.query;
 
     const query: any = {};
     if (role) query.role = role;
@@ -36,9 +37,7 @@ export const getAllUsers = async (req: Request, res: Response): Promise<void> =>
     // SECURITY: Whitelist sortBy to prevent sorting by internal/sensitive fields
     const ALLOWED_SORT_FIELDS = ['createdAt', 'updatedAt', 'name', 'email', 'role', 'isSubscribed', 'phone', 'city', 'country'];
     const safeSortBy = ALLOWED_SORT_FIELDS.includes(String(sortBy)) ? String(sortBy) : 'createdAt';
-    const pageNum = Math.max(1, Number(page) || 1);
-    const limitNum = Math.min(100, Math.max(1, Number(limit) || 20));
-    const skip = (pageNum - 1) * limitNum;
+    const { page: pageNum, limit: limitNum, skip } = pagingOf(req.query, 50);
     const sortOrder = order === 'asc' ? 1 : -1;
 
     const users = await User.find(query)
@@ -53,10 +52,10 @@ export const getAllUsers = async (req: Request, res: Response): Promise<void> =>
     res.json({
       users,
       pagination: {
-        currentPage: Number(page),
-        totalPages: Math.ceil(total / Number(limit)),
+        currentPage: pageNum,
+        totalPages: Math.ceil(total / limitNum),
         totalItems: total,
-        itemsPerPage: Number(limit),
+        itemsPerPage: limitNum,
       },
     });
   } catch (error: any) {

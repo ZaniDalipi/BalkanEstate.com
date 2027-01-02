@@ -48,7 +48,11 @@ export interface CreatePaymentParams {
   userId: string;
   userEmail: string;
   countryCode: string;
-  amount: number;
+  /** Made by the caller, who stored the order under it. */
+  orderId: string;
+  /** What has to be paid, in cents. */
+  amountMinor: number;
+  currency: string;
   productId: string;
   planName: string;
   planInterval: 'month' | 'year' | 'one_time';
@@ -149,12 +153,10 @@ class PaymentProviderFactory {
       };
     }
 
-    const orderId = `BE_${params.userId.slice(-8)}_${Date.now()}`;
-
     const result = await payseraService.createPayment({
-      orderId,
-      amount: Math.round(params.amount * 100), // Convert to cents
-      currency: 'EUR',
+      orderId: params.orderId,
+      amount: params.amountMinor,
+      currency: params.currency,
       country: params.countryCode,
       description: `BalkanEstate ${params.planName} subscription`,
       email: params.userEmail,
@@ -183,37 +185,6 @@ class PaymentProviderFactory {
       provider: 'paysera',
       error: result.error || 'Failed to create Paysera payment',
     };
-  }
-
-  /**
-   * Create a promotion payment session
-   */
-  public async createPromotionPayment(params: {
-    userId: string;
-    userEmail: string;
-    userName?: string;
-    countryCode?: string;
-    amount: number;
-    promotionType?: string;
-    promotionTier?: 'featured' | 'highlight' | 'premium';
-    propertyId: string;
-    propertyTitle?: string;
-    duration?: number;
-    hasUrgentBadge?: boolean;
-    couponCode?: string;
-    couponDiscount?: number;
-    language?: string;
-    firstName?: string;
-    lastName?: string;
-  }): Promise<PaymentResult> {
-    const promoType = params.promotionType || params.promotionTier || 'standard';
-    return this.createPayseraPayment({
-      ...params,
-      countryCode: params.countryCode || 'GR',
-      productId: `promotion_${promoType}`,
-      planName: `${promoType}_promotion`,
-      planInterval: 'one_time',
-    });
   }
 
   /**

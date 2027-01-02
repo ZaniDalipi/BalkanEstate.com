@@ -1,24 +1,11 @@
 import { cronLogger } from '../../../infrastructure/logging/logger';
 import type { ScheduledJob } from '../../../infrastructure/jobs/scheduledJob';
 import { expireAgencySubscriptions } from './agencySubscriptionExpiry';
-import { expireFeaturedSubscriptions, remindExpiringFeaturedSubscriptions } from './featuredSubscriptionExpiry';
 import { processMonthlyCouponRefresh } from './monthlyCouponService';
 import { sendSubscriptionReminders } from './subscriptionReminders';
 import { updateExpiredSubscriptions } from './subscriptionExpiry';
 
 export const billingJobs: ScheduledJob[] = [
-  {
-    name: 'expiring subscriptions check',
-    schedule: '0 10 * * *',
-    requiresDatabase: true,
-    run: remindExpiringFeaturedSubscriptions,
-  },
-  {
-    name: 'expired subscriptions update',
-    schedule: '0 * * * *',
-    requiresDatabase: true,
-    run: expireFeaturedSubscriptions,
-  },
   {
     name: 'user subscription expiry',
     schedule: '0 */6 * * *',

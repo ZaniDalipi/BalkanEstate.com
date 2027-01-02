@@ -6,13 +6,14 @@ import { emitPropertyUpdated, archiveDeletedListing } from '../../properties';
 import { getObjectIdParam } from '../../../shared/utils/validateParams';
 import { escapeRegex } from '../../../shared/utils/escapeRegex';
 import { adminActor } from './adminShared';
+import { pagingOf } from '../../../shared/utils/paging';
 
 // @desc    Get all properties with filters
 // @route   GET /api/admin/properties
 // @access  Private/Admin + VPN
 export const getAllPropertiesAdmin = async (req: Request, res: Response): Promise<void> => {
   try {
-    const { status, search, page = 1, limit = 50, isPromoted, propertyType } = req.query;
+    const { status, search, isPromoted, propertyType } = req.query;
 
     const query: any = {};
     if (status) query.status = status;
@@ -28,13 +29,13 @@ export const getAllPropertiesAdmin = async (req: Request, res: Response): Promis
       ];
     }
 
-    const skip = (Number(page) - 1) * Number(limit);
+    const { page: pageNum, limit: limitNum, skip } = pagingOf(req.query, 50);
 
     const properties = await Property.find(query)
       .populate('sellerId', 'name email role avatarUrl avatarOptions gender')
       .sort({ createdAt: -1 })
       .skip(skip)
-      .limit(Number(limit))
+      .limit(limitNum)
       .lean();
 
     const total = await Property.countDocuments(query);
@@ -42,10 +43,10 @@ export const getAllPropertiesAdmin = async (req: Request, res: Response): Promis
     res.json({
       properties,
       pagination: {
-        currentPage: Number(page),
-        totalPages: Math.ceil(total / Number(limit)),
+        currentPage: pageNum,
+        totalPages: Math.ceil(total / limitNum),
         totalItems: total,
-        itemsPerPage: Number(limit),
+        itemsPerPage: limitNum,
       },
     });
   } catch (error: any) {

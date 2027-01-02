@@ -8,8 +8,8 @@ import { villaDestinationRoutes, cityShowcaseRoutes, cityMarketDataRoutes, marke
 import { favoriteRoutes, savedAgentRoutes, savedCityRoutes, agencyFavoriteRoutes } from '../../modules/saved-items/module';
 import { savedSearchRoutes } from '../../modules/saved-searches/module';
 import { conversationRoutes, inquiryRoutes } from '../../modules/messaging/module';
-import { paymentRoutes, subscriptionRoutes, webhookRoutes, productRoutes, bankExportRoutes, couponRoutes, discountCodeRoutes, agencyFeaturedSubscriptionRoutes } from '../../modules/billing/module';
-import { promotionRoutes, promotionPlanRoutes, adBannerRoutes } from '../../modules/promotions/module';
+import { paymentRoutes, payseraWebhookRouter, subscriptionRoutes, webhookRoutes, productRoutes, bankExportRoutes } from '../../modules/billing/module';
+import { promotionRoutes, promotionPlanRoutes, adBannerRoutes, couponRoutes, discountCodeRoutes, agencyFeaturedSubscriptionRoutes } from '../../modules/promotions/module';
 import { agencyRoutes, agencyJoinRequestRoutes, agentRoutes, agentRequestRoutes, licenseRoutes, credentialRoutes, agencyDashboardRoutes } from '../../modules/agencies/module';
 import { geocodingRoutes, poiRoutes, measurementRoutes, cadastreRoutes, routingRoutes, terrainRoutes, mapProxyRoutes } from '../../modules/geo/module';
 import { neighborhoodInsightsRoutes, videoRoutes, aiRoutes } from '../../modules/ai/module';
@@ -46,6 +46,8 @@ export const registerApiRoutes = (app: Application): void => {
   app.use('/api/auth', sensitiveRateLimiter, authRoutes);
 
   // Payment routes with payment-specific rate limiting
+  // Before the payment limiter: Paysera sends every customer's messages from the same addresses.
+  app.use('/api/payments/paysera/webhook', payseraWebhookRouter);
   app.use('/api/payments', paymentRateLimiter, paymentRoutes);
   app.use('/api/subscriptions', paymentRateLimiter, subscriptionRoutes);
   app.use('/api/webhooks', webhookRoutes); // Webhooks from payment provider - no rate limit needed

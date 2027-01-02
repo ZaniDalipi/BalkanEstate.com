@@ -7,6 +7,8 @@ import { adminLogger } from '../../../infrastructure/logging/logger';
 import { invalidateCache } from '../../../infrastructure/cache/responseCache';
 import { getObjectIdParam } from '../../../shared/utils/validateParams';
 import { PRO_TIER_LIMITS, ENTERPRISE_TIER_LIMITS, FREE_TIER_LIMITS } from '../domain/subscriptionConstants';
+import { integer, objectId, optional, readFields, text } from '../../../shared/validation';
+import { answerAppError } from '../../../shared/http/coded';
 
 /**
  * @desc    Manually activate a user's subscription (admin override)
@@ -15,12 +17,9 @@ import { PRO_TIER_LIMITS, ENTERPRISE_TIER_LIMITS, FREE_TIER_LIMITS } from '../do
  */
 export const activateUserSubscription = async (req: Request, res: Response): Promise<void> => {
   try {
-    const { userId, planName, durationDays, reason } = req.body;
-
-    if (!userId || !planName || !durationDays) {
-      res.status(400).json({ message: 'userId, planName, and durationDays are required' });
-      return;
-    }
+    const { userId, planName, durationDays, reason } = readFields(req.body, {
+      userId: objectId(), planName: text({ min: 1, max: 100 }), durationDays: integer({ min: 1, max: 3_660 }), reason: optional(text({ max: 1_000 })),
+    });
 
     const user = await User.findById(userId);
     if (!user) {
@@ -29,7 +28,7 @@ export const activateUserSubscription = async (req: Request, res: Response): Pro
     }
 
     const expiresAt = new Date();
-    expiresAt.setDate(expiresAt.getDate() + parseInt(durationDays));
+    expiresAt.setDate(expiresAt.getDate() + durationDays);
 
     // Update user
     const normalizedPlan = planName.toLowerCase().replace(/\s+/g, '_');
@@ -126,6 +125,7 @@ export const activateUserSubscription = async (req: Request, res: Response): Pro
       },
     });
   } catch (error: any) {
+    if (answerAppError(error, res)) return;
     adminLogger.error('[Admin] Error activating subscription:', error);
     res.status(500).json({ message: 'Error activating subscription' });
   }

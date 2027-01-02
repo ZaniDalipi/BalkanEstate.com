@@ -4,7 +4,7 @@ import Subscription from '../infrastructure/models/Subscription';
 import SubscriptionEvent from '../infrastructure/models/SubscriptionEvent';
 import { sendSubscriptionExpired, sendSubscriptionExpiringSoon, sendRenewalReminderEmail, createNotificationWithPush } from '../../notifications';
 import { paymentLogger } from '../../../infrastructure/logging/logger';
-import { FREE_TIER_LIMITS } from '../domain/subscriptionConstants';
+import { clearUserPlan } from '../infrastructure/userPlan';
 
 /**
  * Check and update expired subscriptions
@@ -87,21 +87,7 @@ export async function updateExpiredSubscriptions(maxRetries = 3): Promise<number
               planName: subscription.productId || 'subscription',
             });
 
-            user.isSubscribed = false;
-            user.subscriptionStatus = 'expired';
-            user.subscriptionPlan = undefined;
-            user.subscriptionProductName = undefined;
-            user.subscriptionSource = undefined;
-            user.activeSubscriptionId = undefined;
-
-            if (user.subscription) {
-              user.subscription.tier = 'free';
-              user.subscription.status = 'expired';
-              user.subscription.listingsLimit = FREE_TIER_LIMITS.LISTINGS;
-              user.subscription.expiresAt = undefined;
-              user.markModified('subscription');
-            }
-            user.activeListingsLimit = FREE_TIER_LIMITS.LISTINGS;
+            clearUserPlan(user);
             await user.save({ session });
           }
 
@@ -136,21 +122,7 @@ export async function updateExpiredSubscriptions(maxRetries = 3): Promise<number
             planName: user.subscriptionProductName || subscription.productId || 'subscription',
           });
 
-          user.isSubscribed = false;
-          user.subscriptionStatus = 'expired';
-          user.subscriptionPlan = undefined;
-          user.subscriptionProductName = undefined;
-          user.subscriptionSource = undefined;
-          user.activeSubscriptionId = undefined;
-
-          if (user.subscription) {
-            user.subscription.tier = 'free';
-            user.subscription.status = 'expired';
-            user.subscription.listingsLimit = FREE_TIER_LIMITS.LISTINGS;
-            user.subscription.expiresAt = undefined;
-            user.markModified('subscription');
-          }
-          user.activeListingsLimit = FREE_TIER_LIMITS.LISTINGS;
+          clearUserPlan(user);
           await user.save({ session });
         }
 

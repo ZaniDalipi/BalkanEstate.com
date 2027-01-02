@@ -1,7 +1,6 @@
 import express from 'express';
+import { createSubscription, verifySubscription } from './storeController';
 import {
-  createSubscription,
-  verifySubscription,
   activateTestProSubscription,
   syncProSubscription,
 } from './purchaseController';

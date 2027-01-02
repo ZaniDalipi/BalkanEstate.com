@@ -34,7 +34,7 @@ import { recordDevelopmentAudit } from './developmentAudit';
 import { applyAvailabilityTransition, createBuilding, sanitizeFeatures } from './developmentInventoryService';
 import { assertBuildingCapacity, buildingCapacity } from './billing/residenceBillingService';
 import { permissionForUnitField } from './unitAdminService';
-import { choiceProblem, currencyProblem } from './unitRules';
+import { choiceProblem, currencyProblem, unitNumberMax } from './unitRules';
 
 type Oid = mongoose.Types.ObjectId;
 
@@ -102,7 +102,7 @@ export const normalizeImportRow = (raw: unknown, index: number): ImportRow | Imp
   for (const f of NUMBER_FIELDS) {
     if (src[f] === undefined || src[f] === null || src[f] === '') continue;
     const n = Number(src[f]);
-    if (!Number.isFinite(n) || n < 0) return { row, message: `${f} must be a positive number`, code: 'IMPORT_BAD_NUMBER', field: f, params: { value: String(src[f]) } };
+    if (!Number.isFinite(n) || n < 0 || n > unitNumberMax(f)) return { row, message: `${f} must be a positive number`, code: 'IMPORT_BAD_NUMBER', field: f, params: { value: String(src[f]) } };
     fields[f] = n;
   }
   for (const f of TEXT_FIELDS) {

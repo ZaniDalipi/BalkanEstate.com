@@ -14,6 +14,7 @@ import { respondIfValidationError } from './propertyValidation';
 import { parseSpaceItems, spaceItemTotals } from '../../../shared/listing/spaceItems';
 import { fileDraftListingMedia } from '../application/draftListingMedia';
 import { ALLOWED_UPDATE_FIELDS, IMMUTABLE_PROPERTY_FIELDS } from '../domain/listingFields';
+import { listingNumberProblems } from '../domain/listingNumbers';
 
 // @desc    Update property
 // @route   PUT /api/properties/:id
@@ -41,6 +42,12 @@ export const updateProperty = async (
     // Check ownership
     if (property.sellerId.toString() !== String((req.user as IUser)._id).toString()) {
       res.status(403).json({ message: 'Not authorized to update this property' });
+      return;
+    }
+
+    const numberProblems = listingNumberProblems(req.body ?? {}, property.toObject() as unknown as Record<string, unknown>);
+    if (numberProblems.length > 0) {
+      res.status(400).json({ message: 'Validation failed', errors: numberProblems });
       return;
     }
 

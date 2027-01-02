@@ -16,10 +16,10 @@ import { makeListing, makeUser, tokenFor } from './developments/helpers/explorer
 const app = express();
 app.use(express.json());
 /* eslint-disable @typescript-eslint/no-var-requires */
-app.use('/api/payments', require('../modules/billing/presentation/paymentRoutes').default);
+app.use('/api/payments', require('../modules/billing/presentation/routes').paymentRouter);
 app.use('/api/subscriptions', require('../modules/billing/presentation/subscriptionRoutes').default);
 app.use('/api/promotions', require('../modules/promotions/presentation/promotionRoutes').default);
-app.use('/api', require('../modules/billing/presentation/agencyFeaturedSubscriptionRoutes').default);
+app.use('/api', require('../modules/promotions/presentation/agencyFeaturedSubscriptionRoutes').default);
 /* eslint-enable @typescript-eslint/no-var-requires */
 
 const auth = (token: string) => ({ Authorization: `Bearer ${token}` });

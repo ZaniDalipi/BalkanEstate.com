@@ -9,6 +9,7 @@ import { createNotificationWithPush } from '../../notifications';
 import { syncAgentAttributesToAgency } from '../application/agencyAttributeSyncService';
 import { answerAppError } from '../../../shared/http/coded';
 import { agencyByInvitationCode, readInvitationCode } from '../application/invitationCode';
+import { leaveOtherAgencies, requireJoinable } from '../application/joinAgency';
 
 // @desc    Join agency by invitation code
 // @route   POST /api/agencies/join-by-code
@@ -69,39 +70,16 @@ export const joinAgencyByInvitationCode = async (
       return;
     }
 
-    // Check if agent is already in the agency
-    if (agency.agents.some(id => id.toString() === String(user._id))) {
-      res.status(400).json({ message: 'You are already a member of this agency' });
-      return;
-    }
+    await requireJoinable(agency, String(user._id));
 
-    // If agent is already in another agency, remove them from the old one first
-    if (user.agencyId && String(user.agencyId) !== String(agency._id)) {
-      try {
-        const oldAgency = await Agency.findById(user.agencyId);
-        if (oldAgency) {
-          // Remove agent from old agency's agents array
-          oldAgency.agents = oldAgency.agents.filter(
-            agentId => agentId.toString() !== String(user._id)
-          );
-          oldAgency.admins = oldAgency.admins?.filter((adminId) => String(adminId) !== String(user._id));
-          oldAgency.totalAgents = oldAgency.agents.length;
-          await oldAgency.save();
-          agencyLogger.info(`✅ Removed agent from old agency: ${oldAgency.name}`);
-        }
-      } catch (error) {
-        agencyLogger.error('Error removing agent from old agency:', error);
-        // Continue anyway - we still want to add them to the new agency
-      }
-    }
+    await leaveOtherAgencies(String(user._id), agency._id);
 
     // Get agent product limits from DB, fallback to defaults
     const agentProduct = await Product.findOne({ productId: 'agency_agent_yearly' }).lean();
     const agentListingsLimit = agentProduct?.listingsLimit ?? 30;
 
     // Determine subscription expiration from the agency's subscription
-    const agencyExpiresAt = agency.subscription?.expiresAt ||
-      new Date(Date.now() + 365 * 24 * 60 * 60 * 1000);
+    const agencyExpiresAt = agency.subscription.expiresAt;
 
     // Add agent to new agency
     const userObjectId = user._id as unknown as mongoose.Types.ObjectId;

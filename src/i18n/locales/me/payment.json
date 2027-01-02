@@ -44,6 +44,7 @@
     "title": "Greška pri plaćanju",
     "loginRequired": "Molimo prijavite se da završite kupovinu",
     "paymentFailed": "Neuspješna inicijalizacija plaćanja",
+    "paymentNotCompleted": "Plaćanje nije završeno. Za ovaj plan ništa nije naplaćeno. Možete pokušati ponovo.",
     "whatToDo": "Šta možete učiniti:",
     "checkConnection": "Provjerite internet konekciju",
     "tryAgain": "Pokušajte ponovo za nekoliko trenutaka",

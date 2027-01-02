@@ -4,7 +4,7 @@ import { useDialogs } from '@/src/app/store/dialogsStore';
 import Footer from '@/src/shared/components/layout/Footer';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
-import { canSkipAgencyPayment, discountedPrice, type PendingAgencyData } from '../../domain/agencyCheckout';
+import { canSkipAgencyPayment, type PendingAgencyData } from '../../domain/agencyCheckout';
 import CheckoutHero from '../components/payment/CheckoutHero';
 import CheckoutOrderSummary from '../components/payment/CheckoutOrderSummary';
 import CheckoutPlanFeatures from '../components/payment/CheckoutPlanFeatures';
@@ -24,7 +24,7 @@ const AgencyPaymentPage: React.FC = () => {
   const pending = useDialogs((d) => d.pendingAgencyData) as PendingAgencyData | null;
   const plan = useCheckoutPlan();
   const checkout = useAgencyCheckout(pending, plan);
-  const coupon = useCheckoutCoupon(plan.productId, checkout.setError);
+  const coupon = useCheckoutCoupon(plan.productId, plan.price, checkout.setError);
   const goBack = () => navigate(paths.createAgency());
 
   useEffect(() => {
@@ -46,7 +46,8 @@ const AgencyPaymentPage: React.FC = () => {
     );
   }
 
-  const finalPrice = discountedPrice(plan.price, coupon.applied?.discount);
+  // The server works the price out again; this is only what the page shows.
+  const finalPrice = coupon.applied?.finalPrice ?? plan.price;
   return (
     <div className="min-h-screen bg-slate-50">
       <CheckoutHero onBack={goBack} />
@@ -54,7 +55,7 @@ const AgencyPaymentPage: React.FC = () => {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           <CheckoutOrderSummary agency={pending} plan={plan} coupon={coupon} finalPrice={finalPrice} error={checkout.error} />
-          <CheckoutPlanFeatures plan={plan} finalPrice={finalPrice} busy={checkout.busy} onPay={() => checkout.pay(coupon.applied?.code)} />
+          <CheckoutPlanFeatures plan={plan} finalPrice={finalPrice} busy={checkout.busy} onPay={() => checkout.pay(coupon.applied?.code, finalPrice)} />
         </div>
       </div>
       <Footer />

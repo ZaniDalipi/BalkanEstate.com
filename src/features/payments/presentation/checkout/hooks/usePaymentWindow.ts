@@ -46,6 +46,7 @@ export function usePaymentWindow(props: PaymentWindowProps) {
       setTimeout(() => onSuccess(answer.subscription?.id || sessionId), PAID_SUCCESS_DELAY_MS);
     },
     onTimedOut: () => fail(t('payment:errors.verificationTimeout')),
+    onFailed: () => fail(t('payment:errors.paymentNotCompleted', 'The payment was not completed. Nothing was charged for this plan. You can try again.')),
   });
 
   const submit = useCheckoutSubmit({

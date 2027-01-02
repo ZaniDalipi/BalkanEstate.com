@@ -49,3 +49,14 @@ export const email = (): Reader<string> => (raw) => {
   const parsed = text({ max: 254, pattern: PRACTICAL_EMAIL })(raw);
   return parsed.ok ? good(parsed.value.toLowerCase()) : bad('is not a valid email address');
 };
+
+/** A day or a moment, from an ISO text; years far outside a human plan are refused. */
+export const date = ({ min, max }: { min?: Date; max?: Date } = {}): Reader<Date> => (raw) => {
+  const value = raw instanceof Date ? raw : typeof raw === 'string' && /^\d{4}-\d{2}-\d{2}/.test(raw) && raw.length <= 40 ? new Date(raw) : null;
+  if (!value || Number.isNaN(value.getTime())) return bad('must be a date');
+  const year = value.getUTCFullYear();
+  if (year < 1900 || year > 2200) return bad('is outside the possible years');
+  if (min && value < min) return bad('is too early');
+  if (max && value > max) return bad('is too late');
+  return good(value);
+};

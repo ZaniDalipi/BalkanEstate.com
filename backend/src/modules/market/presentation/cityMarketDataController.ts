@@ -13,6 +13,7 @@ import { apiLogger } from '../../../infrastructure/logging/logger';
 import { getParam, getPlaceParam } from '../../../shared/utils/validateParams';
 import { encodeId } from '../../../shared/utils/idObfuscation';
 import { hasPermission } from '../../../shared/authorization';
+import { pagingOf } from '../../../shared/utils/paging';
 
 /** Admin gate used by the write endpoints in this controller. */
 const isAdmin = (req: Request): boolean =>
@@ -25,7 +26,7 @@ const isAdmin = (req: Request): boolean =>
  */
 export const getFeaturedCitiesController = async (req: Request, res: Response): Promise<void> => {
   try {
-    const limit = parseInt(req.query.limit as string) || 12;
+    const { limit } = pagingOf(req.query, 12);
     const cities = await getFeaturedCities(limit);
 
     res.json({

@@ -3,6 +3,9 @@ import { Inquiry } from '../../messaging/models';
 import { adminLogger } from '../../../infrastructure/logging/logger';
 import { getObjectIdParam } from '../../../shared/utils/validateParams';
 import { escapeRegex } from '../../../shared/utils/escapeRegex';
+import { pagingOf } from '../../../shared/utils/paging';
+
+const INQUIRY_SORTS = ['createdAt', 'updatedAt', 'status', 'type', 'buyerName', 'recipientName', 'propertyTitle'];
 
 // @desc    Get all inquiries with filters
 // @route   GET /api/admin/inquiries
@@ -13,8 +16,6 @@ export const getAllInquiries = async (req: Request, res: Response): Promise<void
       type,
       status,
       search,
-      page = 1,
-      limit = 50,
       sortBy = 'createdAt',
       order = 'desc'
     } = req.query;
@@ -33,7 +34,7 @@ export const getAllInquiries = async (req: Request, res: Response): Promise<void
       ];
     }
 
-    const skip = (Number(page) - 1) * Number(limit);
+    const { page: pageNum, limit: limitNum, skip } = pagingOf(req.query, 50);
     const sortOrder = order === 'asc' ? 1 : -1;
 
     // High-priority inquiries (advertising requests) always sort to the top.
@@ -41,9 +42,9 @@ export const getAllInquiries = async (req: Request, res: Response): Promise<void
     const inquiries = await Inquiry.find(query)
       .populate('recipientId', 'name email role avatarUrl avatarOptions gender')
       .populate('propertyId', 'title images price city country')
-      .sort({ priority: 1, [String(sortBy)]: sortOrder })
+      .sort({ priority: 1, [INQUIRY_SORTS.includes(String(sortBy)) ? String(sortBy) : 'createdAt']: sortOrder })
       .skip(skip)
-      .limit(Number(limit))
+      .limit(limitNum)
       .lean();
 
     const total = await Inquiry.countDocuments(query);
@@ -60,10 +61,10 @@ export const getAllInquiries = async (req: Request, res: Response): Promise<void
     res.json({
       inquiries,
       pagination: {
-        currentPage: Number(page),
-        totalPages: Math.ceil(total / Number(limit)),
+        currentPage: pageNum,
+        totalPages: Math.ceil(total / limitNum),
         totalItems: total,
-        itemsPerPage: Number(limit),
+        itemsPerPage: limitNum,
       },
       counts: {
         byStatus: statusCounts.reduce((acc: any, item: any) => {

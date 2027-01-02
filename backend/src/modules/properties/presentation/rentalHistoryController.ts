@@ -4,6 +4,9 @@ import { IUser } from '../../users/models';
 import { propertyLogger } from '../../../infrastructure/logging/logger';
 import { invalidateCache } from '../../../infrastructure/cache/responseCache';
 import { getObjectIdParam } from '../../../shared/utils/validateParams';
+import { answerAppError, AppError } from '../../../shared/http/coded';
+import { date, number, optional, readFields, text } from '../../../shared/validation';
+import { PRICE } from '../domain/listingNumbers';
 
 // @desc    Add a rental history entry manually
 // @route   POST /api/properties/:id/rental-history
@@ -33,19 +36,17 @@ export const addRentalHistoryEntry = async (
       return;
     }
 
-    const { startDate, endDate, monthlyRent, tenantName, notes } = req.body;
+    const { startDate, endDate, monthlyRent } = (req.body ?? {}) as Record<string, unknown>;
     if (!startDate || !endDate || monthlyRent === undefined) {
       res.status(400).json({ message: 'startDate, endDate, and monthlyRent are required' });
       return;
     }
 
-    const entry = {
-      startDate: new Date(startDate),
-      endDate: new Date(endDate),
-      monthlyRent: Number(monthlyRent),
-      tenantName: tenantName || undefined,
-      notes: notes || undefined,
-    };
+    const input = readFields(req.body, {
+      startDate: date(), endDate: date(), monthlyRent: number(PRICE), tenantName: optional(text({ max: 200 })), notes: optional(text({ max: 2_000 })),
+    });
+    if (input.endDate <= input.startDate) throw AppError.badRequest('INVALID_FIELD', 'endDate must be after startDate', 'endDate');
+    const entry = { ...input, tenantName: input.tenantName || undefined, notes: input.notes || undefined };
 
     await Property.updateOne(
       { _id: property._id },
@@ -57,6 +58,7 @@ export const addRentalHistoryEntry = async (
 
     res.json({ property: updatedProperty });
   } catch (error: any) {
+    if (answerAppError(error, res)) return;
     propertyLogger.error('Add rental history error:', error);
     res.status(500).json({ message: 'Error adding rental history entry' });
   }

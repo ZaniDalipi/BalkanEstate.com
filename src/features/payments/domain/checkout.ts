@@ -41,33 +41,17 @@ export function discountCodeProblem(trimmedCode: string, planPrice: number | nul
   return null;
 }
 
-/** Product id from the plan's name and interval, for the tiers whose ids follow the name. */
-function tierProductId(planName: string, planInterval: PlanInterval): string | undefined {
+/**
+ * The product a plan card stands for when it names none. The server decides
+ * price and rights from this id, so it must be one that is really sold.
+ */
+export const planProductId = (planName: string, interval: PlanInterval, productId?: string): string => {
+  if (productId) return productId;
   const name = planName.toLowerCase();
-  for (const [word, monthly, yearly] of [
-    ['buyer', 'buyer_monthly', 'buyer_yearly'],
-    ['seller', 'seller_pro_monthly', 'seller_pro_yearly'],
-    ['agent', 'agent_pro_monthly', 'agent_pro_yearly'],
-  ] as const) {
-    if (name.includes(word) && planInterval === 'month') return monthly;
-    if (name.includes(word) && planInterval === 'year') return yearly;
-  }
-  return undefined;
-}
-
-/** The plan id a discount code is checked against when the caller gave no product id. */
-export function codeCheckPlanId(productId: string | undefined, planName: string, planInterval: PlanInterval): string | undefined {
-  if (productId) return productId;
-  return tierProductId(planName, planInterval)
-    ?? (planName.toLowerCase().includes('enterprise') ? 'seller_enterprise_yearly' : undefined);
-}
-
-/** The product id a payment is created for when the caller gave none (must match the server's ids). */
-export function paymentProductId(productId: string | undefined, planName: string, planInterval: PlanInterval, now: number): string {
-  if (productId) return productId;
-  return tierProductId(planName, planInterval)
-    ?? (planName.toLowerCase().includes('enterprise') ? `enterprise_tier_${now}` : 'buyer_monthly');
-}
+  if (name.includes('enterprise') || name.includes('agency')) return 'seller_enterprise_yearly';
+  if (name.includes('seller') || name.includes('agent')) return interval === 'year' ? 'seller_pro_yearly' : 'seller_pro_monthly';
+  return 'buyer_monthly';
+};
 
 export interface SubscriptionHolder {
   subscriptionPlan?: string;

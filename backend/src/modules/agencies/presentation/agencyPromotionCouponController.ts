@@ -6,6 +6,8 @@ import { Product, PromotionCoupon } from '../../billing/models';
 import { getObjectIdParam } from '../../../shared/utils/validateParams';
 import { ENTERPRISE_TIER_LIMITS, generateProSubscriptionCoupons } from '../../billing';
 import { agencyLogger } from '../../../infrastructure/logging/logger';
+import { usePoolCoupon } from '../application/promotionPool';
+import { answerAppError } from '../../../shared/http/coded';
 
 // @desc    Get agency coupon status (agent coupons + promotion coupons)
 // @route   GET /api/agencies/:id/coupons
@@ -222,7 +224,7 @@ export const usePromotionCoupon = async (
     if (!id) return;
     const { propertyId } = req.body;
 
-    if (!propertyId) {
+    if (!propertyId || typeof propertyId !== 'string' || !mongoose.isValidObjectId(propertyId)) {
       res.status(400).json({
         message: 'Property ID is required',
         code: 'MISSING_PROPERTY_ID'
@@ -257,38 +259,16 @@ export const usePromotionCoupon = async (
       return;
     }
 
-    // Refresh promotion coupons if needed
-    agency.refreshPromotionCoupons();
-
-    // Check if coupons are available
-    if (agency.promotionCoupons.available <= 0) {
-      res.status(400).json({
-        message: 'No promotion coupons available. Pool refreshes monthly.',
-        code: 'NO_COUPONS_AVAILABLE',
-        available: agency.promotionCoupons.available,
-        monthly: agency.promotionCoupons.monthly,
-        lastRefresh: agency.promotionCoupons.lastRefresh,
-      });
-      return;
-    }
-
-    // Decrement available coupons
-    agency.promotionCoupons.available -= 1;
-    agency.promotionCoupons.used += 1;
-    await agency.save();
-
-    agencyLogger.info(`✅ Agency ${agency.name} used promotion coupon for property ${propertyId} (${agency.promotionCoupons.available}/${agency.promotionCoupons.monthly} remaining)`);
+    const pool = await usePoolCoupon(agency, propertyId);
+    agencyLogger.info(`✅ Agency ${agency.name} used promotion coupon for property ${propertyId} (${pool.available}/${pool.monthly} remaining)`);
 
     res.status(200).json({
       message: 'Promotion coupon applied successfully',
       propertyId,
-      promotionCoupons: {
-        available: agency.promotionCoupons.available,
-        used: agency.promotionCoupons.used,
-        monthly: agency.promotionCoupons.monthly,
-      },
+      promotionCoupons: { available: pool.available, used: pool.used, monthly: pool.monthly },
     });
   } catch (error: any) {
+    if (answerAppError(error, res)) return;
     agencyLogger.error('Use promotion coupon error:', error);
     res.status(500).json({
       message: 'Error using promotion coupon',

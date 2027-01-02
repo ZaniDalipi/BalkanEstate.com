@@ -4,7 +4,7 @@ import { tokenService } from '@/src/infrastructure/api/tokenService';
 import { errorStatus, serverMessage } from '@/src/infrastructure/api/apiErrors';
 import { trackEcommerce, trackEvent } from '@/src/shared/components/marketing/Analytics';
 import { validatePaymentRedirectUrl } from '@/src/shared/utils/security';
-import { isFreeCheckout, paymentProductId, sanitizeDiscountCode, type PlanInterval } from '../../../domain/checkout';
+import { isFreeCheckout, planProductId, sanitizeDiscountCode, type PlanInterval } from '../../../domain/checkout';
 import { paymentLanguage } from '../../../domain/paymentCountry';
 import { applyFreeSubscription, createCheckoutPayment } from '../../../data/paymentApi';
 import { savePendingPayment } from '../../../data/pendingPaymentStorage';
@@ -57,7 +57,7 @@ export function useCheckoutSubmit(c: Checkout) {
   };
 
   const openProviderCheckout = async () => {
-    const productId = paymentProductId(c.productId, c.planName, c.planInterval, Date.now());
+    const productId = planProductId(c.planName, c.planInterval, c.productId);
     let data;
     try {
       data = await createCheckoutPayment({

@@ -6,6 +6,7 @@ import { billingJobs } from '../../modules/billing/module';
 import { contentJobs } from '../../modules/content/module';
 import { marketJobs } from '../../modules/market/module';
 import { mediaJobs } from '../../modules/media/module';
+import { promotionJobs } from '../../modules/promotions/module';
 import { propertyJobs, startPropertyStatsJob } from '../../modules/properties/module';
 import { feedJobs } from '../../modules/property-feeds/module';
 import { residenceJobs } from '../../modules/residences/module';
@@ -21,6 +22,7 @@ export const scheduledJobs: readonly ScheduledJob[] = [
   ...contentJobs,
   ...marketJobs,
   ...mediaJobs,
+  ...promotionJobs,
   ...propertyJobs,
   ...feedJobs,
   ...residenceJobs,

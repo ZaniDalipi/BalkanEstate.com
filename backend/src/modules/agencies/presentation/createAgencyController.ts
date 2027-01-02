@@ -1,3 +1,4 @@
+import { startFeatured } from '../../promotions';
 import { Request, Response } from 'express';
 import mongoose from 'mongoose';
 import Agency from '../infrastructure/models/Agency';
@@ -8,6 +9,8 @@ import { geocodeAgency } from '../../geo';
 import { ENTERPRISE_TIER_LIMITS } from '../../billing';
 import { agencyLogger } from '../../../infrastructure/logging/logger';
 import { generateAgentId } from '../domain/agentId';
+import { answerAppError } from '../../../shared/http/coded';
+import { agencyYearFor } from '../../billing';
 
 // @desc    Create agency profile (Enterprise tier only)
 // @route   POST /api/agencies
@@ -36,6 +39,9 @@ export const createAgency = async (
       res.status(400).json({ message: 'Agency profile already exists for this user' });
       return;
     }
+
+    // Until when the agency runs: a paid plan, or the free first year, which starts once per account
+    const { expiresAt: subscriptionExpiresAt, source: yearSource } = await agencyYearFor(String(user._id));
 
     // Geocode the agency address automatically
     // Only geocode if we have at least city and country (for precision)
@@ -99,8 +105,6 @@ export const createAgency = async (
     user.subscriptionPlan = 'agency_yearly';
     user.subscriptionStatus = 'active';
 
-    // Set subscription expiry to 1 year from now
-    const subscriptionExpiresAt = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000);
     user.subscriptionExpiresAt = subscriptionExpiresAt;
 
     // Get enterprise product limits from DB (configurable in admin)
@@ -149,7 +153,9 @@ export const createAgency = async (
     // Create Subscription document for the owner (source of truth for frontend)
     try {
       const existingSubscription = await Subscription.findOne({ userId: user._id });
-      if (existingSubscription) {
+      if (yearSource === 'paid') {
+        agencyLogger.info(`Agency owner ${user._id} keeps the plan they pay for`);
+      } else if (existingSubscription) {
         existingSubscription.productId = 'agency_yearly';
         existingSubscription.store = 'agency_creation';
         existingSubscription.purchaseToken = `agency_owner_${user._id}`;
@@ -231,21 +237,15 @@ export const createAgency = async (
     let trialSubscription = null;
 
     try {
-      const { startAutoFreeTrial } = await import('../../billing');
-      const trialResult = await startAutoFreeTrial(
-        String(agency._id),
-        String(user._id)
-      );
-
-      if (trialResult.success) {
-        trialStarted = true;
-        trialSubscription = trialResult.subscription;
-        agencyLogger.info(`🎁 Automatically started 7-day free featured trial for agency ${agency.name}`);
-      } else {
-        agencyLogger.info(`⚠️ Could not start free trial: ${trialResult.error}`);
-      }
+      trialSubscription = await startFeatured({
+        agencyId: String(agency._id), userId: String(user._id), interval: '7days', startTrial: true,
+      });
+      trialStarted = true;
+      const { isFeatured, featuredStartDate, featuredEndDate } = (await Agency.findById(agency._id).lean()) ?? agency;
+      agency.set({ isFeatured, featuredStartDate, featuredEndDate });
+      agencyLogger.info(`🎁 Automatically started 7-day free featured trial for agency ${agency.name}`);
     } catch (trialError) {
-      agencyLogger.error('Error starting auto free trial:', trialError);
+      agencyLogger.warn('Free featured trial not started:', trialError instanceof Error ? trialError.message : trialError);
       // Don't fail agency creation if trial fails
     }
 
@@ -262,8 +262,7 @@ export const createAgency = async (
     if (isEnterprise) {
       try {
         // Generate agent coupons directly
-        const couponExpiresAt = new Date();
-        couponExpiresAt.setFullYear(couponExpiresAt.getFullYear() + 1); // Valid for 1 year
+        const couponExpiresAt = subscriptionExpiresAt; // What a coupon gives ends with the agency's own year
 
         for (let i = 0; i < 5; i++) {
           const code = agency.generateCouponCode();
@@ -277,7 +276,6 @@ export const createAgency = async (
         }
 
         // Update agency subscription status
-        const subscriptionExpiresAt = user.subscriptionExpiresAt || new Date(Date.now() + 365 * 24 * 60 * 60 * 1000);
         agency.subscription = {
           status: 'active' as const,
           startDate: new Date(),
@@ -372,6 +370,7 @@ export const createAgency = async (
         : undefined,
     });
   } catch (error: any) {
+    if (answerAppError(error, res)) return;
     agencyLogger.error('Create agency error:', error);
 
     // Handle MongoDB duplicate key errors with specific messages

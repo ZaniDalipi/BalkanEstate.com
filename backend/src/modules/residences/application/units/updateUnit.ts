@@ -19,6 +19,7 @@ import { assertTypeChangeKeepsLinks, resolveLinkedUnits, unlinkEverywhere, UnitL
 import { applyToLinkedUnits, parseAlsoLinked } from '../linkedAvailability';
 import { type Id, LIVE } from './unitAdminShared';
 import { type DashboardUnitJSON, toDashboardUnit } from './unitList';
+import { assertUnitNumber } from '../unitRules';
 
 /** A 409 for a unit-number clash; the editor shows it next to the unit number. */
 class UnitConflictError extends Error {
@@ -134,7 +135,10 @@ export const updateUnit = async (params: UpdateUnitParams): Promise<DashboardUni
       if (value === null) $unset[field] = '';
       else if (typeof value !== 'number' || !Number.isFinite(value) || value < 0) {
         throw new ValidationError(`${field} must be a non-negative number or null`, { code: 'FIELD_NOT_NUMBER', field });
-      } else $set[field] = value;
+      } else {
+        assertUnitNumber(field, value);
+        $set[field] = value;
+      }
     } else if (field in STRING_FIELDS) {
       if (value === null) $unset[field] = '';
       else if (typeof value !== 'string') throw new ValidationError(`${field} must be a string or null`, { code: 'FIELD_INVALID', field });

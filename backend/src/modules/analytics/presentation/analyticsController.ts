@@ -6,6 +6,7 @@ import { User } from '../../users/models';
 import { Property } from '../../properties/models';
 import { Inquiry } from '../../messaging/models';
 import { apiLogger } from '../../../infrastructure/logging/logger';
+import { pagingOf } from '../../../shared/utils/paging';
 
 // Simple user agent parser (no external dependency)
 const parseUserAgent = (ua: string) => {
@@ -93,8 +94,6 @@ export const trackEvent = async (req: Request, res: Response) => {
 export const getActivityLog = async (req: Request, res: Response) => {
   try {
     const {
-      page = 1,
-      limit = 20,
       category,
       dateRange = 'week',
       eventType,
@@ -127,13 +126,13 @@ export const getActivityLog = async (req: Request, res: Response) => {
       query.eventType = eventType;
     }
 
-    const skip = (Number(page) - 1) * Number(limit);
+    const { page: pageNum, limit: limitNum, skip } = pagingOf(req.query, 20);
 
     const [activities, total] = await Promise.all([
       Analytics.find(query)
         .sort({ timestamp: -1 })
         .skip(skip)
-        .limit(Number(limit))
+        .limit(limitNum)
         .populate('userId', 'name email role')
         .lean(),
       Analytics.countDocuments(query),
@@ -142,10 +141,10 @@ export const getActivityLog = async (req: Request, res: Response) => {
     res.json({
       activities,
       pagination: {
-        page: Number(page),
-        limit: Number(limit),
+        page: pageNum,
+        limit: limitNum,
         total,
-        totalPages: Math.ceil(total / Number(limit)),
+        totalPages: Math.ceil(total / limitNum),
       },
     });
   } catch (error) {
@@ -477,13 +476,13 @@ export const getNavigationHeatmap = async (req: Request, res: Response) => {
  */
 export const getRecentSubscriptions = async (req: Request, res: Response) => {
   try {
-    const { limit = 10 } = req.query;
+    const { limit } = pagingOf(req.query, 10);
 
     const events = await SubscriptionEvent.find({
       eventType: { $in: ['subscription_purchased', 'subscription_canceled', 'subscription_renewed'] },
     })
       .sort({ eventDate: -1 })
-      .limit(Number(limit))
+      .limit(limit)
       .populate('userId', 'name email')
       .lean();
 

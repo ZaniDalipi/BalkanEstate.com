@@ -4,21 +4,21 @@ import { User } from '../../users/models';
 import { Agency } from '../../agencies/models';
 import { adminLogger } from '../../../infrastructure/logging/logger';
 import { getObjectIdParam } from '../../../shared/utils/validateParams';
+import { pagingOf } from '../../../shared/utils/paging';
 
 // @desc    Get all agencies with details
 // @route   GET /api/admin/agencies
 // @access  Private/Admin + VPN
 export const getAllAgenciesAdmin = async (req: Request, res: Response): Promise<void> => {
   try {
-    const { page = 1, limit = 50 } = req.query;
-    const skip = (Number(page) - 1) * Number(limit);
+    const { page: pageNum, limit: limitNum, skip } = pagingOf(req.query, 50);
 
     const agencies = await Agency.find()
       .populate('ownerId', 'name email subscription')
       .populate('agents', 'name email role subscription agencyName')
       .sort({ createdAt: -1 })
       .skip(skip)
-      .limit(Number(limit))
+      .limit(limitNum)
       .lean();
 
     const total = await Agency.countDocuments();
@@ -63,10 +63,10 @@ export const getAllAgenciesAdmin = async (req: Request, res: Response): Promise<
     res.json({
       agencies: enhancedAgencies,
       pagination: {
-        currentPage: Number(page),
-        totalPages: Math.ceil(total / Number(limit)),
+        currentPage: pageNum,
+        totalPages: Math.ceil(total / limitNum),
         totalItems: total,
-        itemsPerPage: Number(limit),
+        itemsPerPage: limitNum,
       },
     });
   } catch (error: any) {

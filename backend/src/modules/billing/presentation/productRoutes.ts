@@ -1,5 +1,6 @@
 import express from 'express';
-import { protect, restrictTo } from '../../../middleware/auth';
+import { protect } from '../../../middleware/auth';
+import { requirePermission } from '../../../middleware/requirePermission';
 import { createProduct, deleteProduct, listAllProductsAdmin, setProductStatus, setProductVisibility, updateProduct } from './productAdminController';
 import { getProduct, listProducts } from './productController';
 
@@ -7,17 +8,17 @@ const router = express.Router();
 
 router.get('/', listProducts);
 
-router.get('/admin/all', protect, restrictTo('admin', 'super_admin'), listAllProductsAdmin);
+router.get('/admin/all', protect, requirePermission('billing.manage'), listAllProductsAdmin);
 
-router.post('/admin', protect, restrictTo('admin', 'super_admin'), createProduct);
+router.post('/admin', protect, requirePermission('billing.manage'), createProduct);
 
-router.put('/admin/:id', protect, restrictTo('admin', 'super_admin'), updateProduct);
+router.put('/admin/:id', protect, requirePermission('billing.manage'), updateProduct);
 
-router.delete('/admin/:id', protect, restrictTo('admin', 'super_admin'), deleteProduct);
+router.delete('/admin/:id', protect, requirePermission('billing.manage'), deleteProduct);
 
-router.patch('/admin/:id/visibility', protect, restrictTo('admin', 'super_admin'), setProductVisibility);
+router.patch('/admin/:id/visibility', protect, requirePermission('billing.manage'), setProductVisibility);
 
-router.patch('/admin/:id/status', protect, restrictTo('admin', 'super_admin'), setProductStatus);
+router.patch('/admin/:id/status', protect, requirePermission('billing.manage'), setProductStatus);
 
 router.get('/:id', getProduct);
 

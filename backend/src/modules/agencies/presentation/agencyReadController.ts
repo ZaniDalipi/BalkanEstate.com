@@ -14,6 +14,7 @@ import { withPublicIds } from '../domain/leaderboardIds';
 import { generateAgentId } from '../domain/agentId';
 import { withoutMemberFields } from '../domain/publicAgency';
 import { agencyRoleOf, isManager } from '../../../shared/authorization';
+import { pagingOf } from '../../../shared/utils/paging';
 
 // @desc    Get all agencies (public, with featured rotation)
 // @route   GET /api/agencies
@@ -425,7 +426,6 @@ export const getFeaturedAgencies = async (
   res: Response
 ): Promise<void> => {
   try {
-    const { limit = 5 } = req.query;
 
     // Get current month to determine rotation
     const currentDate = new Date();
@@ -463,7 +463,7 @@ export const getFeaturedAgencies = async (
 
     if (totalAgencies > 0) {
       const startIndex = currentMonth % totalAgencies;
-      const limitNum = Number(limit);
+      const { limit: limitNum } = pagingOf(req.query, 5, 50);
 
       for (let i = 0; i < Math.min(limitNum, totalAgencies); i++) {
         const index = (startIndex + i) % totalAgencies;

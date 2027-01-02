@@ -13,6 +13,8 @@ interface Callbacks {
   onConfirmed: (sessionId: string, answer: PaymentStatusAnswer) => void;
   /** No confirmation after the last check, and the provider's window is closed. */
   onTimedOut: () => void;
+  /** The provider says the payment did not go through. */
+  onFailed: () => void;
 }
 
 /**
@@ -79,6 +81,11 @@ export function usePaymentPolling(callbacks: Callbacks) {
           pollRef.current = null;
           setIsPolling(false);
           latest.current.callbacks.onConfirmed(sessionId, answer);
+          return;
+        }
+        if (answer.paymentStatus === 'failed') {
+          stop();
+          latest.current.callbacks.onFailed();
           return;
         }
         if (answer.paymentStatus === 'processing') setPollingMessage(tr('payment:polling.processing'));

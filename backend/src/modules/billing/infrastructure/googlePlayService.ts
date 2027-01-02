@@ -31,13 +31,13 @@ interface GooglePlayPurchase {
   priceAmountMicros: string;
   priceCurrencyCode: string;
   countryCode?: string;
-  paymentState?: number; // 0 = payment received, 1 = payment pending (grace period)
+  paymentState?: number; // 0 = pending, 1 = received, 2 = free trial, 3 = pending change
 }
 
 class GooglePlayService {
   private auth: any;
   private androidPublisher: any;
-  private packageName: string;
+  readonly packageName: string;
 
   constructor(config: GooglePlayConfig) {
     this.packageName = config.packageName;
@@ -73,8 +73,8 @@ class GooglePlayService {
 
       return response.data as GooglePlayPurchase;
     } catch (error: any) {
-      paymentLogger.error('Google Play validation error:', error);
-      throw new Error(`Failed to validate Google Play purchase: ${error.message}`);
+      paymentLogger.error(`Google Play validation failed with status ${error?.code ?? 'none'}`);
+      throw new Error('Failed to validate Google Play purchase');
     }
   }
 
@@ -89,10 +89,10 @@ class GooglePlayService {
         token: purchaseToken,
       });
 
-      paymentLogger.info(`Acknowledged Google Play purchase: ${purchaseToken}`);
+      paymentLogger.info(`Acknowledged Google Play purchase`);
     } catch (error: any) {
-      paymentLogger.error('Google Play acknowledge error:', error);
-      throw new Error(`Failed to acknowledge purchase: ${error.message}`);
+      paymentLogger.error(`Google Play acknowledge failed with status ${error?.code ?? 'none'}`);
+      throw new Error('Failed to acknowledge purchase');
     }
   }
 
@@ -107,10 +107,10 @@ class GooglePlayService {
         token: purchaseToken,
       });
 
-      paymentLogger.info(`Cancelled Google Play subscription: ${purchaseToken}`);
+      paymentLogger.info(`Cancelled Google Play subscription`);
     } catch (error: any) {
-      paymentLogger.error('Google Play cancel error:', error);
-      throw new Error(`Failed to cancel subscription: ${error.message}`);
+      paymentLogger.error(`Google Play cancel failed with status ${error?.code ?? 'none'}`);
+      throw new Error('Failed to cancel subscription');
     }
   }
 
@@ -125,50 +125,11 @@ class GooglePlayService {
         token: purchaseToken,
       });
 
-      paymentLogger.info(`Refunded Google Play subscription: ${purchaseToken}`);
+      paymentLogger.info(`Refunded Google Play subscription`);
     } catch (error: any) {
-      paymentLogger.error('Google Play refund error:', error);
-      throw new Error(`Failed to refund subscription: ${error.message}`);
+      paymentLogger.error(`Google Play refund failed with status ${error?.code ?? 'none'}`);
+      throw new Error('Failed to refund subscription');
     }
-  }
-
-  /**
-   * Verify webhook signature from Google Cloud Pub/Sub
-   */
-  verifyWebhookSignature(payload: string, signature: string, publicKey: string): boolean {
-    // Google uses Cloud Pub/Sub which has its own verification mechanism
-    // This is a placeholder - actual implementation depends on your Pub/Sub setup
-    try {
-      // In production, verify the JWT token from Pub/Sub
-      // For now, return true for mock testing
-      return true;
-    } catch (error) {
-      paymentLogger.error('Signature verification failed:', error);
-      return false;
-    }
-  }
-
-  /**
-   * Parse notification type from Google Play RTDN
-   */
-  parseNotificationType(notificationType: number): string {
-    const types: { [key: number]: string } = {
-      1: 'SUBSCRIPTION_RECOVERED',
-      2: 'SUBSCRIPTION_RENEWED',
-      3: 'SUBSCRIPTION_CANCELED',
-      4: 'SUBSCRIPTION_PURCHASED',
-      5: 'SUBSCRIPTION_ON_HOLD',
-      6: 'SUBSCRIPTION_IN_GRACE_PERIOD',
-      7: 'SUBSCRIPTION_RESTARTED',
-      8: 'SUBSCRIPTION_PRICE_CHANGE_CONFIRMED',
-      9: 'SUBSCRIPTION_DEFERRED',
-      10: 'SUBSCRIPTION_PAUSED',
-      11: 'SUBSCRIPTION_PAUSE_SCHEDULE_CHANGED',
-      12: 'SUBSCRIPTION_REVOKED',
-      13: 'SUBSCRIPTION_EXPIRED',
-    };
-
-    return types[notificationType] || 'UNKNOWN';
   }
 }
 

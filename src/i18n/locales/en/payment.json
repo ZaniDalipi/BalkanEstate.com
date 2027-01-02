@@ -44,6 +44,7 @@
     "title": "Payment Error",
     "loginRequired": "Please log in to complete your purchase",
     "paymentFailed": "Failed to initialize payment",
+    "paymentNotCompleted": "The payment was not completed. Nothing was charged for this plan. You can try again.",
     "whatToDo": "What you can do:",
     "checkConnection": "Check your internet connection",
     "tryAgain": "Try again in a few moments",

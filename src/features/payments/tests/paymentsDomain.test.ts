@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
-  billingKey, checkoutPrice, codeCheckPlanId, discountCodeProblem, isFreeCheckout, isPaymentConfirmed,
-  paymentProductId, sanitizeDiscountCode, subscriptionConflict,
+  billingKey, checkoutPrice, discountCodeProblem, isFreeCheckout, isPaymentConfirmed,
+  planProductId, sanitizeDiscountCode, subscriptionConflict,
 } from '../domain/checkout';
 import { detectPaymentCountry, paymentLanguage } from '../domain/paymentCountry';
 import { availableTeamCoupons, isAgencyPlan, paymentDetailsFrom, readPaymentReturn } from '../domain/paymentReturn';
@@ -39,22 +39,11 @@ describe('discount codes', () => {
 });
 
 describe('product ids', () => {
-  it('uses the given id, else one from the plan name and interval', () => {
-    expect(codeCheckPlanId('x_plan', 'Agent', 'month')).toBe('x_plan');
-    expect(codeCheckPlanId(undefined, 'Buyer Plus', 'year')).toBe('buyer_yearly');
-    expect(codeCheckPlanId(undefined, 'Private Seller', 'month')).toBe('seller_pro_monthly');
-    expect(codeCheckPlanId(undefined, 'Agent Pro', 'year')).toBe('agent_pro_yearly');
-    expect(codeCheckPlanId(undefined, 'Buyer', 'once')).toBeUndefined();
-  });
-
-  it('checks codes for Enterprise against the yearly seller plan, but pays a timed Enterprise id', () => {
-    expect(codeCheckPlanId(undefined, 'Enterprise', 'year')).toBe('seller_enterprise_yearly');
-    expect(paymentProductId(undefined, 'Enterprise', 'year', 1700)).toBe('enterprise_tier_1700');
-  });
-
-  it('pays the monthly buyer plan when nothing matches', () => {
-    expect(paymentProductId(undefined, 'Featured listing', 'once', 1)).toBe('buyer_monthly');
-    expect(codeCheckPlanId(undefined, 'Featured listing', 'once')).toBeUndefined();
+  // Since main's payment hardening one rule serves the code check and the payment, and only products that are sold
+  // come out of it (no agent_pro_*, buyer_yearly or timed enterprise ids). The cases are in planProductId.test.ts.
+  it('checks a code against the same product the payment is for', () => {
+    expect(planProductId('Enterprise', 'year')).toBe('seller_enterprise_yearly');
+    expect(planProductId('Featured listing', 'once')).toBe('buyer_monthly');
   });
 });
 

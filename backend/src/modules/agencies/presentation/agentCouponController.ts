@@ -7,6 +7,9 @@ import { ENTERPRISE_TIER_LIMITS } from '../../billing';
 import { agencyLogger } from '../../../infrastructure/logging/logger';
 import { createNotificationWithPush } from '../../notifications';
 import { tellAgencyVisitors } from '../../../infrastructure/realtime/rooms';
+import { countUnknownCode, refuseGuessers } from '../../../infrastructure/security/guessGuard';
+import { claimAgentCoupon, leaveOtherAgencies, releaseAgentCoupon, requireJoinable } from '../application/joinAgency';
+import { AppError, answerAppError } from '../../../shared/http/coded';
 
 // @desc    Generate agent coupon codes (5 yearly Pro subscriptions)
 // @route   POST /api/agencies/:id/coupons/generate
@@ -125,6 +128,7 @@ export const redeemAgentCoupon = async (
   req: Request,
   res: Response
 ): Promise<void> => {
+  let claimed: { agencyId: unknown; code: string; userId: string } | null = null;
   try {
     if (!req.user) {
       res.status(401).json({ message: 'Not authorized' });
@@ -162,11 +166,13 @@ export const redeemAgentCoupon = async (
     }
 
     // Find agency with this coupon code
-    const agency = await Agency.findOne({
+    await refuseGuessers(String(currentUser._id));
+    const found = await Agency.findOne({
       'agentCoupons.code': couponCode,
     });
 
-    if (!agency) {
+    if (!found) {
+      await countUnknownCode(String(currentUser._id));
       res.status(404).json({
         message: 'Invalid coupon code',
         code: 'INVALID_COUPON',
@@ -175,7 +181,7 @@ export const redeemAgentCoupon = async (
     }
 
     // Find the specific coupon (null-safe array access)
-    const coupon = agency.agentCoupons?.find(c => c.code === couponCode);
+    const coupon = found.agentCoupons?.find(c => c.code === couponCode);
     if (!coupon) {
       res.status(404).json({
         message: 'Coupon not found',
@@ -206,7 +212,7 @@ export const redeemAgentCoupon = async (
     }
     if (coupon.status === 'expired' || expiryDate < new Date()) {
       coupon.status = 'expired';
-      await agency.save();
+      await found.save();
       res.status(400).json({
         message: 'This coupon has expired',
         code: 'COUPON_EXPIRED',
@@ -215,14 +221,7 @@ export const redeemAgentCoupon = async (
       return;
     }
 
-    // Check if agency subscription is still active
-    if (!agency.isSubscriptionActive()) {
-      res.status(403).json({
-        message: 'Agency subscription is no longer active. Coupons cannot be redeemed.',
-        code: 'AGENCY_SUBSCRIPTION_INACTIVE'
-      });
-      return;
-    }
+    await requireJoinable(found, String(currentUser._id));
 
     const [user, agentProduct] = await Promise.all([
       User.findById(currentUser._id),
@@ -232,6 +231,16 @@ export const redeemAgentCoupon = async (
       res.status(404).json({ message: 'User not found', code: 'USER_NOT_FOUND' });
       return;
     }
+
+    // Taken first, in one step: two people with the same code cannot both get in
+    if (!(await claimAgentCoupon(found._id, couponCode, String(user._id)))) {
+      res.status(400).json({ message: 'This coupon has already been used', code: 'COUPON_ALREADY_USED' });
+      return;
+    }
+    claimed = { agencyId: found._id, code: couponCode, userId: String(user._id) };
+    await leaveOtherAgencies(String(user._id), found._id);
+    const agency = await Agency.findById(found._id);
+    if (!agency) throw AppError.notFound('Agency not found');
 
     // Dynamic limits from DB product, fallback to constants
     const agentListingsLimit = agentProduct?.listingsLimit ?? 30;
@@ -259,7 +268,8 @@ export const redeemAgentCoupon = async (
 
     // Create or update Subscription document FIRST — if this fails (e.g. duplicate
     // key) we haven't mutated user/agency yet, so state stays consistent.
-    const subscriptionExpiresAt = new Date(coupon.expiresAt);
+    // The plan ends with the agency's own, never later
+    const subscriptionExpiresAt = new Date(Math.min(expiryDate.getTime(), new Date(agency.subscription.expiresAt).getTime()));
     const uniqueToken = `${couponCode}_${user._id}`;
 
     try {
@@ -346,7 +356,7 @@ export const redeemAgentCoupon = async (
     if (user.subscription.promotionCoupons) {
       user.subscription.promotionCoupons.monthly = 0; // Agency agents share the agency pool
     }
-    user.subscription.expiresAt = expiryDate; // already validated above
+    user.subscription.expiresAt = subscriptionExpiresAt;
 
     // Associate user with agency
     if (!user.agency) {
@@ -366,11 +376,6 @@ export const redeemAgentCoupon = async (
     user.subscriptionPlan = 'agency_agent_yearly';
 
     await user.save();
-
-    // Mark coupon as used
-    coupon.status = 'used';
-    coupon.usedBy = user._id as any;
-    coupon.usedAt = new Date();
 
     // Add user to agency's agents array if not already there
     if (!agency.agents.some(id => String(id) === String(user._id))) {
@@ -402,6 +407,7 @@ export const redeemAgentCoupon = async (
     agency.totalAgents = agency.agents.length;
 
     await agency.save();
+    claimed = null;
 
     // Also update the Agent record if it exists
     const Agent = (await import('../infrastructure/models/Agent')).default;
@@ -519,6 +525,8 @@ export const redeemAgentCoupon = async (
       },
     });
   } catch (error: any) {
+    if (claimed) await releaseAgentCoupon(claimed.agencyId, claimed.code, claimed.userId).catch(() => undefined);
+    if (answerAppError(error, res)) return;
     agencyLogger.error('Redeem agent coupon error:', error);
 
     if (error.code === 11000) {

@@ -1,16 +1,19 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { validateCouponForProduct } from '../../../data/couponApi';
+import { validateCodeForPlan } from '../../../data/couponApi';
+import { percentOff } from '../../../domain/agencyCheckout';
 import { errorText } from '../../httpError';
 
 export interface AppliedCoupon {
   code: string;
-  /** Percent off. */
+  /** Percent off, for showing. */
   discount: number;
+  /** What the server will charge. */
+  finalPrice: number;
 }
 
-/** A coupon for the Enterprise plan: checked against the product, then shown as applied. */
-export const useCheckoutCoupon = (productId: string, setError: (message: string) => void) => {
+/** A discount code for the Enterprise plan: the server checks it and says what it will charge. */
+export const useCheckoutCoupon = (productId: string, price: number, setError: (message: string) => void) => {
   const { t } = useTranslation(['agencies', 'common']);
   const [code, setCode] = useState('');
   const [applied, setApplied] = useState<AppliedCoupon | null>(null);
@@ -21,9 +24,12 @@ export const useCheckoutCoupon = (productId: string, setError: (message: string)
     setApplying(true);
     setError('');
     try {
-      const data = await validateCouponForProduct({ code, productId });
-      if (data.valid) setApplied({ code, discount: data.discountPercent || data.discountAmount || 0 });
-      else setError(data.message || t('payment.invalidCoupon', 'Invalid coupon code'));
+      const trimmed = code.trim();
+      const data = await validateCodeForPlan({ code: trimmed, planId: productId, purchaseAmount: price });
+      const finalPrice = data.discount?.finalPrice;
+      if (data.valid && typeof finalPrice === 'number') {
+        setApplied({ code: trimmed, discount: percentOff(price, finalPrice), finalPrice });
+      } else setError(data.message || t('payment.invalidCoupon', 'Invalid coupon code'));
     } catch (err) {
       setError(errorText(err, t('payment.couponError', 'Failed to validate coupon')));
     } finally {

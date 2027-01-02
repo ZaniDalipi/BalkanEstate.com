@@ -4,6 +4,7 @@ import PaymentRecord from '../infrastructure/models/PaymentRecord';
 import { adminLogger } from '../../../infrastructure/logging/logger';
 import { getObjectIdParam } from '../../../shared/utils/validateParams';
 import { escapeRegex } from '../../../shared/utils/escapeRegex';
+import { pagingOf } from '../../../shared/utils/paging';
 
 /**
  * @desc    Get all payment records with pagination and filters
@@ -12,9 +13,7 @@ import { escapeRegex } from '../../../shared/utils/escapeRegex';
  */
 export const getAllPayments = async (req: Request, res: Response): Promise<void> => {
   try {
-    const page = parseInt(req.query.page as string) || 1;
-    const limit = parseInt(req.query.limit as string) || 20;
-    const skip = (page - 1) * limit;
+    const { page, limit, skip } = pagingOf(req.query, 20);
 
     // Filters
     const status = req.query.status as string;

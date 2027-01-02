@@ -3,6 +3,18 @@ import Product from '../infrastructure/models/Product';
 import { apiLogger } from '../../../infrastructure/logging/logger';
 import { resolveId } from '../../../shared/utils/idObfuscation';
 import { clearResidenceTermsCache } from '../../residences';
+import { pickFields } from '../../../shared/validation';
+
+/** The fields staff may set on a product; everything else in a request is ignored. */
+const PRODUCT_FIELDS = [
+  'productId', 'name', 'description', 'type', 'tier', 'price', 'currency', 'billingPeriod', 'durationDays',
+  'googlePlayProductId', 'appStoreProductId', 'externalProductId', 'externalPriceId', 'trialPeriodDays', 'hasFreeTrial',
+  'gracePeriodDays', 'features', 'targetRole', 'displayOrder', 'badge', 'badgeColor', 'highlighted', 'cardStyle',
+  'isActive', 'isVisible', 'maxActiveSubscriptions', 'listingsLimit', 'promotionCoupons', 'premiumCoupons',
+  'highlightedCoupons', 'featuredCoupons', 'agentCoupons', 'teamMembersLimit', 'includedBuildings', 'residencesPerYear',
+  'aiMessagesLimit', 'aiInsightsLimit', 'imageDescriptionLimit', 'roomStyleLimit', 'savedSearchesLimit',
+  'earlyAccessListings', 'advancedMarketInsights',
+] as const;
 
 /**
  * @desc    Get all products (including inactive) - Admin only
@@ -35,7 +47,7 @@ export const listAllProductsAdmin = async (_req: Request, res: Response): Promis
  */
 export const createProduct = async (req: Request, res: Response): Promise<void> => {
   try {
-    const product = await Product.create(req.body);
+    const product = await Product.create(pickFields(req.body, PRODUCT_FIELDS));
 
     res.status(201).json({
       success: true,
@@ -73,14 +85,12 @@ export const updateProduct = async (req: Request, res: Response): Promise<void> 
       res.status(400).json({ success: false, message: 'Invalid product ID' });
       return;
     }
-    const updateData = req.body;
+    const updateData = pickFields(req.body, PRODUCT_FIELDS);
 
     // Log the update attempt for debugging
     apiLogger.info(`📝 Product update request - ID: ${id}`);
     apiLogger.info('📝 Update data:', JSON.stringify(updateData, null, 2));
 
-    // Remove _id from update data if present (immutable field)
-    delete updateData._id;
 
     const product = await Product.findByIdAndUpdate(
       id,

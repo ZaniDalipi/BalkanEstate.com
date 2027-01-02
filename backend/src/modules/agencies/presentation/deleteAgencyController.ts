@@ -102,7 +102,7 @@ export const deleteAgency = async (req: Request, res: Response): Promise<void> =
 
     // Cancel the agency subscription
     if (agencySubscription) {
-      agencySubscription.status = 'cancelled' as any;
+      agencySubscription.status = 'canceled';
       agencySubscription.canceledAt = new Date();
       await agencySubscription.save();
     }

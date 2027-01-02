@@ -17,6 +17,18 @@ export const choiceProblem = (field: ChoiceField, value: string): string | null 
 export const currencyProblem = (value: string): string | null =>
   value.toUpperCase() === UNIT_CURRENCY ? null : `Prices are in euros (${UNIT_CURRENCY}); "${value}" is not accepted`;
 
+const AREAS = ['totalArea', 'netArea', 'grossArea', 'externalArea', 'terraceArea'];
+const MONEY = ['price', 'pricePerSqm'];
+
+/** The largest value a unit's number may have; a studio's 0 bedrooms and a missing price stay fine. */
+export const unitNumberMax = (field: string): number => (MONEY.includes(field) ? 1_000_000_000 : AREAS.includes(field) ? 100_000 : 200);
+
+/** Throw a ValidationError when a unit's number is above what it can be. */
+export const assertUnitNumber = (field: string, value: number): void => {
+  const max = unitNumberMax(field);
+  if (value > max) throw new ValidationError(`${field} must be at most ${max}`, { code: 'FIELD_RANGE', field, params: { min: 0, max } });
+};
+
 /** Throw a ValidationError when `field` holds a value it may not. */
 export const assertUnitValue = (field: string, value: string): void => {
   if (field === 'virtualTourUrl') {
