@@ -33,20 +33,21 @@ exports[`application contract keeps every cron schedule, each registered once 1`
 exports[`application contract keeps every endpoint, its middleware and their order 1`] = `
 [
   "USE /: corsMiddleware",
+  "USE /: clientIpMiddleware",
   "USE /: enforceHttps",
   "USE /: requestId",
   "USE /: cspNonceMiddleware",
   "USE /: helmetMiddleware",
-  "USE /: hpp",
-  "USE /: mongoSanitization",
-  "USE /: xssSanitizer",
-  "USE /: securityLogger",
   "USE /: jsonParser",
   "USE /: urlencodedParser",
-  "USE /: bodyOperatorSanitizer",
   "USE /: cookieParser",
+  "USE /: stableQuery",
+  "USE /: hpp",
+  "USE /: mongoSanitization",
+  "USE /: securityLogger",
   "USE /: compression",
   "USE /: encryptResponse",
+  "USE /: safeErrorResponses",
   "GET /api-docs.json: anonymous",
   "USE /api-docs: swaggerInitFn",
   "USE /api-docs: serveStatic",
@@ -779,9 +780,10 @@ exports[`application contract keeps every endpoint, its middleware and their ord
   "GET /api/ad-banners: getPublicAdBanners",
   "POST /api/ad-banners/:id/impression: trackAdBannerImpression",
   "POST /api/ad-banners/:id/click: trackAdBannerClick",
+  "USE /api: apiNotFound",
   "USE /: anonymous",
   "USE /: uploadErrorHandler",
-  "USE /: anonymous",
+  "USE /: errorHandler",
 ]
 `;
 

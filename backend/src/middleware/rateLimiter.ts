@@ -1,4 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
+import { clientIpOf } from '../infrastructure/security/clientIp';
 
 /**
  * Rate Limiter Middleware
@@ -85,17 +86,6 @@ const RATE_LIMIT_CONFIG = {
 };
 
 /**
- * Get client IP address (considers proxies)
- */
-const getClientIp = (req: Request): string => {
-  const forwarded = req.headers['x-forwarded-for'];
-  if (typeof forwarded === 'string') {
-    return forwarded.split(',')[0].trim();
-  }
-  return req.ip || req.socket.remoteAddress || 'unknown';
-};
-
-/**
  * Check and update rate limit
  */
 const checkRateLimit = (
@@ -150,7 +140,7 @@ export const loginRateLimiterIP = (
   next: NextFunction
 ): void => {
   if (!isProduction) return next();
-  const ip = getClientIp(req);
+  const ip = clientIpOf(req);
   const result = checkRateLimit(`login_ip_${ip}`, ipLimitStore, RATE_LIMIT_CONFIG.LOGIN_IP);
 
   if (!result.allowed) {
@@ -186,7 +176,7 @@ export const signupRateLimiterIP = (
   next: NextFunction
 ): void => {
   if (!isProduction) return next();
-  const ip = getClientIp(req);
+  const ip = clientIpOf(req);
   const result = checkRateLimit(`signup_ip_${ip}`, ipLimitStore, RATE_LIMIT_CONFIG.SIGNUP_IP);
 
   if (!result.allowed) {
@@ -209,7 +199,7 @@ export const passwordResetRateLimiterIP = (
   next: NextFunction
 ): void => {
   if (!isProduction) return next();
-  const ip = getClientIp(req);
+  const ip = clientIpOf(req);
   const result = checkRateLimit(
     `password_reset_ip_${ip}`,
     ipLimitStore,
@@ -251,7 +241,7 @@ export const refreshTokenRateLimiterIP = (
   next: NextFunction
 ): void => {
   if (!isProduction) return next();
-  const ip = getClientIp(req);
+  const ip = clientIpOf(req);
   const result = checkRateLimit(`refresh_token_ip_${ip}`, ipLimitStore, RATE_LIMIT_CONFIG.REFRESH_TOKEN_IP);
 
   if (!result.allowed) {
@@ -275,7 +265,7 @@ export const couponValidationRateLimiterIP = (
   next: NextFunction
 ): void => {
   if (!isProduction) return next();
-  const ip = getClientIp(req);
+  const ip = clientIpOf(req);
   const result = checkRateLimit(`coupon_validate_ip_${ip}`, ipLimitStore, RATE_LIMIT_CONFIG.COUPON_VALIDATION_IP);
 
   if (!result.allowed) {
@@ -299,7 +289,7 @@ export const pushSubscribeRateLimiterIP = (
   next: NextFunction
 ): void => {
   if (!isProduction) return next();
-  const ip = getClientIp(req);
+  const ip = clientIpOf(req);
   const result = checkRateLimit(`push_subscribe_ip_${ip}`, ipLimitStore, RATE_LIMIT_CONFIG.PUSH_SUBSCRIBE_IP);
 
   if (!result.allowed) {
@@ -322,7 +312,7 @@ export const pushVapidKeyRateLimiterIP = (
   next: NextFunction
 ): void => {
   if (!isProduction) return next();
-  const ip = getClientIp(req);
+  const ip = clientIpOf(req);
   const result = checkRateLimit(`push_vapid_ip_${ip}`, ipLimitStore, RATE_LIMIT_CONFIG.PUSH_VAPID_KEY_IP);
 
   if (!result.allowed) {

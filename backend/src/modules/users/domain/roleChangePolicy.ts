@@ -10,17 +10,15 @@
 
 // The roles are the API contract's list.
 import { USER_ROLES, type UserRoleValue } from '../../../contracts/user';
+import { isAdminRole } from '../../../shared/authorization/adminRoles';
 
 export { USER_ROLES };
 export type UserRole = UserRoleValue;
 
-const ADMIN_ROLES: readonly UserRole[] = ['admin', 'super_admin'];
-
 export const isUserRole = (value: unknown): value is UserRole =>
   typeof value === 'string' && (USER_ROLES as readonly string[]).includes(value);
 
-export const isAdminRole = (role: string | undefined): boolean =>
-  !!role && (ADMIN_ROLES as readonly string[]).includes(role);
+export { isAdminRole };
 
 export interface RoleChangeRequest {
   actorId: string;

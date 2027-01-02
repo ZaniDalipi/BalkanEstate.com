@@ -1,18 +1,18 @@
 /** The security middleware, one file per concern. */
-export { requestId, securityLogger, applySecurityMiddleware } from './security/applySecurityMiddleware';
+export { applyRequestSanitizers, applySecurityMiddleware, requestId, securityLogger } from './security/applySecurityMiddleware';
 export { getCorsConfig, getSocketCorsConfig } from './security/cors';
 export {
   GENERAL_RATE_LIMIT,
+  aiRateLimiter,
   generalRateLimiter,
   imageProxyRateLimiter,
-  sensitiveRateLimiter,
+  messagingRateLimiter,
   mutationRateLimiter,
   paymentRateLimiter,
-  aiRateLimiter,
-  messagingRateLimiter,
-  uploadRateLimiter,
   roomStyleCooldownLimiter,
+  sensitiveRateLimiter,
+  uploadRateLimiter,
 } from './security/rateLimiters';
-export { bodyOperatorSanitizer, hppProtection, mongoSanitization, xssSanitizer } from './security/requestSanitizers';
-export { cspNonceMiddleware, helmetConfig, enforceHttps } from './security/securityHeaders';
+export { hppProtection, mongoSanitization, stableQuery, xssSanitizer } from './security/requestSanitizers';
+export { cspNonceMiddleware, enforceHttps, helmetConfig } from './security/securityHeaders';
 export { validateEnvironment } from './security/validateEnvironment';

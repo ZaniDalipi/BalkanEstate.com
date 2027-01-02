@@ -1,4 +1,5 @@
 import express, { type Application } from 'express';
+import { apiNotFound } from '../../middleware/errorHandler';
 import { composeModules } from './composeModules';
 import { registerErrorHandlers } from './registerErrorHandlers';
 import { registerFrontend } from './registerFrontend';
@@ -19,6 +20,8 @@ export const createApp = (): Application => {
   registerRootRoutes(app);
   registerApiMiddleware(app);
   registerApiRoutes(app);
+  // An unknown address under /api is a JSON 404, not the website's index.html.
+  app.use('/api', apiNotFound);
   registerFrontend(app);
   registerErrorHandlers(app);
 

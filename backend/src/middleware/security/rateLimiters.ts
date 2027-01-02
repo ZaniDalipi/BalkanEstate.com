@@ -89,7 +89,7 @@ export const mutationRateLimiter = rateLimit({
  */
 export const paymentRateLimiter = rateLimit({
   windowMs: 60 * 60 * 1000, // 1 hour
-  max: isProduction ? 30 : 0, // 0 = unlimited in development
+  max: 30, // skipped in development; 0 would refuse everything on staging
   message: {
     error: 'Too many payment attempts',
     message: 'Too many payment attempts. Please try again later.',

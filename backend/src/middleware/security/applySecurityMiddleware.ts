@@ -1,13 +1,13 @@
 import { Request, Response, NextFunction, Application } from 'express';
 import crypto from 'crypto';
 import { apiLogger } from '../../infrastructure/logging/logger';
-import { hppProtection, mongoSanitization, xssSanitizer } from './requestSanitizers';
+import { clientIpMiddleware } from '../../infrastructure/security/clientIp';
+import { hppProtection, mongoSanitization, stableQuery } from './requestSanitizers';
 import { cspNonceMiddleware, enforceHttps, helmetConfig } from './securityHeaders';
 
 /**
- * Request ID middleware
- * Adds a cryptographically random opaque ID to each request for tracking/debugging.
- * Uses crypto.randomUUID() — does not leak server timestamps or internal state.
+ * Gives every request a random id: in the logs, in the security events and in
+ * the X-Request-ID answer header, so a report from a user can be found again.
  */
 export const requestId = (req: Request, res: Response, next: NextFunction): void => {
   const id = crypto.randomUUID();
@@ -16,68 +16,37 @@ export const requestId = (req: Request, res: Response, next: NextFunction): void
   next();
 };
 
-/**
- * Security logging middleware
- * Logs security-relevant events
- */
+const SUSPICIOUS_ADDRESS: Array<{ pattern: RegExp; label: string }> = [
+  { pattern: /(\.\.|\/\.)/, label: 'Path traversal' },
+  { pattern: /<script|javascript:/i, label: 'Script in address' },
+  { pattern: /\$(?:where|gt|gte|lt|lte|ne|regex|expr|function)\b/i, label: 'Database operator in address' },
+];
+
+/** Notes odd addresses. The query itself is not written down: it may hold a token. */
 export const securityLogger = (req: Request, _res: Response, next: NextFunction): void => {
-  // Log suspicious patterns
-  const suspiciousPatterns: Array<{ pattern: RegExp; label: string }> = [
-    { pattern: /(\.\.|\/\.)/, label: 'Path traversal' },
-    { pattern: /<script/i, label: 'XSS attempt' },
-    { pattern: /javascript:/i, label: 'XSS attempt' },
-    { pattern: /\$where/i, label: 'NoSQL injection' },
-    { pattern: /\$gt/i, label: 'NoSQL injection' },
-    { pattern: /\$lt/i, label: 'NoSQL injection' },
-  ];
-
-  const requestData = JSON.stringify({ body: req.body, query: req.query, params: req.params });
-
-  for (const { pattern, label } of suspiciousPatterns) {
-    if (pattern.test(requestData) || pattern.test(req.path)) {
-      apiLogger.warn(
-        `[SECURITY] Suspicious request detected: ${label} | IP: ${req.ip} | Path: ${req.path} | Method: ${req.method}`
-      );
-      break;
-    }
+  const address = `${req.path} ${JSON.stringify(req.query)}`;
+  const match = SUSPICIOUS_ADDRESS.find(({ pattern }) => pattern.test(address));
+  if (match) {
+    apiLogger.warn(`[SECURITY] Suspicious request: ${match.label} | IP: ${req.ip} | Path: ${req.path} | Method: ${req.method}`);
   }
-
   next();
 };
 
-/**
- * Apply all security middleware to Express app
- */
+/** Before the body is read: who is calling, and the answer's headers. */
 export const applySecurityMiddleware = (app: Application): void => {
-
-  // Note: CORS is applied earlier in server.ts (before all other middleware)
-  // to ensure preflight OPTIONS requests always get proper headers.
-
-  // 1. Enforce HTTPS in production
+  // CORS is applied earlier in server.ts so preflight requests always get their headers.
+  app.use(clientIpMiddleware);
   app.use(enforceHttps);
-
-  // 2. Request ID (for tracking)
   app.use(requestId);
-
-  // 3. CSP nonce generation (must come before Helmet)
+  // The nonce must exist before Helmet writes the policy.
   app.use(cspNonceMiddleware);
-
-  // 4. Helmet security headers (uses nonce from res.locals.cspNonce)
   app.use(helmetConfig);
+};
 
-  // 4. HPP protection
+/** After the body parsers: these look at what was sent. */
+export const applyRequestSanitizers = (app: Application): void => {
+  app.use(stableQuery);
   app.use(hppProtection);
-
-  // 5. MongoDB sanitization
   app.use(mongoSanitization);
-
-  // 6. XSS sanitization - enabled globally for security
-  app.use(xssSanitizer);
-
-  // 7. Security logging
   app.use(securityLogger);
-
-  // 8. General rate limiting (applied to /api routes in server.ts)
-  // Rate limiting is applied per-route for more granular control
-
 };

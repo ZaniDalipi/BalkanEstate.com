@@ -1,5 +1,6 @@
 import crypto from 'crypto';
 import { Request } from 'express';
+import { clientIpOf } from '../infrastructure/security/clientIp';
 
 /**
  * Token Fingerprinting Service
@@ -23,24 +24,8 @@ const getFingerprintSecret = (): string => {
   return secret;
 };
 
-/**
- * Extract client IP considering proxies
- */
-export function getClientIp(req: Request): string {
-  // Check for forwarded IP (behind proxy/load balancer)
-  const forwarded = req.headers['x-forwarded-for'];
-  if (typeof forwarded === 'string') {
-    // Get the first IP in the chain (original client)
-    return forwarded.split(',')[0].trim();
-  }
-
-  const realIp = req.headers['x-real-ip'];
-  if (typeof realIp === 'string') {
-    return realIp;
-  }
-
-  return req.ip || req.socket?.remoteAddress || 'unknown';
-}
+/** The visitor's address; see `infrastructure/security/clientIp.ts`. */
+export const getClientIp = clientIpOf;
 
 /**
  * Generate a fingerprint hash from request characteristics

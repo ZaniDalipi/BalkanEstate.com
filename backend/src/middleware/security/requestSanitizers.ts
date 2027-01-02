@@ -1,5 +1,6 @@
 import hpp from 'hpp';
 import { Request, Response, NextFunction } from 'express';
+import { apiLogger } from '../../infrastructure/logging/logger';
 
 /**
  * HPP (HTTP Parameter Pollution) Protection
@@ -17,77 +18,48 @@ export const hppProtection = hpp({
 });
 
 /**
- * MongoDB Query Sanitization
- * Custom implementation that prevents NoSQL injection attacks
- * without modifying read-only Express properties
+ * Express 5 parses `req.query` again on every read, so whatever a middleware
+ * writes into it is lost. This keeps one parsed copy for the whole request;
+ * without it the parameter-pollution and operator checks below do nothing.
  */
-const sanitizeNoSQLInjection = (obj: any, path = ''): any => {
-  if (obj === null || obj === undefined) {
-    return obj;
-  }
-
-  if (typeof obj === 'string') {
-    // Check for MongoDB operators in string values
-    if (obj.includes('$') && /\$[a-zA-Z]/.test(obj)) {
-      return obj.replace(/\$/g, '_');
-    }
-    return obj;
-  }
-
-  if (Array.isArray(obj)) {
-    return obj.map((item, index) => sanitizeNoSQLInjection(item, `${path}[${index}]`));
-  }
-
-  if (typeof obj === 'object') {
-    const sanitized: Record<string, any> = {};
-    for (const key in obj) {
-      if (Object.prototype.hasOwnProperty.call(obj, key)) {
-        // Block keys starting with $ (MongoDB operators)
-        if (key.startsWith('$')) {
-          sanitized[`_${key.slice(1)}`] = sanitizeNoSQLInjection(obj[key], `${path}.${key}`);
-        } else {
-          sanitized[key] = sanitizeNoSQLInjection(obj[key], `${path}.${key}`);
-        }
-      }
-    }
-    return sanitized;
-  }
-
-  return obj;
-};
-
-export const mongoSanitization = (req: Request, _res: Response, next: NextFunction): void => {
-  // Sanitize request body
-  if (req.body && typeof req.body === 'object') {
-    req.body = sanitizeNoSQLInjection(req.body, 'body');
-  }
-  // Sanitize query parameters to prevent operator injection via ?key[$gt]=
-  if (req.query && typeof req.query === 'object') {
-    const sanitizedQuery = sanitizeNoSQLInjection({ ...req.query }, 'query');
-    for (const key of Object.keys(req.query)) {
-      (req.query as any)[key] = sanitizedQuery[key];
-    }
-  }
+export const stableQuery = (req: Request, _res: Response, next: NextFunction): void => {
+  Object.defineProperty(req, 'query', { value: { ...req.query }, writable: true, configurable: true, enumerable: true });
   next();
 };
 
-/** Renames every `$…` key at any depth; values, `$` signs included, stay as they are. */
-const renameOperatorKeys = (value: unknown): unknown => {
-  if (Array.isArray(value)) return value.map(renameOperatorKeys);
+/** Keys that would reach into an object's prototype when a body is merged or spread. */
+const PROTOTYPE_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+
+/**
+ * Renames every `$…` key at any depth and drops prototype keys. Values stay as
+ * they are: a password may contain "$a" and a feed setting is a JSONPath.
+ */
+const cleanKeys = (value: unknown, onOperator: () => void): unknown => {
+  if (Array.isArray(value)) return value.map((item) => cleanKeys(item, onOperator));
   if (value === null || typeof value !== 'object') return value;
-  return Object.fromEntries(
-    Object.entries(value).map(([key, item]) => [key.startsWith('$') ? `_${key.slice(1)}` : key, renameOperatorKeys(item)]),
-  );
+  const clean: Record<string, unknown> = {};
+  for (const [key, item] of Object.entries(value)) {
+    if (PROTOTYPE_KEYS.has(key)) { onOperator(); continue; }
+    if (key.startsWith('$')) onOperator();
+    clean[key.startsWith('$') ? `_${key.slice(1)}` : key] = cleanKeys(item, onOperator);
+  }
+  return clean;
 };
 
 /**
- * Keeps MongoDB operators out of a request body: `{ "email": { "$gt": "" } }`
- * must not reach a query. Runs after the body parsers, because before them
- * there is no body yet (`mongoSanitization` runs that early and so only ever
- * sees the query). Only keys are changed: a password may well contain `$a`.
+ * Keeps MongoDB operators out of the body and the query: `{ "email": { "$gt": "" } }`
+ * must not reach a filter. Runs after the body parsers — before them there is
+ * no body yet.
  */
-export const bodyOperatorSanitizer = (req: Request, _res: Response, next: NextFunction): void => {
-  if (req.body && typeof req.body === 'object') req.body = renameOperatorKeys(req.body);
+export const mongoSanitization = (req: Request, _res: Response, next: NextFunction): void => {
+  let found = false;
+  const onOperator = () => { found = true; };
+  if (req.body && typeof req.body === 'object') req.body = cleanKeys(req.body, onOperator);
+  if (req.query && typeof req.query === 'object') {
+    const clean = cleanKeys({ ...req.query }, onOperator);
+    Object.defineProperty(req, 'query', { value: clean, writable: true, configurable: true, enumerable: true });
+  }
+  if (found) apiLogger.warn(`[SECURITY] Operator keys removed from a request | IP: ${req.ip} | Path: ${req.path} | Method: ${req.method}`);
   next();
 };
 
