@@ -1,5 +1,6 @@
 import { DATABASE_URL } from './environment';
 import mongoose from 'mongoose';
+import { SERVE } from './serverFiles';
 import { limitQueryTime } from '../../infrastructure/database/queryTimeout';
 
 /**
@@ -57,16 +58,23 @@ const prepareSite = async () => {
 const start = async (): Promise<void> => {
   say('Preparing the test site …');
   const { ACCOUNTS, PASSWORD } = await quietly(prepareSite);
+  await mongoose.disconnect();
+  const { keepServerRunning } = await import('./keepServerRunning');
+  await keepServerRunning(__filename, say);
+  say(`\nReady. ${ACCOUNTS.length} accounts; everybody's password is ${PASSWORD}`);
+  say('Now the website, in a second terminal, in the main folder of the project:');
+  say('  npm run try:plans');
+  say('Then open http://localhost:3000 and sign in as, for example, adria@try.test');
+  say('For time and payments, in a third terminal in backend: npm run try:plans -- help');
+  say('New code (git pull) is used by itself and the test data stays. Stop with Ctrl+C; the next start begins again from zero.\n');
+};
+
+/** The site's server alone, for the database and photos that `start` keeps. */
+const serve = async (): Promise<void> => {
+  await sendMailAtOnce();
   await signInWithoutSecondStep();
   await keepPlanMail();
   await import('../../server');
-  setTimeout(() => {
-    say(`\nReady. ${ACCOUNTS.length} accounts; everybody's password is ${PASSWORD}`);
-    say('Now the website, in a second terminal, in the main folder of the project:');
-    say('  npm run try:plans');
-    say('Then open http://localhost:3000 and sign in as, for example, adria@try.test');
-    say('For time and payments, in a third terminal in backend: npm run try:plans -- help\nStop with Ctrl+C; the next start begins again from zero.\n');
-  }, 3000);
 };
 
 const run = async (name: string, args: string[]): Promise<void> => {
@@ -84,6 +92,7 @@ const run = async (name: string, args: string[]): Promise<void> => {
 
 limitQueryTime();
 const [name, ...args] = process.argv.slice(2);
-(name ? run(name, args).finally(() => mongoose.disconnect()) : start())
-  .then(() => { if (name) process.exit(0); })
+const isCommand = !!name && name !== SERVE;
+(isCommand ? run(name, args).finally(() => mongoose.disconnect()) : name === SERVE ? serve() : start())
+  .then(() => { if (isCommand) process.exit(0); })
   .catch((error: unknown) => { say(`\n${error instanceof Error ? error.message : String(error)}\n`); process.exit(1); });

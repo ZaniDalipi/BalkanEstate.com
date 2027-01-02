@@ -14,6 +14,7 @@ You need three terminals. The first start downloads the test database once (abou
 **Password for everybody:** `TryPlans2026!`  **Sign-in name:** `<account>@try.test`, for example `adria@try.test`.
 A private browser window for each person lets you be signed in as two people at once.
 
+After a `git pull` the server starts again by itself with the new code and keeps the test data.
 Stop with Ctrl+C. The next start begins again from zero, so **start again before each group (A, B, C …)**.
 
 | Command in the third terminal | What it does |
