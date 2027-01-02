@@ -266,6 +266,8 @@
   "errors": {
     "aiGenerationFailed": "AI Generation Failed",
     "aiTemporarilyUnavailable": "AI Temporarily Unavailable",
+    "aiLimitReached": "AI Limit Reached",
+    "aiPhotosLeft": "AI photos left this month: {{remaining}} of {{limit}}.",
     "continueManualEntry": "You can continue with manual entry instead.",
     "uploadFailed": "Upload Failed",
     "uploadFailedMessage": "Failed to upload images: {{error}}. Please try again.",

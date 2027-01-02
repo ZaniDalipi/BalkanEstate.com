@@ -43,6 +43,7 @@
     "seed:cities": "ts-node scripts/seedCityData.ts",
     "seed:cities:staging": "NODE_ENV=staging ts-node scripts/seedCityData.ts",
     "seed:cities:production": "NODE_ENV=production ts-node scripts/seedCityData.ts",
+    "try:room-styler": "ts-node --transpile-only src/scripts/tryRoomStyler.ts",
     "test:agencies": "ts-node src/scripts/testAgencyAccess.ts",
     "test:find-agency": "ts-node src/scripts/testFindAgencyByCode.ts",
     "test:analytics": "ts-node src/scripts/testAnalyticsAndEmails.ts",

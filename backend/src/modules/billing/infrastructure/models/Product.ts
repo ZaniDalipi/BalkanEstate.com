@@ -270,7 +270,7 @@ const ProductSchema: Schema = new Schema(
     },
     imageDescriptionLimit: {
       type: Number,
-      default: 0, // 0 for free, -1 (unlimited) for pro
+      default: 0, // 90 for free (set in subscriptionConstants), -1 (unlimited) for pro
     },
     roomStyleLimit: {
       type: Number,

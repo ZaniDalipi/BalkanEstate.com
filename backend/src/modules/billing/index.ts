@@ -8,6 +8,7 @@ export {
   sendTestMonthlyCouponEmail,
 } from './application/monthlyCouponJob';
 export { getRoomStyleUsageStats } from './application/roomStyleLimits';
+export { resolvePlanLimit, type PlanFeature } from './application/planLimits';
 export { generateProSubscriptionCoupons } from './application/planCoupons';
 export { syncSellerPlan } from './application/sellerPlan';
 export { revokeAgencyCouponSubscription } from './application/subscriptionCancellation';

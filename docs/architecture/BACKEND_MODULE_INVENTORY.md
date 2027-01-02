@@ -39,16 +39,17 @@ Agencies, agents, membership, join requests, invitations, agent requests, scores
 | Tests in the module | 4 files (more in `backend/src/__tests__/`) |
 
 ### ai
-Descriptions, chat, search by sentence, photo restyling, neighbourhood insights, listing videos.
+Descriptions, chat, search by sentence, photo restyling (Gemini or Cloudflare), neighbourhood insights, listing videos;
+the Claude client with its monthly spend guard (`infrastructure/spendGuard.ts`).
 
 | | |
 |---|---|
 | Size | 28 files, 3,924 lines; layers: domain, application, infrastructure, presentation |
 | Entries | `index.ts`, `module.ts` |
 | Endpoints under | `/api/neighborhood-insights`, `/api/ai`, `/api/videos` |
-| Collections (models) | none |
+| Collections (models) | ClaudeSpend |
 | Scheduled jobs | none |
-| Uses (functions) | billing, media |
+| Uses (functions) | billing, media, users |
 | Reads collections of | billing, properties, property-feeds, residences, users |
 | Tests in the module | 3 files (more in `backend/src/__tests__/`) |
 
@@ -67,7 +68,7 @@ Activity tracking, view statistics, statistics emails.
 | Tests in the module | 0 files (more in `backend/src/__tests__/`) |
 
 ### billing
-Plans, payments, entitlements, webhooks, coupons, discount codes, featured agencies, bank exports, trials.
+Plans, payments, entitlements (`resolvePlanLimit`: an account's monthly AI limits), webhooks, coupons, discount codes, featured agencies, bank exports, trials.
 
 | | |
 |---|---|
@@ -305,7 +306,7 @@ Sitemaps, robots.txt, share previews.
 | Tests in the module | 0 files (more in `backend/src/__tests__/`) |
 
 ### users
-The user record, activity patterns, activity counters.
+The user record, activity patterns, activity counters, the monthly AI quotas (`withMonthlyQuota`, `readQuota`).
 
 | | |
 |---|---|

@@ -1665,15 +1665,32 @@ per m² (`GET /api/market-prices`, `modules/market/domain/marketPriceTable.ts`).
 | Neighbourhood insights, AI listing creator (photos → form), listing distances | Claude | `backend/src/modules/ai/` |
 | AI search chat, saved-search names | Claude | `backend/src/modules/ai/` |
 | Property valuation, city market data | Claude | `modules/valuation/application/propertyValuationService.ts`, `modules/market/application/cityMarketRefresh.ts`, through `askForJson` |
-| Room styler (images; Claude makes none) | Gemini | `backend/src/modules/ai/infrastructure/gemini/` |
+| Room styler (images; Claude makes none) | Gemini or Cloudflare | `backend/src/modules/ai/infrastructure/gemini/`, `infrastructure/cloudflareImages.ts` |
 
 - **Keys (backend env):** `ANTHROPIC_API_KEY` for Claude, `GOOGLE_AI_API_KEY` for Gemini. Without its key a
   feature answers 503; the others keep working. Two don't need it to answer: a valuation uses our own
   calculation, and the city refresh keeps the market figures already stored.
+- **Room styler provider:** Gemini by default. `ROOM_STYLER_PROVIDER=cloudflare` switches it to FLUX.2 klein on Cloudflare
+  Workers AI (`modules/ai/infrastructure/cloudflareImages.ts`), which has a free daily allowance but only sees the photo below
+  512x512. It needs `CLOUDFLARE_AI_TOKEN` (permission "Workers AI") and `CLOUDFLARE_ACCOUNT_ID` (or `R2_ACCOUNT_ID`).
 - **Model:** `claude-haiku-5-5`, chosen for cost. `CLAUDE_TEXT_MODEL` picks another one without a deploy.
-- **Cost:** each call logs its token counts (`Claude listing analysis: … tokens in, … out`). Photos are shrunk to
-  1024px before they are sent, because a photo is billed by its pixels.
-  The search chat's long instructions are cached, so only the conversation is paid for in full.
+- **Monthly budget:** `CLAUDE_MONTHLY_BUDGET_USD` (default 10, `0` switches Claude off) caps what the whole site
+  spends on Claude per calendar month (UTC). Every Claude call goes through `claudeClient`, which checks the budget
+  first and adds the call's cost to the `ClaudeSpend` collection (`infrastructure/spendGuard.ts`); once the
+  budget is spent the endpoints answer 503 `AI_BUDGET_REACHED` and sellers fill the form in by hand. When
+  `CLAUDE_TEXT_MODEL` names a new model, add its price in `domain/spend.ts`; an unlisted one is counted at a high price.
+- **One account's share:** no account, whatever its plan, may spend more than a tenth of that budget (429 `AI_ACCOUNT_LIMIT`).
+  Anonymous valuations count together as `visitors`, the city market refresh as `site-jobs`.
+- **Limits per plan** (`subscriptionConstants.ts`, or the product in the admin panel): a free account has 3 insights,
+  90 listing photos, 3 chat messages and 3 room styles a month. `withMonthlyQuota` (users module,
+  `application/monthlyQuota.ts`) takes the use in one database step *before* the AI call and gives it back if the call
+  fails, so requests sent at the same moment can't pass the limit. Never check a counter first and raise it later.
+  `resolvePlanLimit` (billing) finds the limit of the account's real plan. `aiRateLimiter` (60 an hour) runs after
+  auth, inside each AI router, so it counts per account.
+- **Input:** text from the browser goes into prompts only through `placeText` and `isAnswerLanguage` (`domain/requestText.ts`).
+- **Cost:** each call logs its tokens, its price and the month's total. Photos are shrunk to 1024px before they
+  are sent, because a photo is billed by its pixels. The search chat's long instructions are cached, so only the
+  conversation is paid for in full (a cache read is counted at a tenth of the input price).
 - **Search chat JSON:** a search has more optional fields than a JSON schema may hold, so the chat asks for JSON in
   its instructions and `sanitizeAiSearchQuery` checks the reply. Everything else uses a schema.
 

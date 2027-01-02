@@ -359,6 +359,8 @@
     "generic": "Възникна грешка. Моля, опитайте отново.",
     "aiGenerationFailed": "AI Генерирането Неуспешно",
     "aiTemporarilyUnavailable": "AI Временно Недостъпен",
+    "aiLimitReached": "Достигнат Лимит за AI",
+    "aiPhotosLeft": "Оставащи AI снимки този месец: {{remaining}} от {{limit}}.",
     "continueManualEntry": "Можете да продължите с ръчно въвеждане.",
     "uploadFailed": "Качването Неуспешно",
     "uploadFailedMessage": "Неуспешно качване на изображения: {{error}}. Моля, опитайте отново.",

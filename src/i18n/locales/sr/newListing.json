@@ -266,6 +266,8 @@
   "errors": {
     "aiGenerationFailed": "АИ Генерисање Није Успело",
     "aiTemporarilyUnavailable": "АИ Привремено Недоступан",
+    "aiLimitReached": "АИ Ограничење Достигнуто",
+    "aiPhotosLeft": "Преостало АИ фотографија овог месеца: {{remaining}} од {{limit}}.",
     "continueManualEntry": "Можете наставити са ручним уносом.",
     "uploadFailed": "Отпремање Није Успело",
     "uploadFailedMessage": "Није успело отпремање слика: {{error}}. Молимо покушајте поново.",

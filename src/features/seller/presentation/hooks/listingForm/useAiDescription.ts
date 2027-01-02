@@ -90,7 +90,15 @@ export const useAiDescription = (o: Options) => {
             o.scrollToTop();
         } catch (e) {
             setIsGenerating(false);
-            if (e instanceof Error) {
+            // 503: the AI service is off, or its monthly budget is spent.
+            const { statusCode, details } = (e ?? {}) as { statusCode?: number; details?: { limit?: number; remaining?: number } };
+            if (statusCode === 429) {
+                // Too many requests, or this month's AI photos are used up; only the latter says how many are left.
+                const photosLeft = typeof details?.limit === 'number'
+                    ? `${t('newListing:errors.aiPhotosLeft', { remaining: details.remaining ?? 0, limit: details.limit, defaultValue: 'AI photos left this month: {{remaining}} of {{limit}}.' })} `
+                    : '';
+                o.showWarning(t('newListing:errors.aiLimitReached', 'AI Limit Reached'), `${photosLeft}${t('newListing:errors.continueManualEntry')}`);
+            } else if (e instanceof Error && statusCode !== 503) {
                 o.showWarning(t('newListing:errors.aiGenerationFailed'), `${e.message}. ${t('newListing:errors.continueManualEntry')}`);
             } else {
                 o.showWarning(t('newListing:errors.aiTemporarilyUnavailable'), t('newListing:errors.continueManualEntry'));

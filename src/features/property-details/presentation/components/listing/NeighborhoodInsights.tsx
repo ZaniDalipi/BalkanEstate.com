@@ -115,8 +115,10 @@ export const NeighborhoodInsights: React.FC<NeighborhoodInsightsProps> = ({
     } catch (caught: unknown) {
       const err = caught as { statusCode?: number; message?: string; details?: { used?: number; limit?: number } };
       if (err.statusCode === 429) {
-        setError(err.message || 'Rate limit exceeded');
-        setUsage({ used: err.details?.used ?? 0, limit: err.details?.limit ?? 0, remaining: 0 });
+        setError(t('neighborhood.limitReached', 'You have reached your AI limit. Please try again later.'));
+        // Only the plan's monthly limit comes with numbers; "too many requests" has none to show.
+        const { used, limit } = err.details ?? {};
+        setUsage(typeof limit === 'number' ? { used: used ?? limit, limit, remaining: 0 } : null);
       } else if (err.statusCode === 503) {
         setError(t('neighborhood.serviceUnavailable', 'AI service is temporarily unavailable. Please try again later.'));
       } else if (caught instanceof Error) {

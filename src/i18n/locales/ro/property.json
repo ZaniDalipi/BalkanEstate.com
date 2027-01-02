@@ -437,6 +437,7 @@
     "generateInsights": "Generează Analize",
     "loginAndGenerate": "Conectare și Generare Analize",
     "usageInfo": "Utilizare: {{used}}/{{limit}} analize folosite luna aceasta",
+    "limitReached": "Ați atins limita AI. Vă rugăm să încercați mai târziu.",
     "remainingInfo": "{{remaining}} din {{limit}} analize rămase luna aceasta",
     "unlimitedInsights": "Analize nelimitate disponibile cu planul tău",
     "upgradePrompt": "Treci la premium pentru mai multe analize!",

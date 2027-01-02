@@ -1,6 +1,6 @@
 import { escapeRegex } from '../../../shared/utils/escapeRegex';
 import { propertyLogger } from '../../../infrastructure/logging/logger';
-import { askForJson } from '../../ai';
+import { askForJson, VISITORS_ACCOUNT } from '../../ai';
 import PropertyValuation, {
   IPropertyValuation,
   IComparableProperty,
@@ -303,7 +303,7 @@ Based on this analysis, respond with a JSON object containing:
 `;
 
   try {
-    const aiResponse = await askForJson<ValuationAdvice>({ feature: 'valuation', content: prompt }, VALUATION_SCHEMA);
+    const aiResponse = await askForJson<ValuationAdvice>({ feature: 'valuation', account: input.userId ?? VISITORS_ACCOUNT, content: prompt }, VALUATION_SCHEMA);
 
     // Validate and bound the AI's adjustments
     const maxAdjustment = totalValue * 0.15;

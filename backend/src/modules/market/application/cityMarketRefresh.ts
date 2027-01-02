@@ -1,7 +1,7 @@
 import CityMarketData, { ICityMarketData } from '../infrastructure/models/CityMarketData';
 import { Property } from '../../properties/models';
 import { apiLogger } from '../../../infrastructure/logging/logger';
-import { askForJson, isClaudeConfigured } from '../../ai';
+import { askForJson, isClaudeConfigured, SITE_JOBS_ACCOUNT } from '../../ai';
 import { recordCityPriceSample } from './cityPriceQuarterService';
 import { CITY_RESEARCH_PRICES, COUNTRY_FALLBACK_RESEARCH } from '../domain/cityResearchPrices';
 import { CITY_METADATA, FEATURED_CITIES } from '../domain/featuredCities';
@@ -190,7 +190,7 @@ Guidelines for avgPricePerSqm (for-sale prices only, NOT rental) — verified 20
 
   try {
     const { cities: data } = await askForJson<{ cities: CityDataFromAi[] }>(
-      { feature: 'city market data', content: prompt },
+      { feature: 'city market data', account: SITE_JOBS_ACCOUNT, content: prompt },
       CITY_DATA_SCHEMA,
     );
     apiLogger.info(`✅ Fetched market data for ${data.length} cities from Claude`);

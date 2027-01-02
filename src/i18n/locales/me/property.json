@@ -437,6 +437,7 @@
     "generateInsights": "Generiši uvide",
     "loginAndGenerate": "Prijava i generisanje uvida",
     "usageInfo": "Upotreba: {{used}}/{{limit}} uvida korišteno ovaj mjesec",
+    "limitReached": "Dostigli ste svoje AI ograničenje. Pokušajte ponovo kasnije.",
     "remainingInfo": "{{remaining}} od {{limit}} uvida preostalo ovaj mjesec",
     "unlimitedInsights": "Neograničeni uvidi dostupni sa vašim planom",
     "upgradePrompt": "Nadogradite na premium za više uvida!",

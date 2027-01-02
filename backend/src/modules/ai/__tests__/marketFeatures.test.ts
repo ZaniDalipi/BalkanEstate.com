@@ -1,6 +1,6 @@
 // Property valuation and the city market refresh, through the real SDK to a local
-// stand-in for the Claude API. The database models are mocked.
-process.env.SKIP_TEST_DB = 'true';
+// stand-in for the Claude API. The listing and market models are mocked; the Claude
+// spend is kept in the in-memory test database.
 
 const findOneAndUpdate = jest.fn();
 const saved = jest.fn();

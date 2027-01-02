@@ -40,7 +40,8 @@ afterEach(() => {
   window.history.replaceState(null, '', '/');
 });
 
-const textOf = (el: HTMLElement) => (el.textContent ?? '').replace(/\s+/g, ' ').trim();
+// The footer shows this year, so the year is masked: the snapshot must not break on 1 January.
+const textOf = (el: HTMLElement) => (el.textContent ?? '').replace(/\s+/g, ' ').trim().replace(/© \d{4}/, '© YEAR');
 const renderPage = (search = '') => {
   window.history.replaceState(null, '', `/en/contact${search}`);
   return render(<HelmetProvider><MemoryRouter><ContactUsPage /></MemoryRouter></HelmetProvider>);

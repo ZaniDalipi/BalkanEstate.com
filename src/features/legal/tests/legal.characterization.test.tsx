@@ -21,7 +21,8 @@ vi.mock('@/src/app/router/navigation', async (importOriginal) => ({
 }));
 vi.mock('@/src/shared/components/layout/Footer', () => ({ default: () => null }));
 
-const textOf = (el: HTMLElement) => (el.textContent ?? '').replace(/\s+/g, ' ').trim();
+// The footer shows this year, so the year is masked: the snapshot must not break on 1 January.
+const textOf = (el: HTMLElement) => (el.textContent ?? '').replace(/\s+/g, ' ').trim().replace(/© \d{4}/, '© YEAR');
 const renderPage = (Page: React.ComponentType) => render(
   <HelmetProvider><MemoryRouter><Page /></MemoryRouter></HelmetProvider>,
 );

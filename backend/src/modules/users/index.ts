@@ -13,3 +13,4 @@ export { changeUserRole, claimFirstSuperAdmin, superAdminStatus } from './applic
 export { defaultAvatarOptionsForUser } from './domain/defaultAvatar';
 export { decideAccountDeletion } from './domain/roleChangePolicy';
 export { activityPatternOf, isHotHour, trackUserActivity } from './domain/userActivity';
+export { readQuota, withMonthlyQuota, type QuotaField, type QuotaResult } from './application/monthlyQuota';

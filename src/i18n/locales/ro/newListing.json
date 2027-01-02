@@ -359,6 +359,8 @@
     "generic": "A apărut o eroare. Vă rugăm încercați din nou.",
     "aiGenerationFailed": "Generarea AI a Eșuat",
     "aiTemporarilyUnavailable": "AI Temporar Indisponibil",
+    "aiLimitReached": "Limită AI Atinsă",
+    "aiPhotosLeft": "Fotografii AI rămase luna aceasta: {{remaining}} din {{limit}}.",
     "continueManualEntry": "Puteți continua cu introducerea manuală.",
     "uploadFailed": "Încărcare Eșuată",
     "uploadFailedMessage": "Încărcarea imaginilor a eșuat: {{error}}. Vă rugăm încercați din nou.",

@@ -1,17 +1,23 @@
 // AI search chat and saved-search names, from the controllers through the real
-// SDK to a local stand-in for the Claude API. No real API call is made.
-process.env.SKIP_TEST_DB = 'true';
+// SDK to a local stand-in for the Claude API. No real API call is made; the monthly
+// message count and the Claude spend are kept in the in-memory test database.
 
 import type { Request, Response } from 'express';
 
+import User from '../../users/infrastructure/models/User';
 import { aiChat, generateSearchName } from '../presentation/aiController';
 import { say, sent, useFakeClaude } from './fakeClaude';
 
 useFakeClaude();
 
+let user: { _id: unknown };
+beforeEach(async () => {
+  user = await User.create({ name: 'Searcher', email: 'searcher@example.com', password: 'Secret-pass-1' });
+});
+
 const run = async (handler: (req: Request, res: Response) => unknown, body: object) => {
   const res = { status: jest.fn().mockReturnThis(), json: jest.fn().mockReturnThis() };
-  await handler({ body } as Request, res as unknown as Response);
+  await handler({ body, user } as unknown as Request, res as unknown as Response);
   return { status: res.status.mock.calls[0]?.[0] ?? 200, body: res.json.mock.calls[0][0] };
 };
 
