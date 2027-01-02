@@ -6,6 +6,7 @@ import { defaultAvatarOptionsForUser } from '../../domain/defaultAvatar';
 import {
   AUTH_PROVIDERS, LEGACY_SUBSCRIPTION_STATUSES, SUBSCRIPTION_STATUSES, SUBSCRIPTION_TIERS, USER_ROLES,
 } from '../../../../contracts/user';
+import { webAddressRule } from '../../../../shared/validation';
 
 /**
  * Per-category email opt-ins.
@@ -1019,6 +1020,7 @@ const UserSchema: Schema = new Schema(
       },
       documentUrl: {
         type: String,
+        validate: webAddressRule,
       },
       documentPublicId: {
         type: String,

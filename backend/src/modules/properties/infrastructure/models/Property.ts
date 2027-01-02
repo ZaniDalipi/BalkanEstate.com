@@ -23,6 +23,7 @@ import {
   ENERGY_RATINGS, FURNISHINGS, GENERATED_VIDEO_FORMATS, HEATING_TYPES, LISTING_ROLES, LISTING_TYPES, ORIENTATIONS,
   PROMOTION_TIERS, PROPERTY_CONDITIONS, PROPERTY_STATUSES, RENT_PERIODS, VIEW_TYPES,
 } from '../../../../contracts/property';
+import { webAddressRule } from '../../../../shared/validation';
 
 /**
  * Where on the floor plan a photo was taken, and which way the camera faced.
@@ -576,9 +577,11 @@ const PropertySchema: Schema = new Schema(
     },
     tourUrl: {
       type: String,
+      validate: webAddressRule,
     },
     virtualTour360Url: {
       type: String,
+      validate: webAddressRule,
     },
     hasVirtualTour360: {
       type: Boolean,
@@ -587,6 +590,7 @@ const PropertySchema: Schema = new Schema(
     },
     videoUrl: {
       type: String,
+      validate: webAddressRule,
     },
     // Generated video fields
     generatedVideoUrl: {

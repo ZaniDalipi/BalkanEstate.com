@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo } from 'react';
 import type { AppAction, AppState } from '../../shared/types/models';
-import { dispatchSession, useSession, useSessionValue } from '../../features/auth';
+import { dispatchSession, useAccountBoundary, useSession, useSessionValue } from '../../features/auth';
+import { conversationActions } from '../../features/messaging';
 import { clearSavedLists } from '../../features/saved';
 import { queryClient } from '../config/queryClient';
 import { sessionFlows } from './app-state/sessionFlows';
@@ -19,10 +20,16 @@ type AppContextType = { state: AppState; dispatch: (action: AppAction) => void }
  */
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const isAuthenticated = useSessionValue((s) => s.isAuthenticated);
+  const accountId = useSessionValue((s) => s.currentUser?.id ?? null);
+  const expired = useSessionValue((s) => s.isSessionExpiredModalOpen);
   useAppRealtime();
-  // Signed out (sign-out, session expiry, a failed social sign-in): forget the saved lists.
+  // Nothing of one account stays for the next: cached answers and this device's traces.
+  useAccountBoundary(accountId, expired, queryClient);
+  // Signed out (sign-out, session expiry, a failed social sign-in): forget the saved lists and conversations.
   useEffect(() => {
-    if (!isAuthenticated) clearSavedLists(queryClient);
+    if (isAuthenticated) return;
+    clearSavedLists(queryClient);
+    conversationActions.clear();
   }, [isAuthenticated]);
   return <>{children}</>;
 };

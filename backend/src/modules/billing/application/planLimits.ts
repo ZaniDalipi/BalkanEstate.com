@@ -26,6 +26,7 @@ import {
 
 /** Which limit is asked for, and the Product field where an admin can set it. */
 const PRODUCT_FIELDS = {
+  AI_MESSAGES: 'aiMessagesLimit',
   ROOM_STYLES: 'roomStyleLimit',
   IMAGE_DESCRIPTIONS: 'imageDescriptionLimit',
 } as const;

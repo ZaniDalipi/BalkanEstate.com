@@ -193,7 +193,7 @@
       "agencyName": "Izaberite profesionalan naziv koji predstavlja vaš brend",
       "description": "Ubjedljiv opis pomaže klijentima da razumiju vašu vrijednost",
       "address": "Opciono: puna adresa kancelarije",
-      "logo": "JPEG, PNG, WebP ili SVG. Maks. 5MB.",
+      "logo": "JPEG, PNG ili WebP. Maks. 5MB.",
       "registrationNumber": "Vaš zvanični registarski ili poreski broj",
       "specializations": "Izaberite sve oblasti u kojima je agencija specijalizovana",
       "serviceAreas": "Navedite gradove ili regione u kojima agencija radi",
@@ -225,7 +225,7 @@
       "nameRequired": "Naziv agencije je obavezan",
       "locationRequired": "Grad i država su obavezni",
       "emailRequired": "E-mail je obavezan",
-      "logoInvalidType": "Učitajte sliku u formatu JPEG, PNG, WebP ili SVG",
+      "logoInvalidType": "Učitajte sliku u formatu JPEG, PNG ili WebP",
       "logoTooLarge": "Logo mora biti manji od 5MB"
     },
     "becomeAgent": "Prvo postanite agent",

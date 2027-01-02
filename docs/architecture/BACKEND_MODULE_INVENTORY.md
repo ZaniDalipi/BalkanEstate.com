@@ -315,6 +315,23 @@ Sitemaps, robots.txt, share previews.
 | Reads collections of | agencies, content, properties |
 | Tests in the module | 0 files (more in `backend/src/__tests__/`) |
 
+### uploads
+Every file that comes in (from main's security phase 5): `acceptFile(kind, field)` / `acceptFiles(kind, field, max)`
+read it in memory, check its real type by its first bytes and its size per kind (`domain/uploadPolicies.ts`), refuse
+PDFs with active parts, and pass it to an optional scanner (`setUploadScanner`). Used by administration, agencies, ai,
+business-directory, content, identity, media, messaging, properties and residences; replaces `middleware/upload.ts`.
+
+| | |
+|---|---|
+| Size | 7 files, 164 lines; layers: domain, application, presentation |
+| Entries | `index.ts` |
+| Endpoints under | none of its own |
+| Collections (models) | none |
+| Scheduled jobs | none |
+| Uses (functions) | none |
+| Reads collections of | none |
+| Tests in the module | 1 file |
+
 ### users
 The user record, activity patterns, activity counters, the monthly AI quotas (`withMonthlyQuota`, `readQuota`).
 

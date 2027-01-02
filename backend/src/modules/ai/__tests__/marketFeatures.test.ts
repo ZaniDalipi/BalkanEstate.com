@@ -40,7 +40,7 @@ describe('property valuation', () => {
   // No comparables and no city data: 100 m² at the regional €1,500 is €150,000.
   const value = () => createPropertyValuation({
     address: 'Rruga 1', city: 'Tirana', country: 'Albania', propertyType: 'apartment', sqft: 100, beds: 2, baths: 1,
-  });
+  } as Parameters<typeof createPropertyValuation>[0]);
   const advice = {
     estimatedValue: 160000, valueLow: 150000, valueHigh: 170000, confidenceScore: 70, marketTrend: 'rising', aiInsights: 'Good.',
   };
@@ -74,7 +74,11 @@ describe('city market refresh', () => {
   const tirana = () => findOneAndUpdate.mock.calls.find(([filter]) => filter.city === 'Tirana')![1];
 
   it('stores the figures of Claude, but never its price', async () => {
-    say(JSON.stringify({ cities: [{ city: 'Tirana', country: 'Albania', countryCode: 'AL', avgPricePerSqm: 1, demandScore: 91 }] }));
+    // Every figure, each possible (the reader drops a row with a missing or impossible one); a low price that is not kept.
+    say(JSON.stringify({ cities: [{
+      city: 'Tirana', country: 'Albania', countryCode: 'AL', avgPricePerSqm: 150, medianPrice: 150000, priceGrowthYoY: 8,
+      averageDaysOnMarket: 40, demandScore: 91, rentalYield: 5, investmentScore: 70, marketTrend: 'rising',
+    }] }));
     await updateAllCityMarketData();
 
     expect(tirana()).toMatchObject({ demandScore: 91, dataSource: 'claude' });

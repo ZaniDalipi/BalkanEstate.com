@@ -138,7 +138,7 @@ export async function sendViewingConfirmation(this: EmailTransport, params: {
         </table>
       </div>
       <div style="text-align: center; margin: 24px 0;">
-        <a href="${frontendUrl}/property/${params.propertyId}"
+        <a href="${frontendUrl}/property/${escapeHtml(params.propertyId)}"
            style="display: inline-block; background: linear-gradient(135deg, #0252CD 0%, #0369a1 100%); color: #ffffff; text-decoration: none; padding: 14px 32px; border-radius: 10px; font-weight: 600; font-size: 15px; box-shadow: 0 4px 14px rgba(2, 82, 205, 0.3);" class="ec-cta">
           View Property
         </a>
@@ -346,7 +346,7 @@ export async function sendViewingNotification(this: EmailTransport, params: {
         </a>
       </div>
       <div style="text-align: center; margin: 12px 0 0 0;">
-        <a href="${frontendUrl}/property/${params.propertyId}"
+        <a href="${frontendUrl}/property/${escapeHtml(params.propertyId)}"
            style="display: inline-block; background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: #ffffff; text-decoration: none; padding: 12px 24px; border-radius: 10px; font-weight: 600; font-size: 14px; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3);" class="ec-cta">
           View Property Listing
         </a>

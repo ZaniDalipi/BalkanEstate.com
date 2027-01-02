@@ -10,6 +10,7 @@ import { popupAddress } from '../../../domain/mapPicker';
 import { createPickerMap, createSatelliteLayer, createStreetLayer } from '../../map/pickerLayers';
 import { bindPinHandlers, type PinCallbacks } from '../../map/bindPinHandlers';
 import { watchMapResize } from '../../map/watchMapResize';
+import { sanitizeAttribute } from '@/src/shared/utils/sanitize';
 
 interface Options {
     containerRef: React.RefObject<HTMLDivElement>;
@@ -40,7 +41,7 @@ export const usePickerMap = ({ containerRef, lat, lng, zoom, address, callbacks,
         satelliteLayerRef.current = satelliteLayer;
 
         const marker = L.marker([lat, lng], { draggable: true, autoPan: true }).addTo(map);
-        marker.bindPopup(`<b>${t('search:map.dragToAdjust')}</b><br>${popupAddress(address)}`, { maxWidth: 220 }).openPopup();
+        marker.bindPopup(`<b>${t('search:map.dragToAdjust')}</b><br>${sanitizeAttribute(popupAddress(address))}`, { maxWidth: 220 }).openPopup();
 
         const cancelPendingDrag = bindPinHandlers(map, marker, callbacks, t, setIsDragging);
         mapRef.current = map;

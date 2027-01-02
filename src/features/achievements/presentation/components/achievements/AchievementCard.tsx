@@ -4,6 +4,7 @@ import { SoftIcon } from '@/src/shared/illustrations';
 import { PencilIcon, TrashIcon } from '@/src/shared/icons';
 import type { Achievement } from '../../../domain/achievement';
 import { AchievementMedal } from './AchievementMedal';
+import { externalHref } from '@/src/shared/utils/externalUrl';
 
 interface Props {
   achievement: Achievement;
@@ -31,7 +32,7 @@ export const AchievementCard: React.FC<Props> = ({ achievement, isOwner, onEdit,
           )}
           {achievement.documentUrl && (
             <a
-              href={achievement.documentUrl}
+              href={externalHref(achievement.documentUrl)}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-[11px] text-blue-600 hover:underline"

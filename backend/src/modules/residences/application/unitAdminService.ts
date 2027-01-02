@@ -1,6 +1,7 @@
 /** Everything the residence dashboard does with units, floors and buildings. */
 export { MAX_BULK_UNITS, bulkUpdateUnits } from './units/bulkUpdateUnits';
-export { csvCell, buildUnitsCsv } from './units/unitCsv';
+export { buildUnitsCsv } from './units/unitCsv';
+export { csvCell } from '../../../shared/csv';
 export {
   type DashboardUnitJSON,
   toDashboardUnits,

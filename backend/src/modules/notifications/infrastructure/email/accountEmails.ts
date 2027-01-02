@@ -282,7 +282,7 @@ export async function sendEmailVerification(this: EmailTransport, params: {
         Button not working? Copy and paste this link:
       </p>
       <div style="word-break: break-all; color: #0252CD; font-size: 12px; background: #f3f4f6; padding: 12px; border-radius: 8px; border: 1px dashed #d1d5db;">
-        ${params.verificationUrl}
+        ${safeVerificationUrl}
       </div>
 
       <!-- Expiry notice -->

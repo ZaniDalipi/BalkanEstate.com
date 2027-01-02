@@ -4,6 +4,7 @@ import { IUser } from '../../users/models';
 import { uploadImage, deleteImage, isMediaStorageConfigured, mediaStorageNotConfiguredMessage } from '../../media';
 import { getObjectIdParam } from '../../../shared/utils/validateParams';
 import { agencyLogger } from '../../../infrastructure/logging/logger';
+import { isWebAddress } from '../../../shared/validation';
 
 // @desc    Update agency profile
 // @route   PUT /api/agencies/:id
@@ -70,13 +71,9 @@ export const updateAgency = async (
     // Validate URL fields
     const urlFields: Record<string, string | undefined> = { website, facebookUrl, instagramUrl, linkedinUrl, twitterUrl };
     for (const [fieldName, value] of Object.entries(urlFields)) {
-      if (value && typeof value === 'string' && value.trim()) {
-        try {
-          new URL(value);
-        } catch {
-          res.status(400).json({ message: `Invalid URL for ${fieldName}` });
-          return;
-        }
+      if (!isWebAddress(value)) {
+        res.status(400).json({ message: `Invalid URL for ${fieldName}` });
+        return;
       }
     }
 

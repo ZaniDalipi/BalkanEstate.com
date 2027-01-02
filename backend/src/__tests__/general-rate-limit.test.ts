@@ -9,12 +9,13 @@ import request from 'supertest';
 function loadLimiter() {
   const prev = process.env.NODE_ENV;
   process.env.NODE_ENV = 'production';
-  let mod!: typeof import('../middleware/security');
+  let mod!: typeof import('../infrastructure/rateLimiting');
   jest.isolateModules(() => {
-    mod = require('../middleware/security');
+    mod = require('../infrastructure/rateLimiting');
   });
+  const loaded = { generalRateLimiter: mod.limiterFor('general'), GENERAL_RATE_LIMIT: mod.RATE_RULES.general };
   process.env.NODE_ENV = prev;
-  return mod;
+  return loaded;
 }
 
 function appWith(limiter: express.RequestHandler) {

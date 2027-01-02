@@ -17,3 +17,4 @@ export type { SwitchRoleData } from './data/authApi';
 export { sessionReducer, signedOutSession } from './domain/sessionState';
 export type { SessionAction, SessionState } from './domain/sessionState';
 export { dispatchSession, resetSession, sessionNow, useSession, useSessionValue } from './presentation/session/sessionStore';
+export { useAccountBoundary } from './presentation/hooks/useAccountBoundary';

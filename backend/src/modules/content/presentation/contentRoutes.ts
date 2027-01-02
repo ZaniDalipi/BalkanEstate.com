@@ -7,7 +7,7 @@
  *   after that router's `protect` + `checkAdminRole`.
  */
 import express from 'express';
-import multer from 'multer';
+import { acceptFile } from '../../uploads';
 import { logAdminAction } from '../../../middleware/adminAuth';
 import * as articles from './articleController';
 import * as news from './newsController';
@@ -24,16 +24,6 @@ export const newsRouter = express.Router();
 newsRouter.get('/', news.listNews);
 newsRouter.get('/countries', news.listNewsCountries);
 
-/** Images for article bodies and covers: in memory, images only, max 10 MB. */
-const articleImageUpload = multer({
-  storage: multer.memoryStorage(),
-  limits: { fileSize: 10 * 1024 * 1024 },
-  fileFilter: (_req, file, cb) => {
-    if (file.mimetype.startsWith('image/')) cb(null, true);
-    else cb(new Error('Only image files are allowed'));
-  },
-});
-
 /** Admin-only; the parent admin router has already checked the session and role. */
 export const adminContentRouter = express.Router();
 adminContentRouter.get('/news', logAdminAction('VIEW_NEWS'), news.adminListNews);
@@ -49,6 +39,6 @@ adminContentRouter.get('/articles/:id', logAdminAction('VIEW_ARTICLE'), articles
 adminContentRouter.post(
   '/articles/upload-image',
   logAdminAction('UPLOAD_ARTICLE_IMAGE'),
-  articleImageUpload.single('image'),
+  acceptFile('content', 'image'),
   articles.adminUploadImage,
 );

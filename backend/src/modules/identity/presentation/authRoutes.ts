@@ -1,3 +1,4 @@
+import { limiterFor } from '../../../infrastructure/rateLimiting';
 import express from 'express';
 import { deleteAccount } from './accountDeletionController';
 import { getMe } from './currentUserController';
@@ -13,15 +14,9 @@ import { getUserStats, getAllAgents, syncStats, syncAllSubscriptionCounters } fr
 import { protect } from '../../../middleware/auth';
 import passport, { oauthStrategies } from '../infrastructure/passport';
 import { requirePermission } from '../../../middleware/requirePermission';
-import {
-  loginRateLimiterIP,
-  signupRateLimiterIP,
-  passwordResetRateLimiterIP,
-  refreshTokenRateLimiterIP,
-} from '../../../middleware/rateLimiter';
 import { decryptPayload } from '../../../middleware/decryptPayload';
 import { getPublicKeyBase64 } from '../../../infrastructure/security/payloadEncryption';
-import { upload } from '../../../middleware/upload';
+import { acceptFile } from '../../uploads';
 import { buildFrontendRedirectUrl } from '../../../shared/utils/redirectValidation';
 
 
@@ -79,7 +74,7 @@ router.get('/encryption-key', (_req, res) => {
  *       429:
  *         $ref: '#/components/responses/RateLimited'
  */
-router.post('/signup', signupRateLimiterIP, decryptPayload, signup);
+router.post('/signup', limiterFor('signup'), decryptPayload, signup);
 
 /**
  * @swagger
@@ -121,7 +116,7 @@ router.post('/signup', signupRateLimiterIP, decryptPayload, signup);
  *       429:
  *         $ref: '#/components/responses/RateLimited'
  */
-router.post('/login', loginRateLimiterIP, decryptPayload, login);
+router.post('/login', limiterFor('login'), decryptPayload, login);
 
 /**
  * @swagger
@@ -181,21 +176,21 @@ router.get('/my-stats', protect, getUserStats);
 router.post('/sync-stats', protect, syncStats);
 router.post('/sync-all-subscriptions', protect, requirePermission('billing.manage'), syncAllSubscriptionCounters);
 router.get('/agents', getAllAgents);
-router.post('/upload-avatar', protect, upload.single('avatar'), uploadAvatar);
+router.post('/upload-avatar', protect, acceptFile('photo', 'avatar'), uploadAvatar);
 router.post('/save-avatar-options', protect, saveAvatarOptions);
 
 // Token management
-router.post('/refresh-token', refreshTokenRateLimiterIP, refreshHandler);
+router.post('/refresh-token', limiterFor('refresh'), refreshHandler);
 router.get('/sessions', protect, sessionsHandler);
 router.get('/login-history', protect, loginHistoryHandler);
 
 // Email verification routes (rate limited to prevent brute-force and email flooding)
-router.post('/verify-email', passwordResetRateLimiterIP, verifyEmailHandler);
-router.post('/resend-verification', passwordResetRateLimiterIP, resendVerificationHandler);
+router.post('/verify-email', limiterFor('recovery'), verifyEmailHandler);
+router.post('/resend-verification', limiterFor('recovery'), resendVerificationHandler);
 
 // Password reset routes with rate limiting
-router.post('/forgot-password', passwordResetRateLimiterIP, decryptPayload, forgotPasswordHandler);
-router.post('/reset-password', passwordResetRateLimiterIP, decryptPayload, resetPasswordHandler);
+router.post('/forgot-password', limiterFor('recovery'), decryptPayload, forgotPasswordHandler);
+router.post('/reset-password', limiterFor('recovery'), decryptPayload, resetPasswordHandler);
 router.post('/verify-password', protect, decryptPayload, verifyPasswordHandler);
 router.post('/change-password', protect, decryptPayload, changePasswordHandler);
 router.post('/change-email', protect, decryptPayload, changeEmailHandler);

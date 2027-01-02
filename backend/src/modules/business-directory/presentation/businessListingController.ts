@@ -123,14 +123,14 @@ export const getBusinessListing = async (
     const resolvedId = resolveId(idOrSlug);
     if (resolvedId) {
       listing = await BusinessListing.findById(resolvedId)
-        .populate('owner', 'name avatarUrl avatarOptions gender email')
+        .populate('owner', 'name avatarUrl avatarOptions gender')
         .lean();
     }
 
     // 2. Fallback: try finding by slug field directly
     if (!listing) {
       listing = await BusinessListing.findOne({ slug: idOrSlug.toLowerCase() })
-        .populate('owner', 'name avatarUrl avatarOptions gender email')
+        .populate('owner', 'name avatarUrl avatarOptions gender')
         .lean();
     }
 

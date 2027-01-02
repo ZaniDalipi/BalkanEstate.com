@@ -1035,7 +1035,7 @@
       "licenseNumber": "Официалният ви лиценз за недвижими имоти",
       "yearsInBusiness": "Колко време работите в недвижимите имоти",
       "languages": "Изберете всички езици, на които екипът ви може да комуникира",
-      "logo": "JPEG, PNG, WebP или SVG. Макс. 5MB.",
+      "logo": "JPEG, PNG или WebP. Макс. 5MB.",
       "registrationNumber": "Официалният ви регистрационен или данъчен номер"
     },
     "validation": {
@@ -1047,7 +1047,7 @@
       "phoneRequired": "Телефонният номер е задължителен",
       "phoneInvalid": "Моля, въведете валиден телефонен номер (напр. +359 2 123 4567)",
       "websiteInvalid": "Уебсайтът трябва да започва с http:// или https://",
-      "logoInvalidType": "Моля, качете изображение във формат JPEG, PNG, WebP или SVG",
+      "logoInvalidType": "Моля, качете изображение във формат JPEG, PNG или WebP",
       "logoTooLarge": "Логото трябва да е под 5MB"
     },
     "alerts": {

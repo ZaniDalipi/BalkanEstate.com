@@ -10,6 +10,7 @@ import { navigate, goBack } from '@/src/app/router/navigation';
 import { updateSearchPageState } from '@/src/features/search';
 import { conversationActions, openConversation } from '@/src/features/messaging';
 import { dialogActions } from '@/src/app/store/dialogsStore';
+import { openExternal } from '@/src/shared/utils/externalUrl';
 
 /** Wait for the scroll to the map before opening the 360° tour. */
 const TOUR_DELAY_MS = 500;
@@ -75,7 +76,7 @@ export function usePropertyPageActions(property: Property) {
   const open3DTour = () => {
     scrollToMap();
     if (property.virtualTour360Url) {
-      setTimeout(() => window.open(property.virtualTour360Url, '_blank', 'noopener,noreferrer'), TOUR_DELAY_MS);
+      setTimeout(() => openExternal(property.virtualTour360Url), TOUR_DELAY_MS);
     }
   };
 

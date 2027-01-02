@@ -1,3 +1,4 @@
+import { limiterFor } from '../../../infrastructure/rateLimiting';
 import express from 'express';
 import { requirePermission } from '../../../middleware/requirePermission';
 import {
@@ -12,7 +13,7 @@ import { protect } from '../../../middleware/auth';
 const router = express.Router();
 
 // Public routes
-router.post('/', createAgentRequest);
+router.post('/', limiterFor('agentRequest'), createAgentRequest);
 
 // An agent's own assigned requests (checked in the handler)
 router.get('/agent/:agentId', protect, getAgentRequests);

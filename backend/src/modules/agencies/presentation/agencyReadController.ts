@@ -15,6 +15,7 @@ import { generateAgentId } from '../domain/agentId';
 import { withoutMemberFields } from '../domain/publicAgency';
 import { agencyRoleOf, isManager } from '../../../shared/authorization';
 import { pagingOf } from '../../../shared/utils/paging';
+import { sanitizeProperty } from '../../properties';
 
 // @desc    Get all agencies (public, with featured rotation)
 // @route   GET /api/agencies
@@ -77,9 +78,9 @@ export const getAgencies = async (
     const ranked = ranksAgencies(req.query.sort) ? await searchAgencies(req.query.sort, filter, skip, limitNum) : null;
 
     const found = await Agency.find(ranked ? { _id: { $in: ranked.ids } } : filter)
-      .populate('ownerId', 'name email phone avatarUrl avatarOptions gender')
-      .populate('agents', 'name email phone avatarUrl avatarOptions gender role agencyName licenseNumber agentId city country stats.activeListings stats.totalSalesValue stats.propertiesSold stats.rating')
-      .populate('admins', 'name email phone avatarUrl avatarOptions gender')
+      .populate('ownerId', 'name avatarUrl avatarOptions gender')
+      .populate('agents', 'name avatarUrl avatarOptions gender role agencyName licenseNumber agentId city country stats.activeListings stats.totalSalesValue stats.propertiesSold stats.rating')
+      .populate('admins', 'name avatarUrl avatarOptions gender')
       .sort({ score: -1, isFeatured: -1, _id: -1 })
       .skip(ranked ? 0 : skip)
       .limit(limitNum)
@@ -186,9 +187,9 @@ export const getAgency = async (
       const slugLower = identifier.toLowerCase();
       agencyLogger.info(`🏷️  Attempting lookup by slug: ${slugLower}`);
       agency = await Agency.findOne({ slug: slugLower })
-        .populate('ownerId', 'name email phone avatarUrl avatarOptions gender')
+        .populate('ownerId', 'name avatarUrl avatarOptions gender')
         .populate('agents', 'name email phone avatarUrl avatarOptions gender role agencyName licenseNumber agentId city country stats.activeListings stats.totalSalesValue stats.propertiesSold stats.rating')
-        .populate('admins', 'name email phone avatarUrl avatarOptions gender');
+        .populate('admins', 'name avatarUrl avatarOptions gender');
     }
 
     // If not found and slug contains forward slash, try converting to comma format for backward compatibility
@@ -197,9 +198,9 @@ export const getAgency = async (
       const legacySlug = identifier.toLowerCase().replace('/', ',');
       agencyLogger.info(`🏷️  Attempting lookup by legacy slug format: ${legacySlug}`);
       agency = await Agency.findOne({ slug: legacySlug })
-        .populate('ownerId', 'name email phone avatarUrl avatarOptions gender')
+        .populate('ownerId', 'name avatarUrl avatarOptions gender')
         .populate('agents', 'name email phone avatarUrl avatarOptions gender role agencyName licenseNumber agentId city country stats.activeListings stats.totalSalesValue stats.propertiesSold stats.rating')
-        .populate('admins', 'name email phone avatarUrl avatarOptions gender');
+        .populate('admins', 'name avatarUrl avatarOptions gender');
     }
 
     if (!agency) {
@@ -301,8 +302,7 @@ export const getAgency = async (
       properties = rawProperties.map((prop: any) => {
         const sellerData = prop.sellerId;
         return {
-          ...prop,
-          id: prop._id.toString(),
+          ...sanitizeProperty(prop, 'list'),
           seller: sellerData ? {
             type: sellerData.role === 'agent' ? 'agent' : 'private',
             name: sellerData.name || 'Unknown',
@@ -433,7 +433,7 @@ export const getFeaturedAgencies = async (
 
     // Get all featured agencies with agents populated
     const agencies = await Agency.find({ isFeatured: true })
-      .populate('ownerId', 'name email phone avatarUrl avatarOptions gender')
+      .populate('ownerId', 'name avatarUrl avatarOptions gender')
       .populate('agents', '_id')
       .sort({ adRotationOrder: 1, createdAt: -1 })
       .lean();

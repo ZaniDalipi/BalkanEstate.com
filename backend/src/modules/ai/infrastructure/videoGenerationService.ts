@@ -6,6 +6,8 @@ import os from 'os';
 import https from 'https';
 import http from 'http';
 import { videoLogger } from '../../../infrastructure/logging/logger';
+import { fileTypeOf } from '../../uploads';
+import { fetchExternalImage } from '../../media';
 
 // Set FFmpeg path from installer
 ffmpeg.setFfmpegPath(ffmpegInstaller.path);
@@ -195,7 +197,11 @@ const downloadFile = (url: string, destPath: string, redirectCount = 0): Promise
  */
 const downloadImage = async (url: string, index: number, tempDir: string): Promise<string> => {
   const imagePath = path.join(tempDir, `image_${index.toString().padStart(3, '0')}.jpg`);
-  await downloadFile(url, imagePath);
+  const photo = await fetchExternalImage(url);
+  // ffmpeg decides by content: a "photo" that is really a playlist would make it open other addresses or files.
+  const type = fileTypeOf(photo);
+  if (!type || type === 'pdf') throw new Error('Not a photo');
+  await fs.promises.writeFile(imagePath, photo);
   return imagePath;
 };
 

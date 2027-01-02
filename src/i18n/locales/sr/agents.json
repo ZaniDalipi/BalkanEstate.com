@@ -1036,7 +1036,7 @@
       "licenseNumber": "Ваша званична лиценца за некретнине",
       "yearsInBusiness": "Колико дуго радите у некретнинама",
       "languages": "Изаберите све језике на којима ваш тим може да комуницира",
-      "logo": "JPEG, PNG, WebP или SVG. Макс. 5MB.",
+      "logo": "JPEG, PNG или WebP. Макс. 5MB.",
       "registrationNumber": "Ваш званични матични или порески број"
     },
     "validation": {
@@ -1048,7 +1048,7 @@
       "phoneRequired": "Број телефона је обавезан",
       "phoneInvalid": "Унесите исправан број телефона (нпр. +381 11 123 4567)",
       "websiteInvalid": "Веб-сајт мора почети са http:// или https://",
-      "logoInvalidType": "Отпремите слику у формату JPEG, PNG, WebP или SVG",
+      "logoInvalidType": "Отпремите слику у формату JPEG, PNG или WebP",
       "logoTooLarge": "Лого мора бити мањи од 5MB"
     },
     "alerts": {

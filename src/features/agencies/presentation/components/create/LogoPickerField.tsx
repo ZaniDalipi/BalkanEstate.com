@@ -42,13 +42,13 @@ const LogoPickerField: React.FC<{ form: CreateAgencyForm }> = ({ form }) => {
             {logoFile ? t('create.buttons.changeLogo', 'Change Logo') : t('create.buttons.uploadLogo', 'Upload Logo')}
             <input
               type="file"
-              accept="image/jpeg,image/png,image/webp,image/svg+xml,image/heic,image/heif"
+              accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
               onChange={handleLogoChange}
               className="hidden"
             />
           </label>
           <p className="text-xs text-neutral-500 mt-2">
-            {t('create.hints.logo', 'JPEG, PNG, WebP or SVG. Max 5MB.')}
+            {t('create.hints.logo', 'JPEG, PNG or WebP. Max 5MB.')}
           </p>
         </div>
       </div>

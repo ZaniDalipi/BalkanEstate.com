@@ -8,6 +8,7 @@ import { isValidObjectId } from '../../../shared/utils/validateParams';
 import { apiLogger } from '../../../infrastructure/logging/logger';
 import { OG_BASE_URL, SUPPORTED_LANG_CODES, OG_CACHE_MAX_AGE_SECONDS, type SupportedLangCode } from '../../../config/ogConstants';
 import { escapeHtml, isSocialMediaBot } from './ogHtml';
+import { scriptString } from './ogHtml';
 
 /** Minimal property projection used for OG tag generation. */
 type PropertyOgProjection = Pick<
@@ -130,7 +131,7 @@ function buildOgHtml(
   <link rel="canonical" href="${escapeHtml(canonicalUrl)}" />
 </head>
 <body>
-  <script>window.location.replace(${JSON.stringify(canonicalUrl)});</script>
+  <script>window.location.replace(${scriptString(canonicalUrl)});</script>
   <noscript>
     <p>Redirecting to <a href="${escapeHtml(canonicalUrl)}">${escapeHtml(title)}</a></p>
   </noscript>

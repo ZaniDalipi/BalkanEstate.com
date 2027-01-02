@@ -2,6 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { ARTICLE_CATEGORIES, ARTICLE_COUNTRIES } from '../../../domain/articleForm';
 import type { ArticleForm } from './useArticleForm';
+import { sanitizeArticleHtml } from '@/src/shared/utils/sanitize';
 
 /** The article as readers will see it: cover, country and category, title, excerpt, tags and body. */
 const ArticlePreview: React.FC<{ f: ArticleForm }> = ({ f }) => {
@@ -54,7 +55,7 @@ const ArticlePreview: React.FC<{ f: ArticleForm }> = ({ f }) => {
       ) : (
         <div
           className="prose prose-slate max-w-none [&_h1]:text-3xl [&_h2]:text-2xl [&_h3]:text-xl [&_blockquote]:border-l-4 [&_blockquote]:border-blue-400 [&_blockquote]:pl-4 [&_blockquote]:italic [&_img]:rounded-xl"
-          dangerouslySetInnerHTML={{ __html: previewContent || '<p class="text-neutral-300">Start writing to see the preview…</p>' }}
+          dangerouslySetInnerHTML={{ __html: sanitizeArticleHtml(previewContent) || '<p class="text-neutral-300">Start writing to see the preview…</p>' }}
         />
       )}
     </div>

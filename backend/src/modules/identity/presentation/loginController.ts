@@ -1,6 +1,5 @@
 import { Request, Response } from 'express';
 import { User, IUser } from '../../users/models';
-import { resetLoginRateLimit } from '../../../middleware/rateLimiter';
 import { activityLogger } from '../../../infrastructure/audit/activityLogger';
 import { authLogger } from '../../../infrastructure/logging/logger';
 import { setRefreshTokenCookie } from './cookieUtils';
@@ -112,11 +111,6 @@ export const login = async (req: Request, res: Response): Promise<void> => {
     }
 
     await user.save();
-
-    // Reset rate limits on successful login
-    // Admins also get their IP limit cleared so they can switch accounts freely
-    const isAdminUser = user.role === 'admin' || user.role === 'super_admin';
-    resetLoginRateLimit(user.email, clientIp, isAdminUser);
 
     // Generate token pair (access + refresh)
     const tokens = await startSession(user, deviceOf(req));

@@ -1,5 +1,5 @@
 import type { Application } from 'express';
-import { paymentRateLimiter, sensitiveRateLimiter } from '../../middleware/security';
+import { limiterFor } from '../../infrastructure/rateLimiting';
 import { ogRoutes, sitemapRoutes } from '../../modules/seo/module';
 import { authRoutes } from '../../modules/identity/module';
 import { propertyRoutes, salesHistoryRoutes } from '../../modules/properties/module';
@@ -43,13 +43,13 @@ export const registerApiRoutes = (app: Application): void => {
   app.use('/api/og', ogRoutes);
 
   // Sensitive routes with stricter rate limiting (auth, password reset, etc.)
-  app.use('/api/auth', sensitiveRateLimiter, authRoutes);
+  app.use('/api/auth', limiterFor('auth'), authRoutes);
 
   // Payment routes with payment-specific rate limiting
   // Before the payment limiter: Paysera sends every customer's messages from the same addresses.
   app.use('/api/payments/paysera/webhook', payseraWebhookRouter);
-  app.use('/api/payments', paymentRateLimiter, paymentRoutes);
-  app.use('/api/subscriptions', paymentRateLimiter, subscriptionRoutes);
+  app.use('/api/payments', limiterFor('payment'), paymentRoutes);
+  app.use('/api/subscriptions', limiterFor('payment'), subscriptionRoutes);
   app.use('/api/webhooks', webhookRoutes); // Webhooks from payment provider - no rate limit needed
 
   // Standard API routes
@@ -79,7 +79,7 @@ export const registerApiRoutes = (app: Application): void => {
   app.use('/api/agent-requests', agentRequestRoutes);
   app.use('/api/geocoding', geocodingRoutes);
   app.use('/api/pois', poiRoutes); // Places of interest for the search map
-  // AI-powered routers apply aiRateLimiter themselves, after auth, so it counts per user
+  // AI-powered routers apply their limiter themselves, after auth, so it counts per user
   app.use('/api/neighborhood-insights', neighborhoodInsightsRoutes);
   app.use('/api/ai', aiRoutes); // AI-powered endpoints (description, distances, chat, search names)
   app.use('/api/sales-history', salesHistoryRoutes);
@@ -88,7 +88,7 @@ export const registerApiRoutes = (app: Application): void => {
   app.use('/api/cities', cityMarketDataRoutes); // City market data and recommendations
   app.use('/api/market-pages', marketPageRoutes); // Country/city landing pages (property for sale / rent in …)
   app.use('/api/market-prices', marketPriceRouter); // Property prices by country and city (JSON + CSV)
-  app.use('/api/admin', sensitiveRateLimiter, adminRoutes); // Admin panel routes (VPN + admin role required)
+  app.use('/api/admin', limiterFor('admin'), adminRoutes); // Admin panel routes (VPN + admin role required)
   app.use('/api/license', licenseRoutes); // Agent license verification
   app.use('/api/credentials', credentialRoutes); // Agent credentials management
   app.use('/api/view-stats', viewStatsRoutes); // View statistics tracking
@@ -117,8 +117,8 @@ export const registerApiRoutes = (app: Application): void => {
   app.use('/api/testimonials', testimonialRoutes); // User testimonials (submit + public list)
   app.use('/api/push', pushRoutes); // Push notification subscriptions
   app.use('/api/business-listings', businessListingRoutes); // Business directory listings
-  app.use('/api/admin/listing-sources', sensitiveRateLimiter, listingSourceRoutes); // Universal external-listing ingestion (admin only)
-  app.use('/api/listing-sources', sensitiveRateLimiter, userListingSourceRoutes); // Per-user external-listing feeds
+  app.use('/api/admin/listing-sources', limiterFor('feeds'), listingSourceRoutes); // Universal external-listing ingestion (admin only)
+  app.use('/api/listing-sources', limiterFor('feeds'), userListingSourceRoutes); // Per-user external-listing feeds
   app.use('/api/image-proxy', imageProxyRoutes); // Proxy external scraped images to avoid CORS
   // Advertising banners (public list + impression/click tracking).
   // Served under a neutral path: ad blockers match "/ad-banners" and abort the

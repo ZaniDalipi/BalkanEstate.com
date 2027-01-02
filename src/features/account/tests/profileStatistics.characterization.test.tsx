@@ -204,13 +204,13 @@ describe('sales history', () => {
       expect(screen.queryByRole('button', { name: 'account:statistics.downloadCSV' })).toBeNull();
     });
 
-    it('writes the filtered sales, every cell quoted', async () => {
+    it('writes the filtered sales, text quoted and numbers bare', async () => {
       await open({ ...AGENT, isSubscribed: true });
       fireEvent.change(screen.getAllByRole('combobox')[0], { target: { value: 'apartment' } });
       const lines = (await csvText()).split('\n');
       expect(lines[0]).toBe('Title,Address,City,Country,Type,Beds,Baths,Sqft,Sale Price,Days on Market,Sold Date');
       expect(lines).toHaveLength(2);
-      expect(lines[1]).toBe(`"Sea flat","Rr. 1","Durrës","Albania","apartment","2","","","90000","10","${new Date(SALES[0].soldAt).toLocaleDateString()}"`);
+      expect(lines[1]).toBe(`"Sea flat","Rr. 1","Durrës","Albania","apartment",2,"","",90000,10,"${new Date(SALES[0].soldAt).toLocaleDateString()}"`);
     });
   });
 });

@@ -192,7 +192,7 @@
       "agencyName": "Zgjidhni një emër profesional që përfaqëson markën tuaj",
       "description": "Një përshkrim bindës i ndihmon klientët të kuptojnë vlerën tuaj",
       "address": "Opsionale: adresa e plotë e zyrës",
-      "logo": "JPEG, PNG, WebP ose SVG. Maks. 5MB.",
+      "logo": "JPEG, PNG ose WebP. Maks. 5MB.",
       "registrationNumber": "Numri juaj zyrtar i regjistrimit të biznesit ose identifikimit tatimor",
       "specializations": "Zgjidhni të gjitha fushat ku specializohet agjencia juaj",
       "serviceAreas": "Listoni qytetet ose rajonet ku vepron agjencia juaj",
@@ -224,7 +224,7 @@
       "nameRequired": "Emri i agjencisë është i detyrueshëm",
       "locationRequired": "Qyteti dhe shteti janë të detyrueshëm",
       "emailRequired": "Email-i është i detyrueshëm",
-      "logoInvalidType": "Ju lutemi ngarkoni një imazh JPEG, PNG, WebP ose SVG",
+      "logoInvalidType": "Ju lutemi ngarkoni një imazh JPEG, PNG ose WebP",
       "logoTooLarge": "Logoja duhet të jetë nën 5MB"
     },
     "becomeAgent": "Bëhuni fillimisht agjent",

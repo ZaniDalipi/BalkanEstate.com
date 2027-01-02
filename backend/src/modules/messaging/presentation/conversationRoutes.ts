@@ -1,3 +1,4 @@
+import { limiterFor } from '../../../infrastructure/rateLimiting';
 import express from 'express';
 import {
   getConversations,
@@ -11,9 +12,8 @@ import {
   getConversationPublicKeys,
 } from './conversationController';
 import { protect } from '../../../middleware/auth';
-import { upload } from '../../../middleware/upload';
 import { decryptPayload } from '../../../middleware/decryptPayload';
-import { messagingRateLimiter, uploadRateLimiter } from '../../../middleware/security';
+import { acceptFile } from '../../uploads';
 
 const router = express.Router();
 
@@ -27,8 +27,8 @@ router.post('/', createConversation);
 router.get('/:id', getConversation);
 router.delete('/:id', deleteConversation);
 router.get('/:id/public-keys', getConversationPublicKeys);
-router.post('/:id/messages', messagingRateLimiter, decryptPayload, sendMessage);
-router.post('/:id/upload-image', uploadRateLimiter, upload.single('image'), uploadMessageImage);
+router.post('/:id/messages', limiterFor('message'), decryptPayload, sendMessage);
+router.post('/:id/upload-image', acceptFile('photo', 'image'), uploadMessageImage);
 router.patch('/:id/read', markAsRead);
 
 export default router;

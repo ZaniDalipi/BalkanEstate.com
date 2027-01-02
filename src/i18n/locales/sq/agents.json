@@ -1035,7 +1035,7 @@
       "licenseNumber": "Licenca juaj zyrtare e pasurive të paluajtshme",
       "yearsInBusiness": "Sa kohë jeni në fushën e pasurive të paluajtshme",
       "languages": "Zgjidhni të gjitha gjuhët në të cilat ekipi juaj mund të komunikojë",
-      "logo": "JPEG, PNG, WebP ose SVG. Maks. 5MB.",
+      "logo": "JPEG, PNG ose WebP. Maks. 5MB.",
       "registrationNumber": "Numri juaj zyrtar i regjistrimit të biznesit ose identifikimit tatimor"
     },
     "validation": {
@@ -1047,7 +1047,7 @@
       "phoneRequired": "Numri i telefonit është i detyrueshëm",
       "phoneInvalid": "Ju lutemi vendosni një numër telefoni të vlefshëm (p.sh. +355 4 123 4567)",
       "websiteInvalid": "Faqja duhet të fillojë me http:// ose https://",
-      "logoInvalidType": "Ju lutemi ngarkoni një imazh JPEG, PNG, WebP ose SVG",
+      "logoInvalidType": "Ju lutemi ngarkoni një imazh JPEG, PNG ose WebP",
       "logoTooLarge": "Logoja duhet të jetë nën 5MB"
     },
     "alerts": {

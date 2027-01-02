@@ -6,6 +6,7 @@ import { openPrivateDocument } from '../../data/credentialApi';
 import { isPrivateDocumentUrl, type Credential } from '../../domain/credential';
 import { formatCredentialDate, isExpired, timeUntilExpiry } from '../../domain/credentialDates';
 import { statusDotOf, typeStyleOf } from './credentialStyles';
+import { externalHref } from '@/src/shared/utils/externalUrl';
 
 interface Props {
   credential: Credential;
@@ -80,7 +81,7 @@ const CredentialCard: React.FC<Props> = ({ credential: cred, deleting, onEdit, o
       <div className="flex items-center justify-between px-5 py-2.5 bg-gray-50/80 border-t border-gray-100">
         {cred.documentUrl ? (
           <a
-            href={cred.documentUrl}
+            href={externalHref(cred.documentUrl)}
             target="_blank"
             rel="noopener noreferrer"
             onClick={(e) => {

@@ -78,13 +78,13 @@ describe('POST /api/inquiries/area-search', () => {
   it('turns away a place that is not text', async () => {
     const res = await ask({ city: 'Tirana' });
     expect(res.status).toBe(400);
-    expect(res.body.message).toBe('Location, message, name, and email are required');
+    expect(res.body.message).toBe('location must be text');
     expect(sent).not.toHaveBeenCalled();
   });
 
   it('requires the place, the message, a name and an email', async () => {
     const res = await request(app).post('/api/inquiries/area-search').send({ location: 'Tirana', message: 'Hi' });
     expect(res.status).toBe(400);
-    expect(res.body.message).toBe('Location, message, name, and email are required');
+    expect(res.body.message).toBe('buyerName must be text');
   });
 });

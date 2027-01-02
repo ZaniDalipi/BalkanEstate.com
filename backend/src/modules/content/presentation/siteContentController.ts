@@ -3,6 +3,7 @@ import SiteContent from '../infrastructure/models/SiteContent';
 import { deleteImage } from '../../media';
 import { getParam, getObjectIdParam } from '../../../shared/utils/validateParams';
 import { toYouTubeEmbedUrl, validateYouTubeLink } from '../../properties';
+import { pickFields } from '../../../shared/validation';
 
 // Get all content for a section (public)
 export const getContentBySection = async (req: Request, res: Response) => {
@@ -106,16 +107,17 @@ export const createContent = async (req: Request, res: Response): Promise<void> 
   }
 };
 
+/** What staff edit. `publicId` stays out: an update must not point a record at an uploaded file. */
+const CONTENT_FIELDS = ['key', 'type', 'contentType', 'url', 'title', 'description', 'section', 'subsection', 'category', 'order', 'isActive', 'steps', 'features', 'estimatedTime', 'difficulty', 'faqs', 'tags'] as const;
+
 // Admin: Update content
 export const updateContent = async (req: Request, res: Response): Promise<void> => {
   try {
     const id = getObjectIdParam(req, res, 'id');
     if (!id) return;
-    const updates = { ...req.body };
-    // Never let an update point a record at an uploaded file.
-    delete updates.publicId;
+    const updates: Record<string, unknown> = pickFields(req.body, CONTENT_FIELDS);
 
-    if (updates.url !== undefined && isVideoContent(updates)) {
+    if (typeof updates.url === 'string' && isVideoContent(updates)) {
       const check = validateYouTubeLink(updates.url);
       if (!check.isValid) {
         res.status(400).json({ message: check.error });
@@ -127,7 +129,7 @@ export const updateContent = async (req: Request, res: Response): Promise<void> 
     const content = await SiteContent.findByIdAndUpdate(
       id,
       { $set: updates },
-      { new: true }
+      { new: true, runValidators: true }
     );
 
     if (!content) {

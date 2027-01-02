@@ -8,6 +8,7 @@
 import React, { useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { isZ360TourUrl, normalizeZ360Url, is360TourUrl } from '../utils/z360Tour';
+import { externalHref } from '@/src/shared/utils/externalUrl';
 
 interface Z360TourEmbedProps {
   url: string;
@@ -111,7 +112,7 @@ export const Z360TourEmbed: React.FC<Z360TourEmbedProps> = ({
           </svg>
           <p className="text-neutral-600">{t('property:virtualTour.failedToLoad')}</p>
           <a
-            href={url}
+            href={externalHref(url)}
             target="_blank"
             rel="noopener noreferrer"
             className="text-purple-600 hover:text-purple-800 text-sm mt-2 inline-block"
@@ -198,7 +199,7 @@ export const Z360TourEmbed: React.FC<Z360TourEmbedProps> = ({
       {/* Open in new tab link */}
       {!isLoading && (
         <a
-          href={url}
+          href={externalHref(url)}
           target="_blank"
           rel="noopener noreferrer"
           className="absolute bottom-3 left-3 bg-black/60 backdrop-blur-sm rounded-lg px-3 py-1.5 text-white text-xs hover:bg-black/80 transition-colors flex items-center gap-1"

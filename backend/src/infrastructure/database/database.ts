@@ -2,8 +2,10 @@ import mongoose from 'mongoose';
 import { dbLogger } from '../logging/logger';
 import { encodeId } from '../../shared/utils/idObfuscation';
 import { refuseEndlessNumbers } from './finiteNumbers';
+import { limitQueryTime } from './queryTimeout';
 
 refuseEndlessNumbers();
+limitQueryTime();
 
 // Global Mongoose toJSON transform:
 // 1. Strips internal __v field

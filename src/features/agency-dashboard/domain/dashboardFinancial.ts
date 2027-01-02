@@ -1,4 +1,5 @@
 import type { CouponInfo, FinancialData } from './dashboardTypes';
+import { csvCell } from '@/src/shared/utils/csv';
 
 type Raw = Record<string, unknown>;
 type CouponList = FinancialData['agentCoupons'];
@@ -53,7 +54,6 @@ export const toFinancial = (raw: Raw): FinancialData => {
   };
 };
 
-const quoted = (value: unknown) => `"${String(value ?? '').replace(/"/g, '""')}"`;
 
 /** The analytics export as CSV: the properties, then the agent summary. */
 export const analyticsCsv = (data: Raw): string => {
@@ -61,11 +61,11 @@ export const analyticsCsv = (data: Raw): string => {
   const agentSummary = (data.agentSummary ?? []) as Raw[];
   let csv = 'Type,Title/Name,Status,Price,Views,Inquiries,Date\n';
   for (const p of properties) {
-    csv += `Property,${quoted(p.title)},${p.status},${p.price},${p.views ?? 0},${p.inquiries ?? 0},${p.createdAt}\n`;
+    csv += `${['Property', p.title, p.status, p.price, p.views ?? 0, p.inquiries ?? 0, p.createdAt].map(csvCell).join(',')}\n`;
   }
   csv += '\nAgent Summary\nName,Email,Total Properties,Active Listings,Total Views,Total Inquiries\n';
   for (const a of agentSummary) {
-    csv += `${quoted(a.name)},${a.email},${a.totalProperties},${a.activeListings},${a.totalViews},${a.totalInquiries}\n`;
+    csv += `${[a.name, a.email, a.totalProperties, a.activeListings, a.totalViews, a.totalInquiries].map(csvCell).join(',')}\n`;
   }
   return csv;
 };

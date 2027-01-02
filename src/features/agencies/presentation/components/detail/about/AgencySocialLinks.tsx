@@ -2,6 +2,7 @@ import React from 'react';
 import { SoftIcon } from '@/src/shared/illustrations';
 import type { AgencyDetail } from '../../../../domain/agencyTypes';
 import { useAgencyT } from '../../../hooks/detail/useAgencyT';
+import { externalHref } from '@/src/shared/utils/externalUrl';
 
 interface Network {
   url?: string;
@@ -51,7 +52,7 @@ const AgencySocialLinks: React.FC<{ agency: AgencyDetail }> = ({ agency }) => {
       </div>
       <div className="grid grid-cols-2 gap-2">
         {present.map(n => (
-          <a key={n.label} href={n.url} target="_blank" rel="noopener noreferrer" className={`flex items-center gap-2.5 p-3 bg-white rounded-lg border border-slate-100 ${n.border} hover:shadow-md transition-all group`}>
+          <a key={n.label} href={externalHref(n.url)} target="_blank" rel="noopener noreferrer" className={`flex items-center gap-2.5 p-3 bg-white rounded-lg border border-slate-100 ${n.border} hover:shadow-md transition-all group`}>
             <div className={`w-9 h-9 rounded-lg ${n.tile} flex items-center justify-center transition-all duration-300`}>
               <svg className={`${n.iconSize} ${n.icon} group-hover:text-white transition-colors`} fill="currentColor" viewBox="0 0 24 24">
                 <path d={n.path} />

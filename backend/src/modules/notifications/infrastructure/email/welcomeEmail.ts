@@ -52,7 +52,7 @@ export async function sendWelcomeEmail(this: EmailTransport, params: {
           <span style="color: #ffffff; font-size: 24px; font-weight: 700; vertical-align: middle; margin-left: 8px;" class="ec-text">BalkanEstate<span style="font-size:0.7em;vertical-align:super;line-height:0;">AI</span></span>
         </div>
       </div>
-      <h1 style="color: #ffffff; margin: 0; font-size: 32px; font-weight: 700; letter-spacing: -0.5px;">Welcome, ${params.userName}!</h1>
+      <h1 style="color: #ffffff; margin: 0; font-size: 32px; font-weight: 700; letter-spacing: -0.5px;">Welcome, ${escapeHtml(params.userName)}!</h1>
       <p style="color: #bfdbfe; margin: 12px 0 0 0; font-size: 16px;">Your account is verified and ready to explore</p>
     </div>
 

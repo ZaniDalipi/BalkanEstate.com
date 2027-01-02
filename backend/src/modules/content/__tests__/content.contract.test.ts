@@ -21,6 +21,10 @@ import * as mediaService from '../../media/application/mediaService';
 import adminRoutes from '../../administration/presentation/adminRoutes';
 import { articleRouter, newsRouter } from '../module';
 import { createMockUser } from '../../../__tests__/setup';
+import sharp from 'sharp';
+
+/** Uploads check a file's real type by its first bytes, so the image must be one. */
+const realPng = () => sharp({ create: { width: 4, height: 4, channels: 3, background: '#336699' } }).png().toBuffer();
 
 const OBJECT_ID = /^[0-9a-f]{24}$/;
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/;
@@ -336,7 +340,7 @@ describe('admin articles API', () => {
     const upload = jest.spyOn(mediaService, 'uploadMedia')
       .mockResolvedValue({ url: 'https://media.example/a.webp', publicId: 'articles/a' } as never);
     const ok = await asAdmin(request(app).post('/api/admin/articles/upload-image'))
-      .attach('image', Buffer.from('fake-png'), { filename: 'a.png', contentType: 'image/png' });
+      .attach('image', await realPng(), { filename: 'a.png', contentType: 'image/png' });
     expect(ok.status).toBe(200);
     expect(ok.body).toEqual({ url: 'https://media.example/a.webp', publicId: 'articles/a' });
     expect(upload).toHaveBeenCalledWith(expect.any(Buffer), 'site-content', {}, { maxWidth: 1920, maxHeight: 1080 });

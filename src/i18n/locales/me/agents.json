@@ -1039,7 +1039,7 @@
       "licenseNumber": "Vaša zvanična licenca za nekretnine",
       "yearsInBusiness": "Koliko dugo radite u nekretninama",
       "languages": "Izaberite sve jezike na kojima vaš tim može da komunicira",
-      "logo": "JPEG, PNG, WebP ili SVG. Maks. 5MB.",
+      "logo": "JPEG, PNG ili WebP. Maks. 5MB.",
       "registrationNumber": "Vaš zvanični registarski ili poreski broj"
     },
     "validation": {
@@ -1051,7 +1051,7 @@
       "phoneRequired": "Broj telefona je obavezan",
       "phoneInvalid": "Unesite ispravan broj telefona (npr. +382 20 123 456)",
       "websiteInvalid": "Veb-sajt mora počinjati sa http:// ili https://",
-      "logoInvalidType": "Učitajte sliku u formatu JPEG, PNG, WebP ili SVG",
+      "logoInvalidType": "Učitajte sliku u formatu JPEG, PNG ili WebP",
       "logoTooLarge": "Logo mora biti manji od 5MB"
     },
     "alerts": {

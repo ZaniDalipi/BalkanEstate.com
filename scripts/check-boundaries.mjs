@@ -55,6 +55,9 @@ const PURE_SHARED = [
   'src/shared/finance', 'src/shared/utils/clockTime',
   // Plan feature placeholders ("{listingsLimit} listings"): pure, no imports, checked in B8b.
   'src/shared/utils/featurePlaceholders',
+  // CSV cells and web-address checks (from main's security phase 4): pure, no imports. Domain code uses
+  // only `csvCell` and `externalHref`/`safeHttpUrl`; `openExternal` is for presentation code.
+  'src/shared/utils/csv', 'src/shared/utils/externalUrl',
   // The bedroom and feature-match filter rules (from the root utils/ in B9): pure, type imports only.
   'src/shared/property/bedroomFilter', 'src/shared/property/featureMatchRequest',
   // The API's shapes, shared with the backend and the functions (Phase 5): types and value lists only.

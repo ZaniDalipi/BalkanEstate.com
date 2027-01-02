@@ -5,6 +5,7 @@ import { isValidObjectId } from '../../../shared/utils/validateParams';
 import { apiLogger } from '../../../infrastructure/logging/logger';
 import { OG_BASE_URL, OG_CACHE_MAX_AGE_SECONDS } from '../../../config/ogConstants';
 import { escapeHtml, isSocialMediaBot } from './ogHtml';
+import { scriptString } from './ogHtml';
 
 /**
  * Build the crawler HTML for a person/organisation profile.
@@ -56,7 +57,7 @@ function buildProfileOgHtml(
   <link rel="canonical" href="${escapeHtml(canonicalUrl)}" />
 </head>
 <body>
-  <script>window.location.replace(${JSON.stringify(canonicalUrl)});</script>
+  <script>window.location.replace(${scriptString(canonicalUrl)});</script>
   <noscript>
     <p>Redirecting to <a href="${escapeHtml(canonicalUrl)}">${escapeHtml(title)}</a></p>
   </noscript>

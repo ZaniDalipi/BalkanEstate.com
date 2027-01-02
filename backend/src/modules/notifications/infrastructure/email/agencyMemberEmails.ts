@@ -174,7 +174,7 @@ export async function sendAgentJoinedAgencyEmail(this: EmailTransport, params: {
 
       <!-- CTA Button -->
       <div style="text-align: center; margin: 28px 0;">
-        <a href="${frontendUrl}/agencies/${params.agencyId}"
+        <a href="${frontendUrl}/agencies/${escapeHtml(params.agencyId)}"
            style="display: inline-block; background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #ffffff; text-decoration: none; padding: 16px 32px; border-radius: 10px; font-weight: 600; font-size: 16px; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);" class="ec-cta">
           View Your Agency →
         </a>
@@ -382,14 +382,14 @@ export async function sendAgencyNewMemberEmail(this: EmailTransport, params: {
 
       <!-- CTA Button -->
       <div style="text-align: center; margin: 28px 0;">
-        <a href="${frontendUrl}/agencies/${params.agencyId}"
+        <a href="${frontendUrl}/agencies/${escapeHtml(params.agencyId)}"
            style="display: inline-block; background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: #ffffff; text-decoration: none; padding: 14px 28px; border-radius: 10px; font-weight: 600; font-size: 15px; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3);" class="ec-cta">
           View Agency Dashboard →
         </a>
       </div>
 
       <p style="text-align: center; margin: 0;">
-        <a href="${frontendUrl}/agencies/${params.agencyId}/team" style="color: #94a3b8; font-size: 13px; text-decoration: none;">Manage your team →</a>
+        <a href="${frontendUrl}/agencies/${escapeHtml(params.agencyId)}/team" style="color: #94a3b8; font-size: 13px; text-decoration: none;">Manage your team →</a>
       </p>
     </div>
 

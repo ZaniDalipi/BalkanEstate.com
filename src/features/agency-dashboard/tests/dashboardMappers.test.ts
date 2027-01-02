@@ -76,8 +76,8 @@ describe('dashboard financial', () => {
 
   it('writes the CSV with quotes escaped', () => {
     const csv = analyticsCsv({ properties: [{ title: 'A "big" flat', status: 'active', price: 1, createdAt: 'd' }], agentSummary: [{ name: 'Ana' }] });
-    expect(csv).toContain('Property,"A ""big"" flat",active,1,0,0,d\n');
+    expect(csv).toContain('"Property","A ""big"" flat","active",1,0,0,"d"\n');
     expect(csv).toContain('Agent Summary\nName,Email');
-    expect(csv).toContain('"Ana",undefined');
+    expect(csv).toContain('"Ana",,');
   });
 });

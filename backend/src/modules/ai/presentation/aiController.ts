@@ -7,6 +7,8 @@ import { analyseListingPhotos } from '../application/listingAnalysis';
 import { nameArea, nameSearch, replyToSearchChat } from '../application/searchAssistant';
 import type { LocationContext } from '../domain/listingAnalysis';
 import { isAnswerLanguage, isCoordinates, placeText } from '../domain/requestText';
+import { readHistory, readListings } from '../domain/chatInput';
+import { isPlainObject } from '../../../shared/validation';
 import { isClaudeConfigured } from '../infrastructure/claudeClient';
 import * as geminiService from '../infrastructure/geminiService';
 import { isCloudflareImagesConfigured, usesCloudflareImages } from '../infrastructure/cloudflareImages';
@@ -56,7 +58,7 @@ const readLocation = (raw: unknown): LocationContext | null => {
 export const generateDescription = async (req: Request, res: Response): Promise<void> => {
   try {
     if (!isClaudeConfigured()) {
-      res.status(503).json({ message: 'AI service is not available. ANTHROPIC_API_KEY is not configured.' });
+      res.status(503).json({ message: 'AI service is not available.' });
       return;
     }
 
@@ -133,7 +135,7 @@ export const generateDescription = async (req: Request, res: Response): Promise<
 export const calculateDistances = async (req: Request, res: Response): Promise<void> => {
   try {
     if (!isClaudeConfigured()) {
-      res.status(503).json({ message: 'AI service is not available. ANTHROPIC_API_KEY is not configured.' });
+      res.status(503).json({ message: 'AI service is not available.' });
       return;
     }
 
@@ -170,26 +172,17 @@ export const calculateDistances = async (req: Request, res: Response): Promise<v
 export const aiChat = async (req: Request, res: Response): Promise<void> => {
   try {
     if (!isClaudeConfigured()) {
-      res.status(503).json({ message: 'AI service is not available. ANTHROPIC_API_KEY is not configured.' });
+      res.status(503).json({ message: 'AI service is not available.' });
       return;
     }
 
-    const { history, properties } = req.body;
-
-    if (!history || !Array.isArray(history)) {
-      res.status(400).json({ message: 'history is required and must be an array.' });
+    const history = readHistory(req.body?.history);
+    if (!history) {
+      res.status(400).json({ message: 'history must be a list of messages with sender and text.' });
       return;
     }
-
-    // Validate history entries have sender and text
-    for (const msg of history) {
-      if (!msg.sender || !msg.text) {
-        res.status(400).json({ message: 'Each history entry must have sender and text fields.' });
-        return;
-      }
-    }
-
-    if (!properties || !Array.isArray(properties)) {
+    const properties = readListings(req.body?.properties);
+    if (!properties) {
       res.status(400).json({ message: 'properties is required and must be an array.' });
       return;
     }
@@ -475,20 +468,20 @@ export const getRoomStyleUsage = async (req: Request, res: Response): Promise<vo
 export const generateSearchName = async (req: Request, res: Response): Promise<void> => {
   try {
     if (!isClaudeConfigured()) {
-      res.status(503).json({ message: 'AI service is not available. ANTHROPIC_API_KEY is not configured.' });
+      res.status(503).json({ message: 'AI service is not available.' });
       return;
     }
 
-    const { filters, lat, lng } = req.body;
+    const { filters, lat, lng } = req.body ?? {};
 
-    if (!filters || typeof filters !== 'object') {
+    if (!isPlainObject(filters)) {
       res.status(400).json({ message: 'filters is required and must be an object.' });
       return;
     }
 
     // If lat/lng provided (from generateSearchNameFromCoords fallback), generate location-based name
-    if (typeof lat === 'number' && typeof lng === 'number') {
-      apiLogger.info(`Generating search name from coordinates: ${lat}, ${lng}`);
+    if (isCoordinates(lat, lng)) {
+      apiLogger.info('Generating search name from coordinates');
       const name = await nameArea(lat, lng, String((req.user as any)?._id));
       res.json({ name });
       return;

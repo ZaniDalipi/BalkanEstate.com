@@ -546,7 +546,7 @@ Key decisions:
   that exit, with no code change.
   Attribution travels with the resolved layer, so a substituted basemap is
   never credited to CARTO. Every tile host must also be in the backend CSP
-  (`imgSrc` in `middleware/security.ts`) — a missing host fails as blank tiles.
+  (`imgSrc` in `middleware/security/securityHeaders.ts`) — a missing host fails as blank tiles.
 - **Estimated prices are stacked, not justified.** In a ~140px tile a
   right-aligned price collided with the wrapped label ("1-Bedroom€174,000").
   The tiles now read label → price → size, with `tabular-nums` so the four
@@ -1460,7 +1460,7 @@ Key decisions:
   outbound calls cap response size (`maxContentLength`) and never follow
   redirects; the tile URL from the remote TileJSON is only used on the same
   https host (`isTrustedTemplate`, SSRF). All `/api` routes sit behind
-  `generalRateLimiter`, and lookups exist only for real listings, each place
+  `limiterFor('general')`, and lookups exist only for real listings, each place
   once per cache period. OSM names render as text, never HTML.
 - **Page menu order and "you are here"** come from the layout, not the list
   (`sectionPositions.ts`): sections are ordered by where they sit, and the
@@ -1685,7 +1685,7 @@ per m² (`GET /api/market-prices`, `modules/market/domain/marketPriceTable.ts`).
   90 listing photos, 3 chat messages and 3 room styles a month. `withMonthlyQuota` (users module,
   `application/monthlyQuota.ts`) takes the use in one database step *before* the AI call and gives it back if the call
   fails, so requests sent at the same moment can't pass the limit. Never check a counter first and raise it later.
-  `resolvePlanLimit` (billing) finds the limit of the account's real plan. `aiRateLimiter` (60 an hour) runs after
+  `resolvePlanLimit` (billing) finds the limit of the account's real plan. `limiterFor('ai')` (60 an hour) runs after
   auth, inside each AI router, so it counts per account.
 - **Input:** text from the browser goes into prompts only through `placeText` and `isAnswerLanguage` (`domain/requestText.ts`).
 - **Cost:** each call logs its tokens, its price and the month's total. Photos are shrunk to 1024px before they
@@ -2219,11 +2219,13 @@ in MongoDB (`MediaAsset`). Nothing is resized on request. Full description —
 layout, every upload case, setup, migration from Cloudinary and the
 `media:check` script — in [docs/MEDIA_STORAGE.md](docs/MEDIA_STORAGE.md).
 
-## Security Notes
-- All API mutations use CSRF cookie (`credentials: 'include'`)
-- JWT stored in httpOnly cookies (not localStorage)
-- Input sanitisation on the Express layer
-- Image uploads validated by Cloudinary (type + size limits on the backend)
+## Security
+
+The rules, who is responsible for what and how to go live are in
+[docs/security](docs/security/SECURITY_ARCHITECTURE.md). In short: the server decides and the website only helps; new code
+takes its input through `shared/validation`, its rule from the module that owns the thing, its limit from
+`infrastructure/rateLimiting/rules.ts`, files through `modules/uploads` and AI through `modules/ai`. The access token is
+kept in memory, the refresh token in an httpOnly cookie, and changes carry a CSRF token.
 
 ---
 

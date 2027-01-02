@@ -1,27 +1,11 @@
 import CityMarketData, { ICityMarketData } from '../infrastructure/models/CityMarketData';
 import { Property } from '../../properties/models';
 import { apiLogger } from '../../../infrastructure/logging/logger';
-import { askForJson, isClaudeConfigured, SITE_JOBS_ACCOUNT } from '../../ai';
+import { askForJson, isClaudeConfigured, readCityFigures, SITE_JOBS_ACCOUNT, type CityFigures } from '../../ai';
 import { recordCityPriceSample } from './cityPriceQuarterService';
 import { CITY_RESEARCH_PRICES, COUNTRY_FALLBACK_RESEARCH } from '../domain/cityResearchPrices';
 import { CITY_METADATA, FEATURED_CITIES } from '../domain/featuredCities';
 import { getAuthoritativePrice } from './authoritativePrice';
-
-interface CityDataFromAi {
-  city: string;
-  country: string;
-  countryCode: string;
-  avgPricePerSqm: number;
-  medianPrice: number;
-  priceGrowthYoY: number;
-  averageDaysOnMarket: number;
-  demandScore: number;
-  rentalYield: number;
-  investmentScore: number;
-  topNeighborhoods: string[];
-  marketTrend: 'rising' | 'stable' | 'declining';
-  highlights: string[];
-}
 
 const CITY_DATA_SCHEMA = {
   type: 'object',
@@ -60,7 +44,7 @@ const CITY_DATA_SCHEMA = {
 /**
  * Rough type-based figures to start a city off with, until the first refresh.
  */
-function generateFallbackCityData(cityInfo: { city: string; country: string; countryCode: string }): CityDataFromAi {
+function generateFallbackCityData(cityInfo: { city: string; country: string; countryCode: string }): CityFigures {
   const metadata = CITY_METADATA[cityInfo.city] || { type: 'regional', tier: 3, neighborhoods: ['Center', 'Downtown', 'Suburb'] };
 
   // Use research-based price as the primary source
@@ -146,10 +130,10 @@ function generateFallbackCityData(cityInfo: { city: string; country: string; cou
  * they have, instead of getting placeholder ones.
  * @param officialData - Optional map of "city,country" to official price data for use as anchors
  */
-async function fetchCityDataFromAi(
+async function fetchCityFigures(
   cities: Array<{ city: string; country: string; countryCode: string }>,
   officialData?: Record<string, { avgPricePerSqm: number; source: string }>,
-): Promise<CityDataFromAi[]> {
+): Promise<CityFigures[]> {
   if (!isClaudeConfigured()) {
     apiLogger.warn('⚠️ ANTHROPIC_API_KEY is not configured. Keeping the market figures already stored.');
     return [];
@@ -189,10 +173,12 @@ Guidelines for avgPricePerSqm (for-sale prices only, NOT rental) — verified 20
 - Highlights should mention key factors (tourism, economy, infrastructure, etc.)`;
 
   try {
-    const { cities: data } = await askForJson<{ cities: CityDataFromAi[] }>(
+    const { cities: answer } = await askForJson<{ cities: unknown }>(
       { feature: 'city market data', account: SITE_JOBS_ACCOUNT, content: prompt },
       CITY_DATA_SCHEMA,
     );
+    // Only the cities asked for, with possible numbers, are believed.
+    const data = readCityFigures(JSON.stringify(answer), cities);
     apiLogger.info(`✅ Fetched market data for ${data.length} cities from Claude`);
     return data;
   } catch (error) {
@@ -281,7 +267,7 @@ export async function updateAllCityMarketData(): Promise<void> {
     apiLogger.info(`📊 Processing batch ${Math.floor(i / BATCH_SIZE) + 1}/${Math.ceil(FEATURED_CITIES.length / BATCH_SIZE)}...`);
 
     try {
-      const aiData = await fetchCityDataFromAi(batch);
+      const aiData = await fetchCityFigures(batch);
 
       for (let j = 0; j < batch.length; j++) {
         const cityInfo = batch[j];

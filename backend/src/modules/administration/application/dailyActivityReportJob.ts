@@ -1,6 +1,7 @@
 import cron from 'node-cron';
 import { activityLogger } from '../../../infrastructure/audit/activityLogger';
 import { emailService } from '../../notifications';
+import { escapeHtml } from '../../../shared/utils/escapeHtml';
 
 /**
  * Daily Activity Report Job
@@ -45,8 +46,8 @@ function generateReportHtml(summary: Awaited<ReturnType<typeof activityLogger.ge
         ${recentCritical.map((event: any) => `
           <tr>
             <td style="padding: 10px; border: 1px solid #ddd;">${new Date(event.createdAt).toLocaleString()}</td>
-            <td style="padding: 10px; border: 1px solid #ddd;">${event.action}</td>
-            <td style="padding: 10px; border: 1px solid #ddd;">${event.userEmail || 'N/A'}</td>
+            <td style="padding: 10px; border: 1px solid #ddd;">${escapeHtml(event.action)}</td>
+            <td style="padding: 10px; border: 1px solid #ddd;">${escapeHtml(event.userEmail || 'N/A')}</td>
           </tr>
         `).join('')}
       </table>

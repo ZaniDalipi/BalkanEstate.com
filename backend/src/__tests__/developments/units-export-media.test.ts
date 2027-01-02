@@ -138,7 +138,7 @@ describe('POST /units/:unitId/floorplan', () => {
     const res = await request(app)
       .post(`${DASH}/${t.devEnc}/units/${other.enc(other.unit._id)}/floorplan`)
       .set(auth(t.ownerToken))
-      .attach('floorplan', Buffer.from('x'), { filename: 'a.png', contentType: 'image/png' });
+      .attach('floorplan', Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), { filename: 'a.png', contentType: 'image/png' });
     expect(res.status).toBe(404);
     expect(media.uploadImage).not.toHaveBeenCalled();
   });

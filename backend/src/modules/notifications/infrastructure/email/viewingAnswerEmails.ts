@@ -145,7 +145,7 @@ export async function sendViewingApproved(this: EmailTransport, params: {
         </table>
       </div>
       <div style="text-align: center; margin: 24px 0;">
-        <a href="${frontendUrl}/property/${params.propertyId}"
+        <a href="${frontendUrl}/property/${escapeHtml(params.propertyId)}"
            style="display: inline-block; background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #ffffff; text-decoration: none; padding: 14px 32px; border-radius: 10px; font-weight: 600; font-size: 15px; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);" class="ec-cta">
           View Property Details
         </a>
@@ -317,7 +317,7 @@ export async function sendViewingRejected(this: EmailTransport, params: {
         </p>
       </div>
       <div style="text-align: center; margin: 24px 0;">
-        <a href="${frontendUrl}/property/${params.propertyId}"
+        <a href="${frontendUrl}/property/${escapeHtml(params.propertyId)}"
            style="display: inline-block; background: linear-gradient(135deg, #0252CD 0%, #0369a1 100%); color: #ffffff; text-decoration: none; padding: 14px 32px; border-radius: 10px; font-weight: 600; font-size: 15px; box-shadow: 0 4px 14px rgba(2, 82, 205, 0.3);" class="ec-cta">
           Try Another Time
         </a>

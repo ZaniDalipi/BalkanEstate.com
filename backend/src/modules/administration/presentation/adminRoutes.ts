@@ -139,7 +139,7 @@ import {
   updateVillaDestination,
   uploadVillaDestinationImage,
 } from '../../market/module';
-import { adBannerUpload, cityShowcaseImageUpload, destinationImageUpload, logoUpload } from './adminUploads';
+import { acceptFile } from '../../uploads';
 import {
   resendProWelcome,
   runMonthlyCouponRefresh,
@@ -280,8 +280,8 @@ router.delete('/site-content/:id', logAdminAction('DELETE_SITE_CONTENT'), delete
 router.get('/site-settings', logAdminAction('VIEW_SITE_SETTINGS'), getSiteSettings);
 router.patch('/site-settings', logAdminAction('UPDATE_SITE_SETTINGS'), updateSiteSettings);
 router.post('/site-settings/reset', logAdminAction('RESET_SITE_SETTINGS'), resetSiteSettings);
-router.post('/site-settings/upload-logo', logAdminAction('UPLOAD_SITE_LOGO'), logoUpload.single('logo'), uploadSiteLogo);
-router.post('/site-settings/upload-email-logo', logAdminAction('UPLOAD_EMAIL_LOGO'), logoUpload.single('logo'), uploadEmailLogo);
+router.post('/site-settings/upload-logo', logAdminAction('UPLOAD_SITE_LOGO'), acceptFile('photo', 'logo'), uploadSiteLogo);
+router.post('/site-settings/upload-email-logo', logAdminAction('UPLOAD_EMAIL_LOGO'), acceptFile('photo', 'logo'), uploadEmailLogo);
 
 // ===== Ad banners =====
 // Banner management, under a neutral path so an ad blocker cannot break the
@@ -291,7 +291,7 @@ for (const base of ['/promo-slots', '/ad-banners']) {
   router.post(base, logAdminAction('CREATE_AD_BANNER'), createAdBanner);
   router.patch(`${base}/:id`, logAdminAction('UPDATE_AD_BANNER'), updateAdBanner);
   router.delete(`${base}/:id`, logAdminAction('DELETE_AD_BANNER'), deleteAdBanner);
-  router.post(`${base}/upload-image`, logAdminAction('UPLOAD_AD_BANNER_IMAGE'), adBannerUpload.single('image'), uploadAdBannerImage);
+  router.post(`${base}/upload-image`, logAdminAction('UPLOAD_AD_BANNER_IMAGE'), acceptFile('photo', 'image'), uploadAdBannerImage);
 }
 
 // ===== System settings and admin alerts =====
@@ -336,7 +336,7 @@ router.post('/villa-destinations', logAdminAction('CREATE_VILLA_DESTINATION'), c
 router.patch('/villa-destinations/:id', logAdminAction('UPDATE_VILLA_DESTINATION'), updateVillaDestination);
 router.delete('/villa-destinations/:id', logAdminAction('DELETE_VILLA_DESTINATION'), deleteVillaDestination);
 router.post('/villa-destinations/import-defaults', logAdminAction('IMPORT_VILLA_DESTINATIONS'), importDefaultVillaDestinations);
-router.post('/villa-destinations/upload-image', logAdminAction('UPLOAD_VILLA_DESTINATION_IMAGE'), destinationImageUpload.single('image'), uploadVillaDestinationImage);
+router.post('/villa-destinations/upload-image', logAdminAction('UPLOAD_VILLA_DESTINATION_IMAGE'), acceptFile('content', 'image'), uploadVillaDestinationImage);
 
 // ===== Home page: city gallery =====
 router.get('/city-showcase', logAdminAction('VIEW_CITY_SHOWCASE'), listCityShowcaseAdmin);
@@ -344,11 +344,11 @@ router.post('/city-showcase', logAdminAction('CREATE_CITY_SHOWCASE'), createCity
 router.patch('/city-showcase/:id', logAdminAction('UPDATE_CITY_SHOWCASE'), updateCityShowcase);
 router.delete('/city-showcase/:id', logAdminAction('DELETE_CITY_SHOWCASE'), deleteCityShowcase);
 router.post('/city-showcase/import-cities', logAdminAction('IMPORT_CITY_SHOWCASE'), importCityShowcase);
-router.post('/city-showcase/upload-image', logAdminAction('UPLOAD_CITY_SHOWCASE_IMAGE'), cityShowcaseImageUpload.single('image'), uploadCityShowcaseImage);
+router.post('/city-showcase/upload-image', logAdminAction('UPLOAD_CITY_SHOWCASE_IMAGE'), acceptFile('content', 'image'), uploadCityShowcaseImage);
 
 // ===== City photos and city names =====
 router.get('/city-photos', logAdminAction('VIEW_CITY_PHOTOS'), listCityPhotos);
-router.post('/city-photos/upload', logAdminAction('UPLOAD_CITY_PHOTO'), cityShowcaseImageUpload.single('image'), uploadCityPhoto);
+router.post('/city-photos/upload', logAdminAction('UPLOAD_CITY_PHOTO'), acceptFile('content', 'image'), uploadCityPhoto);
 router.put('/city-photos', logAdminAction('SET_CITY_PHOTO'), setCityPhoto);
 router.delete('/city-photos', logAdminAction('CLEAR_CITY_PHOTO'), clearCityPhoto);
 router.get('/cities', logAdminAction('VIEW_CITY_DIRECTORY'), listCityDirectory);

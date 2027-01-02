@@ -31,7 +31,7 @@ export const useAgencyCreationDialog = (isOpen: boolean, onClose: () => void, on
   const fields = useDialogFields(isOpen);
   const { formData, setFieldErrors } = fields;
   const logo = useLogoFile({
-    invalidType: t('agents:agencyCreation.validation.logoInvalidType', 'Please upload a JPEG, PNG, WebP, or SVG image'),
+    invalidType: t('agents:agencyCreation.validation.logoInvalidType', 'Please upload a JPEG, PNG or WebP image'),
     tooLarge: t('agents:agencyCreation.validation.logoTooLarge', 'Logo must be under 5MB'),
   }, message => setFieldErrors(prev => ({ ...prev, logo: message })));
   const creation = useDialogCreate(formData, logo.logoFile, onClose, onAgencyCreated);

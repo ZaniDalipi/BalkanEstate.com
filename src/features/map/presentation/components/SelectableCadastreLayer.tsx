@@ -4,7 +4,7 @@ import L from 'leaflet';
 import { getCadastreLayerForLocation, CADASTRE_MIN_ZOOM, type CadastreLayerConfig } from '@/src/shared/map/cadastreLayers';
 import { useLatestRef } from '@/src/shared/hooks/useLatestRef';
 import type { CadastreFeature, CadastreProps } from '../../domain/cadastreParcel';
-import { parcelPopupHtml } from './cadastre/parcelPopupHtml';
+import { parcelPopup } from './cadastre/parcelPopup';
 import { PARCEL_STYLE, SELECTED_PARCEL_STYLE } from './cadastre/parcelStyles';
 import { useCadastreWms } from './cadastre/useCadastreWms';
 import { useWfsParcels } from './cadastre/useWfsParcels';
@@ -83,7 +83,7 @@ export const SelectableCadastreLayer: React.FC<SelectableCadastreLayerProps> = (
       bounds: (layer as L.Polygon).getBounds(),
     });
 
-    layer.bindPopup(parcelPopupHtml(feature)).openPopup();
+    layer.bindPopup(parcelPopup(feature.properties ?? {})).openPopup();
   };
 
   // Called from the parcel layer's handlers and the WFS fallback: always this render's versions.
@@ -118,7 +118,7 @@ export const SelectableCadastreLayer: React.FC<SelectableCadastreLayerProps> = (
         const feature = await lookupWmsParcel(map, currentLayer, e.latlng);
         if (feature) {
           // Create a temporary marker/popup for the selected parcel
-          L.popup().setLatLng(e.latlng).setContent(parcelPopupHtml(feature)).openOn(map);
+          L.popup().setLatLng(e.latlng).setContent(parcelPopup(feature.properties ?? {})).openOn(map);
           setSelectedParcel(feature);
           onParcelSelect?.({ properties: feature.properties, geometry: feature.geometry, clickLatLng: e.latlng });
         }

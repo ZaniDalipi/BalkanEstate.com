@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { adminArticlesApi } from '../../../data/adminArticlesApi';
 import type { ArticleFormStart } from '../../../domain/articleForm';
 import { convertToUploadableImage } from '@/shared/utils/imageConversion';
+import { sanitizeArticleHtml } from '@/src/shared/utils/sanitize';
 
 /**
  * The article body: the visual editor (a contentEditable and the browser's
@@ -24,7 +25,7 @@ export function useArticleEditor(start: ArticleFormStart, setError: (message: st
   const attachEditor = useCallback((el: HTMLDivElement | null) => {
     editorRef.current = el;
     if (el && pendingContentRef.current !== null) {
-      el.innerHTML = pendingContentRef.current;
+      el.innerHTML = sanitizeArticleHtml(pendingContentRef.current);
       pendingContentRef.current = null;
     }
   }, []);
@@ -60,7 +61,7 @@ export function useArticleEditor(start: ArticleFormStart, setError: (message: st
       setHtmlMode(false);
       // The visual editor is not on screen in source mode, so this finds none.
       if (editorRef.current) {
-        editorRef.current.innerHTML = htmlSource;
+        editorRef.current.innerHTML = sanitizeArticleHtml(htmlSource);
         setPreviewContent(htmlSource);
       }
     }

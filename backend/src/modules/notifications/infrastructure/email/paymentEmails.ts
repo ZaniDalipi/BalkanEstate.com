@@ -36,14 +36,14 @@ export async function sendPaymentConfirmation(this: EmailTransport, email: strin
   const html = this.wrapEmailHtml(`
       <div style="max-width: 600px; margin: 0 auto; padding: 20px; background-color: #ffffff;" class="ec-card">
           <h1 style="color: #16a34a;" class="ec-text">Payment Confirmed!</h1>
-          <p class="ec-text">Hi ${userName},</p>
+          <p class="ec-text">Hi ${escapeHtml(userName)},</p>
           <p class="ec-text">Thank you for your payment. Your subscription is now active.</p>
           <div style="background-color: #f3f4f6; padding: 20px; border-radius: 8px; margin: 20px 0;" class="ec-highlight">
             <h3 style="margin-top: 0;" class="ec-text">Payment Details</h3>
-            <p class="ec-text"><strong>Plan:</strong> ${details.planName}</p>
-            <p class="ec-text"><strong>Amount:</strong> ${details.currency}${details.amount.toFixed(2)}</p>
+            <p class="ec-text"><strong>Plan:</strong> ${escapeHtml(details.planName)}</p>
+            <p class="ec-text"><strong>Amount:</strong> ${escapeHtml(details.currency)}${details.amount.toFixed(2)}</p>
             <p class="ec-text"><strong>Valid Until:</strong> ${details.expiresAt.toLocaleDateString()}</p>
-            ${details.transactionId ? `<p class="ec-text"><strong>Transaction ID:</strong> ${details.transactionId}</p>` : ''}
+            ${details.transactionId ? `<p class="ec-text"><strong>Transaction ID:</strong> ${escapeHtml(details.transactionId)}</p>` : ''}
           </div>
           <p class="ec-text">You now have access to all premium features. Enjoy!</p>
           <p style="margin-top: 20px;">
@@ -110,11 +110,11 @@ export async function sendSubscriptionInvoice(this: EmailTransport, email: strin
               <table style="width: 100%; border-collapse: collapse;">
                 <tr>
                   <td style="padding: 8px 0; color: #6b7280;" class="ec-text-muted">Invoice Number:</td>
-                  <td style="padding: 8px 0; text-align: right; font-weight: bold;" class="ec-text">#${details.orderId}</td>
+                  <td style="padding: 8px 0; text-align: right; font-weight: bold;" class="ec-text">#${escapeHtml(details.orderId)}</td>
                 </tr>
                 <tr>
                   <td style="padding: 8px 0; color: #6b7280;" class="ec-text-muted">Plan:</td>
-                  <td style="padding: 8px 0; text-align: right; font-weight: bold;" class="ec-text">${details.planName}</td>
+                  <td style="padding: 8px 0; text-align: right; font-weight: bold;" class="ec-text">${escapeHtml(details.planName)}</td>
                 </tr>
                 <tr>
                   <td style="padding: 8px 0; color: #6b7280;" class="ec-text-muted">Billing Period:</td>
@@ -225,13 +225,13 @@ export async function sendRefundNotification(this: EmailTransport, email: string
   const html = this.wrapEmailHtml(`
       <div style="max-width: 600px; margin: 0 auto; padding: 20px; background-color: #ffffff;" class="ec-card">
           <h1 style="color: #2563eb;" class="ec-text">Refund Processed</h1>
-          <p class="ec-text">Hi ${userName},</p>
+          <p class="ec-text">Hi ${escapeHtml(userName)},</p>
           <p class="ec-text">Your refund has been processed.</p>
           <div style="background-color: #f3f4f6; padding: 20px; border-radius: 8px; margin: 20px 0;" class="ec-highlight">
             <h3 style="margin-top: 0;" class="ec-text">Refund Details</h3>
-            <p class="ec-text"><strong>Amount:</strong> ${details.currency}${details.amount.toFixed(2)}</p>
-            ${details.reason ? `<p class="ec-text"><strong>Reason:</strong> ${details.reason}</p>` : ''}
-            ${details.transactionId ? `<p class="ec-text"><strong>Transaction ID:</strong> ${details.transactionId}</p>` : ''}
+            <p class="ec-text"><strong>Amount:</strong> ${escapeHtml(details.currency)}${details.amount.toFixed(2)}</p>
+            ${details.reason ? `<p class="ec-text"><strong>Reason:</strong> ${escapeHtml(details.reason)}</p>` : ''}
+            ${details.transactionId ? `<p class="ec-text"><strong>Transaction ID:</strong> ${escapeHtml(details.transactionId)}</p>` : ''}
           </div>
           <p class="ec-text">The refund should appear in your account within 5-10 business days, depending on your payment method.</p>
           <p class="ec-text-muted">If you have any questions, please contact our support team.</p>

@@ -30,8 +30,8 @@ export async function sendSubscriptionCancelled(this: EmailTransport, email: str
   const html = this.wrapEmailHtml(`
       <div style="max-width: 600px; margin: 0 auto; padding: 20px; background-color: #ffffff;" class="ec-card">
           <h1 style="color: #dc2626;" class="ec-text">Subscription Cancelled</h1>
-          <p class="ec-text">Hi ${userName},</p>
-          <p class="ec-text">We're sorry to see you go. Your <strong>${details.planName}</strong> subscription has been cancelled.</p>
+          <p class="ec-text">Hi ${escapeHtml(userName)},</p>
+          <p class="ec-text">We're sorry to see you go. Your <strong>${escapeHtml(details.planName)}</strong> subscription has been cancelled.</p>
           <p class="ec-text">You'll continue to have access to premium features until <strong>${details.expiresAt.toLocaleDateString()}</strong>.</p>
           <p class="ec-text">Changed your mind? You can resubscribe anytime to regain access to:</p>
           <ul class="ec-text">

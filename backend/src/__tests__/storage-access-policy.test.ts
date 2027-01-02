@@ -37,9 +37,6 @@ import {
 // The users are created once in beforeAll and shared by every test.
 process.env.KEEP_TEST_DATA = 'true';
 
-// Mock Cloudinary to avoid real API calls
-
-
 describe('Storage Access Policy', () => {
   let app: Express;
   let userA: any;
@@ -630,7 +627,7 @@ describe('Storage Access Policy', () => {
       expect(res.body.url).toBe('https://example.com/rt');
     });
 
-    it('should default to "image" for invalid resourceType', async () => {
+    it('should not let an unknown resourceType change the address', async () => {
       const res = await request(app)
         .get(
           '/api/files/signed-url/rt-test/file1?resourceType=MALICIOUS_VALUE'

@@ -1,6 +1,7 @@
 import type Anthropic from '@anthropic-ai/sdk';
 import sharp from 'sharp';
 import { apiLogger } from '../../../infrastructure/logging/logger';
+import { MAX_INPUT_PIXELS } from '../../media';
 
 /**
  * Long edge of the photos sent to Claude. Plenty to recognise a room and its
@@ -11,7 +12,7 @@ import { apiLogger } from '../../../infrastructure/logging/logger';
 const MAX_EDGE = 1024;
 
 const toBlock = async (photo: Buffer): Promise<Anthropic.ImageBlockParam> => {
-  const jpeg = await sharp(photo)
+  const jpeg = await sharp(photo, { limitInputPixels: MAX_INPUT_PIXELS })
     .rotate() // phones store the orientation in EXIF, which the resize would drop
     .resize(MAX_EDGE, MAX_EDGE, { fit: 'inside', withoutEnlargement: true })
     .flatten({ background: '#ffffff' })

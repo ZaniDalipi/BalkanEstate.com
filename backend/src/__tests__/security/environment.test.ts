@@ -2,6 +2,7 @@ process.env.SKIP_TEST_DB = 'true';
 
 import fs from 'fs';
 import path from 'path';
+import { renderEnvExample } from '../../config/environment/example';
 import { checkEnvironment, ENV_VARIABLES } from '../../config/environment';
 import { validateEnvironment } from '../../middleware/security';
 
@@ -41,6 +42,12 @@ describe('environment', () => {
 
   it('refuses a server secret copied into the public website settings', () => {
     expect(checkEnvironment({ ...complete(), VITE_GEMINI_API_KEY: 'x' }).errors[0]).toContain('VITE_GEMINI_API_KEY');
+  });
+
+  it('keeps .env.example equal to the list, without values', () => {
+    const file = fs.readFileSync(path.join(__dirname, '../../../.env.example'), 'utf8');
+    expect(file).toBe(renderEnvExample()); // Out of date? npm run env:example
+    for (const line of file.split('\n')) expect(line).toMatch(/^(#.*|[A-Z0-9_]+=)?$/);
   });
 
   it('knows every variable the server code reads', () => {

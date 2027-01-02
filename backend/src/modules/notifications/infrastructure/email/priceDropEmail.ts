@@ -48,8 +48,8 @@ export async function sendPriceDropAlert(this: EmailTransport, params: {
     : `Save €${priceDiff.toLocaleString()}`;
   const subHeadlineColor = isIncrease ? '#fde68a' : '#fecaca';
   const introText = isIncrease
-    ? `Heads up, <strong>${params.recipientName}</strong>! A property you saved just went up in price:`
-    : `Great news, <strong>${params.recipientName}</strong>! A property you saved just became more affordable:`;
+    ? `Heads up, <strong>${escapeHtml(params.recipientName)}</strong>! A property you saved just went up in price:`
+    : `Great news, <strong>${escapeHtml(params.recipientName)}</strong>! A property you saved just became more affordable:`;
   const priceBoxBg = isIncrease
     ? 'linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%)'
     : 'linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%)';
@@ -206,7 +206,7 @@ export async function sendPriceDropAlert(this: EmailTransport, params: {
 <body style="margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f3f4f6; -webkit-font-smoothing: antialiased;" class="ec-body">
   <!-- Preview text -->
   <div style="display: none; max-height: 0; overflow: hidden;">
-    ${isIncrease ? `Price up ${params.property.percentageDrop}%!` : `Save €${priceDiff.toLocaleString()}!`} ${params.property.title} - now €${params.property.newPrice.toLocaleString()}
+    ${isIncrease ? `Price up ${params.property.percentageDrop}%!` : `Save €${priceDiff.toLocaleString()}!`} ${escapeHtml(params.property.title)} - now €${params.property.newPrice.toLocaleString()}
   </div>
 
   <div style="max-width: 500px; margin: 0 auto; background-color: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);">
@@ -226,10 +226,10 @@ export async function sendPriceDropAlert(this: EmailTransport, params: {
 
       <!-- Property Card -->
       <div style="border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);">
-        ${params.property.imageUrl ? `<img src="${params.property.imageUrl}" alt="${params.property.title}" style="width: 100%; height: 180px; object-fit: cover;">` : '<div style="width: 100%; height: 120px; background: linear-gradient(135deg, #fef2f2 0%, #fecaca 100%); display: flex; align-items: center; justify-content: center;"><span style="font-size: 48px;">🏠</span></div>'}
+        ${params.property.imageUrl ? `<img src="${sanitizeUrlForHtml(params.property.imageUrl)}" alt="${escapeHtml(params.property.title)}" style="width: 100%; height: 180px; object-fit: cover;">` : '<div style="width: 100%; height: 120px; background: linear-gradient(135deg, #fef2f2 0%, #fecaca 100%); display: flex; align-items: center; justify-content: center;"><span style="font-size: 48px;">🏠</span></div>'}
         <div style="padding: 16px;">
-          <div style="font-weight: 700; color: #1f2937; font-size: 17px; margin-bottom: 6px;">${params.property.title}</div>
-          <div style="font-size: 13px; color: #6b7280; margin-bottom: 16px;" class="ec-text-muted">📍 ${params.property.address}, ${params.property.city}</div>
+          <div style="font-weight: 700; color: #1f2937; font-size: 17px; margin-bottom: 6px;">${escapeHtml(params.property.title)}</div>
+          <div style="font-size: 13px; color: #6b7280; margin-bottom: 16px;" class="ec-text-muted">📍 ${escapeHtml(params.property.address)}, ${escapeHtml(params.property.city)}</div>
 
           <!-- Price comparison -->
           <div style="background: ${priceBoxBg}; border-radius: 10px; padding: 16px; margin-bottom: 16px;">
@@ -276,7 +276,7 @@ export async function sendPriceDropAlert(this: EmailTransport, params: {
       </div>
 
       <!-- CTA -->
-      <a href="${frontendUrl}/property/${params.property.id}"
+      <a href="${frontendUrl}/property/${escapeHtml(params.property.id)}"
          style="display: block; background: ${ctaGradient}; color: #ffffff; text-decoration: none; padding: 16px; border-radius: 10px; font-weight: 600; font-size: 16px; text-align: center; box-shadow: ${ctaShadow};" class="ec-cta">
         ${ctaText}
       </a>

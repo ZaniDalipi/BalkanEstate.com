@@ -7,6 +7,7 @@ import { useEffect } from 'react';
 import L from 'leaflet';
 import { followZoom, pinFollow, popupAddress } from '../../../domain/mapPicker';
 import { useLatestRef } from '@/src/shared/hooks/useLatestRef';
+import { sanitizeAttribute } from '@/src/shared/utils/sanitize';
 
 interface Options {
     mapRef: React.MutableRefObject<L.Map | null>;
@@ -41,7 +42,7 @@ export const usePinFollow = ({ mapRef, markerRef, lat, lng, zoom, address, isDra
             map.setView(newLatLng, map.getZoom(), { animate: false });
         }
 
-        marker.setPopupContent(`<b>${tRef.current('search:map.dragToAdjust')}</b><br>${popupAddress(address)}`);
+        marker.setPopupContent(`<b>${tRef.current('search:map.dragToAdjust')}</b><br>${sanitizeAttribute(popupAddress(address))}`);
 
         // Open popup after animation (no resize needed)
         setTimeout(() => {

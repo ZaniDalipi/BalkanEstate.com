@@ -1,9 +1,8 @@
+import { limiterFor } from '../../../infrastructure/rateLimiting';
 import express from 'express';
-import multer from 'multer';
 import { protect } from '../../../middleware/auth';
 import { checkAdminRole } from '../../../middleware/adminAuth';
-import { mutationRateLimiter, uploadRateLimiter } from '../../../middleware/security';
-import { withUploadErrors } from '../../../middleware/uploadErrors';
+import { acceptFile, acceptFiles } from '../../uploads';
 import {
   developmentAuth,
   requireDevelopmentPermission,
@@ -66,41 +65,9 @@ import { deleteGalleryPhoto, reorderGalleryPhotos, uploadGalleryPhotos } from '.
 
 const router = express.Router();
 
-const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
-/** A single-image upload whose errors become clear 4xx responses (withUploadErrors). */
 const MAX_GALLERY_FILES = 10;
-const galleryImages = (field: string) =>
-  withUploadErrors(uploadMany.array(field, MAX_GALLERY_FILES), {
-    field,
-    maxFiles: MAX_GALLERY_FILES,
-    maxFileSizeBytes: MAX_IMAGE_BYTES,
-  });
-
-const singleImage = (field: string) =>
-  withUploadErrors(upload.single(field), { field, maxFiles: 1, maxFileSizeBytes: MAX_IMAGE_BYTES });
-
-// In-memory upload for cover, scene and floorplan images (handed to the media
-// service as a buffer). Raster formats only: SVG is refused because an uploaded
-// SVG can carry script. The media service still decodes every file, so a
-// mislabelled non-image fails there too.
-const ACCEPTED_IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/avif']);
-const upload = multer({
-  storage: multer.memoryStorage(),
-  limits: { fileSize: MAX_IMAGE_BYTES, files: 1 }, // 10 MB, one file
-  fileFilter: (_req, file, cb) => {
-    if (ACCEPTED_IMAGE_TYPES.has(file.mimetype)) cb(null, true);
-    else cb(Object.assign(new Error('Only JPG, PNG, WebP or AVIF images are accepted'), { code: 'IMAGE_TYPE' }));
-  },
-});
-// Same rules, several files at once (unit gallery).
-const uploadMany = multer({
-  storage: multer.memoryStorage(),
-  limits: { fileSize: MAX_IMAGE_BYTES, files: 10 },
-  fileFilter: (_req, file, cb) => {
-    if (ACCEPTED_IMAGE_TYPES.has(file.mimetype)) cb(null, true);
-    else cb(Object.assign(new Error('Only JPG, PNG, WebP or AVIF images are accepted'), { code: 'IMAGE_TYPE' }));
-  },
-});
+const galleryImages = (field: string) => acceptFiles('residence', field, MAX_GALLERY_FILES);
+const singleImage = (field: string) => acceptFile('residence', field);
 
 /**
  * Authored (dashboard) development routes.
@@ -140,17 +107,16 @@ router.post(
 router.post(
   '/:developmentId/gallery',
   protect,
-  uploadRateLimiter,
   developmentAuth,
   requireDevelopmentPermission('media.upload'),
   galleryImages('images'),
   uploadGalleryPhotos
 );
-router.patch('/:developmentId/gallery/order', protect, mutationRateLimiter, developmentAuth, requireDevelopmentPermission('media.upload'), reorderGalleryPhotos);
-router.delete('/:developmentId/gallery/:index', protect, mutationRateLimiter, developmentAuth, requireDevelopmentPermission('media.upload'), deleteGalleryPhoto);
+router.patch('/:developmentId/gallery/order', protect, limiterFor('write'), developmentAuth, requireDevelopmentPermission('media.upload'), reorderGalleryPhotos);
+router.delete('/:developmentId/gallery/:index', protect, limiterFor('write'), developmentAuth, requireDevelopmentPermission('media.upload'), deleteGalleryPhoto);
 router.delete('/:developmentId/builder/:kind', protect, developmentAuth, requireDevelopmentPermission('media.upload'), deleteBuilderImage);
 // The builder's company in the Business Directory (only a business the user owns).
-router.put('/:developmentId/builder/business', protect, mutationRateLimiter, developmentAuth, requireDevelopmentPermission('project.edit'), linkBuilderBusinessHandler);
+router.put('/:developmentId/builder/business', protect, limiterFor('write'), developmentAuth, requireDevelopmentPermission('project.edit'), linkBuilderBusinessHandler);
 router.patch(
   '/:developmentId',
   protect,
@@ -171,7 +137,7 @@ router.get('/:developmentId/billing', protect, developmentAuth, getBilling);
 router.post(
   '/:developmentId/billing/checkout',
   protect,
-  mutationRateLimiter,
+  limiterFor('write'),
   developmentAuth,
   requireDevelopmentPermission('ownership.transfer'),
   checkoutBilling
@@ -204,7 +170,7 @@ router.post(
 router.patch(
   '/:developmentId/buildings/:buildingId',
   protect,
-  mutationRateLimiter,
+  limiterFor('write'),
   developmentAuth,
   requireDevelopmentPermission('building.manage'),
   updateBuilding
@@ -212,7 +178,7 @@ router.patch(
 router.patch(
   '/:developmentId/floors/:floorId',
   protect,
-  mutationRateLimiter,
+  limiterFor('write'),
   developmentAuth,
   requireDevelopmentPermission('floor.manage'),
   updateFloor
@@ -221,7 +187,7 @@ router.patch(
 router.post(
   '/:developmentId/buildings/:buildingId/entrances',
   protect,
-  mutationRateLimiter,
+  limiterFor('write'),
   developmentAuth,
   requireDevelopmentPermission('building.manage'),
   addEntrance
@@ -229,7 +195,7 @@ router.post(
 router.patch(
   '/:developmentId/entrances/:entranceId',
   protect,
-  mutationRateLimiter,
+  limiterFor('write'),
   developmentAuth,
   requireDevelopmentPermission('building.manage'),
   editEntrance
@@ -237,7 +203,7 @@ router.patch(
 router.delete(
   '/:developmentId/entrances/:entranceId',
   protect,
-  mutationRateLimiter,
+  limiterFor('write'),
   developmentAuth,
   requireDevelopmentPermission('building.manage'),
   removeEntrance
@@ -252,7 +218,7 @@ router.get(
 router.delete(
   '/:developmentId/buildings/:buildingId',
   protect,
-  mutationRateLimiter,
+  limiterFor('write'),
   developmentAuth,
   requireDevelopmentPermission('building.manage'),
   deleteStructureHandler('building')
@@ -267,7 +233,7 @@ router.get(
 router.delete(
   '/:developmentId/floors/:floorId',
   protect,
-  mutationRateLimiter,
+  limiterFor('write'),
   developmentAuth,
   requireDevelopmentPermission('floor.manage'),
   deleteStructureHandler('floor')
@@ -284,13 +250,13 @@ router.get('/:developmentId/units', protect, developmentAuth, getUnits);
 router.get('/:developmentId/units/export.csv', protect, developmentAuth, exportUnitsCsv);
 router.get('/:developmentId/units/facets', protect, developmentAuth, unitFacets);
 // Spreadsheet import: permissions are checked per what the file creates/changes.
-router.post('/:developmentId/units/import', protect, mutationRateLimiter, developmentAuth, importUnitsHandler);
+router.post('/:developmentId/units/import', protect, limiterFor('write'), developmentAuth, importUnitsHandler);
 // Bulk edits: the handler requires availability.change and/or unit.manage
 // depending on which fields the request changes (field-level authz).
 router.post(
   '/:developmentId/units/bulk',
   protect,
-  mutationRateLimiter,
+  limiterFor('write'),
   developmentAuth,
   bulkUpdateUnits
 );
@@ -299,14 +265,14 @@ router.post(
 router.patch(
   '/:developmentId/units/:unitId',
   protect,
-  mutationRateLimiter,
+  limiterFor('write'),
   developmentAuth,
   updateUnit
 );
 router.delete(
   '/:developmentId/units/:unitId',
   protect,
-  mutationRateLimiter,
+  limiterFor('write'),
   developmentAuth,
   requireDevelopmentPermission('unit.manage'),
   deleteUnit
@@ -314,7 +280,6 @@ router.delete(
 router.post(
   '/:developmentId/units/:unitId/floorplan',
   protect,
-  uploadRateLimiter,
   developmentAuth,
   requireDevelopmentPermission('media.upload'),
   singleImage('floorplan'),
@@ -323,7 +288,7 @@ router.post(
 router.delete(
   '/:developmentId/units/:unitId/floorplan',
   protect,
-  mutationRateLimiter,
+  limiterFor('write'),
   developmentAuth,
   requireDevelopmentPermission('unit.manage'),
   deleteUnitFloorplan
@@ -331,7 +296,6 @@ router.delete(
 router.post(
   '/:developmentId/units/:unitId/gallery',
   protect,
-  uploadRateLimiter,
   developmentAuth,
   requireDevelopmentPermission('media.upload'),
   galleryImages('images'),
@@ -340,7 +304,7 @@ router.post(
 router.patch(
   '/:developmentId/units/:unitId/gallery/spots',
   protect,
-  mutationRateLimiter,
+  limiterFor('write'),
   developmentAuth,
   requireDevelopmentPermission('media.upload'),
   updateUnitGallerySpots
@@ -348,7 +312,7 @@ router.patch(
 router.patch(
   '/:developmentId/units/:unitId/gallery/order',
   protect,
-  mutationRateLimiter,
+  limiterFor('write'),
   developmentAuth,
   requireDevelopmentPermission('media.upload'),
   reorderUnitGallery
@@ -356,7 +320,7 @@ router.patch(
 router.delete(
   '/:developmentId/units/:unitId/gallery/:index',
   protect,
-  mutationRateLimiter,
+  limiterFor('write'),
   developmentAuth,
   requireDevelopmentPermission('unit.manage'),
   deleteUnitGalleryImage
@@ -430,7 +394,6 @@ router.get('/:developmentId/scenes', protect, developmentAuth, listScenes);
 router.post(
   '/:developmentId/scenes',
   protect,
-  uploadRateLimiter,
   developmentAuth,
   requireDevelopmentPermission('scene.edit'),
   singleImage('image'),
@@ -440,7 +403,7 @@ router.get('/:developmentId/scenes/:sceneId', protect, developmentAuth, getScene
 router.patch(
   '/:developmentId/scenes/:sceneId',
   protect,
-  mutationRateLimiter,
+  limiterFor('write'),
   developmentAuth,
   requireDevelopmentPermission('scene.edit'),
   updateSceneMeta
@@ -448,7 +411,7 @@ router.patch(
 router.patch(
   '/:developmentId/scenes/:sceneId/draft',
   protect,
-  mutationRateLimiter,
+  limiterFor('write'),
   developmentAuth,
   requireDevelopmentPermission('scene.edit'),
   saveDraft
@@ -456,7 +419,7 @@ router.patch(
 router.post(
   '/:developmentId/scenes/:sceneId/publish',
   protect,
-  mutationRateLimiter,
+  limiterFor('write'),
   developmentAuth,
   requireDevelopmentPermission('publish'),
   publishScene
@@ -464,7 +427,7 @@ router.post(
 router.post(
   '/:developmentId/scenes/:sceneId/unpublish',
   protect,
-  mutationRateLimiter,
+  limiterFor('write'),
   developmentAuth,
   requireDevelopmentPermission('publish'),
   unpublishScene

@@ -1,6 +1,7 @@
 import { escapeHtml } from '../../domain/emailHtml';
 import { getActiveEmailConfig, renderEmailWithSiteSettings } from '../emailTemplateRenderer';
 import type { EmailTransport } from './emailTransport';
+import { sanitizeUrlForHtml } from '../../domain/emailHtml';
 
 /**
  * Send subscription renewal reminder (for non-auto-renewing subscriptions)
@@ -30,8 +31,8 @@ export async function sendSubscriptionRenewalReminder(this: EmailTransport, emai
   const html = this.wrapEmailHtml(`
       <div style="max-width: 600px; margin: 0 auto; padding: 20px; background-color: #ffffff;" class="ec-card">
           <h1 style="color: #2563eb;" class="ec-text">Subscription Expiring Soon</h1>
-          <p class="ec-text">Hi ${userName},</p>
-          <p class="ec-text">Your <strong>${planName}</strong> subscription will expire on <strong>${expiryDate.toLocaleDateString()}</strong>.</p>
+          <p class="ec-text">Hi ${escapeHtml(userName)},</p>
+          <p class="ec-text">Your <strong>${escapeHtml(planName)}</strong> subscription will expire on <strong>${expiryDate.toLocaleDateString()}</strong>.</p>
           <p class="ec-text">Don't lose access to your premium features! Renew your subscription to continue enjoying:</p>
           <ul class="ec-text">
             <li>Unlimited saved searches</li>
@@ -89,9 +90,9 @@ export async function sendAutoRenewalReminder(this: EmailTransport, email: strin
             </div>
 
             <!-- Main Content -->
-            <p style="color: #374151;" class="ec-text">Hi ${userName},</p>
+            <p style="color: #374151;" class="ec-text">Hi ${escapeHtml(userName)},</p>
             <p style="color: #374151;" class="ec-text">
-              This is a friendly reminder that your <strong>${planName}</strong> subscription will automatically renew on <strong>${formattedDate}</strong>.
+              This is a friendly reminder that your <strong>${escapeHtml(planName)}</strong> subscription will automatically renew on <strong>${formattedDate}</strong>.
             </p>
 
             <!-- Info Box -->
@@ -182,14 +183,14 @@ export async function sendRenewalReminderEmail(this: EmailTransport, params: {
 
       <p>During the grace period your subscription remains fully active. Complete your renewal before it ends to avoid any interruption to your service.</p>
 
-      <a href="${params.renewalUrl}" class="cta-button">Renew My Subscription</a>
+      <a href="${sanitizeUrlForHtml(params.renewalUrl)}" class="cta-button">Renew My Subscription</a>
 
       <p style="color: #6b7280; font-size: 14px; text-align: center;">
         If you no longer wish to continue, you can turn off auto-renewal in your account settings.
       </p>
     </div>
     <div class="footer">
-      <p>© ${currentYear} BalkanEstateAI · <a href="${params.renewalUrl}" style="color: #9ca3af;">Manage Subscription</a></p>
+      <p>© ${currentYear} BalkanEstateAI · <a href="${sanitizeUrlForHtml(params.renewalUrl)}" style="color: #9ca3af;">Manage Subscription</a></p>
     </div>
   </div>
 </body>

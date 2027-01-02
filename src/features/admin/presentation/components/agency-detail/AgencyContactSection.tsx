@@ -1,6 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Agency } from '@/src/shared/types/models';
+import { externalHref } from '@/src/shared/utils/externalUrl';
 
 /** The agency window: contact details and location. */
 const AgencyContactSection: React.FC<{ viewingAgency: Agency }> = ({ viewingAgency }) => {
@@ -23,7 +24,7 @@ const AgencyContactSection: React.FC<{ viewingAgency: Agency }> = ({ viewingAgen
             <label className="block text-sm font-medium text-gray-700 mb-1">{t('admin:agencyManager.website')}</label>
             <div className="text-gray-900">
               {viewingAgency.website ? (
-                <a href={viewingAgency.website} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
+                <a href={externalHref(viewingAgency.website)} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
                   {viewingAgency.website}
                 </a>
               ) : '-'}

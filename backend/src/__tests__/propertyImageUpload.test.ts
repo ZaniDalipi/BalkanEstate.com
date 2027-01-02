@@ -1,3 +1,16 @@
+/** Photos for a listing, sent through the real routes into an in-memory bucket. */
+jest.mock('@aws-sdk/client-s3', () => {
+  class Command { constructor(public input: unknown) {} }
+  return {
+    S3Client: class { async send() { return {}; } },
+    PutObjectCommand: Command, DeleteObjectsCommand: Command, CopyObjectCommand: Command, GetObjectCommand: Command,
+  };
+});
+Object.assign(process.env, {
+  R2_ACCOUNT_ID: 'acct', R2_ACCESS_KEY_ID: 'key', R2_SECRET_ACCESS_KEY: 'fixture',
+  R2_BUCKET: 'media', R2_PRIVATE_BUCKET: 'media-private', R2_PUBLIC_URL: 'https://media.example.com',
+});
+
 import request from 'supertest';
 import express, { Express } from 'express';
 import sharp from 'sharp';
@@ -167,10 +180,10 @@ describe('Property Image Upload', () => {
         yearBuilt: 2021,
         parking: 2,
         description: 'Beautiful property with great views',
-        imageUrl: 'https://res.cloudinary.com/test/image/test.jpg',
+        imageUrl: 'https://media.example.com/test/test.jpg',
         images: [
           {
-            url: 'https://res.cloudinary.com/test/image/test1.jpg',
+            url: 'https://media.example.com/test/test1.jpg',
             publicId: 'balkan-estate/properties/user-123/listing-456/img1',
             tag: 'exterior',
           },
@@ -201,7 +214,7 @@ describe('Property Image Upload', () => {
       expect(savedProperty!.createdByName).toBe(testUser.name);
       expect(savedProperty!.createdByEmail).toBe(testUser.email);
       expect(savedProperty!.images.length).toBe(1);
-      expect(savedProperty!.images[0].url).toContain('cloudinary.com');
+      expect(savedProperty!.images[0].url).toContain('https://media.example.com/');
       expect(savedProperty!.images[0].publicId).toBeTruthy();
     });
 

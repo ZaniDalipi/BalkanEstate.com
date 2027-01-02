@@ -42,7 +42,7 @@ export const useCreateAgencyForm = () => {
   const [currentStep, setCurrentStep] = useState(draft.restored?.currentStep ?? 1);
   const fields = useAgencyFormFields(draft.restored?.formData);
   const logo = useLogoFile({
-    invalidType: t('create.errors.logoInvalidType', 'Please upload a JPEG, PNG, WebP, or SVG image'),
+    invalidType: t('create.errors.logoInvalidType', 'Please upload a JPEG, PNG or WebP image'),
     tooLarge: t('create.errors.logoTooLarge', 'Logo must be under 5MB'),
   }, setError);
   const { formData } = fields;

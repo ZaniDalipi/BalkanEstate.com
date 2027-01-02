@@ -23,3 +23,5 @@ export { originalMediaUrl, originalR2PhotoUrl } from './domain/mediaUrl';
 export { ImageProxyError, fetchExternalImage, getProxiedImage } from './infrastructure/imageProxyService';
 export { storeImage, storedUrlFor } from './infrastructure/r2MediaStore';
 export { isStoredMessagePhoto } from './application/storedAssets';
+export { uploadDocument, type StoredDocument } from './application/documentUpload';
+export { MAX_INPUT_PIXELS } from './infrastructure/imageVariants';

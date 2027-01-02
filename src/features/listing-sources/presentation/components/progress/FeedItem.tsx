@@ -1,6 +1,7 @@
 import React, { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ProcessedItem } from '../../../domain/ingestProgress';
+import { externalHref } from '@/src/shared/utils/externalUrl';
 
 const BADGE_CLS: Record<ProcessedItem['status'], string> = {
   imported: 'bg-emerald-100 text-emerald-700 ring-emerald-200',
@@ -27,7 +28,7 @@ const FeedItem: React.FC<{ item: ProcessedItem; isFirst: boolean }> = memo(({ it
       <div className="min-w-0 flex-1">
         <p className="text-sm text-gray-800 font-medium truncate leading-tight">{item.title || item.id}</p>
         {item.url && (
-          <a href={item.url} target="_blank" rel="noopener noreferrer nofollow"
+          <a href={externalHref(item.url)} target="_blank" rel="noopener noreferrer nofollow"
              className="text-[11px] text-gray-400 hover:text-blue-500 truncate block transition-colors"
              onClick={e => e.stopPropagation()}>
             {item.url}

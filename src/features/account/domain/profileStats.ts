@@ -1,3 +1,4 @@
+import { csvCell } from '@/src/shared/utils/csv';
 /** The statistics tab: the seller's numbers, their sales history, its filters and its CSV. */
 
 export interface UserStats {
@@ -144,13 +145,13 @@ export const summarizeSales = (sales: SaleRecord[]): SalesSummary => {
 
 const CSV_HEADERS = ['Title', 'Address', 'City', 'Country', 'Type', 'Beds', 'Baths', 'Sqft', 'Sale Price', 'Days on Market', 'Sold Date'];
 
-/** The sales as CSV, every cell quoted; dates in the browser's short format. */
+/** The sales as CSV (cells escaped and guarded against spreadsheet formulas); dates in the browser's short format. */
 export const salesCsv = (sales: SaleRecord[]): string => [
   CSV_HEADERS.join(','),
   ...sales.map(s => [
     s.propertyTitle || '', s.propertyAddress, s.propertyCity, s.propertyCountry, s.propertyType,
     s.beds || '', s.baths || '', s.sqft || '', s.salePrice, s.daysOnMarket, new Date(s.soldAt).toLocaleDateString(),
-  ].map(cell => `"${cell}"`).join(',')),
+  ].map(csvCell).join(',')),
 ].join('\n');
 
 /** "sales_history_2026-03-10.csv". */

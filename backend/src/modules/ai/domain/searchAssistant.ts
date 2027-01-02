@@ -1,9 +1,8 @@
 import { AI_SEARCH_FIELDS, AI_SEARCH_RULES, sanitizeAiSearchQuery, type AiSearchQuery } from './searchQuery';
 
-export interface ChatMessage {
-  sender: string;
-  text: string;
-}
+import type { ChatMessage, ListingBrief } from './chatInput';
+
+export type { ChatMessage } from './chatInput';
 
 export interface AiChatResponse {
   responseMessage: string;
@@ -129,24 +128,15 @@ ${AI_SEARCH_FIELDS}
           "isFinalQuery": true
         }`;
 
-const CONTEXT_FIELDS = [
-  'id', 'price', 'city', 'country', 'beds', 'baths', 'livingRooms', 'sqft', 'propertyType', 'floorNumber',
-  'amenities', 'specialFeatures',
-] as const;
-const MAX_CONTEXT_PROPERTIES = 15;
+const MAX_REPLY_LENGTH = 2_000;
 
 /** The part that is new each time: some listings for context, and the conversation so far. */
-export const chatPrompt = (history: ChatMessage[], properties: Record<string, unknown>[]): string => {
-  const sample = properties
-    .slice(0, MAX_CONTEXT_PROPERTIES)
-    .map((property) => Object.fromEntries(CONTEXT_FIELDS.map((field) => [field, property[field]])));
-
-  return `**Available Properties Context (sample of ${properties.length}):**
-${JSON.stringify(sample)}
+export const chatPrompt = (history: ChatMessage[], listings: ListingBrief[]): string =>
+  `**Available Properties Context (sample of ${listings.length}):**
+${JSON.stringify(listings)}
 ---
 **Conversation History:**
 ${history.map(({ sender, text }) => `${sender}: ${text}`).join('\n')}`;
-};
 
 const NOT_UNDERSTOOD: AiChatResponse = {
   responseMessage: "I'm having a little trouble understanding. Could you please rephrase your request, or try using the manual filters?",
@@ -160,11 +150,11 @@ export const readChatReply = (reply: string): AiChatResponse => {
     // Tolerates a code fence or a stray sentence around the object.
     const raw: unknown = JSON.parse(reply.slice(reply.indexOf('{'), reply.lastIndexOf('}') + 1));
     const { responseMessage, searchQuery, isFinalQuery } = raw as Record<string, unknown>;
-    if (typeof responseMessage !== 'string' || !responseMessage) return NOT_UNDERSTOOD;
+    if (typeof responseMessage !== 'string' || !responseMessage.trim()) return NOT_UNDERSTOOD;
 
     const final = isFinalQuery === true;
     // Only well-formed, known criteria reach the client as filters.
-    return { responseMessage, searchQuery: sanitizeAiSearchQuery(searchQuery) ?? (final ? {} : null), isFinalQuery: final };
+    return { responseMessage: responseMessage.trim().slice(0, MAX_REPLY_LENGTH), searchQuery: sanitizeAiSearchQuery(searchQuery) ?? (final ? {} : null), isFinalQuery: final };
   } catch {
     return NOT_UNDERSTOOD;
   }

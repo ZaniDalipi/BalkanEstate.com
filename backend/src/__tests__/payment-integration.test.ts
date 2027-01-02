@@ -13,7 +13,6 @@ import {
   TEST_USERS,
   TEST_PRODUCTS,
   TEST_PAYMENT_REQUESTS,
-  createMockUser,
 } from './fixtures/payment-fixtures';
 import { csrfHeaders } from './setup';
 

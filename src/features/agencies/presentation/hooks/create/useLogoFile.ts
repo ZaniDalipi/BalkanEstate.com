@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { convertToUploadableImage } from '@/src/shared/utils/imageConversion';
 
 const MAX_LOGO_SIZE = 5 * 1024 * 1024;
-const ACCEPTED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/svg+xml'];
+const ACCEPTED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 
 /**
  * An agency logo chosen in a form: HEIC/HEIF photos are converted to JPEG,

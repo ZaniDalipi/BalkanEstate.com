@@ -32,3 +32,4 @@ export { listingQuery } from './presentation/listingQuery';
 export { getProperties } from './presentation/listingsController';
 export { getMapClusters } from './presentation/mapClustersController';
 export { visibleListing } from './presentation/visibleListing';
+export { respondIfValidationError } from './presentation/propertyValidation';

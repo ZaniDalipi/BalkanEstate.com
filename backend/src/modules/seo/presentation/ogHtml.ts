@@ -12,3 +12,8 @@ export function escapeHtml(text: string): string {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
 }
+
+/** A text inside a <script>: no "<" can close the tag early. */
+export function scriptString(text: string): string {
+  return JSON.stringify(text).replace(/</g, '\\u003c');
+}

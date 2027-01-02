@@ -17,31 +17,16 @@ dist-ssr
 .next
 out
 
-# Environment variables (keep .example files)
+# Environment variables: only the examples, which hold names and no values
 .env
-.env.example
-.env.local
-.env.development
-.env.staging
-.env.production
-.env.*.local
-backend/.env
-backend/.env.local
-backend/.env.development
-backend/.env.staging
-backend/.env.production
-backend/.env.secrets
+.env.*
+!.env.example
+!.env.*.example
+*.secrets
 
 .har
 # Generated secret files (NEVER commit these!)
 secrets-*.txt
-*.secrets
-
-# Keep example files
-!.env.example
-!.env.*.example
-!backend/.env.example
-!backend/.env.*.example
 
 # Editor directories and files
 .vscode/*
@@ -60,6 +45,11 @@ Dockerfile.txt
 # SSH Keys (never commit!)
 *.pub
 *.pem
+*.p8
+*.p12
+*.pfx
+*.keystore
+service-account*.json
 balkanestatehost
 balkanestatewebversion
 yes
@@ -73,7 +63,6 @@ test-results/
 
 # Vite dev build artifacts
 dev-dist/
-backend/.env.example
 
 # Local Cloudflare Pages/Workers dev state (wrangler pages dev)
 .wrangler/

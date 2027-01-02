@@ -1,6 +1,6 @@
 import compression from 'compression';
 import cookieParser from 'cookie-parser';
-import express, { type Application } from 'express';
+import { type Application } from 'express';
 import morgan from 'morgan';
 import { setupSwagger } from '../../config/swagger';
 import { setupSentry } from '../../infrastructure/monitoring/sentry';
@@ -8,7 +8,8 @@ import { apiCache } from '../../middleware/cache';
 import { csrfCookie, csrfValidation } from '../../middleware/csrf';
 import { encryptResponse } from '../../middleware/encryptResponse';
 import { safeErrorResponses } from '../../middleware/errorHandler';
-import { applyRequestSanitizers, applySecurityMiddleware, generalRateLimiter, getCorsConfig, xssSanitizer } from '../../middleware/security';
+import { applyBodyParsers, applyRequestSanitizers, applySecurityMiddleware, getCorsConfig, xssSanitizer } from '../../middleware/security';
+import { limiterFor } from '../../infrastructure/rateLimiting';
 import { trustedProxyHops } from '../../infrastructure/security/clientIp';
 import { healthHandler } from './health';
 
@@ -26,9 +27,11 @@ export const registerGlobalMiddleware = (app: Application): void => {
   // Security headers, request id and client IP
   applySecurityMiddleware(app);
 
+  // Before the body is read, so a flood is turned away cheaply.
+  app.use('/api', limiterFor('general'));
+
   // Body parser & cookie parser
-  app.use(express.json({ limit: '10mb' }));
-  app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+  applyBodyParsers(app);
   app.use(cookieParser());
 
   // Needs the parsed body, so it comes after the parsers.
@@ -54,8 +57,6 @@ export const registerGlobalMiddleware = (app: Application): void => {
 
 /** Middleware of every /api request: limits, CSRF, sanitizing, caching. */
 export const registerApiMiddleware = (app: Application): void => {
-  app.use('/api', generalRateLimiter);
-
   // CSRF protection: set token cookie on every response, validate on mutations.
   // IMPORTANT: csrfCookie must run BEFORE any /api route handlers (including
   // /api/health) so that the frontend CSRF bootstrap via GET /api/health actually

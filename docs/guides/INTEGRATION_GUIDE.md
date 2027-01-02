@@ -113,8 +113,10 @@ The `.env` file already exists with:
 
 ```env
 VITE_API_URL=http://localhost:5001/api
-VITE_GEMINI_API_KEY=your-gemini-api-key-here
 ```
+
+Everything in this file ends up in the browser. The key for the AI features belongs in
+`backend/.env` as `GOOGLE_AI_API_KEY`, never here. All names: `.env.example` and `backend/.env.example`.
 
 ### 5. Set Up Cloudinary (Image Uploads)
 

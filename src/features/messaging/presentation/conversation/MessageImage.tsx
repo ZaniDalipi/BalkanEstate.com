@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { optimizeImageUrl } from '@/src/infrastructure/media/mediaConfig';
+import { openExternal } from '@/src/shared/utils/externalUrl';
 
 /** A photo in a message: opens full size; says so when it cannot load. */
 const MessageImage: React.FC<{ imageUrl: string }> = ({ imageUrl }) => {
@@ -19,7 +20,7 @@ const MessageImage: React.FC<{ imageUrl: string }> = ({ imageUrl }) => {
       decoding="async"
       className="max-w-full max-h-48 sm:max-h-64 h-auto rounded-lg cursor-pointer hover:opacity-90 transition-opacity"
       onError={() => setError(true)}
-      onClick={() => window.open(imageUrl, '_blank')}
+      onClick={() => openExternal(imageUrl)}
     />
   );
 };

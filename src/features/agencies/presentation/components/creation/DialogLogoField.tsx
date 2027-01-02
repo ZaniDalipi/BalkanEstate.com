@@ -45,13 +45,13 @@ const DialogLogoField: React.FC<{ dialog: AgencyCreationDialog }> = ({ dialog })
             {logoFile ? t('agents:agencyCreation.buttons.changeLogo', 'Change Logo') : t('agents:agencyCreation.buttons.uploadLogo', 'Upload Logo')}
             <input
               type="file"
-              accept="image/jpeg,image/png,image/webp,image/svg+xml"
+              accept="image/jpeg,image/png,image/webp"
               onChange={handleLogoChange}
               className="hidden"
               disabled={isCreating}
             />
           </label>
-          <p className="text-xs text-gray-400 mt-1">{t('agents:agencyCreation.hints.logo', 'JPEG, PNG, WebP or SVG. Max 5MB.')}</p>
+          <p className="text-xs text-gray-400 mt-1">{t('agents:agencyCreation.hints.logo', 'JPEG, PNG or WebP. Max 5MB.')}</p>
         </div>
       </div>
       <FieldError field="logo" fieldErrors={fieldErrors} />

@@ -88,6 +88,9 @@ import PricingPage from '../features/pricing/presentation/pages/PricingPage';
 
 const NO_PLANS = 'No pricing plans available at the moment.';
 
+const renderPage = () =>
+    render(<QueryClientProvider client={new QueryClient()}><PricingPage /></QueryClientProvider>);
+
 describe('PricingPage — "no plans" notice', () => {
     beforeEach(() => {
         hookState.products = [];
@@ -95,28 +98,28 @@ describe('PricingPage — "no plans" notice', () => {
 
     it('stays hidden on the agency tab, which renders promotion plans rather than products', () => {
         hookState.activeTab = 'agency';
-        render(<PricingPage />);
+        renderPage();
 
         expect(screen.queryByText(NO_PLANS)).not.toBeInTheDocument();
     });
 
     it('stays hidden on the listing tab for the same reason', () => {
         hookState.activeTab = 'listing';
-        render(<PricingPage />);
+        renderPage();
 
         expect(screen.queryByText(NO_PLANS)).not.toBeInTheDocument();
     });
 
     it('still shows on the seller tab when there are genuinely no products', () => {
         hookState.activeTab = 'seller';
-        render(<PricingPage />);
+        renderPage();
 
         expect(screen.getByText(NO_PLANS)).toBeInTheDocument();
     });
 
     it('still shows on the buyer tab when there are genuinely no products', () => {
         hookState.activeTab = 'buyer';
-        render(<PricingPage />);
+        renderPage();
 
         expect(screen.getByText(NO_PLANS)).toBeInTheDocument();
     });

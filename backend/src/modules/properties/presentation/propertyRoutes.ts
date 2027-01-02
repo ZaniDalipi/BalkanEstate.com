@@ -1,3 +1,4 @@
+import { limiterFor } from '../../../infrastructure/rateLimiting';
 import express from 'express';
 import { createProperty } from './createPropertyController';
 import { deleteProperty } from './deletePropertyController';
@@ -18,13 +19,11 @@ import { getProperties } from './listingsController';
 import { listingQuery } from './listingQuery';
 import { visibleListing } from './visibleListing';
 import { getFeatureMatches } from './featureMatchController';
-import { upload } from '../../../middleware/upload';
-import { mutationRateLimiter } from '../../../middleware/security';
 import { validatePropertyId } from './propertyValidation';
-import { withUploadErrors } from '../../../middleware/uploadErrors';
-import { MAX_PROPERTY_IMAGES, MAX_PROPERTY_IMAGE_SIZE_BYTES } from '../../../config/uploadLimits';
 import { indexNowOnSuccess } from './indexNowOnSuccess';
 import { getNearbyListingEvents } from './nearbyEventsController';
+import { acceptFiles } from '../../uploads';
+import { MAX_PROPERTY_IMAGES } from '../../../config/uploadLimits';
 
 const router = express.Router();
 
@@ -201,25 +200,21 @@ router.get('/:id', optionalAuth, getProperty);
  *       401:
  *         $ref: '#/components/responses/Unauthorized'
  */
-router.post('/', protect, mutationRateLimiter, indexNowOnSuccess(), createProperty);
-router.put('/:id', protect, mutationRateLimiter, indexNowOnSuccess(), updateProperty);
-router.delete('/:id', protect, mutationRateLimiter, indexNowOnSuccess({ deleted: true }), deleteProperty);
+router.post('/', protect, limiterFor('write'), indexNowOnSuccess(), createProperty);
+router.put('/:id', protect, limiterFor('write'), indexNowOnSuccess(), updateProperty);
+router.delete('/:id', protect, limiterFor('write'), indexNowOnSuccess({ deleted: true }), deleteProperty);
 router.get('/my/listings', protect, getMyListings);
 // Upload images - can be used with or without propertyId
-const propertyImagesUpload = withUploadErrors(upload.array('images', MAX_PROPERTY_IMAGES), {
-  field: 'images',
-  maxFiles: MAX_PROPERTY_IMAGES,
-  maxFileSizeBytes: MAX_PROPERTY_IMAGE_SIZE_BYTES,
-});
-router.post('/upload-images', protect, mutationRateLimiter, propertyImagesUpload, uploadImages);
-router.post('/:propertyId/upload-images', protect, mutationRateLimiter, propertyImagesUpload, uploadImages);
-router.patch('/:id/mark-sold', protect, mutationRateLimiter, indexNowOnSuccess(), markAsSold);
-router.patch('/:id/mark-rented', protect, mutationRateLimiter, indexNowOnSuccess(), markAsRented);
-router.patch('/:id/mark-available', protect, mutationRateLimiter, indexNowOnSuccess(), markAsAvailable);
-router.patch('/:id/reassign-role', protect, mutationRateLimiter, reassignPropertyRole);
-router.patch('/:id/renew', protect, mutationRateLimiter, indexNowOnSuccess(), renewProperty);
-router.post('/:id/rental-history', protect, mutationRateLimiter, addRentalHistoryEntry);
-router.delete('/:id/rental-history/:entryId', protect, mutationRateLimiter, deleteRentalHistoryEntry);
+const propertyImagesUpload = acceptFiles('photo', 'images', MAX_PROPERTY_IMAGES);
+router.post('/upload-images', protect, limiterFor('write'), propertyImagesUpload, uploadImages);
+router.post('/:propertyId/upload-images', protect, limiterFor('write'), propertyImagesUpload, uploadImages);
+router.patch('/:id/mark-sold', protect, limiterFor('write'), indexNowOnSuccess(), markAsSold);
+router.patch('/:id/mark-rented', protect, limiterFor('write'), indexNowOnSuccess(), markAsRented);
+router.patch('/:id/mark-available', protect, limiterFor('write'), indexNowOnSuccess(), markAsAvailable);
+router.patch('/:id/reassign-role', protect, limiterFor('write'), reassignPropertyRole);
+router.patch('/:id/renew', protect, limiterFor('write'), indexNowOnSuccess(), renewProperty);
+router.post('/:id/rental-history', protect, limiterFor('write'), addRentalHistoryEntry);
+router.delete('/:id/rental-history/:entryId', protect, limiterFor('write'), deleteRentalHistoryEntry);
 router.get('/:id/price-history', validatePropertyId, optionalAuth, visibleListing, getPropertyPriceHistory);
 router.get('/:id/area-prices', validatePropertyId, optionalAuth, visibleListing, getAreaPrices);
 router.get('/:id/air-quality', validatePropertyId, optionalAuth, visibleListing, getPropertyAirQuality);
