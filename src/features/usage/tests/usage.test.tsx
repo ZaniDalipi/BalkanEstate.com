@@ -64,6 +64,12 @@ describe('what you have used', () => {
     fireEvent.click(within(alert).getByRole('button', { name: 'Try Again' }));
     expect(await screen.findByText('3 of 30 used')).toBeInTheDocument();
   });
+
+  it('does not blame the connection when the server answered with an error', async () => {
+    apiRequest.mockRejectedValue(Object.assign(new Error('Route not found'), { statusCode: 404 }));
+    show(<UsageSection />);
+    expect(await screen.findByRole('alert', undefined, { timeout: 4000 })).toHaveTextContent(/problem on our side \(error 404\)\. We keep trying/);
+  });
 });
 
 describe('answering requests in admin', () => {

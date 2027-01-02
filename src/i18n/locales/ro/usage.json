@@ -20,6 +20,7 @@
   "requestMoreOf": "Cere mai multe: {{name}}",
   "asked": "Ai cerut mai multe pe {{date}}. Echipa noastră îți va scrie.",
   "loadFailed": "Ce ai folosit nu s-a putut încărca. Verifică conexiunea.",
+  "serverFailed": "Ce ai folosit nu s-a putut încărca din cauza unei probleme la noi (eroarea {{code}}). Încercăm din nou.",
   "newOn": "Cele noi încep pe {{date}}.",
   "helpPro": "Ai nevoie de mai multe acum? Obține Pro sau întreabă echipa noastră.",
   "helpAsk": "Ai nevoie de mai multe până atunci? Întreabă echipa noastră.",

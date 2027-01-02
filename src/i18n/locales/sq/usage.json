@@ -20,6 +20,7 @@
   "requestMoreOf": "Kërkoni më shumë: {{name}}",
   "asked": "Kërkuat më shumë më {{date}}. Ekipi ynë do t'ju shkruajë.",
   "loadFailed": "Nuk u ngarkua çfarë keni përdorur. Kontrolloni lidhjen.",
+  "serverFailed": "Nuk u ngarkua çfarë keni përdorur, për shkak të një problemi nga ana jonë (gabimi {{code}}). Po provojmë përsëri.",
   "newOn": "Të rejat fillojnë më {{date}}.",
   "helpPro": "Ju duhen më shumë tani? Merrni Pro ose pyesni ekipin tonë.",
   "helpAsk": "Ju duhen më shumë përpara? Pyesni ekipin tonë.",

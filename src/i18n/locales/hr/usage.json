@@ -20,6 +20,7 @@
   "requestMoreOf": "Zatražite više: {{name}}",
   "asked": "Zatražili ste više {{date}}. Naš tim će vam pisati.",
   "loadFailed": "Vaša potrošnja nije se učitala. Provjerite internetsku vezu.",
+  "serverFailed": "Vaša potrošnja nije se učitala zbog problema kod nas (pogreška {{code}}). Pokušavamo ponovno.",
   "newOn": "Novi počinju {{date}}.",
   "helpPro": "Trebate više sada? Uzmite Pro ili pitajte naš tim.",
   "helpAsk": "Trebate više prije toga? Pitajte naš tim.",

@@ -20,6 +20,7 @@
   "requestMoreOf": "Request more: {{name}}",
   "asked": "You asked for more on {{date}}. Our team will write to you.",
   "loadFailed": "What you have used could not be loaded. Check your connection.",
+  "serverFailed": "What you have used could not be loaded, because of a problem on our side (error {{code}}). We keep trying.",
   "newOn": "New ones start on {{date}}.",
   "helpPro": "Need more now? Get Pro, or ask our team.",
   "helpAsk": "Need more before then? Ask our team.",

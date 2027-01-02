@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import Shimmer from '@/src/features/my-plan/presentation/components/Shimmer';
+import { errorStatus } from '@/src/shared/api';
 import { Button } from '@/src/shared/components/ui/Button';
 import { SoftIcon } from '@/src/shared/illustrations';
 import type { LimitName } from '../../domain/usage';
@@ -15,7 +16,8 @@ const ELSEWHERE: readonly LimitName[] = ['listings', 'agency_listings'];
 /** On the account page: what is used of every limit, with "Request more" next to each. */
 const UsageSection: React.FC = () => {
   const { t } = useTranslation(['usage', 'common']);
-  const { data, isPending, isFetching, refetch } = useMyUsage();
+  const { data, isPending, isFetching, error, refetch } = useMyUsage();
+  const code = errorStatus(error);
   const lines = data?.filter(({ name }) => !ELSEWHERE.includes(name));
   return (
     <section aria-labelledby="my-usage" className="mb-6 rounded-xl border border-neutral-200 bg-white p-4 shadow-sm sm:p-5">
@@ -28,7 +30,11 @@ const UsageSection: React.FC = () => {
       )}
       {!isPending && !lines && (
         <div role="alert" className="flex flex-col items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm text-red-700">{t('usage:loadFailed', 'What you have used could not be loaded. Check your connection.')}</p>
+          <p className="text-sm text-red-700">
+            {code
+              ? t('usage:serverFailed', { code, defaultValue: 'What you have used could not be loaded, because of a problem on our side (error {{code}}). We keep trying.' })
+              : t('usage:loadFailed', 'What you have used could not be loaded. Check your connection.')}
+          </p>
           <Button variant="outline" isLoading={isFetching} onClick={() => void refetch()} className="bg-white sm:min-h-[44px]">{t('common:tryAgain', 'Try Again')}</Button>
         </div>
       )}
