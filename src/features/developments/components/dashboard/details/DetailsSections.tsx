@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Input } from '@/src/shared/components/ui/Input';
 import { WebAddressInput } from '../../shared/WebAddressInput';
-import PhoneInput from '@/src/shared/components/ui/PhoneInput';
+import { PhoneField } from '../../shared/PhoneField';
 import { TextArea } from './TextArea';
 import { TimelineField } from './TimelineField';
 import { dialCodeForCountry } from './dialCode';
@@ -95,7 +95,6 @@ export const AboutSection: React.FC<SectionProps> = ({ draft, set, errors, disab
 /** Who buyers reach about this residence. */
 export const ContactSection: React.FC<SectionProps> = ({ draft, set, errors, disabled }) => {
   const { t } = useTranslation('developments');
-  const phoneId = React.useId();
   return (
     <Fieldset legend={t('details.contact', 'Sales contact')}>
       <p className="text-sm text-slate-600">
@@ -117,19 +116,14 @@ export const ContactSection: React.FC<SectionProps> = ({ draft, set, errors, dis
           error={errors.contactEmail}
           disabled={disabled}
         />
-        <div>
-          <label htmlFor={phoneId} className="mb-1.5 block text-sm font-medium text-gray-700">
-            {t('details.contactPhone', 'Phone')}
-          </label>
-          <PhoneInput
-            id={phoneId}
-            value={draft.contactPhone}
-            onChange={(contactPhone) => set({ contactPhone })}
-            defaultCountryCode={dialCodeForCountry(draft.country)}
-            error={errors.contactPhone}
-            disabled={disabled}
-          />
-        </div>
+        <PhoneField
+          label={t('details.contactPhone', 'Phone')}
+          value={draft.contactPhone}
+          onChange={(contactPhone) => set({ contactPhone })}
+          defaultCountryCode={dialCodeForCountry(draft.country)}
+          error={errors.contactPhone}
+          disabled={disabled}
+        />
       </div>
     </Fieldset>
   );

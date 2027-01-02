@@ -1,6 +1,6 @@
 /** The builder shown on the residence page: validated on the server, images uploaded, public without storage keys. */
 import request from 'supertest';
-import { normalizeBuilderText, phoneProblem } from '../../services/developments/builderProfile';
+import { normalizeBuilderText } from '../../services/developments/builderProfile';
 import { addMember, buildApp, setupDevelopment } from './helpers/explorerHarness';
 
 jest.mock('../../services/mediaService', () => {
@@ -46,11 +46,14 @@ describe('normalizeBuilderText', () => {
     expect(normalizeBuilderText({ name: ' ', tagline: '' })).toBeNull();
     expect(normalizeBuilderText(null)).toBeNull();
   });
-  it('accepts sensible phone numbers only', () => {
-    expect(phoneProblem('+389 2 123 4567')).toBe(false);
-    expect(phoneProblem('(02) 555-1234')).toBe(false);
-    expect(phoneProblem('call me')).toBe(true);
-    expect(phoneProblem('123')).toBe(true);
+  it('accepts whole phone numbers with their country code only', () => {
+    expect(normalizeBuilderText({ name: 'B', phone: '+389 2 123 4567' })).toMatchObject({ phone: '+389 2 123 4567' });
+    for (const phone of ['(02) 555-1234', 'call me', '123', '+383 44 10', '+383 44 123 456 789']) {
+      expect(() => normalizeBuilderText({ name: 'B', phone })).toThrow(expect.objectContaining({ code: 'PHONE_INVALID' }));
+    }
+  });
+  it('leaves a number that was saved long ago alone', () => {
+    expect(normalizeBuilderText({ name: 'B', phone: '(02) 555-1234' }, new Date(), '(02) 555-1234')).toMatchObject({ phone: '(02) 555-1234' });
   });
 });
 

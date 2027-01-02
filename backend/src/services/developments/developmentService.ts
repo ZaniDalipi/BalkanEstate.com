@@ -15,6 +15,7 @@ import {
   type DevelopmentCategory,
   type DevelopmentConstructionStatus,
 } from '../../config/developments';
+import { phoneProblem } from '../../modules/identity';
 import { normalizeBuilderText } from './builderProfile';
 import { withHttps } from './webAddress';
 import { normalizeMilestones, normalizeNearby, normalizePaymentPlan, normalizeSpecifications } from './residenceProfile';
@@ -284,7 +285,7 @@ export const updateDevelopment = async (
     }
     if (key === 'builder') {
       // Text fields only: the logo and banner have their own upload endpoints and are kept.
-      const fields = normalizeBuilderText(value);
+      const fields = normalizeBuilderText(value, new Date(), development.builder?.phone);
       const kept: Record<string, unknown> = {};
       for (const kind of ['logo', 'banner'] as const) {
         const img = development.builder?.[kind];
@@ -300,7 +301,7 @@ export const updateDevelopment = async (
       continue;
     }
     if (key === 'contact') {
-      (development as unknown as Record<string, unknown>).contact = normalizeContact(value);
+      (development as unknown as Record<string, unknown>).contact = normalizeContact(value, development.contact?.phone);
       continue;
     }
     if (key === 'lat' || key === 'lng') {
@@ -427,8 +428,8 @@ export function normalizeAmenities(value: unknown): string[] {
   return out;
 }
 
-/** Sales contact shown to buyers: optional name, valid email, phone. */
-export function normalizeContact(value: unknown): { name?: string; email?: string; phone?: string } | undefined {
+/** Sales contact shown to buyers: optional name, valid email, valid phone. `savedPhone` is the number it has now, which may stay as it is. */
+export function normalizeContact(value: unknown, savedPhone?: string): { name?: string; email?: string; phone?: string } | undefined {
   if (value === undefined || value === null) return undefined;
   if (typeof value !== 'object' || Array.isArray(value)) throw new ValidationError('contact must be an object', { code: 'FIELD_INVALID', field: 'contact' });
   const raw = value as Record<string, unknown>;
@@ -436,6 +437,7 @@ export function normalizeContact(value: unknown): { name?: string; email?: strin
   const email = text(raw.email) || undefined;
   const phone = text(raw.phone).slice(0, 40) || undefined;
   if (email && (email.length > 254 || !EMAIL_PATTERN.test(email))) throw new ValidationError('contact.email is not a valid email address', { code: 'EMAIL_INVALID', field: 'contact.email' });
+  if (phoneProblem(phone, savedPhone)) throw new ValidationError('contact.phone is not a valid phone number', { code: 'PHONE_INVALID', field: 'contact.phone' });
   if (!name && !email && !phone) return undefined;
   return { ...(name ? { name } : {}), ...(email ? { email } : {}), ...(phone ? { phone } : {}) };
 }

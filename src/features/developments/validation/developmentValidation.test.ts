@@ -69,6 +69,7 @@ describe('development details validation', () => {
 
   it('checks the build year and the phone like the rest of the app', () => {
     expect(validateDevelopmentDetails({ ...ok, yearBuilt: '2019', contactPhone: '+355692000000' })).toEqual({});
+    expect(validateDevelopmentDetails({ ...ok, contactPhone: '+355 12' }, '+355 12')).toEqual({});
     expect(validateDevelopmentDetails({ ...ok, yearBuilt: String(new Date().getFullYear() + 1), contactPhone: '+355 12' })).toEqual({
       yearBuilt: 'validation.yearBuiltInvalid',
       contactPhone: 'validation.phoneInvalid',

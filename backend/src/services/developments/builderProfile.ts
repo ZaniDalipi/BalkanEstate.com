@@ -5,6 +5,7 @@
  * client translates. The logo and banner are not set here (see builderMedia).
  */
 import { BUILDER_SOCIAL_NETWORKS, type BuilderSocialNetwork, type IDevelopmentBuilder } from '../../models/Development';
+import { phoneProblem } from '../../modules/identity';
 import { ValidationError } from './developmentService';
 import { withHttps } from './webAddress';
 
@@ -34,7 +35,6 @@ const SOCIAL_HOSTS: Record<BuilderSocialNetwork, string[]> = {
 const SOCIAL_LABELS: Record<BuilderSocialNetwork, string> = { facebook: 'Facebook', instagram: 'Instagram', linkedin: 'LinkedIn', youtube: 'YouTube' };
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const PHONE_CHARS = /^\+?[\d\s().-]+$/;
 
 const fail = (message: string, code: string, field: string, params?: Record<string, string | number>): never => {
   throw new ValidationError(message, { code, field: `builder.${field}`, params });
@@ -78,19 +78,13 @@ const webAddress = (typed: string, field: string, hosts?: string[], network?: st
   return value;
 };
 
-/** A phone number: digits with an optional leading +, spaces, dots, dashes or brackets; 6–15 digits. */
-export const phoneProblem = (value: string): boolean => {
-  if (!PHONE_CHARS.test(value)) return true;
-  const digits = value.replace(/\D/g, '').length;
-  return digits < 6 || digits > 15;
-};
-
 /**
  * The builder's text fields from a request body, validated and trimmed.
  * `null` (or an object with nothing filled in) removes them. A name is needed
  * as soon as anything else is filled in, since buyers see the company by name.
+ * `savedPhone` is the number it has now, which may stay as it is.
  */
-export function normalizeBuilderText(value: unknown, now = new Date()): Omit<IDevelopmentBuilder, 'logo' | 'banner'> | null {
+export function normalizeBuilderText(value: unknown, now = new Date(), savedPhone?: string): Omit<IDevelopmentBuilder, 'logo' | 'banner'> | null {
   if (value === null || value === undefined) return null;
   if (typeof value !== 'object' || Array.isArray(value)) return fail('builder must be an object', 'FIELD_INVALID', 'name');
   const raw = value as Record<string, unknown>;
@@ -115,7 +109,7 @@ export function normalizeBuilderText(value: unknown, now = new Date()): Omit<IDe
   }
   const phone = text(raw, 'phone', L.phone);
   if (phone) {
-    if (phoneProblem(phone)) fail('builder.phone is not a valid phone number', 'PHONE_INVALID', 'phone');
+    if (phoneProblem(phone, savedPhone)) fail('builder.phone is not a valid phone number', 'PHONE_INVALID', 'phone');
     out.phone = phone;
   }
 

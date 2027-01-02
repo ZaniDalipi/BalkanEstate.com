@@ -5,6 +5,7 @@
  * `apiErrors.<code>` texts, so a refusal reads the same from either side.
  */
 import { BUILDER_SOCIAL_LABELS, BUILDER_SOCIAL_NETWORKS, type BuilderPayload, type BuilderSocialNetwork, type DevelopmentBuilder } from '../types';
+import { validateFullPhone } from '@/src/shared/phone';
 import { isWebUrl, stripScheme, toWebUrl } from '../utils/webAddress';
 
 export const BUILDER_LIMITS = {
@@ -38,7 +39,6 @@ const SOCIAL_HOSTS: Record<BuilderSocialNetwork, string[]> = {
   youtube: ['youtube.com', 'youtu.be'],
 };
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const PHONE_CHARS = /^\+?[\d\s().-]+$/;
 
 const str = (v: string | number | undefined): string => (v === undefined || v === null ? '' : String(v));
 
@@ -69,16 +69,14 @@ const webProblem = (typed: string, network?: BuilderSocialNetwork): BuilderField
   return null;
 };
 
-export const isValidPhone = (value: string): boolean => {
-  if (!PHONE_CHARS.test(value)) return false;
-  const digits = value.replace(/\D/g, '').length;
-  return digits >= 6 && digits <= 15;
-};
+/** Empty, or with its country code and as many digits as numbers of that country have. */
+const isWholePhone = (phone: string): boolean => !phone || (phone.startsWith('+') && validateFullPhone(phone) === null);
 
 const isEmpty = (f: BuilderForm): boolean =>
   (Object.keys(f) as (keyof BuilderForm)[]).every((k) => (k === 'socials' ? Object.values(f.socials).every((v) => !v.trim()) : !(f[k] as string).trim()));
 
-export function validateBuilderForm(f: BuilderForm, now = new Date()): BuilderErrors {
+/** `savedPhone` is the number as it was saved before: one from long ago may stay as it is. */
+export function validateBuilderForm(f: BuilderForm, now = new Date(), savedPhone = ''): BuilderErrors {
   const errors: BuilderErrors = {};
   if (isEmpty(f)) return errors;
   const L = BUILDER_LIMITS;
@@ -102,7 +100,7 @@ export function validateBuilderForm(f: BuilderForm, now = new Date()): BuilderEr
   const email = f.email.trim();
   if (email && !errors.email && !EMAIL.test(email)) errors.email = { code: 'EMAIL_INVALID' };
   const phone = f.phone.trim();
-  if (phone && !errors.phone && !isValidPhone(phone)) errors.phone = { code: 'PHONE_INVALID' };
+  if (phone !== savedPhone.trim() && !errors.phone && !isWholePhone(phone)) errors.phone = { code: 'PHONE_INVALID' };
   for (const n of BUILDER_SOCIAL_NETWORKS) {
     const link = f.socials[n].trim();
     if (!link) continue;

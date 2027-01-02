@@ -39,12 +39,13 @@ export const ResidenceDetailsForm: React.FC<ResidenceDetailsFormProps> = ({ deve
   const set = (patch: Partial<DetailsDraft>) => {
     setSaved(false);
     setDraft((prev) => ({ ...prev, ...patch }));
+    setErrors((prev) => ({ ...prev, ...Object.fromEntries(Object.keys(patch).map((field) => [field, undefined])) }));
   };
-  const messages = Object.fromEntries(Object.entries(errors).map(([k, v]) => [k, t(v as string)])) as DetailsErrors;
+  const messages = Object.fromEntries(Object.entries(errors).flatMap(([k, v]) => (v ? [[k, t(v)]] : []))) as DetailsErrors;
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const validation = validateDevelopmentDetails(draft);
+    const validation = validateDevelopmentDetails(draft, toDraft(baseline).contactPhone);
     setErrors(validation);
     if (Object.keys(validation).length > 0 || !dirty) return;
     try {

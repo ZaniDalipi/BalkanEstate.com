@@ -77,6 +77,7 @@ const AgentContactForm: React.FC = () => {
                   {t('agents:contact.phoneLabel')}
                 </label>
                 <PhoneInput
+                  id="phone"
                   value={contactForm.phone}
                   onChange={(v) => setContactForm({ ...contactForm, phone: v })}
                   required

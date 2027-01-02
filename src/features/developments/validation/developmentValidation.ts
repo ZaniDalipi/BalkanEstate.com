@@ -135,8 +135,8 @@ export interface DetailsFormValues {
 
 export type DetailsErrors = Partial<Record<keyof DetailsFormValues, string>>;
 
-/** Validate the edit-details form; empty object means valid. */
-export const validateDevelopmentDetails = (v: DetailsFormValues): DetailsErrors => {
+/** Validate the edit-details form; empty object means valid. A phone number saved long ago (`savedPhone`) may stay as it is. */
+export const validateDevelopmentDetails = (v: DetailsFormValues, savedPhone = ''): DetailsErrors => {
   const errors: DetailsErrors = { ...validateCreateDevelopment({ name: v.name, country: v.country, city: v.city, category: v.category as never }) };
   const checks: [keyof DetailsFormValues, FieldResult][] = [
     ['website', validateWebsite(v.website)],
@@ -144,7 +144,7 @@ export const validateDevelopmentDetails = (v: DetailsFormValues): DetailsErrors 
     ['lat', validateCoordinate(v.lat, 90)],
     ['lng', validateCoordinate(v.lng, 180)],
     ['yearBuilt', validateYearBuilt(v.yearBuilt)],
-    ['contactPhone', validatePhone(v.contactPhone)],
+    ['contactPhone', v.contactPhone === savedPhone ? { isValid: true } : validatePhone(v.contactPhone)],
   ];
   for (const [key, result] of checks) if (!result.isValid) errors[key] = result.errorKey;
   return errors;

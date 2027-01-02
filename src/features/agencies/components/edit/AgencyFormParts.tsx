@@ -46,7 +46,8 @@ export const BasicPart: React.FC<PartProps> = (props) => {
         <Line {...props} name="email" label={t('agencyDetails:editModal.email', 'Email')} required type="email" maxLength={254} />
         <div>
           <label htmlFor={`${id}-phone`} className="mb-1 block text-sm font-medium text-neutral-700">{t('agencyDetails:editModal.phone', 'Phone')} *</label>
-          <PhoneInput id={`${id}-phone`} value={form.phone} onChange={(phone) => change({ phone })} error={errors.phone} required />
+          <PhoneInput id={`${id}-phone`} value={form.phone} onChange={(phone) => change({ phone })} error={errors.phone} describedBy={errors.phone ? `${id}-phone-error` : undefined} required />
+          {errors.phone && <p id={`${id}-phone-error`} role="alert" className="mt-1 text-xs text-red-600">{errors.phone}</p>}
         </div>
         <Line {...props} name="website" label={t('agencyDetails:editModal.website', 'Website')} type="url" placeholder="https://example.com" />
         <FormField label={t('agencyDetails:editModal.yearsInBusiness', 'Years in Business')} inputMode="numeric" value={form.yearsInBusiness} onChange={(e) => change({ yearsInBusiness: e.target.value.replace(/\D/g, '').slice(0, 3) })} />

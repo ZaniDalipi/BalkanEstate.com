@@ -1,6 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Input } from '@/src/shared/components/ui/Input';
+import { PhoneField } from '../../shared/PhoneField';
 import { WebAddressInput } from '../../shared/WebAddressInput';
 import { BUILDER_SOCIAL_LABELS, BUILDER_SOCIAL_NETWORKS } from '../../../types';
 import { BUILDER_LIMITS, type BuilderField, type BuilderForm } from '../../../validation/builderValidation';
@@ -20,10 +21,12 @@ interface BuilderFieldsProps {
   set: (field: BuilderField, value: string) => void;
   errors: BuilderMessages;
   disabled: boolean;
+  /** Dial code the phone number starts with while it is empty. */
+  dialCode?: string;
 }
 
 /** The builder's text fields; each shows its own error under it (role="alert"). */
-export const BuilderFields: React.FC<BuilderFieldsProps> = ({ form, set, errors, disabled }) => {
+export const BuilderFields: React.FC<BuilderFieldsProps> = ({ form, set, errors, disabled, dialCode }) => {
   const { t } = useTranslation('developments');
   const aboutId = React.useId();
   const L = BUILDER_LIMITS;
@@ -59,7 +62,7 @@ export const BuilderFields: React.FC<BuilderFieldsProps> = ({ form, set, errors,
       <div className="grid gap-4 sm:grid-cols-2">
         <WebAddressInput label={t('builder.website', 'Website')} value={form.website} onValueChange={(v) => set('website', v)} error={errors.website} disabled={disabled} maxLength={L.website} autoComplete="url" />
         {field('email', t('builder.email', 'Email'), { type: 'email', inputMode: 'email', maxLength: L.email, autoComplete: 'email' })}
-        {field('phone', t('builder.phone', 'Phone'), { type: 'tel', inputMode: 'tel', maxLength: L.phone, placeholder: '+389 …', autoComplete: 'tel' })}
+        <PhoneField label={t('builder.phone', 'Phone')} value={form.phone} onChange={(v) => set('phone', v)} defaultCountryCode={dialCode} error={errors.phone} disabled={disabled} />
         {field('address', t('builder.address', 'Office address'), { maxLength: L.address, autoComplete: 'street-address' })}
       </div>
       <fieldset>

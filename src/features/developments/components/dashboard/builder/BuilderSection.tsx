@@ -4,6 +4,7 @@ import { Building2 } from 'lucide-react';
 import { Button } from '@/src/components/ui/button';
 import type { Development } from '../../../types';
 import { useBuilderImages } from '../../../hooks/useBuilderImages';
+import { dialCodeForCountry } from '../details/dialCode';
 import { BuilderFields } from './BuilderFields';
 import { BuilderImageField } from './BuilderImageField';
 import { useBuilderForm } from './useBuilderForm';
@@ -49,7 +50,7 @@ export const BuilderSection: React.FC<BuilderSectionProps> = ({ development, can
         }}
         className="space-y-5"
       >
-        <BuilderFields form={b.form} set={b.set} errors={b.errors} disabled={disabled} />
+        <BuilderFields form={b.form} set={b.set} errors={b.errors} disabled={disabled} dialCode={dialCodeForCountry(development.country)} />
         {b.formError && <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800">{b.formError}</p>}
         {canEdit && (
           <div className="flex flex-wrap items-center justify-end gap-3 border-t border-slate-200 pt-3">

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { builderPayload, builderToForm, formFieldOf, isValidPhone, validateBuilderForm, type BuilderForm } from './builderValidation';
+import { builderPayload, builderToForm, formFieldOf, validateBuilderForm, type BuilderForm } from './builderValidation';
 
 const form = (over: Partial<Omit<BuilderForm, 'socials'>> & { socials?: Partial<BuilderForm['socials']> } = {}): BuilderForm => {
   const base = builderToForm();
@@ -40,12 +40,13 @@ describe('validateBuilderForm', () => {
   });
 });
 
-describe('isValidPhone', () => {
-  it('takes common formats and refuses words or too few digits', () => {
-    expect(isValidPhone('+389 2 123 4567')).toBe(true);
-    expect(isValidPhone('(02) 555-1234')).toBe(true);
-    expect(isValidPhone('call me')).toBe(false);
-    expect(isValidPhone('123')).toBe(false);
+describe('the phone number', () => {
+  const problem = (phone: string, saved?: string) => validateBuilderForm(form({ name: 'B', phone }), NOW, saved).phone?.code;
+  it.each(['', '+389 2 123 4567', '+38344123456'])('takes %s', (phone) => expect(problem(phone)).toBeUndefined());
+  it.each(['(02) 555-1234', 'call me', '123', '+3834410', '+38344123456789'])('refuses %s', (phone) => expect(problem(phone)).toBe('PHONE_INVALID'));
+  it('leaves a number that was saved long ago alone until it is changed', () => {
+    expect(problem('(02) 555-1234', '(02) 555-1234')).toBeUndefined();
+    expect(problem('(02) 555-12', '(02) 555-1234')).toBe('PHONE_INVALID');
   });
 });
 

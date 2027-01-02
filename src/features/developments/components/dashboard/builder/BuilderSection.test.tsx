@@ -37,12 +37,13 @@ describe('BuilderSection', () => {
   it('shows every problem next to its field and sends nothing', async () => {
     render(<BuilderSection development={dev()} canEdit />);
     await userEvent.type(field('builder.tagline'), 'Since 2004');
-    await userEvent.type(field('builder.phone'), 'call us');
+    await userEvent.type(field('builder.phone'), '44 10');
     await userEvent.type(field('Facebook'), 'https://evil.example.com/x');
     await save();
     expect(errorOf(field('builder.name'))).toHaveTextContent('developments:apiErrors.FIELD_REQUIRED');
     expect(errorOf(field('builder.name'))).toHaveAttribute('role', 'alert');
-    expect(errorOf(field('builder.phone'))).toHaveTextContent('developments:apiErrors.PHONE_INVALID');
+    expect(errorOf(field('builder.phone'))).toHaveTextContent('auth:validation.phone.tooShort');
+    expect(errorOf(field('builder.phone'))).toHaveAttribute('role', 'alert');
     expect(errorOf(field('Facebook'))).toHaveTextContent('developments:apiErrors.SOCIAL_HOST');
     expect(h.update).not.toHaveBeenCalled();
     // Fixing a field clears its message.

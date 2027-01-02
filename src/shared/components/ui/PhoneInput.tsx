@@ -91,7 +91,7 @@ const PhoneInput: React.FC<PhoneInputProps> = ({
 
   return (
     <>
-      <div className={`flex items-center overflow-hidden transition-all ${WRAPPER[variant].base} ${WRAPPER[variant][isWrong ? 'wrong' : 'right']} ${className}`}>
+      <div className={`flex w-full items-center overflow-hidden transition-all ${WRAPPER[variant].base} ${WRAPPER[variant][isWrong ? 'wrong' : 'right']} ${className}`}>
         <select
           value={country}
           onChange={(event) => { if (event.target.value) changeCountry(event.target.value); }}
@@ -118,7 +118,7 @@ const PhoneInput: React.FC<PhoneInputProps> = ({
           disabled={disabled}
           required={required}
           placeholder={getPhonePlaceholder(country)}
-          className={`min-w-0 flex-1 border-none bg-transparent px-3 focus:outline-none focus:ring-0 ${INPUT[variant]}`}
+          className={`w-0 min-w-0 flex-1 border-none bg-transparent px-3 focus:outline-none focus:ring-0 ${INPUT[variant]}`}
           autoComplete="tel-national"
           aria-label={id ? undefined : t('common:ui.phoneInput.phoneNumber', 'Phone number')}
           aria-invalid={isWrong}

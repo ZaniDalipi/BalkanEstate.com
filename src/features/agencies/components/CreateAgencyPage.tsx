@@ -11,6 +11,7 @@ import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
 import { API_URL } from '@/src/shared/api/config';
 import { Upload, X } from 'lucide-react';
 import PhoneInput from '@/src/shared/components/ui/PhoneInput';
+import { usePhoneProblem } from '@/src/shared/phone';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { useFormDraft, useDraftAutosave } from '@/src/shared/hooks/useFormDraft';
@@ -115,6 +116,8 @@ const CreateAgencyPage: React.FC = () => {
   const { t } = useTranslation(['agencies', 'common', 'modals']);
   const { state, dispatch } = useAppContext();
   const [error, setError] = useState('');
+  const problemOf = usePhoneProblem();
+  const [phoneError, setPhoneError] = useState<string | null>(null);
   const [availableCities, setAvailableCities] = useState<string[]>([]);
   const [logoFile, setLogoFile] = useState<File | null>(null);
   const [logoPreview, setLogoPreview] = useState<string | null>(null);
@@ -341,6 +344,10 @@ const CreateAgencyPage: React.FC = () => {
         setError(t('create.errors.emailRequired', 'Email is required'));
         return false;
       }
+      // Without a right number the agency could not be made after it was paid for
+      const wrongPhone = problemOf(formData.phone, true);
+      setPhoneError(wrongPhone);
+      if (wrongPhone) return false;
     }
 
     return true;
@@ -537,7 +544,7 @@ const CreateAgencyPage: React.FC = () => {
       {/* Form Content */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {error && (
-          <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl text-sm text-red-600">
+          <div role="alert" className="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl text-sm text-red-600">
             {error}
           </div>
         )}
@@ -802,13 +809,17 @@ const CreateAgencyPage: React.FC = () => {
 
                   <div>
                     <label htmlFor="phone" className={labelClasses}>
-                      {t('create.fields.phone', 'Phone Number')}
+                      {t('create.fields.phone', 'Phone Number')} <span className="text-red-500">*</span>
                     </label>
                     <PhoneInput
                       id="phone"
                       value={formData.phone}
-                      onChange={fullPhone => setFormData(prev => ({ ...prev, phone: fullPhone }))}
+                      onChange={fullPhone => { setPhoneError(null); setFormData(prev => ({ ...prev, phone: fullPhone })); }}
+                      error={phoneError ?? undefined}
+                      describedBy={phoneError ? 'phone-error' : undefined}
+                      required
                     />
+                    {phoneError && <p id="phone-error" role="alert" className="mt-1.5 text-sm text-red-600">{phoneError}</p>}
                   </div>
                 </div>
 

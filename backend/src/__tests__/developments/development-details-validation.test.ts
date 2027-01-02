@@ -16,6 +16,9 @@ describe('development details validation', () => {
     expect(normalizeContact({ name: ' Sales ', email: 'sales@plaza.al', phone: '' })).toEqual({ name: 'Sales', email: 'sales@plaza.al' });
     expect(normalizeContact({ name: '', email: '', phone: '' })).toBeUndefined();
     expect(() => normalizeContact({ email: 'not-an-email' })).toThrow(/valid email/);
+    expect(() => normalizeContact({ phone: '+383 44 10' })).toThrow(expect.objectContaining({ code: 'PHONE_INVALID', details: expect.objectContaining({ field: 'contact.phone' }) }));
+    expect(normalizeContact({ phone: '+383 44 123 456' })).toEqual({ phone: '+383 44 123 456' });
+    expect(normalizeContact({ phone: '(02) 555-1234' }, '(02) 555-1234')).toEqual({ phone: '(02) 555-1234' });
     expect(() => normalizeContact(['x'])).toThrow('contact must be an object');
   });
 

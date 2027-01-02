@@ -139,10 +139,11 @@ const ContactForm: React.FC<ContactFormProps> = ({
           value={formData.phone}
           onChange={onPhoneChange}
           error={errors.phone}
+          describedBy={errors.phone ? 'phone-error' : undefined}
           disabled={isSubmitting}
         />
         {errors.phone && (
-          <p id="phone-error" className={errorClasses}>{errors.phone}</p>
+          <p id="phone-error" role="alert" className={errorClasses}>{errors.phone}</p>
         )}
       </div>
 

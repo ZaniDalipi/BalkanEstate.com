@@ -26,7 +26,7 @@ const SETTINGS: Record<string, string> = {
   R2_ACCOUNT_ID: 'try-plans', R2_ACCESS_KEY_ID: 'try-plans', R2_SECRET_ACCESS_KEY: 'try-plans', R2_BUCKET: 'photos', R2_PRIVATE_BUCKET: 'documents',
   R2_ENDPOINT: PHOTO_URL, R2_PUBLIC_URL: PHOTO_URL,
   // Somebody who goes through the whole list signs in and pays often
-  RATE_LIMITS: 'login=500,payment=500,write=3000,signup=500,code=500,actionMinute=300,actionQuarter=2000,actionHour=5000',
+  RATE_LIMITS: 'general=30000,login=500,payment=500,write=3000,signup=500,code=500,actionMinute=300,actionQuarter=2000,actionHour=5000',
 };
 
 for (const name of SWITCHED_OFF) process.env[name] = '';

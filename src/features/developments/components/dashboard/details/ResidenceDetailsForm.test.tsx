@@ -74,6 +74,22 @@ describe('ResidenceDetailsForm', () => {
     expect(api.updateDevelopment).not.toHaveBeenCalled();
   });
 
+  it('blocks saving a phone number that is too short and says why under the field', async () => {
+    const user = userEvent.setup();
+    renderForm();
+    const phone = screen.getByLabelText('details.contactPhone');
+    await user.clear(phone);
+    await user.type(phone, '44 10');
+    await user.click(screen.getByRole('button', { name: 'details.save' }));
+    const reason = document.getElementById(phone.getAttribute('aria-describedby') ?? '');
+    expect(reason).toHaveAttribute('role', 'alert');
+    expect(reason).toHaveTextContent('auth:validation.phone.tooShort');
+    expect(api.updateDevelopment).not.toHaveBeenCalled();
+    // A right number takes the reason away at once
+    await user.type(phone, '12345');
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+
   it('is read-only without edit rights', () => {
     renderForm(false);
     expect(screen.getByLabelText(/wizard.name/)).toBeDisabled();
