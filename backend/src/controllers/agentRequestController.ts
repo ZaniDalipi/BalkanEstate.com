@@ -8,6 +8,7 @@ import { apiLogger } from '../utils/logger';
 import { getParam, getObjectIdParam } from '../utils/validateParams';
 import { escapeHtml } from '../utils/escapeHtml';
 import { escapeRegex } from '../utils/escapeRegex';
+import { internationalPhone } from '../modules/identity';
 import { answerAppError } from '../shared/http';
 import { hasPermission, sameId } from '../shared/authorization';
 import { email as readEmail, integer, oneOf, optional, readFields, text } from '../shared/validation';
@@ -19,7 +20,7 @@ export const createAgentRequest = async (req: Request, res: Response): Promise<v
   try {
     const { email, phone, location, propertyDescription } = readFields(req.body, {
       email: readEmail(),
-      phone: text({ min: 5, max: 40 }),
+      phone: internationalPhone,
       location: text({ min: 2, max: 200 }),
       propertyDescription: text({ max: 3_000 }),
     });

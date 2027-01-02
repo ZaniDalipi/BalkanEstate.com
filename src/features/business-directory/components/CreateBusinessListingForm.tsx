@@ -6,7 +6,8 @@ import { Animated } from '@/src/components/ui/Animations';
 import { MapPinIcon } from '@/constants';
 import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
 import { BALKAN_LOCATIONS, type CityData } from '@/utils/balkanLocations';
-import PhoneInput, { parsePhoneValue } from '@/src/shared/components/ui/PhoneInput';
+import PhoneInput from '@/src/shared/components/ui/PhoneInput';
+import { usePhoneProblem } from '@/src/shared/phone';
 import { convertToUploadableImage } from '@/shared/utils/imageConversion';
 import { useAppContext } from '@/context/AppContext';
 import { useFormDraft, useDraftAutosave } from '@/src/shared/hooks/useFormDraft';
@@ -134,6 +135,7 @@ const CreateBusinessListingForm: React.FC<CreateBusinessListingFormProps> = ({ o
   const [serviceAreaInput, setServiceAreaInput] = useState('');
 
   // Phone fields as E.164 strings
+  const phoneProblem = usePhoneProblem();
   const [contactPhone, setContactPhone] = useState(start.contactPhone);
   const [whatsappPhone, setWhatsappPhone] = useState(start.whatsappPhone);
   const [viberPhone, setViberPhone] = useState(start.viberPhone);
@@ -392,8 +394,7 @@ const CreateBusinessListingForm: React.FC<CreateBusinessListingFormProps> = ({ o
     // Validate with scroll-to-error
     if (!formData.name.trim()) { setValidationError('name', t('form.errors.nameRequired')); return; }
     if (!formData.category) { setValidationError('category', t('form.errors.categoryRequired')); return; }
-    const phoneClean = parsePhoneValue(contactPhone).localDigits;
-    if (!phoneClean || phoneClean.length < 6) { setValidationError('contactPhone', t('form.errors.phoneRequired')); return; }
+    if (phoneProblem(contactPhone, true)) { setValidationError('contactPhone', t('form.errors.phoneRequired')); return; }
     if (!formData.country.trim()) { setValidationError('country', t('form.errors.countryRequired')); return; }
     if (!formData.city.trim()) { setValidationError('city', t('form.errors.cityRequired')); return; }
 
@@ -800,7 +801,6 @@ const CreateBusinessListingForm: React.FC<CreateBusinessListingFormProps> = ({ o
                     value={contactPhone}
                     onChange={setContactPhone}
                     required
-                    error={fieldError === 'contactPhone' ? t('form.errors.phoneRequired') : undefined}
                   />
                 </div>
                 <div>

@@ -14,6 +14,7 @@ import { uploadImage, deleteImage, isMediaStorageConfigured } from '../services/
 import { validatePassword, passwordContainsUserInfo } from '../utils/passwordValidator';
 import { sendVerificationEmail } from '../services/emailVerificationService';
 import { allowNewAccount, checkSignIn, confirmPassword, deviceOf, endAllSessions, forgetSecondFactor, openSession, recordSignIn, signedInUser, startSession, tooManyAttempts } from '../modules/identity';
+import { phoneAfter } from '../modules/identity/domain/accountPhone';
 import { readProfile, readPublicKey, readRoleChange, readSignup } from '../modules/identity/domain/accountFields';
 import { agencyForNewAgent, joinAsNewAgent, refreshAccount, refuseAgencyAtSignup } from '../modules/agencies';
 import { planChanged } from '../modules/billing';
@@ -60,16 +61,10 @@ export const signup = async (req: Request, res: Response): Promise<void> => {
       });
       return;
     }
-    if (typeof req.body.phone !== 'string' || req.body.phone.trim() === '') {
-      res.status(400).json({
-        message: 'Phone number is required',
-        code: 'PHONE_REQUIRED'
-      });
-      return;
-    }
 
     // Reads only what a new account may say about itself
-    const { email, name, phone, licenseNumber, agencyInvitationCode, languages } = readSignup(req.body);
+    const { email, name, phone: sentPhone, licenseNumber, agencyInvitationCode, languages } = readSignup(req.body);
+    const phone = phoneAfter({ role: sanitizedRole, sent: sentPhone });
 
     // Validate password confirmation if provided
     if (typeof password !== 'string' || (confirmPassword && password !== confirmPassword)) {
@@ -499,7 +494,7 @@ export const updateProfile = async (
     // - switchRole (becoming an agent)
     // - joinAgencyByInvitationCode (joining an agency)
     if (name) user.name = name;
-    if (phone) user.phone = phone;
+    user.phone = phoneAfter({ role: user.role, sent: phone, current: user.phone });
     if (city) user.city = city;
     if (country) user.country = country;
     if (address !== undefined) user.address = address;
@@ -682,32 +677,7 @@ export const switchRole = async (req: Request, res: Response): Promise<void> => 
       return;
     }
 
-    // Phone number is required for agent and private_seller roles.
-    // Accept it from the request body OR check if the user already has one on file.
-    if (role === 'agent' || role === 'private_seller') {
-      const hasPhone = phone?.trim() || user.phone;
-      if (!hasPhone) {
-        res.status(400).json({
-          message: 'Phone number is required to become an agent or seller',
-          code: 'PHONE_REQUIRED',
-        });
-        return;
-      }
-
-      // If a new phone was provided, validate format and persist it
-      if (phone?.trim()) {
-        const cleaned = phone.trim().replace(/[\s\-\(\)\.]/g, '');
-        const phoneRegex = /^\+?[0-9]{7,15}$/;
-        if (!phoneRegex.test(cleaned)) {
-          res.status(400).json({
-            message: 'Invalid phone number format. Use 7-15 digits, optionally starting with +',
-            code: 'INVALID_PHONE',
-          });
-          return;
-        }
-        user.phone = phone.trim();
-      }
-    }
+    user.phone = phoneAfter({ role, sent: phone, current: user.phone });
 
     // If switching to agent role
     if (role === 'agent') {
@@ -1211,6 +1181,8 @@ export const setActiveRole = async (req: Request, res: Response): Promise<void> 
       return;
     }
 
+    user.phone = phoneAfter({ role: activeRole, current: user.phone });
+
     // Update active role
     user.activeRole = activeRole;
     await user.save();
@@ -1238,6 +1210,7 @@ export const setActiveRole = async (req: Request, res: Response): Promise<void> 
       },
     });
   } catch (error: any) {
+    if (answerAppError(error, res)) return;
     authLogger.error('Set active role error:', error);
     res.status(500).json({ message: 'Error setting active role' });
   }
@@ -1254,7 +1227,7 @@ export const addRole = async (req: Request, res: Response): Promise<void> => {
     }
 
     const { newRole } = req.body ?? {};
-    const { licenseNumber, licenseCountry } = readRoleChange(req.body);
+    const { licenseNumber, licenseCountry, phone } = readRoleChange(req.body);
 
     if (!newRole) {
       res.status(400).json({ message: 'New role is required' });
@@ -1280,6 +1253,8 @@ export const addRole = async (req: Request, res: Response): Promise<void> => {
       res.status(400).json({ message: 'You already have this role' });
       return;
     }
+
+    user.phone = phoneAfter({ role: newRole, sent: phone, current: user.phone });
 
     // Validate agent role requirements (license is optional)
     if (newRole === 'agent') {

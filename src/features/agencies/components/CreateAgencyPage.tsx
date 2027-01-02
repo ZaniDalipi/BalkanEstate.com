@@ -10,7 +10,7 @@ import { ArrowRightIcon, ArrowLeftIcon } from '@/constants';
 import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
 import { API_URL } from '@/src/shared/api/config';
 import { Upload, X } from 'lucide-react';
-import PhoneInput, { validateFullPhone } from '@/src/shared/components/ui/PhoneInput';
+import PhoneInput from '@/src/shared/components/ui/PhoneInput';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { useFormDraft, useDraftAutosave } from '@/src/shared/hooks/useFormDraft';
@@ -805,6 +805,7 @@ const CreateAgencyPage: React.FC = () => {
                       {t('create.fields.phone', 'Phone Number')}
                     </label>
                     <PhoneInput
+                      id="phone"
                       value={formData.phone}
                       onChange={fullPhone => setFormData(prev => ({ ...prev, phone: fullPhone }))}
                     />

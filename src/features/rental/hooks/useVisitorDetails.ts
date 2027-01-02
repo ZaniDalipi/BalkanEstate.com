@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppContext } from '@/context/AppContext';
-import { validateFullPhone } from '@/src/shared/components/ui/PhoneInput';
+import { validateFullPhone } from '@/src/shared/phone';
 import { validateEmail } from '@/src/shared/utils/validation';
 
 export interface VisitorDetails { name: string; email: string; phone: string; message: string }

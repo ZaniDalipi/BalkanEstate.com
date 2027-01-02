@@ -91,7 +91,7 @@ ErrorBoundary          ← catches React render errors; reports to Sentry
 All client-side validation lives in `src/shared/utils/validation.ts`. Every function returns `{ isValid: boolean; error?: string }`.
 
 ```ts
-import { validateEmail, validatePhone, validatePassword, validatePrice,
+import { validateEmail, validatePassword, validatePrice,
          validateCoordinates, validatePropertyTitle,
          validatePropertyDescription, sanitizeText,
          validateSearchQuery } from '@/shared/utils/validation';
@@ -108,6 +108,9 @@ Rules:
 - Validate at system boundaries only (form submit, API response ingestion).
 - Use `sanitizeText` (DOMPurify) before rendering any user-generated string as HTML.
 - Never duplicate validation logic in components — add to `validation.ts` and import.
+- Phone numbers: always `PhoneInput`, which checks the number and shows the reason itself; in a submit handler use
+  `usePhoneProblem()` / `validateFullPhone` from `src/shared/phone`. On the server `phoneProblem` (any form) and
+  `phoneAfter` (accounts) from `modules/identity`. Optional for buyers, needed for sellers and agents.
 
 ### CSRF
 Mutations (POST/PUT/PATCH/DELETE) automatically receive the `X-CSRF-Token` header via `httpClient`. Call `ensureCsrfToken()` before the first mutation if the user hasn't made a GET request yet (e.g., deep-link straight to a form).

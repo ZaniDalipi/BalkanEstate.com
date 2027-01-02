@@ -40,5 +40,16 @@
     "sentText": "Ekipi ynë do ta shohë dhe do t'ju shkruajë.",
     "failedTitle": "Kërkesa nuk u dërgua",
     "failedText": "Kontrolloni lidhjen dhe provoni përsëri."
+  },
+  "benefits": {
+    "title": "Çfarë përfshin {{plan}}",
+    "listings": "Publikoni pronat tuaja",
+    "agency_listings": "Të përbashkëta për të gjithë në agjenci",
+    "saved_searches": "Merrni njoftime kur përputhet një pronë e re",
+    "ai_messages": "Kërkoni prona me asistentin AI, çdo muaj",
+    "ai_insights": "Çfarë ka rreth një prone, çdo muaj",
+    "image_descriptions": "AI e shkruan shpalljen nga fotot tuaja, çdo muaj",
+    "room_styles": "Shihni një dhomë në një stil tjetër, çdo muaj",
+    "promotion_coupons": "Promovoni shpallje falas, çdo muaj"
   }
 }

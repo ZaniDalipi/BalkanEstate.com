@@ -5,7 +5,7 @@
 
 import { useState, useCallback, useRef } from 'react';
 import { validateEmail, validateName, sanitizeText } from '@/src/shared/utils/validation';
-import { validateFullPhone } from '@/src/shared/components/ui/PhoneInput';
+import { usePhoneProblem } from '@/src/shared/phone';
 import type { ContactFormData, ContactFormErrors } from '../types';
 import { useFormDraft, useDraftAutosave } from '@/src/shared/hooks/useFormDraft';
 
@@ -31,6 +31,7 @@ export function useContactForm(overrides?: Partial<ContactFormData>, draftKey: s
   const isDirty = useDraftAutosave(draft, formData, blank);
   // One send at a time: a double click lands here before the button re-renders disabled
   const sendingRef = useRef(false);
+  const phoneProblem = usePhoneProblem();
   const [errors, setErrors] = useState<ContactFormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
@@ -65,10 +66,8 @@ export function useContactForm(overrides?: Partial<ContactFormData>, draftKey: s
       newErrors.email = emailResult.error;
     }
 
-    if (formData.phone) {
-      const phoneErr = validateFullPhone(formData.phone, false);
-      if (phoneErr) newErrors.phone = phoneErr;
-    }
+    const phoneErr = phoneProblem(formData.phone);
+    if (phoneErr) newErrors.phone = phoneErr;
 
     if (!formData.subject) {
       newErrors.subject = 'Please select a subject';
@@ -85,7 +84,7 @@ export function useContactForm(overrides?: Partial<ContactFormData>, draftKey: s
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
-  }, [formData]);
+  }, [formData, phoneProblem]);
 
   const sanitizeFormData = useCallback(
     (): ContactFormData => ({

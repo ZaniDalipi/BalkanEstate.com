@@ -302,6 +302,19 @@ Saving as `admin` asks for the password once more.
   **Expected:** both show the new number within a minute. A text in which the number was typed shows it too.
 - [ ] **96. Whose coupon** · `admin` → *Promotion Coupons*.
   **Expected:** the name of the agency, agent or user under each code, never a long id.
+- [ ] **97. Everything in the plan** · `buyerpro`, `monthly`, `adria` and `free` → My Account → Subscription → *What's included*.
+  **Expected:** every limit the account has, with its number or *Unlimited*, then the other lines of the plan. Nothing it does not have, and no line twice.
+
+## N. Phone numbers
+
+- [ ] **98. Registering without a number** · *Create Account*, phone left empty.
+  **Expected:** it works. With `44 10` typed, the reason stands under the field and nothing is sent.
+- [ ] **99. My Account** · `buyer` → phone `44 10` → *Save Changes*.
+  **Expected:** not saved, with the reason under the field. A right number is saved, and a buyer can also empty the field.
+- [ ] **100. Becoming a seller or an agent** · `buyer` without a number → switch to *Private Seller*, then the same for *Agent*.
+  **Expected:** the number is asked for and checked before the switch. A seller or an agent cannot empty it afterwards.
+- [ ] **101. Other forms** · a wrong number in an inquiry, a viewing, an open house, a villa booking, a business listing and an agency.
+  **Expected:** the same reason under the field everywhere, and nothing is sent.
 
 ---
 

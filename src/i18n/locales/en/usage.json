@@ -40,5 +40,16 @@
     "sentText": "Our team will look at it and write to you.",
     "failedTitle": "The request was not sent",
     "failedText": "Check your connection and try again."
+  },
+  "benefits": {
+    "title": "What's included in {{plan}}",
+    "listings": "Post your own properties",
+    "agency_listings": "Shared by everybody in the agency",
+    "saved_searches": "Get alerts when a new property matches",
+    "ai_messages": "Ask the AI assistant to find properties, every month",
+    "ai_insights": "What is around a property, every month",
+    "image_descriptions": "AI writes the listing from your photos, every month",
+    "room_styles": "See a room in another style, every month",
+    "promotion_coupons": "Promote listings for free, every month"
   }
 }

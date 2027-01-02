@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { Agency } from '@/types';
 import { searchLocation } from '@/services/osmService';
 import { useFieldCheckText } from '@/src/shared/components/forms/useFieldCheckText';
-import { validateFullPhone } from '@/src/shared/components/ui/PhoneInput';
+import { validateFullPhone } from '@/src/shared/phone';
 import { agencyFormOf, agencyInputOf, checkAgencyForm, type AgencyField, type AgencyForm } from '../utils/agencyForm';
 import { useUpdateAgency } from './useAgencyMutations';
 

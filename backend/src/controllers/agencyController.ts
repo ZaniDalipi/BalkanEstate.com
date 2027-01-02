@@ -16,6 +16,7 @@ import { isWholeAgencySlug, newAgencySlug } from '../utils/agencySlug';
 import PromotionCoupon from '../models/PromotionCoupon';
 import { agencyCouponPool, type CouponPool } from '../modules/promotions';
 import { agencyLogger } from '../utils/logger';
+import { phoneProblem } from '../modules/identity';
 import { answerAppError } from '../shared/http';
 import {
   agencyByInvitationCode, agencyContactProblem, agencyRoleOf, isManager, readInvitationCode, usePoolCoupon, withoutMemberFields,
@@ -59,6 +60,12 @@ export const createAgency = async (
     const existingAgency = await Agency.findOne({ ownerId: user._id });
     if (existingAgency) {
       res.status(400).json({ message: 'Agency profile already exists for this user' });
+      return;
+    }
+
+    const wrongPhone = phoneProblem(req.body.phone);
+    if (wrongPhone) {
+      res.status(400).json({ message: wrongPhone, field: 'phone' });
       return;
     }
 

@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useEscapeLayer } from '@/src/features/developments/components/public/explorer/useEscapeLayer';
 import { validateRsvp, type RsvpErrors, type RsvpField } from '../utils/validateRsvp';
 import type { RsvpInput } from '../types';
+import PhoneInput from '@/src/shared/components/ui/PhoneInput';
 import Field from './FormField';
 import { useAskBeforeClosing } from '@/src/shared/hooks/useAskBeforeClosing';
 import { useChangedSinceOpen } from '@/src/shared/hooks/useChangedSinceOpen';
@@ -25,6 +26,7 @@ const RsvpDialog: React.FC<RsvpDialogProps> = ({ open, whenLabel, defaults, subm
   const { t } = useTranslation('property');
   const reduceMotion = useReducedMotion();
   const titleId = useId();
+  const phoneId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
   const [values, setValues] = useState<RsvpInput>(defaults);
   const [errors, setErrors] = useState<RsvpErrors>({});
@@ -80,7 +82,10 @@ const RsvpDialog: React.FC<RsvpDialogProps> = ({ open, whenLabel, defaults, subm
             <form noValidate onSubmit={submit} className="mt-4 space-y-3">
               <Field label={t('openHouse.name', { defaultValue: 'Your name' })} value={values.name} onChange={set('name')} error={errorText('name')} autoComplete="name" autoFocus />
               <Field label={t('openHouse.email', { defaultValue: 'Email' })} type="email" value={values.email} onChange={set('email')} error={errorText('email')} autoComplete="email" />
-              <Field label={t('openHouse.phoneOptional', { defaultValue: 'Phone (optional)' })} type="tel" value={values.phone ?? ''} onChange={set('phone')} error={errorText('phone')} autoComplete="tel" />
+              <div>
+                <label htmlFor={phoneId} className="mb-1 block text-sm font-medium text-neutral-700">{t('openHouse.phoneOptional', { defaultValue: 'Phone (optional)' })}</label>
+                <PhoneInput id={phoneId} value={values.phone ?? ''} onChange={(phone) => setValues((v) => ({ ...v, phone }))} />
+              </div>
               {serverError && <p role="alert" className="text-sm text-red-600">{serverError}</p>}
               <p className="text-xs text-neutral-500">
                 {t('openHouse.rsvpPrivacy', { defaultValue: 'Only the host sees your details. We email you a confirmation and a reminder.' })}

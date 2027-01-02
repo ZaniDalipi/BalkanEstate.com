@@ -14,6 +14,8 @@ jest.mock('../models/User', () => ({
   __esModule: true,
   default: { findById: jest.fn(), updateOne: jest.fn(), findOneAndUpdate: jest.fn() },
 }));
+// The numbers of the free plan are read from its product
+jest.mock('../models/Product', () => ({ __esModule: true, default: { findOne: () => ({ select: () => ({ lean: async () => null }), lean: async () => null }) } }));
 jest.mock('../models/Property', () => ({ __esModule: true, default: { exists: jest.fn() } }));
 jest.mock('../models/Development', () => ({ __esModule: true, default: { exists: jest.fn() } }));
 jest.mock('../models/ImportedListingDraft', () => ({ __esModule: true, default: { exists: jest.fn() } }));

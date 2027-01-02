@@ -6,7 +6,7 @@
  * it — no English leaks into the UI layer (see CLAUDE.md → i18n, validation).
  * Validate at the form-submit boundary only.
  */
-import { validateFullPhone } from '@/src/shared/components/ui/PhoneInput';
+import { validateFullPhone } from '@/src/shared/phone';
 import { DEVELOPMENT_CATEGORIES, type CreateDevelopmentPayload } from '../types';
 import { isWebUrl, toWebUrl } from '../utils/webAddress';
 

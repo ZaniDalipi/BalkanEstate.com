@@ -40,5 +40,16 @@
     "sentText": "Naš tim će ga pogledati i pisati vam.",
     "failedTitle": "Zahtjev nije poslat",
     "failedText": "Provjerite internet vezu i pokušajte ponovo."
+  },
+  "benefits": {
+    "title": "Šta uključuje {{plan}}",
+    "listings": "Objavite svoje nekretnine",
+    "agency_listings": "Zajednički za sve u agenciji",
+    "saved_searches": "Dobijte obavještenje kad se pojavi odgovarajuća nekretnina",
+    "ai_messages": "Tražite nekretnine uz AI asistenta, svaki mjesec",
+    "ai_insights": "Šta se nalazi oko nekretnine, svaki mjesec",
+    "image_descriptions": "AI piše oglas prema vašim fotografijama, svaki mjesec",
+    "room_styles": "Pogledajte sobu u drugom stilu, svaki mjesec",
+    "promotion_coupons": "Promovišite oglase besplatno, svaki mjesec"
   }
 }

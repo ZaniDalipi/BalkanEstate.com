@@ -6221,6 +6221,7 @@ Questions? Contact us at support@balkanestateai.com
     aiInsightsLimit: number;
     aiMessagesLimit: number;
     savedSearchesLimit: number;
+    imageDescriptionLimit: number;
     billingPeriod: 'monthly' | 'yearly';
     expiresAt: Date;
     couponCodes?: Array<{ tier: 'highlight' | 'premium' | 'featured'; code: string }>;
@@ -6392,7 +6393,7 @@ Questions? Contact us at support@balkanestateai.com
             <td style="padding: 10px 0;">
               <span style="display: inline-block; width: 28px; height: 28px; background: #059669; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; color: white; vertical-align: middle;">✓</span>
               <span style="color: #e2e8f0; font-size: 14px; margin-left: 12px; vertical-align: middle;">
-                <strong style="color: #fbbf24;">Unlimited</strong> auto-generate image descriptions
+                <strong style="color: #fbbf24;">${formatLimit(params.imageDescriptionLimit)} AI image descriptions${params.imageDescriptionLimit === -1 ? '' : '/month'}</strong>
               </span>
             </td>
           </tr>

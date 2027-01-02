@@ -1,3 +1,4 @@
+import { validateFullPhone } from '@/src/shared/phone';
 /** Client-side validation of the consultation request (the server validates again). */
 
 export interface ConsultationDraft {
@@ -26,14 +27,13 @@ export const emptyConsultation = (language: string, timeframe = ''): Consultatio
 export type ConsultationError = { field: keyof ConsultationDraft; key: string; fallback: string };
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const PHONE = /^\+?[0-9 ()-]{6,20}$/;
 
 export function validateConsultation(d: ConsultationDraft): ConsultationError | null {
   if (d.agentIds.length < 1 || d.agentIds.length > 3) return { field: 'agentIds', key: 'v2.lead.errors.agents', fallback: 'Choose one to three professionals' };
   if (!d.fullName.trim()) return { field: 'fullName', key: 'v2.lead.errors.name', fallback: 'Enter your name' };
   if (!EMAIL.test(d.email.trim())) return { field: 'email', key: 'v2.lead.errors.email', fallback: 'Enter a valid email address' };
   if (d.contactMethod !== 'email' && !d.phone.trim()) return { field: 'phone', key: 'v2.lead.errors.phoneNeeded', fallback: 'A phone number is needed for this contact method' };
-  if (d.phone.trim() && !PHONE.test(d.phone.trim())) return { field: 'phone', key: 'v2.lead.errors.phone', fallback: 'Enter a valid phone number' };
+  if (validateFullPhone(d.phone, false)) return { field: 'phone', key: 'v2.lead.errors.phone', fallback: 'Enter a valid phone number' };
   if (!d.timeframe) return { field: 'timeframe', key: 'v2.lead.errors.timeframe', fallback: 'Choose a selling timeframe' };
   if (!d.shareProperty) return { field: 'shareProperty', key: 'v2.lead.errors.shareProperty', fallback: 'Allow sharing your property information to continue' };
   if (!d.shareContact) return { field: 'shareContact', key: 'v2.lead.errors.shareContact', fallback: 'Allow sharing your contact details to continue' };

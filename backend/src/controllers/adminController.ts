@@ -1,3 +1,4 @@
+import { phoneProblem } from '../modules/identity';
 import { Request, Response } from 'express';
 import { forgetSecondFactor } from '../modules/identity';
 import { closeAgency } from '../modules/agencies';
@@ -186,6 +187,14 @@ export const updateUserAdmin = async (req: Request, res: Response): Promise<void
     for (const field of ALLOWED_ADMIN_UPDATE_FIELDS) {
       if (req.body[field] !== undefined) {
         updates[field] = req.body[field];
+      }
+    }
+
+    if (updates.phone !== undefined) {
+      const wrongPhone = phoneProblem(updates.phone, (await User.findById(id).select('phone'))?.phone);
+      if (wrongPhone) {
+        res.status(400).json({ message: wrongPhone, field: 'phone' });
+        return;
       }
     }
 
@@ -553,6 +562,14 @@ export const updateAgency = async (req: Request, res: Response): Promise<void> =
     delete updates.ownerId;
     delete updates.agents;
     delete updates.slug; // Slug should be managed separately
+
+    if (updates.phone !== undefined) {
+      const wrongPhone = phoneProblem(updates.phone, (await Agency.findById(id).select('phone'))?.phone);
+      if (wrongPhone) {
+        res.status(400).json({ message: wrongPhone, field: 'phone' });
+        return;
+      }
+    }
 
     const agency = await Agency.findByIdAndUpdate(id, updates, {
       new: true,

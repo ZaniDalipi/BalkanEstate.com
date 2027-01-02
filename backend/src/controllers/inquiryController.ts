@@ -6,6 +6,7 @@ import Property from '../models/Property';
 import Inquiry from '../models/Inquiry';
 import { apiLogger } from '../utils/logger';
 import { AGENT_INQUIRY_FIELDS, AREA_INQUIRY_FIELDS, PROPERTY_INQUIRY_FIELDS } from '../modules/messaging';
+import { phoneProblem } from '../modules/identity';
 import { answerAppError } from '../shared/http';
 import { readFields } from '../shared/validation';
 import { escapeRegex } from '../utils/escapeRegex';
@@ -355,8 +356,12 @@ export const sendContactInquiry = async (
       return;
     }
 
-    // Sanitize phone if provided
-    const trimmedPhone = phone ? String(phone).trim().slice(0, 40) : undefined;
+    const wrongPhone = phoneProblem(phone);
+    if (wrongPhone) {
+      res.status(400).json({ message: wrongPhone, field: 'phone' });
+      return;
+    }
+    const trimmedPhone = phone ? String(phone).trim() : undefined;
 
     // Advertising requests are treated as high-priority leads.
     const isAdvertising = subject === 'advertising';

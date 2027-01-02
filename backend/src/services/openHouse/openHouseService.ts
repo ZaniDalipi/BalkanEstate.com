@@ -1,3 +1,4 @@
+import { phoneProblem } from '../../modules/identity';
 import mongoose from 'mongoose';
 import OpenHouse, { IOpenHouse } from '../../models/OpenHouse';
 import Property from '../../models/Property';
@@ -197,7 +198,8 @@ function parseRsvp(input: RsvpInput): ServiceResult<{ name: string; email: strin
   const phone = typeof input.phone === 'string' && input.phone.trim() ? input.phone.trim() : undefined;
   if (!name || name.length > 200) return fail(400, 'Please enter your name');
   if (!email || email.length > 254 || !EMAIL_RE.test(email)) return fail(400, 'Please enter a valid email address');
-  if (phone && phone.length > 30) return fail(400, 'The phone number is too long');
+  const wrongPhone = phoneProblem(phone);
+  if (wrongPhone) return fail(400, wrongPhone);
   return { ok: true, value: { name, email, phone } };
 }
 

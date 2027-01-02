@@ -2,6 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { CheckCircle2, Send } from 'lucide-react';
 import type { UnitMixRow } from '../../../../utils/residenceStory';
+import PhoneInput from '@/src/shared/components/ui/PhoneInput';
 import { InquiryField } from './InquiryField';
 import { useResidenceInquiry } from './useResidenceInquiry';
 import { PreferToCall } from './PreferToCall';
@@ -63,8 +64,8 @@ export const ResidenceInquiryForm: React.FC<ResidenceInquiryFormProps> = ({ slug
         <InquiryField id="ri-name" label={t('explorer.inquiry.name', 'Name')} error={err('name')}>
           <input className={INPUT} value={form.values.name} onChange={(e) => form.set('name', e.target.value)} autoComplete="name" maxLength={100} />
         </InquiryField>
-        <InquiryField id="ri-phone" label={t('explorer.inquiry.phone', 'Phone (optional)')} error={err('phone')}>
-          <input className={INPUT} type="tel" value={form.values.phone} onChange={(e) => form.set('phone', e.target.value)} autoComplete="tel" maxLength={25} />
+        <InquiryField id="ri-phone" label={t('explorer.inquiry.phone', 'Phone (optional)')} error={form.serverErrorFor('phone')}>
+          <PhoneInput value={form.values.phone} onChange={(phone) => form.set('phone', phone)} error={form.serverErrorFor('phone')} />
         </InquiryField>
       </div>
       <InquiryField id="ri-email" label={t('explorer.inquiry.email', 'Email')} error={err('email')}>

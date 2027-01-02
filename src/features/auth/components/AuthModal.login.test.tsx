@@ -15,7 +15,7 @@ vi.mock('react-i18next', async (original) => ({
 vi.mock('@/services/apiService', () => ({ getAvailableOAuthProviders: async () => ({ google: false, apple: false }) }));
 vi.mock('@/constants/phoneCountryCodes', async (original) => ({
   ...(await original<typeof import('@/constants/phoneCountryCodes')>()),
-  getDefaultPhoneCountryCode: async () => '+383',
+  getCachedDefaultPhoneCode: async () => '+383',
 }));
 const app = { state: { isAuthModalOpen: true, authModalView: 'login' }, dispatch: vi.fn(), signup: vi.fn(), login: vi.fn(), requestPasswordReset: vi.fn(), loginWithSocial: vi.fn() };
 vi.mock('@/context/AppContext', () => ({ useAppContext: () => app }));

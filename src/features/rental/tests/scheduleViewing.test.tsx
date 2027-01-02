@@ -2,7 +2,7 @@ import React from 'react';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Property } from '@/types';
-import { validateFullPhone } from '@/src/shared/components/ui/PhoneInput';
+import { validateFullPhone } from '@/src/shared/phone';
 import ScheduleViewingModal from '../components/ScheduleViewingModal';
 
 const { apiRequest, session } = vi.hoisted(() => ({ apiRequest: vi.fn(), session: { user: null as null | Record<string, string> } }));
@@ -59,7 +59,7 @@ describe('asking for a viewing', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Review' }));
     expect(screen.getByRole('alert')).toHaveTextContent('Numbers with +389 have at most 8.');
     fireEvent.change(phone(), { target: { value: '11111' } });
-    expect(screen.getByRole('alert')).toHaveTextContent('between 6 and 12 digits');
+    expect(screen.getByRole('alert')).toHaveTextContent('Numbers with +389 have at least 8.');
     fireEvent.change(phone(), { target: { value: '71123456' } });
     expect(screen.queryByRole('alert')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Review' }));

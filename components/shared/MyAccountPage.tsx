@@ -1767,11 +1767,9 @@ const ProfileSettings: React.FC<{ user: User; onLogout: () => void }> = ({ user,
                     )}
                 </div>
                 <div className="md:col-span-2">
-                    <label className="block text-sm font-medium text-neutral-600 mb-1.5">{t('profile.phone')}</label>
-                    <PhoneInput
-                        value={formData.phone || ''}
-                        onChange={fullPhone => setFormData(prev => ({ ...prev, phone: fullPhone }))}
-                    />
+                    <label htmlFor="profile-phone" className="block text-sm font-medium text-neutral-600 mb-1.5">{t('profile.phone')}</label>
+                    <PhoneInput id="profile-phone" value={formData.phone || ''} required={formData.role !== UserRole.BUYER}
+                        onChange={fullPhone => setFormData(prev => ({ ...prev, phone: fullPhone }))} />
                 </div>
             </fieldset>
 

@@ -421,6 +421,7 @@ export async function processSubscriptionPayment(
           aiInsightsLimit: product.aiInsightsLimit ?? 0,
           aiMessagesLimit: product.aiMessagesLimit ?? -1,
           savedSearchesLimit: product.savedSearchesLimit ?? -1,
+          imageDescriptionLimit: product.imageDescriptionLimit ?? -1,
           billingPeriod,
           expiresAt: subscription.expirationDate,
           // Coupon codes are sent in a dedicated follow-up email below

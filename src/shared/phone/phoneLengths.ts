@@ -16,6 +16,12 @@ export const PHONE_MAX_DIGITS: Readonly<Record<string, number>> = Object.fromEnt
     Object.entries(CODES_BY_MAX_DIGITS).flatMap(([max, codes]) => codes.map((code) => [code, Number(max)])),
 );
 
+const DEFAULT_MIN_DIGITS = 6;
+/** The fewest digits where we sell; elsewhere DEFAULT_MIN_DIGITS is enough to catch a number that is not finished. */
+export const PHONE_MIN_DIGITS: Readonly<Record<string, number>> = {
+    '+383': 8, '+355': 8, '+381': 8, '+389': 8, '+387': 8, '+382': 8, '+385': 8, '+386': 8, '+359': 8, '+40': 9, '+30': 10,
+};
+
 /** Italian numbers keep their 0 abroad; everywhere else in the list it is dropped. */
 const KEEPS_ZERO = '+39';
 
@@ -29,4 +35,10 @@ export const nationalDigits = (countryCode: string, typed: string): string => {
 export const exceededPhoneLimit = (countryCode: string, typed: string): number | null => {
     const max = PHONE_MAX_DIGITS[countryCode];
     return max !== undefined && nationalDigits(countryCode, typed).length > max ? max : null;
+};
+
+/** The fewest digits the country's numbers have, when this one has fewer; null when it has enough. */
+export const missedPhoneMinimum = (countryCode: string, typed: string): number | null => {
+    const min = PHONE_MIN_DIGITS[countryCode] ?? DEFAULT_MIN_DIGITS;
+    return nationalDigits(countryCode, typed).length < min ? min : null;
 };

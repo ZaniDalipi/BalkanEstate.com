@@ -12,10 +12,11 @@ import { sendPropertyInquiry } from '@/services/apiService';
 import { Property } from '@/types';
 import { formatPrice } from '@/utils/currency';
 import PhoneInput from '@/src/shared/components/ui/PhoneInput';
+import { usePhoneProblem } from '@/src/shared/phone';
 import { XMarkIcon } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { optimizeImageUrl } from '@/config/mediaConfig';
-import { validateName, validateEmail, validatePhone, sanitizeText } from '@/shared/utils/validation';
+import { validateName, validateEmail, sanitizeText } from '@/shared/utils/validation';
 import { handleFormEnterKey } from '@/src/shared/utils/formEnterKey';
 import SubmitShortcutHint from '@/src/shared/components/forms/SubmitShortcutHint';
 import { useAskBeforeClosingDraft } from '@/src/shared/hooks/useAskBeforeClosingDraft';
@@ -56,6 +57,7 @@ const VillaBookingModal: React.FC<VillaBookingModalProps> = ({
   defaultPhone = '',
 }) => {
   const { t } = useTranslation(['villas', 'common']);
+  const phoneProblem = usePhoneProblem();
   // Rentals collect stay dates + guests; for-sale villas are a viewing/details
   // enquiry (no dates). The host still calls the enquirer back either way.
   const isForRent = property.listingType !== 'sale';
@@ -162,8 +164,8 @@ const VillaBookingModal: React.FC<VillaBookingModalProps> = ({
     // Validate at the boundary (shared validation utils)
     const nameCheck = validateName(form.name, t('villas:booking.name', 'Full name'));
     if (!nameCheck.isValid) { setError(nameCheck.error!); return; }
-    const phoneCheck = validatePhone(form.phone);
-    if (!phoneCheck.isValid) { setError(phoneCheck.error!); return; }
+    const wrongPhone = phoneProblem(form.phone, true);
+    if (wrongPhone) { setError(wrongPhone); return; }
     const emailCheck = validateEmail(form.email);
     if (!emailCheck.isValid) { setError(emailCheck.error!); return; }
     if (isForRent && (!form.checkIn || !form.checkOut || nights <= 0)) {
@@ -412,7 +414,7 @@ const VillaBookingModal: React.FC<VillaBookingModalProps> = ({
                   {/* Phone — the host calls this number */}
                   <div>
                     <label className={labelCls}>{t('villas:booking.phone', 'Phone number')} * <span className="font-normal text-neutral-400">— {t('villas:booking.phoneHint', 'the host will call this number')}</span></label>
-                    <PhoneInput value={form.phone} onChange={(v) => update('phone', v)} />
+                    <PhoneInput value={form.phone} onChange={(v) => update('phone', v)} required />
                   </div>
 
                   {/* Email */}

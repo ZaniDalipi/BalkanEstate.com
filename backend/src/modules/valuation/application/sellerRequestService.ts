@@ -4,6 +4,7 @@
  * professionals and ticks the sharing permissions themselves.
  */
 
+import { phoneProblem } from '../../identity';
 import { createHash } from 'crypto';
 import mongoose from 'mongoose';
 import User from '../../../models/User';
@@ -21,7 +22,6 @@ import { marketSettings } from './marketSettings';
 import { loadOwnedClaiming } from './valuationService';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const PHONE = /^\+?[0-9 ()-]{6,20}$/;
 const MAX_OPEN_PER_DAY = 5;
 
 type Obj = Record<string, unknown>;
@@ -63,7 +63,8 @@ export async function createSellerRequest(valuationId: string, userId: string, b
   const email = str(b, 'email', 200)!;
   if (!EMAIL.test(email)) throw AppError.badRequest('INVALID_INPUT', 'Enter a valid email address', 'email');
   const phone = str(b, 'phone', 30, false);
-  if (phone && !PHONE.test(phone)) throw AppError.badRequest('INVALID_INPUT', 'Enter a valid phone number', 'phone');
+  const wrongPhone = phoneProblem(phone);
+  if (wrongPhone) throw AppError.badRequest('INVALID_INPUT', wrongPhone, 'phone');
   const contactMethod = pick(b, 'contactMethod', CONTACT_METHODS);
   if (contactMethod !== 'email' && !phone) throw AppError.badRequest('INVALID_INPUT', 'A phone number is needed for this contact method', 'phone');
   const contactTime = pick(b, 'contactTime', CONTACT_TIMES);

@@ -369,6 +369,7 @@ router.post('/test-emails/resend-pro-welcome', logAdminAction('RESEND_PRO_WELCOM
       aiInsightsLimit: product.aiInsightsLimit ?? 0,
       aiMessagesLimit: product.aiMessagesLimit ?? -1,
       savedSearchesLimit: product.savedSearchesLimit ?? -1,
+      imageDescriptionLimit: product.imageDescriptionLimit ?? -1,
       billingPeriod,
       expiresAt: subscription.expirationDate,
       couponCodes: generatedCodes,

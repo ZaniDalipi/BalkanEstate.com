@@ -13,6 +13,7 @@ import { OwnPlanFailed, OwnPlanLoading } from './subscription/OwnPlanStates';
 import { paidValue, RefundSection } from '@/src/features/my-plan';
 import { PlanTimeLeft } from '@/src/features/subscription';
 import { UpgradeOptionsGrid, useUpgradeOptions } from './upgrade-plan-card';
+import { PlanBenefits } from '@/src/features/usage';
 import WithPlanNumbers from '../../src/features/pricing/components/WithPlanNumbers';
 import { amountText } from '../../src/features/pricing/domain/planNumbers';
 import { translateAndReplacePlaceholders, translateFeature, type ProductValues } from '../../src/shared/utils/featurePlaceholders';
@@ -102,11 +103,7 @@ interface Plan {
   badgeColor?: string;
   highlighted?: boolean;
   // Dynamic feature limits
-  savedSearchesLimit?: number | 'unlimited';
-  promotionCouponsMonthly?: number | 'shared';
   aiMessagesLimit?: number | 'unlimited';
-  analyticsLevel?: 'basic' | 'advanced' | 'full';
-  supportType?: 'email' | 'priority' | 'agency';
 }
 
 // Until the plan is loaded: no numbers, because those are only in the database
@@ -119,9 +116,6 @@ const FREE_PLAN: Plan = {
   features: [],
   color: '#6b7280',
   tier: 0,
-  promotionCouponsMonthly: 0,
-  analyticsLevel: 'basic',
-  supportType: 'email',
 };
 
 // The plan of an agency code, until its product is loaded
@@ -136,9 +130,6 @@ const AGENCY_AGENT_PLAN: Plan = {
   tier: 2,
   badge: 'Agency Member',
   badgeColor: 'emerald',
-  promotionCouponsMonthly: 'shared',
-  analyticsLevel: 'full',
-  supportType: 'agency',
 };
 
 // Map billing period to months
@@ -298,12 +289,6 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
   // Convert product to plan structure - using actual DB values
   const productToPlan = useCallback((product: ProductData): Plan => {
     const tier = planLevel(product);
-    const isPro = tier >= 1;
-    const isEnterprise = tier >= 3;
-
-    // Use actual product values from DB, with fallbacks only for missing data
-    const savedSearches = product.savedSearchesLimit;
-    const promoCoupons = product.promotionCoupons;
     const aiMessages = product.aiMessagesLimit;
 
     return {
@@ -321,12 +306,7 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
       badgeColor: product.badgeColor,
       highlighted: product.highlighted,
       // Use actual DB values - (-1 means unlimited)
-      savedSearchesLimit: savedSearches === -1 ? 'unlimited' : savedSearches,
-      promotionCouponsMonthly: promoCoupons ?? 0,
       aiMessagesLimit: aiMessages === -1 ? 'unlimited' : aiMessages,
-      // These are tier-based features (not stored in DB)
-      analyticsLevel: isEnterprise ? 'full' : isPro ? 'advanced' : 'basic',
-      supportType: isEnterprise ? 'priority' : isPro ? 'priority' : 'email',
     };
   }, []);
 
@@ -1029,7 +1009,6 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
     (subscription?.status === 'expired');
 
   // Unknown until the plan is loaded; -1 and 'unlimited' are the same
-  const savedSearchesLimit = currentProduct?.savedSearchesLimit ?? subscriptionDetails?.currentPlan.savedSearchesLimit;
 
   if (showNoSubscription && !isCancelledButActive) {
     // Build benefit list from DB product data based on user role
@@ -1205,111 +1184,7 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
 
       {/* What's Included in Your Plan - Prominent Feature Breakdown */}
       <div className="bg-white rounded-xl border border-neutral-200 p-6 shadow-sm">
-        <h3 className="text-lg font-bold text-neutral-800 mb-4 flex items-center gap-2">
-          {t('management.whatsIncluded.title', { plan: subscriptionDetails.currentPlan.name })}
-        </h3>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {/* Saved Searches - from DB product */}
-          {savedSearchesLimit !== undefined && <div className="flex items-start gap-3 p-3 bg-purple-50 rounded-lg">
-            <SoftIcon name="search" className="w-9 h-9 flex-shrink-0" />
-            <div>
-              <p className="font-semibold text-neutral-800">
-                {savedSearchesLimit === -1 || savedSearchesLimit === 'unlimited'
-                  ? t('management.unlimitedSavedSearches', 'Unlimited Saved Searches')
-                  : t('management.savedSearchesCount', { count: savedSearchesLimit, defaultValue: '{{count}} Saved Searches' })}
-              </p>
-              <p className="text-sm text-neutral-500">
-                {t('management.whatsIncluded.savedSearchesDesc')}
-              </p>
-            </div>
-          </div>}
-
-          {/* Promotion Coupons - from DB product */}
-          {(() => {
-            const promoCoupons = currentProduct?.promotionCoupons ?? 0;
-            const isShared = subscriptionDetails.currentPlan.promotionCouponsMonthly === 'shared';
-            const hasPromoCoupons = promoCoupons > 0 || isShared;
-            return (
-              <div className={`flex items-start gap-3 p-3 ${hasPromoCoupons ? 'bg-amber-50' : 'bg-neutral-50'} rounded-lg`}>
-                <SoftIcon name="ticket" className={`w-9 h-9 flex-shrink-0 ${hasPromoCoupons ? '' : 'opacity-50 grayscale'}`} />
-                <div>
-                  <p className={`font-semibold ${hasPromoCoupons ? 'text-neutral-800' : 'text-neutral-400'}`}>
-                    {isShared
-                      ? t('management.sharedPool', 'Shared Agency Pool')
-                      : promoCoupons > 0
-                        ? t('management.promotionCouponsCount', { count: promoCoupons, defaultValue: '{{count}} Promotion Coupons/Month' })
-                        : t('management.whatsIncluded.noPromotionCoupons')}
-                  </p>
-                  <p className="text-sm text-neutral-500">
-                    {isShared
-                      ? t('management.sharedPoolDesc', 'Use promotion coupons from agency pool')
-                      : promoCoupons > 0
-                        ? t('management.whatsIncluded.promotionCouponsDesc')
-                        : t('management.whatsIncluded.upgradeForPromotion')}
-                  </p>
-                </div>
-              </div>
-            );
-          })()}
-
-          {/* Analytics - from plan */}
-          <div className={`flex items-start gap-3 p-3 ${subscriptionDetails.currentPlan.analyticsLevel !== 'basic' ? 'bg-green-50' : 'bg-neutral-50'} rounded-lg`}>
-            <SoftIcon name="chart" className={`w-9 h-9 flex-shrink-0 ${subscriptionDetails.currentPlan.analyticsLevel !== 'basic' ? '' : 'opacity-50 grayscale'}`} />
-            <div>
-              <p className={`font-semibold ${subscriptionDetails.currentPlan.analyticsLevel !== 'basic' ? 'text-neutral-800' : 'text-neutral-400'}`}>
-                {subscriptionDetails.currentPlan.analyticsLevel === 'full'
-                  ? t('management.fullAnalytics', 'Full Analytics')
-                  : subscriptionDetails.currentPlan.analyticsLevel === 'advanced'
-                    ? t('management.whatsIncluded.advancedAnalytics')
-                    : t('management.whatsIncluded.basicAnalytics')}
-              </p>
-              <p className="text-sm text-neutral-500">
-                {subscriptionDetails.currentPlan.analyticsLevel !== 'basic'
-                  ? t('management.whatsIncluded.advancedAnalyticsDesc')
-                  : t('management.whatsIncluded.basicAnalyticsDesc')}
-              </p>
-            </div>
-          </div>
-
-          {/* Support - from plan */}
-          <div className={`flex items-start gap-3 p-3 ${subscriptionDetails.currentPlan.supportType !== 'email' ? 'bg-indigo-50' : 'bg-neutral-50'} rounded-lg`}>
-            <SoftIcon name="concierge" className={`w-9 h-9 flex-shrink-0 ${subscriptionDetails.currentPlan.supportType !== 'email' ? '' : 'opacity-50 grayscale'}`} />
-            <div>
-              <p className={`font-semibold ${subscriptionDetails.currentPlan.supportType !== 'email' ? 'text-neutral-800' : 'text-neutral-400'}`}>
-                {subscriptionDetails.currentPlan.supportType === 'agency'
-                  ? t('management.agencyTeamSupport', 'Agency Team Support')
-                  : subscriptionDetails.currentPlan.supportType === 'priority'
-                    ? t('management.whatsIncluded.prioritySupport')
-                    : t('management.whatsIncluded.emailSupport')}
-              </p>
-              <p className="text-sm text-neutral-500">
-                {subscriptionDetails.currentPlan.supportType === 'agency'
-                  ? t('management.agencyHelpDesc', 'Get help from your agency admin')
-                  : subscriptionDetails.currentPlan.supportType === 'priority'
-                    ? t('management.whatsIncluded.prioritySupportDesc')
-                    : t('management.whatsIncluded.emailSupportDesc')}
-              </p>
-            </div>
-          </div>
-
-          {/* Verified Badge - Pro only */}
-          <div className={`flex items-start gap-3 p-3 ${subscriptionDetails.currentPlan.tier >= 1 ? 'bg-cyan-50' : 'bg-neutral-50'} rounded-lg`}>
-            <SoftIcon name="shield" className={`w-9 h-9 flex-shrink-0 ${subscriptionDetails.currentPlan.tier >= 1 ? '' : 'opacity-50 grayscale'}`} />
-            <div>
-              <p className={`font-semibold ${subscriptionDetails.currentPlan.tier >= 1 ? 'text-neutral-800' : 'text-neutral-400'}`}>
-                {subscriptionDetails.currentPlan.tier >= 1
-                  ? t('management.whatsIncluded.verifiedBadge')
-                  : t('management.whatsIncluded.noBadge')}
-              </p>
-              <p className="text-sm text-neutral-500">
-                {subscriptionDetails.currentPlan.tier >= 1
-                  ? t('management.whatsIncluded.verifiedBadgeDesc')
-                  : t('management.whatsIncluded.noBadgeDesc')}
-              </p>
-            </div>
-          </div>
-        </div>
+        <PlanBenefits plan={subscriptionDetails.currentPlan.name} features={subscriptionDetails.currentPlan.features} product={currentProduct} />
 
         {/* Upgrade CTA for free users */}
         {subscriptionDetails.currentPlan.tier === 0 && (

@@ -1,22 +1,10 @@
 import { bad, email, good, list, oneOf, optional, readFields, text, type Reader } from '../../../shared/validation';
-import { isTooLongForCountry } from './phoneLengths';
 
 /** The roles somebody can take by themselves. Admin roles are only given by an admin. */
 export const SELF_SERVICE_ROLES = ['buyer', 'private_seller', 'agent'] as const;
 
-const cleanPhone = (raw: string): string => raw.replace(/[\s\-().]/g, '');
-
-/** With country code, as registration has always asked for. */
-export const internationalPhone: Reader<string> = (raw) => {
-  const value = typeof raw === 'string' ? cleanPhone(raw) : '';
-  if (!/^\+\d{7,16}$/.test(value)) return bad('must include a country code, for example +383 44 123 456');
-  return isTooLongForCountry(value) ? bad('has more digits than numbers of this country') : good(value);
-};
-
-const optionalPhone: Reader<string | undefined> = (raw) => {
-  if (raw === undefined || raw === null || raw === '') return good(undefined);
-  return typeof raw === 'string' && /^[+\d][\d\s()./-]{4,29}$/.test(raw.trim()) ? good(raw.trim()) : bad('is not a valid phone number');
-};
+/** As it was sent; `phoneAfter` decides what becomes of it, because that depends on the role and the number before. */
+const sentPhone: Reader<string | undefined> = (raw) => (raw === '' ? good('') : optional(text({ max: 40 }))(raw));
 
 /** A photo address on the web or on this site; never `javascript:` or `data:`. */
 const webAddress: Reader<string> = (raw) => {
@@ -44,7 +32,7 @@ const languages = list(text({ max: 40 }), { max: 20 });
 export const readSignup = (body: unknown) => readFields(body, {
   email: email(),
   name: personName,
-  phone: internationalPhone,
+  phone: sentPhone,
   licenseNumber: optional(licence),
   agencyInvitationCode: optional(inviteCode),
   languages: optional(languages),
@@ -53,7 +41,7 @@ export const readSignup = (body: unknown) => readFields(body, {
 /** What an account may change in its own profile. */
 export const readProfile = (body: unknown) => readFields(body, {
   name: optional(personName),
-  phone: optionalPhone,
+  phone: sentPhone,
   city: optional(text({ max: 120 })),
   country: optional(text({ max: 120 })),
   address: (raw) => (raw === '' ? good('') : optional(text({ max: 300 }))(raw)),
@@ -66,7 +54,7 @@ export const readRoleChange = (body: unknown) => readFields(body, {
   licenseCountry: optional(text({ max: 60 })),
   agencyInvitationCode: optional(inviteCode),
   languages: optional(languages),
-  phone: optionalPhone,
+  phone: sentPhone,
 });
 
 /** An encryption key for messages: a public JWK and nothing private in it. */

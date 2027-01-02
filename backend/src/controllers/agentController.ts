@@ -1,3 +1,4 @@
+import { phoneProblem } from '../modules/identity';
 import { Request, Response } from 'express';
 import { escapeRegex } from '../utils/escapeRegex';
 import { agentTotals, searchAgents } from '../modules/directory';
@@ -200,6 +201,12 @@ export const updateAgentProfile = async (req: Request, res: Response): Promise<v
           return;
         }
       }
+    }
+
+    const wrongPhone = phoneProblem(officePhone, agent.officePhone);
+    if (wrongPhone) {
+      res.status(400).json({ message: wrongPhone, field: 'officePhone' });
+      return;
     }
 
     // Apply validated fields

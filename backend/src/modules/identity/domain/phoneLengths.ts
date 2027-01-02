@@ -1,6 +1,6 @@
 /**
  * The most digits a phone number has after its country code, without the leading 0 of calls inside the country.
- * The website has the same list (constants/phoneLengths.ts); a test there holds the two together.
+ * The website has the same list (src/shared/phone/phoneLengths.ts); a test there holds the two together.
  */
 const CODES_BY_MAX_DIGITS: Record<number, readonly string[]> = {
   8: ['+383', '+389', '+382', '+386', '+973', '+506', '+357', '+45', '+372', '+852', '+965', '+371', '+961', '+370', '+356', '+373', '+47', '+968', '+974', '+65'],
@@ -15,13 +15,23 @@ export const PHONE_MAX_DIGITS: Readonly<Record<string, number>> = Object.fromEnt
   Object.entries(CODES_BY_MAX_DIGITS).flatMap(([max, codes]) => codes.map((code) => [code, Number(max)])),
 );
 
+const DEFAULT_MIN_DIGITS = 6;
+/** The fewest digits where we sell; elsewhere DEFAULT_MIN_DIGITS is enough to catch a number that is not finished. */
+export const PHONE_MIN_DIGITS: Readonly<Record<string, number>> = {
+  '+383': 8, '+355': 8, '+381': 8, '+389': 8, '+387': 8, '+382': 8, '+385': 8, '+386': 8, '+359': 8, '+40': 9, '+30': 10,
+};
+
 /** Italian numbers keep their 0 abroad; everywhere else in the list it is dropped. */
 const KEEPS_ZERO = '+39';
 
-/** Whether "+38344123456" has more digits than numbers of its country. No country code begins with another one, and one that is not listed is not judged. */
-export const isTooLongForCountry = (phone: string): boolean => {
+const LENGTH_PROBLEMS = { tooLong: 'has more digits than numbers of this country', tooShort: 'has fewer digits than numbers of this country' } as const;
+
+/** What is wrong with the length of "+38344123456", or null. No country code begins with another one; one that is not listed is only checked for the shortest length. */
+export const phoneLengthProblem = (phone: string): string | null => {
   const code = Object.keys(PHONE_MAX_DIGITS).find((candidate) => phone.startsWith(candidate));
-  if (code === undefined) return false;
+  if (code === undefined) return phone.length - 1 < DEFAULT_MIN_DIGITS ? LENGTH_PROBLEMS.tooShort : null;
   const digits = phone.slice(code.length);
-  return (code === KEEPS_ZERO ? digits : digits.replace(/^0/, '')).length > PHONE_MAX_DIGITS[code];
+  const { length } = code === KEEPS_ZERO ? digits : digits.replace(/^0/, '');
+  if (length > PHONE_MAX_DIGITS[code]) return LENGTH_PROBLEMS.tooLong;
+  return length < (PHONE_MIN_DIGITS[code] ?? DEFAULT_MIN_DIGITS) ? LENGTH_PROBLEMS.tooShort : null;
 };

@@ -40,5 +40,16 @@
     "sentText": "Echipa noastră o va analiza și îți va scrie.",
     "failedTitle": "Cererea nu a fost trimisă",
     "failedText": "Verifică conexiunea și încearcă din nou."
+  },
+  "benefits": {
+    "title": "Ce include {{plan}}",
+    "listings": "Publică propriile proprietăți",
+    "agency_listings": "Comune pentru toți din agenție",
+    "saved_searches": "Primești alerte când apare o proprietate potrivită",
+    "ai_messages": "Caută proprietăți cu asistentul AI, în fiecare lună",
+    "ai_insights": "Ce se află în jurul unei proprietăți, în fiecare lună",
+    "image_descriptions": "AI scrie anunțul din fotografiile tale, în fiecare lună",
+    "room_styles": "Vezi o cameră în alt stil, în fiecare lună",
+    "promotion_coupons": "Promovează anunțuri gratuit, în fiecare lună"
   }
 }

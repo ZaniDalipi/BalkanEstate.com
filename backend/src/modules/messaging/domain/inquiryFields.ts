@@ -1,11 +1,12 @@
 import { email, number, objectId, optional, text } from '../../../shared/validation';
+import { internationalPhone } from '../../identity';
 
 /** What a visitor may send with an inquiry; it is stored and mailed to people, so everything has a length. */
 const SENDER = {
   message: text({ max: 5_000 }),
   buyerName: text({ max: 100 }),
   buyerEmail: email(),
-  buyerPhone: optional(text({ max: 40 })),
+  buyerPhone: optional(internationalPhone),
 };
 
 export const PROPERTY_INQUIRY_FIELDS = { ...SENDER, propertyId: objectId() };

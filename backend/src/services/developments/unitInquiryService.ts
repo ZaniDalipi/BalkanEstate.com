@@ -8,6 +8,7 @@
  * The notification email is best effort: a mail failure never fails the
  * buyer's request, because the inquiry is already saved.
  */
+import { phoneProblem } from '../../modules/identity';
 import mongoose from 'mongoose';
 import DevelopmentUnit from '../../models/DevelopmentUnit';
 import Inquiry from '../../models/Inquiry';
@@ -67,7 +68,10 @@ export const validateUnitInquiry = (raw: unknown): UnitInquiryInput => {
   }
   if (body.phone !== undefined && body.phone !== null && typeof body.phone !== 'string') {
     errors.push({ field: 'phone', message: 'Phone must be text' });
-  } else if (phone.length > 40) errors.push({ field: 'phone', message: 'Phone must be at most 40 characters' });
+  } else {
+    const wrongPhone = phoneProblem(phone);
+    if (wrongPhone) errors.push({ field: 'phone', message: wrongPhone });
+  }
   if (message.length < 10 || message.length > 2000) {
     errors.push({ field: 'message', message: 'Message must be 10–2000 characters' });
   }

@@ -1,3 +1,4 @@
+import { validateFullPhone } from '@/src/shared/phone';
 import { useState, useMemo, useEffect, useRef, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Agent, Agency } from '@/types';
@@ -609,6 +610,8 @@ export function useAgentProfile({ agent }: { agent: Agent }) {
         e.preventDefault();
 
         // Frontend validation
+        // The field itself says what is wrong with the number
+        if (validateFullPhone(editForm.officePhone, false)) return;
         if (editForm.bio && editForm.bio.length > 5000) {
             await showError(t('common:error', 'Error'), t('profilePage.editModal.bioTooLong', 'Bio must be under 5000 characters'));
             return;

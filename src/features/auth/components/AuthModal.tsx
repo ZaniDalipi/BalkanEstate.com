@@ -4,7 +4,6 @@ import { useLocation } from 'react-router-dom';
 import { useAppContext } from '@/context/AppContext';
 import { AppleIcon, EnvelopeIcon, GoogleIcon, LogoIcon, XMarkIcon, EyeIcon } from '@/constants';
 import SocialLoginPopup from './SocialLoginPopup';
-import { ALL_PHONE_COUNTRY_CODES, PHONE_FORMAT_PATTERNS, formatPhoneNumber, getPhonePlaceholder, BALKAN_PHONE_CODES, getDefaultPhoneCountryCode } from '@/constants/phoneCountryCodes';
 import ConfirmationModal from '@/shared/components/ui/ConfirmationModal';
 import { getAvailableOAuthProviders } from '@/services/apiService';
 import { navigate } from '@/src/app/router/navigation';
@@ -12,7 +11,8 @@ import { paths } from '@/src/app/router/paths';
 import { useRememberSignInOrigin } from '../hooks/useRememberSignInOrigin';
 import EmailTakenNotice from './EmailTakenNotice';
 import { isEmailTakenError, sameEmail } from '../utils/emailTaken';
-import { fullPhoneNumber, validatePhone } from '../utils/signupPhone';
+import { usePhoneProblem } from '@/src/shared/phone';
+import SignupPhoneField from './SignupPhoneField';
 import { isSecondStepNeeded } from '../two-step/pendingSecondStep';
 import { useWait } from '../waiting/useWait';
 import { useEscapeLayer } from '@/src/features/developments/components/public/explorer/useEscapeLayer';
@@ -20,7 +20,6 @@ import { useFocusTrap } from '@/src/features/developments/components/public/expl
 import { isPasswordTooLong } from '@/src/shared/utils/validation';
 import PasswordTooLongNotice from './PasswordTooLongNotice';
 import WaitNotice from '../waiting/WaitNotice';
-import { exceededPhoneLimit } from '@/constants/phoneLengths';
 
 type SocialProvider = 'google' | 'apple';
 
@@ -51,7 +50,6 @@ interface FieldErrors {
     email?: string;
     password?: string;
     confirmPassword?: string;
-    phone?: string;
 }
 
 
@@ -231,12 +229,12 @@ const AuthPage: React.FC = () => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [confirmPassword, setConfirmPassword] = useState('');
-    const [phoneCountryCode, setPhoneCountryCode] = useState<string>('+389'); // Default to Macedonia, will be detected
-    const [phoneNumber, setPhoneNumber] = useState('');
+    const [phone, setPhone] = useState('');
+    const phoneProblem = usePhoneProblem();
 
     // Field-level errors for custom validation
     const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
-    const [touched, setTouched] = useState<{ email?: boolean; password?: boolean; confirmPassword?: boolean; phone?: boolean }>({});
+    const [touched, setTouched] = useState<{ email?: boolean; password?: boolean; confirmPassword?: boolean }>({});
 
     // The address the server said already has an account; the notice goes once another one is typed
     const [takenEmail, setTakenEmail] = useState<string | null>(null);
@@ -281,17 +279,6 @@ const AuthPage: React.FC = () => {
         fetchProviders();
     }, []);
 
-    // Detect user's location and set default phone country code
-    useEffect(() => {
-        const detectLocation = async () => {
-            const detectedCode = await getDefaultPhoneCountryCode();
-            setPhoneCountryCode(detectedCode);
-        };
-        if (state.isAuthModalOpen) {
-            detectLocation();
-        }
-    }, [state.isAuthModalOpen]);
-
     useEffect(() => {
         // Reset state when modal opens or view changes
         setError(null);
@@ -300,7 +287,7 @@ const AuthPage: React.FC = () => {
         setTouched({});
     }, [state.isAuthModalOpen, state.authModalView]);
 
-    const hasUnsavedChanges = [email, password, confirmPassword, phoneNumber].some((value) => value.trim() !== '');
+    const hasUnsavedChanges = [email, password, confirmPassword, phone].some((value) => value.trim() !== '');
 
     // The modal is an overlay, not a page: opening it leaves the URL alone.
     // `/login` and `/register` are entry points that open it over the search
@@ -315,8 +302,7 @@ const AuthPage: React.FC = () => {
         setEmail('');
         setPassword('');
         setConfirmPassword('');
-        setPhoneNumber('');
-        setPhoneCountryCode(ALL_PHONE_COUNTRY_CODES[0].code);
+        setPhone('');
     };
 
     // The user dismissed the window without signing in.
@@ -348,7 +334,7 @@ const AuthPage: React.FC = () => {
         handleClose();
     };
 
-    const handleBlur = (field: 'email' | 'password' | 'confirmPassword' | 'phone') => {
+    const handleBlur = (field: 'email' | 'password' | 'confirmPassword') => {
 
         setTouched(prev => ({ ...prev, [field]: true }));
 
@@ -365,17 +351,7 @@ const AuthPage: React.FC = () => {
             } else {
                 setFieldErrors(prev => ({ ...prev, confirmPassword: undefined }));
             }
-        } else if (field === 'phone') {
-            const phoneError = validatePhone(phoneCountryCode, phoneNumber, t as any);
-            setFieldErrors(prev => ({ ...prev, phone: phoneError || undefined }));
         }
-    };
-
-    // While typing: a digit too many is said at once, the rest only after the field was left
-    const recheckPhone = (countryCode: string, number: string) => {
-        if (!touched.phone && exceededPhoneLimit(countryCode, number) === null) return;
-        setTouched(prev => ({ ...prev, phone: true }));
-        setFieldErrors(prev => ({ ...prev, phone: validatePhone(countryCode, number, t) || undefined }));
     };
 
     const handlePasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -445,8 +421,8 @@ const AuthPage: React.FC = () => {
             if (password !== confirmPassword) {
                 confirmError = t('auth:validation.passwordsDoNotMatch', 'Passwords do not match');
             }
-            // Phone is required - validate on signup
-            phoneError = validatePhone(phoneCountryCode, phoneNumber, t);
+            // Optional for a buyer, but a number that is given must be right; the field says why it is not
+            phoneError = phoneProblem(phone);
         } else {
             // Login - just check if password is provided
             if (!password.trim()) {
@@ -455,12 +431,11 @@ const AuthPage: React.FC = () => {
         }
 
         // Set all errors and mark fields as touched
-        setTouched({ email: true, password: true, confirmPassword: true, phone: true });
+        setTouched({ email: true, password: true, confirmPassword: true });
         setFieldErrors({
             email: emailError || undefined,
             password: passwordError || undefined,
             confirmPassword: confirmError || undefined,
-            phone: phoneError || undefined,
         });
 
         // If any errors, don't proceed
@@ -477,7 +452,7 @@ const AuthPage: React.FC = () => {
                 await login(email, password);
             } else {
                 // All users register as buyers - they can upgrade to agent from profile settings
-                await signup(email, password, { role: 'buyer', phone: fullPhoneNumber(phoneCountryCode, phoneNumber) });
+                await signup(email, password, { role: 'buyer', phone: phone || undefined });
             }
             closeModal();
         } catch (err) {
@@ -609,63 +584,7 @@ const AuthPage: React.FC = () => {
                                 )}
                             </div>
 
-                            {/* Phone number field (signup only, required) */}
-                            {state.authModalView === 'signup' && (
-                                <div>
-                                    <div className={`flex items-center rounded-2xl border-2 transition-all duration-300 bg-white/50 backdrop-blur-sm overflow-hidden ${
-                                        fieldErrors.phone && touched.phone
-                                            ? 'border-red-300 focus-within:border-red-400 focus-within:ring-4 focus-within:ring-red-100'
-                                            : 'border-neutral-300/70 hover:border-neutral-300 focus-within:border-primary/50 focus-within:ring-4 focus-within:ring-primary/10'
-                                    }`}>
-                                        <select
-                                            value={phoneCountryCode}
-                                            onChange={(e) => {
-                                                const newCode = e.target.value;
-                                                setPhoneCountryCode(newCode);
-                                                // Re-format existing number with new country pattern
-                                                if (phoneNumber) {
-                                                    const digits = phoneNumber.replace(/\D/g, '');
-                                                    setPhoneNumber(formatPhoneNumber(newCode, digits));
-                                                }
-                                                recheckPhone(newCode, phoneNumber);
-                                            }}
-                                            className="bg-transparent text-sm text-neutral-700 font-medium pl-4 pr-1 py-4 compact:py-0 compact:h-11 border-none focus:outline-none focus:ring-0 cursor-pointer max-w-[140px] flex-shrink-0"
-                                        >
-                                            {ALL_PHONE_COUNTRY_CODES.map((cc, i) => (
-                                                <React.Fragment key={`${cc.country}-${cc.code}`}>
-                                                    {i === BALKAN_PHONE_CODES.length && (
-                                                        <option disabled>──────────</option>
-                                                    )}
-                                                    <option value={cc.code}>
-                                                        {cc.flag} {cc.code} {cc.country}
-                                                    </option>
-                                                </React.Fragment>
-                                            ))}
-                                        </select>
-                                        <div className="w-px h-6 bg-neutral-300/60 flex-shrink-0" />
-                                        <input
-                                            type="tel"
-                                            id="phone"
-                                            value={phoneNumber}
-                                            onChange={(e) => {
-                                                // Strip non-digits, then format based on country
-                                                const digits = e.target.value.replace(/\D/g, '');
-                                                const formatted = formatPhoneNumber(phoneCountryCode, digits);
-                                                setPhoneNumber(formatted);
-                                                recheckPhone(phoneCountryCode, formatted);
-                                            }}
-                                            onBlur={() => handleBlur('phone')}
-                                            className="flex-1 min-w-0 bg-transparent text-base text-neutral-900 px-3 py-4 compact:py-0 compact:h-11 border-none focus:outline-none focus:ring-0 placeholder:text-neutral-500"
-                                            placeholder={getPhonePlaceholder(phoneCountryCode)}
-                                            autoComplete="tel-national"
-                                        />
-                                    </div>
-                                    <ValidationError
-                                        message={fieldErrors.phone}
-                                        show={!!touched.phone && !!fieldErrors.phone}
-                                    />
-                                </div>
-                            )}
+                            {state.authModalView === 'signup' && <SignupPhoneField value={phone} onChange={setPhone} />}
 
                             {/* Password field */}
                             <div>

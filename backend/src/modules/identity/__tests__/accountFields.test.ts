@@ -1,5 +1,6 @@
 process.env.SKIP_TEST_DB = 'true';
 
+import { needsPhone, phoneAfter, phoneProblem } from '../domain/accountPhone';
 import { readProfile, readPublicKey, readRoleChange, readSignup } from '../domain/accountFields';
 import { ATTEMPT_POLICIES, waitAfter } from '../domain/attemptPolicy';
 
@@ -12,10 +13,10 @@ describe('what an account may say about itself', () => {
       subscription: { tier: 'agency_owner' }, activeListingsLimit: 9999, isSubscribed: true,
     });
     expect(Object.keys(read).filter((key) => read[key as keyof typeof read] !== undefined).sort()).toEqual(['email', 'name', 'phone']);
-    expect(read).toMatchObject({ email: 'new.person@example.com', name: 'Ana Šarić', phone: '+38344123456' });
+    expect(read).toMatchObject({ email: 'new.person@example.com', name: 'Ana Šarić' });
   });
 
-  it.each([{ email: { $ne: null } }, { name: ['x'] }, { phone: '044 123 456' }, { phone: '+383 44 123 4567' }])('refuses %j', (wrong) => {
+  it.each([{ email: { $ne: null } }, { name: ['x'] }, { phone: { $ne: null } }])('refuses %j', (wrong) => {
     expect(() => readSignup({ ...signup, ...wrong })).toThrow();
   });
 
@@ -41,6 +42,31 @@ describe('what an account may say about itself', () => {
     expect(readPublicKey('{"kty":"RSA","n":"abc","d":"private"}')).toBeNull();
     expect(readPublicKey('not json')).toBeNull();
     expect(readPublicKey({ kty: 'RSA' })).toBeNull();
+  });
+});
+
+describe('the phone number of an account', () => {
+  const saved = '+38349111222';
+
+  it('is checked when it is new and stays when it is the one from before', () => {
+    expect(phoneAfter({ role: 'buyer', sent: '+383 44 123-456', current: saved })).toBe('+38344123456');
+    expect(phoneAfter({ role: 'buyer', sent: '044 12', current: '044 12' })).toBe('044 12');
+    expect(phoneAfter({ role: 'agent', current: saved })).toBe(saved);
+  });
+
+  it.each(['044 123 456', '+383 44 123 4567', '+383 44 10', 'call me'])('cannot be %s', (sent) => {
+    expect(() => phoneAfter({ role: 'buyer', sent, current: saved })).toThrow(/^Phone number/);
+    expect(phoneProblem(sent)).toMatch(/^Phone number/);
+  });
+
+  it('can be left out or taken away by a buyer, not by an agent or a seller', () => {
+    expect(phoneAfter({ role: 'buyer' })).toBeUndefined();
+    expect(phoneAfter({ role: 'buyer', sent: '', current: saved })).toBeUndefined();
+    for (const role of ['agent', 'private_seller']) {
+      expect(needsPhone(role)).toBe(true);
+      expect(() => phoneAfter({ role })).toThrow('Agents and sellers need a phone number');
+      expect(() => phoneAfter({ role, sent: '', current: saved })).toThrow('Agents and sellers need a phone number');
+    }
   });
 });
 

@@ -4,7 +4,8 @@ import { X, ShieldCheck, Building2, KeyRound, Globe, ChevronDown, BadgeCheck, Al
 import { useTranslation } from 'react-i18next';
 import { useAskBeforeClosing } from '../../src/shared/hooks/useAskBeforeClosing';
 import { getAgencies } from '../../services/apiService';
-import { ALL_PHONE_COUNTRY_CODES, BALKAN_PHONE_CODES, formatPhoneNumber, getPhonePlaceholder } from '../../constants/phoneCountryCodes';
+import PhoneInput from '../../src/shared/components/ui/PhoneInput';
+import { usePhoneProblem } from '../../src/shared/phone';
 
 // Countries that have license validation rules on the backend
 const LICENSE_COUNTRIES = [
@@ -82,24 +83,8 @@ const AgentLicenseModal: React.FC<AgentLicenseModalProps> = ({
   const { t } = useTranslation(['agents', 'modals', 'common']);
   const [licenseNumber, setLicenseNumber] = useState(currentLicenseNumber || '');
   const [licenseCountry, setLicenseCountry] = useState('');
-  // Parse existing phone into country code + local number
-  const [phoneCountryCode, setPhoneCountryCode] = useState(() => {
-    if (currentPhone) {
-      const match = ALL_PHONE_COUNTRY_CODES.find(cc => currentPhone.startsWith(cc.code));
-      if (match) return match.code;
-    }
-    return ALL_PHONE_COUNTRY_CODES[0].code;
-  });
-  const [phone, setPhone] = useState(() => {
-    if (currentPhone) {
-      const match = ALL_PHONE_COUNTRY_CODES.find(cc => currentPhone.startsWith(cc.code));
-      if (match) {
-        const local = currentPhone.slice(match.code.length).replace(/\D/g, '');
-        return formatPhoneNumber(match.code, local);
-      }
-    }
-    return '';
-  });
+  const [phone, setPhone] = useState(currentPhone || '');
+  const phoneProblem = usePhoneProblem();
   const [agencyInvitationCode, setAgencyInvitationCode] = useState('');
   const [agentId, setAgentId] = useState(currentAgentId || '');
   const [error, setError] = useState('');
@@ -167,32 +152,16 @@ const AgentLicenseModal: React.FC<AgentLicenseModalProps> = ({
 
   if (!isOpen) return null;
 
-  // Phone is always required for agents and sellers
-  const phoneRequired = true;
-
-  const getFullPhone = () => {
-    const digits = phone.replace(/\D/g, '');
-    return digits ? `${phoneCountryCode}${digits}` : '';
-  };
-
   const runSubmit = async () => {
     if (phoneOnly) {
-      // Phone-only mode: only validate phone
-      if (!phone.trim()) {
-        setError(t('modals:agentLicense.phoneRequired', 'Phone number is required'));
-        return;
-      }
-      const digits = phone.replace(/\D/g, '');
-      if (digits.length < 6 || digits.length > 12) {
-        setError(t('modals:agentLicense.invalidPhone', 'Invalid phone number format'));
-        return;
-      }
+      const problem = phoneProblem(phone, true);
+      if (problem) { setError(problem); return; }
       setError('');
       setIsSubmitting(true);
       try {
         await onSubmit({
           licenseNumber: '',
-          phone: getFullPhone(),
+          phone: phone,
         });
         setError('');
         onClose();
@@ -211,18 +180,8 @@ const AgentLicenseModal: React.FC<AgentLicenseModalProps> = ({
         return;
       }
     }
-    // Validate phone — required if user has no phone on record
-    if (phoneRequired && !phone.trim()) {
-      setError(t('modals:agentLicense.phoneRequired', 'Phone number is required'));
-      return;
-    }
-    if (phone.trim()) {
-      const digits = phone.replace(/\D/g, '');
-      if (digits.length < 6 || digits.length > 12) {
-        setError(t('modals:agentLicense.invalidPhone', 'Invalid phone number format'));
-        return;
-      }
-    }
+    const wrongPhone = phoneProblem(phone, true);
+    if (wrongPhone) { setError(wrongPhone); return; }
     // Block agency selection for non-Pro users (unless already in joining flow)
     const canJoinAgency = hasProSubscription || isJoiningAgency;
     const effectiveAgency = canJoinAgency ? selectedAgency : '';
@@ -243,7 +202,7 @@ const AgentLicenseModal: React.FC<AgentLicenseModalProps> = ({
       await onSubmit({
         licenseNumber: hasLicenseData ? licenseNumber.trim() : '',
         licenseCountry: hasLicenseData ? (licenseCountry || undefined) : undefined,
-        phone: getFullPhone() || undefined,
+        phone: phone || undefined,
         agencyInvitationCode: effectiveInvitationCode || undefined,
         agentId: agentId.trim() || undefined,
         selectedAgencyId: effectiveAgency || undefined,
@@ -349,47 +308,7 @@ const AgentLicenseModal: React.FC<AgentLicenseModalProps> = ({
                 required
                 hint={t('modals:agentLicense.phoneOnlyHint', 'Your phone number will be shown on your listings so buyers can reach you.')}
               >
-                <div className="flex items-center rounded-lg border border-gray-200 bg-white focus-within:ring-2 focus-within:ring-blue-500/20 focus-within:border-blue-400 transition-all">
-                  <select
-                    value={phoneCountryCode}
-                    onChange={(e) => {
-                      const newCode = e.target.value;
-                      setPhoneCountryCode(newCode);
-                      if (phone) {
-                        const digits = phone.replace(/\D/g, '');
-                        setPhone(formatPhoneNumber(newCode, digits));
-                      }
-                    }}
-                    disabled={isSubmitting}
-                    className="bg-transparent text-sm text-gray-700 font-medium pl-3 pr-1 py-2.5 border-none focus:outline-none focus:ring-0 cursor-pointer"
-                  >
-                    {ALL_PHONE_COUNTRY_CODES.map((cc, i) => (
-                      <React.Fragment key={`${cc.country}-${cc.code}`}>
-                        {i === BALKAN_PHONE_CODES.length && (
-                          <option disabled>──────────</option>
-                        )}
-                        <option value={cc.code}>
-                          {cc.flag} {cc.code}
-                        </option>
-                      </React.Fragment>
-                    ))}
-                  </select>
-                  <div className="w-px h-5 bg-gray-200 flex-shrink-0" />
-                  <input
-                    type="tel"
-                    id="phone"
-                    value={phone}
-                    onChange={(e) => {
-                      const digits = e.target.value.replace(/\D/g, '');
-                      setPhone(formatPhoneNumber(phoneCountryCode, digits));
-                    }}
-                    disabled={isSubmitting}
-                    placeholder={getPhonePlaceholder(phoneCountryCode)}
-                    className="flex-1 bg-transparent text-sm text-gray-900 px-3 py-2.5 border-none focus:outline-none focus:ring-0 placeholder:text-gray-300"
-                    autoFocus
-                    required
-                  />
-                </div>
+                <PhoneInput id="phone" value={phone} onChange={setPhone} disabled={isSubmitting} required />
               </Field>
             ) : (
               /* Full agent registration form */
@@ -514,57 +433,16 @@ const AgentLicenseModal: React.FC<AgentLicenseModalProps> = ({
                   </div>
                 )}
 
-                {/* Phone number — required if user has none on file */}
-                {phoneRequired && (
-                  <Field
-                    id="phone"
-                    label={t('modals:agentLicense.phoneNumber', 'Phone Number')}
-                    icon={<Phone className="w-3 h-3" />}
-                    required
-                    hint={t('modals:agentLicense.phoneHint', 'Required for agents and sellers. Clients will use this to contact you.')}
-                  >
-                    <div className="flex items-center rounded-lg border border-gray-200 bg-white focus-within:ring-2 focus-within:ring-blue-500/20 focus-within:border-blue-400 transition-all">
-                      <select
-                        value={phoneCountryCode}
-                        onChange={(e) => {
-                          const newCode = e.target.value;
-                          setPhoneCountryCode(newCode);
-                          if (phone) {
-                            const digits = phone.replace(/\D/g, '');
-                            setPhone(formatPhoneNumber(newCode, digits));
-                          }
-                        }}
-                        disabled={isSubmitting}
-                        className="bg-transparent text-sm text-gray-700 font-medium pl-3 pr-1 py-2.5 border-none focus:outline-none focus:ring-0 cursor-pointer"
-                      >
-                        {ALL_PHONE_COUNTRY_CODES.map((cc, i) => (
-                          <React.Fragment key={`${cc.country}-${cc.code}`}>
-                            {i === BALKAN_PHONE_CODES.length && (
-                              <option disabled>──────────</option>
-                            )}
-                            <option value={cc.code}>
-                              {cc.flag} {cc.code}
-                            </option>
-                          </React.Fragment>
-                        ))}
-                      </select>
-                      <div className="w-px h-5 bg-gray-200 flex-shrink-0" />
-                      <input
-                        type="tel"
-                        id="phone"
-                        value={phone}
-                        onChange={(e) => {
-                          const digits = e.target.value.replace(/\D/g, '');
-                          setPhone(formatPhoneNumber(phoneCountryCode, digits));
-                        }}
-                        disabled={isSubmitting}
-                        placeholder={getPhonePlaceholder(phoneCountryCode)}
-                        className="flex-1 bg-transparent text-sm text-gray-900 px-3 py-2.5 border-none focus:outline-none focus:ring-0 placeholder:text-gray-300"
-                        required
-                      />
-                    </div>
-                  </Field>
-                )}
+                {/* Phone number: everybody who sells or works as an agent has one */}
+                <Field
+                  id="phone"
+                  label={t('modals:agentLicense.phoneNumber', 'Phone Number')}
+                  icon={<Phone className="w-3 h-3" />}
+                  required
+                  hint={t('modals:agentLicense.phoneHint', 'Required for agents and sellers. Clients will use this to contact you.')}
+                >
+                  <PhoneInput id="phone" value={phone} onChange={setPhone} disabled={isSubmitting} required />
+                </Field>
 
                 {/* Languages — new agents only */}
                 {!isJoiningAgency && (

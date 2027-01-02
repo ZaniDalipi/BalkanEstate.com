@@ -1,3 +1,4 @@
+import { phoneProblem } from '../modules/identity';
 import { Request, Response } from 'express';
 import { escapeRegex } from '../utils/escapeRegex';
 import { businessCounts, businessText } from '../modules/directory';
@@ -8,6 +9,17 @@ import { uploadImage, deleteImage } from '../services/mediaService';
 import { getParam, getObjectIdParam } from '../utils/validateParams';
 import { encodeId, resolveId } from '../utils/idObfuscation';
 import { customCategoryFilter, getBusinessCategorySummary } from '../services/businessCategories/businessCategories';
+
+type BusinessPhones = Partial<Record<'contactPhone' | 'whatsapp' | 'viber', string>>;
+
+/** The first of a business's numbers that is wrong; one that stays as it was saved passes. */
+const wrongPhoneOf = (sent: BusinessPhones, saved: BusinessPhones = {}): { message: string; field: string } | null => {
+  for (const field of ['contactPhone', 'whatsapp', 'viber'] as const) {
+    const message = phoneProblem(sent[field], saved[field]);
+    if (message) return { message, field };
+  }
+  return null;
+};
 
 /** Transform lean document: map _id → obfuscated id, strip internals */
 const transformLean = (doc: any) => {
@@ -185,6 +197,12 @@ export const createBusinessListing = async (
       return;
     }
 
+    const wrongPhone = wrongPhoneOf(req.body);
+    if (wrongPhone) {
+      res.status(400).json(wrongPhone);
+      return;
+    }
+
     // Whitelist allowed fields to prevent mass assignment
     const listingData = {
       owner: currentUser._id,
@@ -275,6 +293,12 @@ export const updateBusinessListing = async (
       if (req.body[field] !== undefined) {
         updates[field] = req.body[field];
       }
+    }
+
+    const wrongPhone = wrongPhoneOf(updates, listing);
+    if (wrongPhone) {
+      res.status(400).json(wrongPhone);
+      return;
     }
 
     // Validate category if provided

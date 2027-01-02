@@ -1,4 +1,5 @@
-import { validateEmail, validatePhone } from '@/src/shared/utils/validation';
+import { validateFullPhone } from '@/src/shared/phone';
+import { validateEmail } from '@/src/shared/utils/validation';
 import type { RsvpInput } from '../types';
 
 export type RsvpField = 'name' | 'email' | 'phone';
@@ -14,7 +15,7 @@ export function validateRsvp(v: RsvpInput): { ok: true; value: RsvpInput } | { o
   if (validateEmail(email).isValid === false) {
     errors.email = { key: 'property:openHouse.errors.emailInvalid', defaultValue: 'Please enter a valid email address' };
   }
-  if (phone && validatePhone(phone).isValid === false) {
+  if (validateFullPhone(phone, false)) {
     errors.phone = { key: 'property:openHouse.errors.phoneInvalid', defaultValue: 'Please enter a valid phone number, or leave it empty' };
   }
   if (Object.keys(errors).length > 0) return { ok: false, errors };

@@ -5,6 +5,7 @@ import { CheckCircle2, Send } from 'lucide-react';
 import { useAppContext } from '@/context/AppContext';
 import { sendUnitInquiry } from '../../../../api/developmentsApi';
 import type { UnitInquiryPayload } from '../../../../types';
+import PhoneInput from '@/src/shared/components/ui/PhoneInput';
 import { validateInquiry, type InquiryErrors, type InquiryField } from './validateInquiry';
 import { GLASS_BUTTON, GLASS_FIELD } from '../../story/glassButtons';
 
@@ -71,7 +72,10 @@ export const UnitInquiryForm: React.FC<UnitInquiryFormProps> = ({ slug, unitId, 
       <h3 className="text-lg font-bold tracking-tight text-slate-900">{t('explorer.inquiry.heading', 'Ask about this apartment')}</h3>
       {field('name', t('explorer.inquiry.name', 'Name'), <input className={input} value={values.name} onChange={set('name')} autoComplete="name" maxLength={100} />)}
       {field('email', t('explorer.inquiry.email', 'Email'), <input className={input} type="email" value={values.email} onChange={set('email')} autoComplete="email" maxLength={254} />)}
-      {field('phone', t('explorer.inquiry.phone', 'Phone (optional)'), <input className={input} type="tel" value={values.phone} onChange={set('phone')} autoComplete="tel" maxLength={25} />)}
+      <div>
+        <label htmlFor="ui-phone" className="mb-1.5 ml-1 block text-[13px] font-medium text-slate-500">{t('explorer.inquiry.phone', 'Phone (optional)')}</label>
+        <PhoneInput id="ui-phone" value={values.phone ?? ''} onChange={(phone) => setValues((v) => ({ ...v, phone }))} />
+      </div>
       {field('message', t('explorer.inquiry.message', 'Message'), <textarea className={`${input} min-h-[110px]`} value={values.message} onChange={set('message')} maxLength={2000} />)}
       {mutation.isError && (
         <p role="alert" className="rounded-2xl bg-red-50 px-4 py-2.5 text-sm text-red-700">

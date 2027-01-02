@@ -14,7 +14,7 @@ vi.mock('react-i18next', async (original) => ({
 vi.mock('@/services/apiService', () => ({ getAvailableOAuthProviders: async () => ({ google: false, apple: false }) }));
 vi.mock('@/constants/phoneCountryCodes', async (original) => ({
   ...(await original<typeof import('@/constants/phoneCountryCodes')>()),
-  getDefaultPhoneCountryCode: async () => '+383',
+  getCachedDefaultPhoneCode: async () => '+383',
 }));
 
 const app = { state: { isAuthModalOpen: true, authModalView: 'signup' }, dispatch: vi.fn(), signup: vi.fn(), login: vi.fn(), requestPasswordReset: vi.fn(), loginWithSocial: vi.fn() };
@@ -25,9 +25,9 @@ const field = (id: string): HTMLInputElement => document.getElementById(id) as H
 const countrySelect = (): HTMLSelectElement => document.querySelector('select') as HTMLSelectElement;
 const type = (id: string, value: string): void => { fireEvent.change(field(id), { target: { value } }); };
 
-const register = (email: string): void => {
+const register = (email: string, phone = '44123456'): void => {
   type('email', email);
-  type('phone', '44123456');
+  type('phone', phone);
   type('password', 'Vrt-Kuca-7!Zid');
   type('confirmPassword', 'Vrt-Kuca-7!Zid');
   fireEvent.submit(field('email').form as HTMLFormElement);
@@ -96,6 +96,18 @@ describe('Registering', () => {
     expect(screen.queryByText(tooLong)).toBeNull();
     fireEvent.submit(field('email').form as HTMLFormElement);
     await waitFor(() => expect(app.signup).toHaveBeenCalledWith('ana@example.com', 'Vrt-Kuca-7!Zid', { role: 'buyer', phone: '+355441234567' }));
+  });
+
+  it('works without a phone number, because everybody starts as a buyer', async () => {
+    expect(field('phone').getAttribute('aria-describedby')).toBe('phone-hint');
+    register('ana@example.com', '');
+    await waitFor(() => expect(app.signup).toHaveBeenCalledWith('ana@example.com', 'Vrt-Kuca-7!Zid', { role: 'buyer', phone: undefined }));
+  });
+
+  it('refuses a number that is not finished, next to the field', () => {
+    register('ana@example.com', '4410');
+    expect(screen.getByRole('alert').textContent).toBe('This number has too few digits. Numbers with +383 have at least 8.');
+    expect(app.signup).not.toHaveBeenCalled();
   });
 
   it('sends a number typed with the leading 0 without it', async () => {

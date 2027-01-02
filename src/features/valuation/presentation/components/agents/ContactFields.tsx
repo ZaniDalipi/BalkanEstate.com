@@ -1,18 +1,23 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import PhoneInput from '@/src/shared/components/ui/PhoneInput';
 import type { ConsultationDraft } from '../../../domain/consultationForm';
 import { INTENTS, INTENT_LABELS } from '../wizard/IntentStep';
-import { SelectField, TextField } from '../wizard/fields';
+import { FieldShell, SelectField, TextField } from '../wizard/fields';
 
 interface Props { draft: ConsultationDraft; update: (p: Partial<ConsultationDraft>) => void; err: (f: keyof ConsultationDraft) => string | null }
 
 export const ContactFields: React.FC<Props> = ({ draft, update, err }) => {
   const { t } = useTranslation('valuation');
+  // What is wrong with a number that was typed is said by the field itself.
+  const missingPhone = draft.phone ? null : err('phone');
   return (
     <div className="grid gap-4 sm:grid-cols-2">
       <TextField label={t('v2.lead.name', 'Full name')} value={draft.fullName} onChange={(fullName) => update({ fullName })} error={err('fullName')} autoComplete="name" />
       <TextField label={t('v2.lead.email', 'Email')} value={draft.email} onChange={(email) => update({ email })} error={err('email')} autoComplete="email" />
-      <TextField label={t('v2.lead.phone', 'Phone (optional)')} value={draft.phone} onChange={(phone) => update({ phone })} error={err('phone')} autoComplete="tel" inputMode="text" />
+      <FieldShell label={t('v2.lead.phone', 'Phone (optional)')} error={missingPhone}>
+        {(id, describedBy) => <PhoneInput id={id} value={draft.phone} onChange={(phone) => update({ phone })} error={missingPhone ?? undefined} describedBy={describedBy} />}
+      </FieldShell>
       <SelectField label={t('v2.lead.method', 'Preferred contact method')} value={draft.contactMethod}
         onChange={(v) => update({ contactMethod: v as ConsultationDraft['contactMethod'] })}
         options={(['email', 'phone', 'whatsapp', 'viber'] as const).map((m) => ({ value: m, label: t(`v2.lead.methods.${m}`, { email: 'Email', phone: 'Phone call', whatsapp: 'WhatsApp', viber: 'Viber' }[m]) }))} />
