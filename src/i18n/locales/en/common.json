@@ -722,16 +722,6 @@
   "common": {
     "close": "Close"
   },
-  "comingSoon": {
-    "title": "Payments Coming Soon",
-    "message": "We are currently looking for a payment provider to partner with us. Direct payments are not accepted at this time. You can activate your subscription instantly using a coupon code, or contact us to arrange it manually.",
-    "haveCoupon": "Did we provide a coupon for you?",
-    "couponDescription": "Enter your code to activate your subscription instantly",
-    "activateCoupon": "Activate with Coupon",
-    "contactUs": "Contact us for manual processing:",
-    "responseTime": "We typically respond within 24 hours",
-    "badge": "Seeking payment provider partner"
-  },
   "wk": "wk",
   "day": "day",
   "mo": "mo",
@@ -765,11 +755,11 @@
     },
     "featuredSubscriptionDialog": {
       "directPaymentsAreNotYet": "Direct payments are not yet available",
-      "weAreCurrentlyLookingFor": "We are currently looking for a payment provider to partner with us. You can activate your featured agency subscription for free using a coupon code, or contact us at",
       "salesBalkanestateaiCom": "sales@balkanestateai.com",
       "toArrangeItManually": "to arrange it manually.",
       "paymentNotAvailableYet": "Payment Not Available Yet",
-      "applyA100OffCoupon": "Apply a 100% off coupon code to activate your featured subscription at no cost."
+      "applyA100OffCoupon": "Apply a 100% off coupon code to activate your featured subscription at no cost.",
+      "useCouponOrContact": "You can activate your featured agency subscription for free using a coupon code, or contact us at"
     },
     "splashScreen": {
       "ai": ".AI"

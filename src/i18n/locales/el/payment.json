@@ -138,11 +138,16 @@
     "cancel": "Ακύρωση και κλείσιμο",
     "helpText": "Αν δεν άνοιξε το παράθυρο πληρωμής, ελέγξτε τον αποκλεισμό αναδυόμενων παραθύρων"
   },
-  "comingSoon": {
-    "selfServicePayment": "Self-service payment",
-    "launchingSoon": "Online payment gateway launching soon",
-    "integrationInProgress": "Payment integration in progress",
-    "contactSalesDescription": "Need help or want to subscribe manually? Contact our sales team:",
+  "byInvoice": {
+    "title": "Πληρωμή με τιμολόγιο",
+    "cardNotYet": "Η ηλεκτρονική πληρωμή δεν είναι ακόμη διαθέσιμη.",
+    "ask": "Γράψτε μας. Σας στέλνουμε τιμολόγιο.",
+    "pay": "Πληρώστε το με τραπεζικό έμβασμα.",
+    "code": "Όταν φτάσουν τα χρήματα, σας στέλνουμε έναν κωδικό. Εισαγάγετέ τον στο Ο Λογαριασμός μου → Συνδρομή για να ξεκινήσει το πρόγραμμά σας.",
+    "codeHere": "Όταν φτάσουν τα χρήματα, σας στέλνουμε έναν κωδικό. Εισαγάγετέ τον εδώ, στο πάνω μέρος.",
+    "button": "Ζητήστε τιμολόγιο",
+    "mailSubject": "Τιμολόγιο για {{plan}}",
+    "mailBody": "Γεια σας, παρακαλώ στείλτε μου τιμολόγιο για {{plan}}.",
     "responseTime": "Συνήθως απαντάμε εντός 24 ωρών"
   },
   "taxNotice": {

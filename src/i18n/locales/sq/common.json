@@ -717,16 +717,6 @@
   "common": {
     "close": "Mbyll"
   },
-  "comingSoon": {
-    "title": "Pagesat së shpejti",
-    "message": "Aktualisht po kërkojmë një ofrues pagesash për bashkëpunim. Pagesat direkte nuk pranohen për momentin. Mund ta aktivizoni abonimin menjëherë me një kod kuponi ose na kontaktoni për ta rregulluar manualisht.",
-    "haveCoupon": "A ju kemi dhënë një kupon?",
-    "couponDescription": "Vendosni kodin për të aktivizuar abonimin menjëherë",
-    "activateCoupon": "Aktivizo me kupon",
-    "contactUs": "Na kontaktoni për përpunim manual:",
-    "responseTime": "Zakonisht përgjigjemi brenda 24 orëve",
-    "badge": "Kërkojmë partner për pagesat"
-  },
   "wk": "jav.",
   "day": "ditë",
   "mo": "muaj",
@@ -758,10 +748,10 @@
     },
     "featuredSubscriptionDialog": {
       "directPaymentsAreNotYet": "Pagesat direkte nuk janë ende të disponueshme",
-      "weAreCurrentlyLookingFor": "Aktualisht po kërkojmë një ofrues pagesash për bashkëpunim. Mund ta aktivizoni falas abonimin e agjencisë së veçuar me një kod kuponi, ose na kontaktoni në",
       "toArrangeItManually": "për ta rregulluar manualisht.",
       "paymentNotAvailableYet": "Pagesa nuk është ende e disponueshme",
-      "applyA100OffCoupon": "Aplikoni një kupon me 100% zbritje për të aktivizuar abonimin e veçuar pa kosto."
+      "applyA100OffCoupon": "Aplikoni një kupon me 100% zbritje për të aktivizuar abonimin e veçuar pa kosto.",
+      "useCouponOrContact": "Mund ta aktivizoni falas abonimin e agjencisë së veçuar me një kod kuponi, ose na kontaktoni në"
     },
     "achievementsSection": {
       "expired": "SKADUAR",

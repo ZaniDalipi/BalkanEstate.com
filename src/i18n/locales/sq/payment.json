@@ -138,11 +138,16 @@
     "cancel": "Anulo dhe mbyll",
     "helpText": "Nëse dritarja e pagesës nuk u hap, kontrolloni bllokuesin e dritareve"
   },
-  "comingSoon": {
-    "selfServicePayment": "Self-service payment",
-    "launchingSoon": "Online payment gateway launching soon",
-    "integrationInProgress": "Payment integration in progress",
-    "contactSalesDescription": "Need help or want to subscribe manually? Contact our sales team:",
+  "byInvoice": {
+    "title": "Paguani me faturë",
+    "cardNotYet": "Pagesa online ende nuk është e mundur.",
+    "ask": "Na shkruani. Ne ju dërgojmë një faturë.",
+    "pay": "Paguajeni me transfertë bankare.",
+    "code": "Kur të mbërrijnë paratë, ju dërgojmë një kod. Vendoseni te Llogaria → Abonimi për të nisur planin tuaj.",
+    "codeHere": "Kur të mbërrijnë paratë, ju dërgojmë një kod. Vendoseni këtu, lart.",
+    "button": "Kërkoni një faturë",
+    "mailSubject": "Faturë për {{plan}}",
+    "mailBody": "Përshëndetje, ju lutem më dërgoni një faturë për {{plan}}.",
     "responseTime": "Zakonisht përgjigjemi brenda 24 orëve"
   },
   "taxNotice": {

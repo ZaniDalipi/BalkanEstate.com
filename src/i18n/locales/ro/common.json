@@ -717,16 +717,6 @@
   "common": {
     "close": "Închide"
   },
-  "comingSoon": {
-    "title": "Plățile vin în curând",
-    "message": "În prezent căutăm un furnizor de plăți partener. Plățile directe nu sunt acceptate momentan. Îți poți activa abonamentul instant folosind un cod de cupon sau ne poți contacta pentru activare manuală.",
-    "haveCoupon": "V-am oferit un cupon?",
-    "couponDescription": "Introdu codul pentru a-ți activa instant abonamentul",
-    "activateCoupon": "Activează cu cupon",
-    "contactUs": "Contactează-ne pentru procesare manuală:",
-    "responseTime": "De obicei răspundem în 24 de ore",
-    "badge": "Căutăm un partener de plăți"
-  },
   "wk": "săpt.",
   "day": "zi",
   "mo": "lună",
@@ -758,10 +748,10 @@
     },
     "featuredSubscriptionDialog": {
       "directPaymentsAreNotYet": "Plățile directe nu sunt încă disponibile",
-      "weAreCurrentlyLookingFor": "În prezent căutăm un furnizor de plăți partener. Îți poți activa gratuit abonamentul de agenție recomandată cu un cod de cupon sau ne poți contacta la",
       "toArrangeItManually": "pentru a o aranja manual.",
       "paymentNotAvailableYet": "Plata nu este încă disponibilă",
-      "applyA100OffCoupon": "Aplică un cupon cu reducere de 100% pentru a-ți activa gratuit abonamentul recomandat."
+      "applyA100OffCoupon": "Aplică un cupon cu reducere de 100% pentru a-ți activa gratuit abonamentul recomandat.",
+      "useCouponOrContact": "Îți poți activa gratuit abonamentul de agenție recomandată cu un cod de cupon sau ne poți contacta la"
     },
     "achievementsSection": {
       "expired": "EXPIRAT",

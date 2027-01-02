@@ -24,4 +24,13 @@ describe.each(languages)('payment texts in %s', (language) => {
   it('say that only store plans renew by themselves', () => {
     expect(JSON.parse(read(language, 'legal.json')).terms.payments.auto).toMatch(/App Store.+Google Play/);
   });
+
+  it('explain paying by invoice in the language itself', () => {
+    const texts: Record<string, string> = JSON.parse(read(language, 'payment.json')).byInvoice;
+    const english: Record<string, string> = JSON.parse(read('en', 'payment.json')).byInvoice;
+    expect(Object.keys(texts)).toEqual(Object.keys(english));
+    expect(texts.mailSubject).toContain('{{plan}}');
+    expect(texts.mailBody).toContain('{{plan}}');
+    if (language !== 'en') expect(Object.keys(texts).filter((key) => texts[key] === english[key])).toEqual([]);
+  });
 });

@@ -138,11 +138,16 @@
     "cancel": "Откажи и затвори",
     "helpText": "Ако се прозор за плаћање није отворио, проверите блокатор искачућих прозора"
   },
-  "comingSoon": {
-    "selfServicePayment": "Self-service payment",
-    "launchingSoon": "Online payment gateway launching soon",
-    "integrationInProgress": "Payment integration in progress",
-    "contactSalesDescription": "Need help or want to subscribe manually? Contact our sales team:",
+  "byInvoice": {
+    "title": "Платите по фактури",
+    "cardNotYet": "Онлајн плаћање још није могуће.",
+    "ask": "Пишите нам. Послаћемо вам фактуру.",
+    "pay": "Платите је банковном уплатом.",
+    "code": "Када новац стигне, шаљемо вам код. Унесите га у Мој налог → Претплата да покренете свој план.",
+    "codeHere": "Када новац стигне, шаљемо вам код. Унесите га овде, на врху.",
+    "button": "Затражите фактуру",
+    "mailSubject": "Фактура за {{plan}}",
+    "mailBody": "Поздрав, молим вас да ми пошаљете фактуру за {{plan}}.",
     "responseTime": "Обично одговарамо у року од 24 сата"
   },
   "taxNotice": {

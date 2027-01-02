@@ -717,16 +717,6 @@
   "common": {
     "close": "Zatvori"
   },
-  "comingSoon": {
-    "title": "Plaćanja uskoro",
-    "message": "Trenutno tražimo pružaoca platnih usluga za saradnju. Direktna plaćanja trenutno nijesu moguća. Pretplatu možete odmah aktivirati kodom kupona ili nas kontaktirajte da je aktiviramo ručno.",
-    "haveCoupon": "Da li smo vam dali kupon?",
-    "couponDescription": "Unesite kod da odmah aktivirate pretplatu",
-    "activateCoupon": "Aktiviraj kuponom",
-    "contactUs": "Kontaktirajte nas za ručnu obradu:",
-    "responseTime": "Obično odgovaramo u roku od 24 sata",
-    "badge": "Tražimo partnera za plaćanja"
-  },
   "wk": "ned.",
   "day": "dan",
   "mo": "mj.",
@@ -758,10 +748,10 @@
     },
     "featuredSubscriptionDialog": {
       "directPaymentsAreNotYet": "Direktna plaćanja još nijesu dostupna",
-      "weAreCurrentlyLookingFor": "Trenutno tražimo pružaoca platnih usluga za saradnju. Pretplatu za istaknutu agenciju možete besplatno aktivirati kodom kupona ili nas kontaktirajte na",
       "toArrangeItManually": "da to ručno sredimo.",
       "paymentNotAvailableYet": "Plaćanje još nije dostupno",
-      "applyA100OffCoupon": "Primijenite kupon sa 100% popusta da besplatno aktivirate istaknutu pretplatu."
+      "applyA100OffCoupon": "Primijenite kupon sa 100% popusta da besplatno aktivirate istaknutu pretplatu.",
+      "useCouponOrContact": "Pretplatu za istaknutu agenciju možete besplatno aktivirati kodom kupona ili nas kontaktirajte na"
     },
     "achievementsSection": {
       "expired": "ISTEKLO",

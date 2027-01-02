@@ -288,7 +288,7 @@ const FeaturedSubscriptionDialog: React.FC<FeaturedSubscriptionDialogProps> = ({
                     {t('common:ui.featuredSubscriptionDialog.directPaymentsAreNotYet', 'Direct payments are not yet available')}
                   </p>
                   <p className="text-xs text-amber-800 leading-relaxed">
-                    {t('common:ui.featuredSubscriptionDialog.weAreCurrentlyLookingFor', 'We are currently looking for a payment provider to partner with us. You can activate your featured agency subscription for free using a coupon code, or contact us at')} <a href="mailto:sales@balkanestateai.com" className="underline font-medium">{t('common:ui.featuredSubscriptionDialog.salesBalkanestateaiCom', 'sales@balkanestateai.com')}</a> {t('common:ui.featuredSubscriptionDialog.toArrangeItManually', 'to arrange it manually.')}
+                    {t('common:ui.featuredSubscriptionDialog.useCouponOrContact', 'You can activate your featured agency subscription for free using a coupon code, or contact us at')} <a href="mailto:sales@balkanestateai.com" className="underline font-medium">{t('common:ui.featuredSubscriptionDialog.salesBalkanestateaiCom', 'sales@balkanestateai.com')}</a> {t('common:ui.featuredSubscriptionDialog.toArrangeItManually', 'to arrange it manually.')}
                   </p>
                 </div>
               </div>

@@ -138,11 +138,16 @@
     "cancel": "Anulează și închide",
     "helpText": "Dacă fereastra de plată nu s-a deschis, verifică blocarea ferestrelor pop-up"
   },
-  "comingSoon": {
-    "selfServicePayment": "Self-service payment",
-    "launchingSoon": "Online payment gateway launching soon",
-    "integrationInProgress": "Payment integration in progress",
-    "contactSalesDescription": "Need help or want to subscribe manually? Contact our sales team:",
+  "byInvoice": {
+    "title": "Plătiți pe bază de factură",
+    "cardNotYet": "Plata online nu este încă disponibilă.",
+    "ask": "Scrieți-ne. Vă trimitem o factură.",
+    "pay": "Plătiți-o prin transfer bancar.",
+    "code": "Când ajung banii, vă trimitem un cod. Introduceți-l în Contul Meu → Abonament pentru a porni planul.",
+    "codeHere": "Când ajung banii, vă trimitem un cod. Introduceți-l aici, în partea de sus.",
+    "button": "Cereți o factură",
+    "mailSubject": "Factură pentru {{plan}}",
+    "mailBody": "Bună ziua, vă rog să-mi trimiteți o factură pentru {{plan}}.",
     "responseTime": "De obicei răspundem în 24 de ore"
   },
   "taxNotice": {

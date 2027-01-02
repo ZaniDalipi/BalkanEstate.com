@@ -131,11 +131,16 @@
     "cancel": "Cancel and Close",
     "helpText": "If the payment window didn't open, please check your popup blocker"
   },
-  "comingSoon": {
-    "selfServicePayment": "Direct payments not yet available",
-    "launchingSoon": "We are currently working to find a payment provider to partner with us. Direct payments are not accepted at this time.",
-    "integrationInProgress": "Searching for payment provider partner",
-    "contactSalesDescription": "Want to subscribe? Contact us and we will arrange it manually for you:",
+  "byInvoice": {
+    "title": "Pay by invoice",
+    "cardNotYet": "Online payment is not available yet.",
+    "ask": "Write to us. We send you an invoice.",
+    "pay": "Pay it by bank transfer.",
+    "code": "When the money has arrived, we send you a code. Enter it in My Account → Subscription to start your plan.",
+    "codeHere": "When the money has arrived, we send you a code. Enter it here, at the top.",
+    "button": "Ask for an invoice",
+    "mailSubject": "Invoice for {{plan}}",
+    "mailBody": "Hello, please send me an invoice for {{plan}}.",
     "responseTime": "We typically respond within 24 hours"
   },
   "taxNotice": {
