@@ -1,3 +1,4 @@
+import { formatDMY } from '@/src/shared/utils/dmyDate';
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import * as api from '@/services/apiService';
@@ -312,7 +313,7 @@ export function usePromotionSelector({
         });
 
         if (result.isFree) {
-          setSuccessMessage(`Promotion extended successfully! New end date: ${new Date(result.newEndDate!).toLocaleDateString()}`);
+          setSuccessMessage(`Promotion extended successfully! New end date: ${formatDMY(result.newEndDate!)}`);
           setTimeout(() => onSuccess?.(), 1500);
           return;
         }

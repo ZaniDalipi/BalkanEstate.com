@@ -1,3 +1,4 @@
+import { toIntlLocale } from '@/src/shared/utils/intlLocale';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { EyeOff } from 'lucide-react';
@@ -108,7 +109,7 @@ export const RelativeTime: React.FC<{ iso?: string }> = ({ iso }) => {
   const match = UNITS.find(([, s]) => Math.abs(seconds) >= s);
   const label = match ? rtf.format(Math.round(seconds / match[1]), match[0]) : rtf.format(0, 'minute');
   return (
-    <time dateTime={iso} title={date.toLocaleString(i18n?.language || 'en')} className="whitespace-nowrap text-xs text-slate-600">
+    <time dateTime={iso} title={date.toLocaleString(toIntlLocale(i18n.language))} className="whitespace-nowrap text-xs text-slate-600">
       {label}
     </time>
   );

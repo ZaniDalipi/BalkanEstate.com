@@ -1,3 +1,4 @@
+import { toIntlLocale } from '@/src/shared/utils/intlLocale';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import UserAvatar from '@/components/shared/UserAvatar';
@@ -24,7 +25,7 @@ export const BusinessOwnerSection: React.FC<{ listing: BusinessListing }> = ({ l
           </p>
           {!Number.isNaN(since.getTime()) && (
             <p className="mt-0.5 text-[13px] text-neutral-500">
-              {t('detail.stats.memberSince', 'Member since')} {since.toLocaleDateString(i18n.language || 'en', { year: 'numeric', month: 'long' })}
+              {t('detail.stats.memberSince', 'Member since')} {since.toLocaleDateString(toIntlLocale(i18n.language), { year: 'numeric', month: 'long' })}
             </p>
           )}
         </div>

@@ -1,3 +1,4 @@
+import { dateLocale } from '@/src/shared/utils/dateText';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -436,7 +437,7 @@ function SubscriptionPanel({ viewingUser }: { viewingUser: User }) {
 
   const formatDisplayDate = (dateStr?: string) => {
     if (!dateStr) return '—';
-    return new Date(dateStr).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+    return new Date(dateStr).toLocaleDateString(dateLocale(), { year: 'numeric', month: 'short', day: 'numeric' });
   };
 
   return (

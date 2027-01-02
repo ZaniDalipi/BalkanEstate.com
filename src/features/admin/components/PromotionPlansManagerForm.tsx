@@ -1,3 +1,6 @@
+import { toLocalMoment } from '@/src/shared/utils/dateText';
+import { DateTimeInput } from '@/src/shared/components/forms/DateTimeInput';
+import { formatDMY } from '@/src/shared/utils/dmyDate';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -169,9 +172,9 @@ export const PlanCard: React.FC<{
         <div className="px-4 py-2 border-b border-gray-100 bg-rose-50/50">
           <div className="text-xs text-gray-500 font-medium mb-1">{t('admin:promotionPlans.availability', 'Availability')}</div>
           <div className="flex items-center gap-2 text-xs text-gray-600">
-            {plan.availableFrom && <span>{new Date(plan.availableFrom).toLocaleDateString()}</span>}
+            {plan.availableFrom && <span>{formatDMY(plan.availableFrom)}</span>}
             <span>&rarr;</span>
-            {plan.availableTo && <span>{new Date(plan.availableTo).toLocaleDateString()}</span>}
+            {plan.availableTo && <span>{formatDMY(plan.availableTo)}</span>}
           </div>
         </div>
       )}
@@ -533,22 +536,20 @@ export const EditPlanModal: React.FC<{
                       <SoftIcon name="flame" className="w-6 h-6 flex-shrink-0" />
                       {t('admin:promotionPlans.offerSettings', 'Special Offer Settings')}
                     </h4>
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-sm text-gray-700 mb-1">{t('admin:promotionPlans.availableFrom', 'Available From')}</label>
-                        <input
-                          type="datetime-local"
-                          value={plan.availableFrom ? plan.availableFrom.slice(0, 16) : ''}
-                          onChange={(e) => onChange({ ...plan, availableFrom: e.target.value ? new Date(e.target.value).toISOString() : undefined })}
+                        <DateTimeInput
+                          value={toLocalMoment(plan.availableFrom)} defaultTime="00:00"
+                          onChange={(moment) => onChange({ ...plan, availableFrom: moment ? new Date(moment).toISOString() : undefined })}
                           className="w-full px-3 py-2 border rounded-lg text-sm"
                         />
                       </div>
                       <div>
                         <label className="block text-sm text-gray-700 mb-1">{t('admin:promotionPlans.availableTo', 'Available Until')}</label>
-                        <input
-                          type="datetime-local"
-                          value={plan.availableTo ? plan.availableTo.slice(0, 16) : ''}
-                          onChange={(e) => onChange({ ...plan, availableTo: e.target.value ? new Date(e.target.value).toISOString() : undefined })}
+                        <DateTimeInput
+                          value={toLocalMoment(plan.availableTo)}
+                          onChange={(moment) => onChange({ ...plan, availableTo: moment ? new Date(moment).toISOString() : undefined })}
                           className="w-full px-3 py-2 border rounded-lg text-sm"
                         />
                       </div>

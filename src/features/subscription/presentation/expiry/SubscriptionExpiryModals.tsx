@@ -1,3 +1,4 @@
+import { dateLocale } from '@/src/shared/utils/dateText';
 import React, { useCallback } from 'react';
 import PaymentWindow from '@/components/shared/PaymentWindow';
 import { useAppContext } from '@/context/AppContext';
@@ -48,7 +49,7 @@ const SubscriptionExpiryModals: React.FC<Props> = ({
   const isPaying = reactivation.showPaymentWindow;
   const showExpiringSoon = !isPaying && expiryInfo.isExpiringSoon && !isExpired && !hasUserDismissedWarning(expirationDate);
   const showExpired = !isPaying && isExpired && expiredPhase !== null;
-  const expiryStr = new Date(expirationDate).toLocaleString(undefined, EXPIRY_FORMAT);
+  const expiryStr = new Date(expirationDate).toLocaleString(dateLocale(), EXPIRY_FORMAT);
   const dismissWarning = () => {
     markWarningDismissed(expirationDate);
     onDismissWarning();

@@ -1,3 +1,4 @@
+import { formatDMY } from '@/src/shared/utils/dmyDate';
 import React, { useEffect, useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useQueryClient } from '@tanstack/react-query';
@@ -415,7 +416,7 @@ const PaymentSuccess: React.FC = () => {
                       <div className="flex justify-between">
                         <span className="text-neutral-600">{t('success.validUntil')}:</span>
                         <span className="font-medium text-neutral-800">
-                          {new Date(paymentDetails.subscription.expiresAt).toLocaleDateString()}
+                          {formatDMY(paymentDetails.subscription.expiresAt)}
                         </span>
                       </div>
                     )}

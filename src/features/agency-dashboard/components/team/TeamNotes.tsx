@@ -1,3 +1,4 @@
+import { formatDMYTime } from '@/src/shared/utils/dateText';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useQuery } from '@tanstack/react-query';
@@ -78,7 +79,7 @@ const TeamNotes: React.FC<TeamNotesProps> = ({ agencyId, onCreateNote, isCreatin
               <div className="mt-2 flex items-center gap-2 text-xs text-gray-500">
                 <span className="font-medium">{note.authorName}</span>
                 <span>&middot;</span>
-                <span>{new Date(note.createdAt).toLocaleString()}</span>
+                <span>{formatDMYTime(note.createdAt)}</span>
               </div>
             </div>
           ))}

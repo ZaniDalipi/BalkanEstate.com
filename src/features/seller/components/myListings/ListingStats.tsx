@@ -1,3 +1,4 @@
+import { dateLocale } from '@/src/shared/utils/dateText';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
@@ -15,7 +16,7 @@ interface ListingStatsProps {
 const formatDay = (value: string | number | Date): string | null => {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return null;
-  return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  return date.toLocaleDateString(dateLocale(), { day: 'numeric', month: 'short', year: 'numeric' });
 };
 
 const Stat: React.FC<{ icon: SoftIconName; label: string; children: React.ReactNode; className?: string }> = ({

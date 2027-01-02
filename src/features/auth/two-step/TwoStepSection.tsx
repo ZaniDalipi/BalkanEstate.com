@@ -1,3 +1,4 @@
+import { toIntlLocale } from '@/src/shared/utils/intlLocale';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useQuery } from '@tanstack/react-query';
@@ -52,7 +53,7 @@ const TwoStepSection: React.FC = () => {
       {status && !newCodes && (
         <>
           <p className="text-sm text-neutral-600">
-            {status.since && <>{t('auth:twoStep.onSince', 'On since {{date}}.', { date: new Date(status.since).toLocaleDateString(i18n?.language) })}{' '}</>}
+            {status.since && <>{t('auth:twoStep.onSince', 'On since {{date}}.', { date: new Date(status.since).toLocaleDateString(toIntlLocale(i18n?.language)) })}{' '}</>}
             <span className={status.recoveryCodesLeft <= FEW_CODES ? 'font-semibold text-red-600' : ''}>
               {t('auth:twoStep.codesLeft', 'Recovery codes left: {{left}}', { left: status.recoveryCodesLeft })}
             </span>

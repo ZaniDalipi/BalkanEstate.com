@@ -1,3 +1,4 @@
+import { dateLocale } from '@/src/shared/utils/dateText';
 import React, { useState } from 'react';
 import { useConfirmation } from '@/src/shared/hooks/useConfirmation';
 import {
@@ -216,7 +217,7 @@ export function usePromotionCouponManager() {
   });
 
   const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
+    return new Date(dateString).toLocaleDateString(dateLocale(), {
       year: 'numeric',
       month: 'short',
       day: 'numeric',
@@ -224,7 +225,7 @@ export function usePromotionCouponManager() {
   };
 
   const formatLastUpdated = (timestamp: number) => {
-    return new Date(timestamp).toLocaleTimeString('en-US', {
+    return new Date(timestamp).toLocaleTimeString(dateLocale(), {
       hour: '2-digit',
       minute: '2-digit',
       second: '2-digit',

@@ -1,3 +1,4 @@
+import { toIntlLocale } from '@/src/shared/utils/intlLocale';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { CircleDot, Globe2, Save, EyeOff } from 'lucide-react';
@@ -21,7 +22,7 @@ export const SceneStatusBar: React.FC<SceneStatusBarProps> = ({ scene, sync, iss
   const published = scene.published;
   const pendingChanges = sync.dirty || !published || !same(scene.draft?.hotspots, published.hotspots);
   const publishedAt = published?.publishedAt
-    ? new Date(published.publishedAt).toLocaleString(i18n.language, { dateStyle: 'medium', timeStyle: 'short' })
+    ? new Date(published.publishedAt).toLocaleString(toIntlLocale(i18n.language), { dateStyle: 'medium', timeStyle: 'short' })
     : null;
   const busy = sync.isSaving || sync.isPublishing || sync.isUnpublishing;
 

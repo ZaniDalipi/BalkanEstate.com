@@ -5,7 +5,7 @@ import { isRefundCovered, type Invoice } from '../../domain/invoice';
 import { useInvoiceForm } from '../hooks/useInvoiceForm';
 import { useInvoiceActions } from '../hooks/useInvoices';
 import { useInvoiceTexts } from '../hooks/useInvoiceTexts';
-import { Field, TextField, Tick } from './Field';
+import { DayField, Field, TextField, Tick } from './Field';
 import { FormDialog } from './FormDialog';
 import { PolicyVerdict } from './PolicyVerdict';
 
@@ -25,7 +25,7 @@ export const RefundDialog: React.FC<{ invoice: Invoice; onClose: () => void; onD
   return (
     <FormDialog title={t('admin:invoices.refund.title', 'Refund')} subtitle={`${invoice.number} · ${invoice.customer.name}`} saveLabel={t('admin:invoices.refund.save', 'Refund and end the plan')}
       content={{ values, anyway }} isSending={isSending} failure={failure} onSubmit={() => void save()} onClose={onClose}>
-      {needsDay && <Field label={t('admin:invoices.refund.askedOn', 'Asked for it on')} type="date" max={today()} min={yearAgo()} value={values.askedOn} onValue={(askedOn) => edit({ askedOn })} problem={problems.askedOn} disabled={isSending}
+      {needsDay && <DayField label={t('admin:invoices.refund.askedOn', 'Asked for it on')} max={today()} min={yearAgo()} value={values.askedOn} onValue={(askedOn) => edit({ askedOn })} problem={problems.askedOn} disabled={isSending}
         hint={t('admin:invoices.refund.askedOnHint', 'The day their email arrived. The refund policy counts this day.')} />}
       <PolicyVerdict invoice={invoice} isCovered={isCovered} />
       {!isCovered && <Tick label={t('admin:invoices.refund.anyway', 'Refund it anyway')} checked={anyway} onChange={setAnyway} disabled={isSending} />}

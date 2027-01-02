@@ -1,3 +1,4 @@
+import { dateLocale } from '@/src/shared/utils/dateText';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { SoftIcon } from '@/src/shared/illustrations';
@@ -91,7 +92,7 @@ const DataFreshness: React.FC<DataFreshnessProps> = ({
     descriptor.count === undefined ? undefined : { count: descriptor.count },
   );
 
-  const exact = date.toLocaleString(undefined, {
+  const exact = date.toLocaleString(dateLocale(), {
     year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit',
   });
 

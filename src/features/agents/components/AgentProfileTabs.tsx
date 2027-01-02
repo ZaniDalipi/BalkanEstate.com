@@ -1,3 +1,4 @@
+import { dateLocale } from '@/src/shared/utils/dateText';
 import { optimizeImageUrl } from '@/config/mediaConfig';
 import React, { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -751,7 +752,7 @@ const AgentProfileTabs: React.FC<AgentProfileTabsProps> = ({
                                             </div>
                                             <div className="text-right">
                                                 <div className="text-gray-500 text-sm">
-                                                    {testimonial.createdAt ? new Date(testimonial.createdAt).toLocaleDateString('en-US', {
+                                                    {testimonial.createdAt ? new Date(testimonial.createdAt).toLocaleDateString(dateLocale(), {
                                                         year: 'numeric',
                                                         month: 'short',
                                                         day: 'numeric',

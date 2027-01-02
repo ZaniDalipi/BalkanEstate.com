@@ -1,3 +1,4 @@
+import { dateLocale } from '@/src/shared/utils/dateText';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Conversation } from '@/types';
@@ -24,8 +25,8 @@ function formatRelativeTime(ts: number | string | undefined): string {
     if (mins < 1) return 'now';
     if (mins < 60) return `${mins}m`;
     if (hours < 24) return `${hours}h`;
-    if (days < 7) return date.toLocaleDateString(undefined, { weekday: 'short' });
-    return date.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+    if (days < 7) return date.toLocaleDateString(dateLocale(), { weekday: 'short' });
+    return date.toLocaleDateString(dateLocale(), { month: 'short', day: 'numeric' });
 }
 
 // WhatsApp-style read receipt ticks

@@ -1,3 +1,4 @@
+import { dateLocale } from '@/src/shared/utils/dateText';
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -393,7 +394,7 @@ const AnalyticsDashboard: React.FC = () => {
             <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
               <span className="text-gray-600">{t('analyticsDashboard.lastUpdated')}</span>
               <span className="font-semibold text-gray-900">
-                {new Date().toLocaleTimeString()}
+                {new Date().toLocaleTimeString(dateLocale())}
               </span>
             </div>
           </div>

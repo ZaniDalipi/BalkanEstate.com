@@ -16,7 +16,7 @@ describe('notificationText', () => {
 
   it('shows a date in the reader’s language', () => {
     const n = { title: 't', message: 'm', data: { textKey: 'agencyGrace', textParams: { name: 'Aurora', date: '2026-11-12', days: 0 } } };
-    expect(notificationText(n, fake, 'en').message).toContain('date=Nov 12, 2026');
+    expect(notificationText(n, fake, 'en').message).toContain('date=12 Nov 2026');
   });
 
   it('keeps the stored text for old notifications and unknown keys', () => {

@@ -56,7 +56,7 @@ describe('price table helpers', () => {
 
   it('dates the intro and describes the page', () => {
     const head = priceHeadText(en, 'en', table.generatedAt);
-    expect(head.intro).toBe('Median asking prices and rents of the live listings on BalkanEstateAI, by country and city, as of November 22, 2026.');
+    expect(head.intro).toBe('Median asking prices and rents of the live listings on BalkanEstateAI, by country and city, as of 22 November 2026.');
     expect(head.description.length).toBeGreaterThan(150);
   });
 

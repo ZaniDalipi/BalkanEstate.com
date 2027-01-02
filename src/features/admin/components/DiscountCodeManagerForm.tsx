@@ -1,3 +1,4 @@
+import { DateTimeInput } from '@/src/shared/components/forms/DateTimeInput';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { PlusIcon, XMarkIcon } from '@/constants';
@@ -83,15 +84,14 @@ export const CreateCodeModal: React.FC<CreateCodeModalProps> = ({
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 {t('admin:discountCodes.form.validUntil', 'Valid Until')} <span className="text-red-500">*</span>
               </label>
-              <input
-                type="datetime-local"
+              <DateTimeInput
                 value={newCode.validUntil}
-                onChange={(e) => setNewCode({ ...newCode, validUntil: e.target.value })}
+                onChange={(validUntil) => setNewCode({ ...newCode, validUntil })}
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg"
                 required
               />
@@ -312,15 +312,14 @@ export const BulkGenerateModal: React.FC<BulkGenerateModalProps> = ({
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 {t('admin:discountCodes.form.validUntil', 'Valid Until')}
               </label>
-              <input
-                type="datetime-local"
+              <DateTimeInput
                 value={bulkForm.validUntil}
-                onChange={(e) => setBulkForm({ ...bulkForm, validUntil: e.target.value })}
+                onChange={(validUntil) => setBulkForm({ ...bulkForm, validUntil })}
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg"
                 required
               />

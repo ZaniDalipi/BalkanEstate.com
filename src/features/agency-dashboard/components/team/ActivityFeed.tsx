@@ -1,3 +1,4 @@
+import { formatDMYTime } from '@/src/shared/utils/dateText';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
@@ -74,7 +75,7 @@ const ActivityFeed: React.FC<ActivityFeedProps> = ({ feed, isLoading, error }) =
               </p>
             )}
             <p className="text-xs text-gray-400 mt-1">
-              {new Date(item.timestamp).toLocaleString()}
+              {formatDMYTime(item.timestamp)}
             </p>
           </div>
         </div>

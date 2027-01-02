@@ -1,3 +1,4 @@
+import { toIntlLocale } from '@/src/shared/utils/intlLocale';
 import React, { useState, useRef, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -234,7 +235,7 @@ const CredentialsSection: React.FC<CredentialsSectionProps> = ({
   onLicenseSubmitted,
 }) => {
   const { t, i18n } = useTranslation(['agents']);
-  const locale = i18n.language || 'en';
+  const locale = toIntlLocale(i18n.language);
 
   // License verification state
   const [showLicenseForm, setShowLicenseForm] = useState(false);

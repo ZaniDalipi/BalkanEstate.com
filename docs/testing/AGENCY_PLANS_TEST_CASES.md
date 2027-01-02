@@ -156,7 +156,7 @@ Stop with Ctrl+C. The next start begins again from zero, so **start again before
   **Expected:** 600 this year, 500 in the next.
 - [ ] **36. From monthly to yearly** · `posted monthly 10`, `pay monthly pro_yearly`, `show monthly`.
   **Expected:** 500 for the year that starts today.
-- [ ] **37. Rented flat available again** · new start, `seller`. Post one listing (3 online). My Listings → *Mark as Available* on the rented flat. Delete a listing and press it again.
+- [ ] **37. Rented flat available again** · new start, `seller`. Post one listing (3 online). My Listings → *Mark as Available* on the rented flat. Try it from the listing's own page too. Delete a listing and press it again.
   **Expected:** first refused with the reason, then it works.
 - [ ] **38. A post that fails** · `monthly`. Fill in a new listing, switch the internet off, publish; `show monthly`. Switch it on, publish again.
   **Expected:** a message, everything you typed is kept, 0 used. The second time it is 1.

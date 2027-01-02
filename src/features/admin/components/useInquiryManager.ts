@@ -1,3 +1,4 @@
+import { dateLocale } from '@/src/shared/utils/dateText';
 import React, { useState, useEffect } from 'react';
 import { useConfirmation } from '@/src/shared/hooks/useConfirmation';
 import { apiRequest } from '@/src/shared/api';
@@ -222,7 +223,7 @@ export function useInquiryManager() {
   };
 
   const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
+    return new Date(dateString).toLocaleDateString(dateLocale(), {
       year: 'numeric',
       month: 'short',
       day: 'numeric',

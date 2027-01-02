@@ -9,6 +9,8 @@ interface Props {
   /** First and last day that can be chosen; the others are greyed out and the months stop there. */
   min: string;
   max: string;
+  /** Where it opens when nothing is chosen; the first day otherwise. */
+  openAt?: string;
   onPick: (day: string) => void;
   /** Esc: closed without choosing. */
   onDismiss: () => void;
@@ -22,11 +24,11 @@ const look = (chosen: boolean, open: boolean) => {
 };
 
 /** One month to tap a day in. Arrow keys move by day and week, Page Up and Page Down by month. */
-const MonthCalendar: React.FC<Props> = ({ value, min, max, onPick, onDismiss, className = '' }) => {
+const MonthCalendar: React.FC<Props> = ({ value, min, max, openAt, onPick, onDismiss, className = '' }) => {
   const { t } = useTranslation('common');
   const { weekdays, monthLabel, dayLabel } = useCalendarNames();
   const panel = useRef<HTMLDivElement>(null);
-  const [at, setAt] = useState(() => clampDay(value || min, min, max));
+  const [at, setAt] = useState(() => clampDay(value || openAt || min, min, max));
   // Focus goes along with the keys, but stays on the month buttons while those are used
   const follow = useRef(true);
 

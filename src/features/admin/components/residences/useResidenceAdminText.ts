@@ -1,3 +1,4 @@
+import { toIntlLocale } from '@/src/shared/utils/intlLocale';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { AdminResidenceFilter, AdminResidenceState } from '../../api/residenceAdminApi';
@@ -35,7 +36,7 @@ export function useResidenceAdminText() {
   );
 
   const day = useCallback(
-    (iso: string | null | undefined) => (iso ? new Date(iso).toLocaleDateString(i18n.language, { dateStyle: 'medium' }) : '—'),
+    (iso: string | null | undefined) => (iso ? new Date(iso).toLocaleDateString(toIntlLocale(i18n.language), { dateStyle: 'medium' }) : '—'),
     [i18n.language]
   );
 

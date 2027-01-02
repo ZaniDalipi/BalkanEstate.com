@@ -1,3 +1,4 @@
+import { dateLocale } from '@/src/shared/utils/dateText';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import Modal from '@/components/shared/Modal';
@@ -38,7 +39,7 @@ const AiMessageLimitModal: React.FC<AiMessageLimitModalProps> = ({
   const isSeller = userRole === UserRole.PRIVATE_SELLER || userRole === UserRole.AGENT;
 
   const resetDateFormatted = limitInfo?.resetDate
-    ? new Date(limitInfo.resetDate).toLocaleDateString(undefined, {
+    ? new Date(limitInfo.resetDate).toLocaleDateString(dateLocale(), {
         month: 'long',
         day: 'numeric',
       })

@@ -1,3 +1,4 @@
+import { toIntlLocale } from '@/src/shared/utils/intlLocale';
 import type { Development } from '../types';
 
 export type ResidenceTimeline = { kind: 'built'; year: number } | { kind: 'expected'; date: string } | null;
@@ -14,5 +15,5 @@ export const residenceTimeline = (
 ): ResidenceTimeline => {
   if (d.constructionStatus === 'completed') return d.yearBuilt ? { kind: 'built', year: d.yearBuilt } : null;
   if (!d.expectedCompletionDate) return null;
-  return { kind: 'expected', date: new Date(d.expectedCompletionDate).toLocaleDateString(locale || 'en', { month, year: 'numeric' }) };
+  return { kind: 'expected', date: new Date(d.expectedCompletionDate).toLocaleDateString(toIntlLocale(locale), { month, year: 'numeric' }) };
 };

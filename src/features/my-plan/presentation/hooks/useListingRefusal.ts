@@ -14,8 +14,11 @@ const LABELS: Record<RefusalAction, string> = {
   get_pro: 'Get Pro', request_more: 'Ask for more listings', post_private: 'Post as private seller', my_listings: 'My listings',
 };
 
-/** For the listing form: says there is no place left, with what helps, before sending or after the server refused. */
-export function useListingRefusal(userId: string | undefined, onPostPrivate: () => void) {
+/**
+ * Says there is no place left, with what helps, before sending or after the server refused.
+ * `onPostPrivate` is for the listing form; without it nothing was typed and nothing can be posted another way.
+ */
+export function useListingRefusal(userId: string | undefined, onPostPrivate?: () => void) {
   const { t } = useTranslation(['myPlan']);
   const queryClient = useQueryClient();
   const { showWarning, showSuccess, showError } = useAlert();
@@ -31,11 +34,14 @@ export function useListingRefusal(userId: string | undefined, onPostPrivate: () 
   }, [showSuccess, showError, t]);
 
   const show = useCallback((refusal: ListingRefusal) => {
-    const { title, text } = textOf(refusal);
+    const { title, text, short } = textOf(refusal);
+    const all = actionsFor(refusal);
+    const actions = onPostPrivate ? all : all.filter((action) => action !== 'post_private');
+    const message = onPostPrivate ? `${text}\n${t('myPlan:refusal.kept', 'What you entered is kept.')}` : actions.length < all.length ? short : text;
     const run: Record<RefusalAction, () => void> = {
-      get_pro: () => navigate(paths.pricing()), request_more: () => { void askForMore(); }, post_private: onPostPrivate, my_listings: () => navigate(paths.account('listings')),
+      get_pro: () => navigate(paths.pricing()), request_more: () => { void askForMore(); }, post_private: () => onPostPrivate?.(), my_listings: () => navigate(paths.account('listings')),
     };
-    showWarning(title, `${text}\n${t('myPlan:refusal.kept', 'What you entered is kept.')}`, actionsFor(refusal).map((action, index) => (
+    showWarning(title, message, actions.map((action, index) => (
       { label: t(`myPlan:actions.${action}`, LABELS[action]), onClick: run[action], variant: index === 0 ? 'primary' as const : 'secondary' as const }
     )));
   }, [askForMore, onPostPrivate, showWarning, t, textOf]);

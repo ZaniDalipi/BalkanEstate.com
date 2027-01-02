@@ -1,3 +1,5 @@
+import { MarkRentedDialog } from '@/src/features/rental/components/MarkRentedDialog';
+import { dateLocale } from '@/src/shared/utils/dateText';
 import React, { useMemo, useState, useEffect, useCallback, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Property, PropertyStatus, UserRole } from '../../types';
@@ -16,8 +18,6 @@ import { MyListingsFilters } from '@/src/features/seller/components/myListings/M
 import { MyListingCard } from '@/src/features/seller/components/myListings/MyListingCard';
 import { useMyListingMutations } from '@/src/features/seller/hooks/useMyListingMutations';
 import { renewalStatusOf, type ListingActionId, type RenewalStatus } from '@/src/features/seller/utils/listingActions';
-import { validateNotPastDate } from '@/src/shared/utils/validation';
-import { useAskBeforeClosing } from '@/src/shared/hooks/useAskBeforeClosing';
 
 const MyListings: React.FC<{ sellerId: string }> = ({ sellerId }) => {
     const { t } = useTranslation(['rental', 'common', 'seller', 'account']);
@@ -26,7 +26,6 @@ const MyListings: React.FC<{ sellerId: string }> = ({ sellerId }) => {
     const [showRentedModal, setShowRentedModal] = useState(false);
     const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
     const [propertyToMarkSold, setPropertyToMarkSold] = useState<string | null>(null);
-    const [rentedUntilDate, setRentedUntilDate] = useState('');
     const [showAvailableConfirm, setShowAvailableConfirm] = useState(false);
     const [propertyToMarkAvailable, setPropertyToMarkAvailable] = useState<string | null>(null);
     const [showReassignConfirm, setShowReassignConfirm] = useState(false);
@@ -44,7 +43,6 @@ const MyListings: React.FC<{ sellerId: string }> = ({ sellerId }) => {
     const [debouncedSearch, setDebouncedSearch] = useState('');
     const loadMoreSentinelRef = useRef<HTMLDivElement | null>(null);
     const [renewalStatuses, setRenewalStatuses] = useState<Record<string, RenewalStatus>>({});
-    const [rentedUntilError, setRentedUntilError] = useState<string | null>(null);
 
     // Listings are loaded in chunks of 20 as the user scrolls; filtering,
     // search and sorting happen on the server
@@ -217,8 +215,6 @@ const MyListings: React.FC<{ sellerId: string }> = ({ sellerId }) => {
         const prop = myProperties.find(p => p.id === id);
         setPropertyToMarkSold(id);
         if (prop?.listingType === 'rent') {
-            setRentedUntilDate('');
-            setRentedUntilError(null);
             setShowRentedModal(true);
         } else {
             setShowSoldConfirm(true);
@@ -228,20 +224,11 @@ const MyListings: React.FC<{ sellerId: string }> = ({ sellerId }) => {
     const closeRentedModal = () => {
         setShowRentedModal(false);
         setPropertyToMarkSold(null);
-        setRentedUntilDate('');
-        setRentedUntilError(null);
     };
-    const { requestClose: requestCloseRented, question: askAboutRented } = useAskBeforeClosing(rentedUntilDate !== '', closeRentedModal);
 
-    const confirmMarkAsRented = () => {
+    const confirmMarkAsRented = (until: string) => {
         if (!propertyToMarkSold) return;
-        const check = validateNotPastDate(rentedUntilDate);
-        if (check.isValid === false) {
-            setRentedUntilError(t('rental:status.rentedUntilInvalid', 'Choose today or a later date, or leave it empty.'));
-            return;
-        }
         const id = propertyToMarkSold;
-        const until = rentedUntilDate;
         closeRentedModal();
         void mutations.markRented(id, until);
     };
@@ -374,7 +361,7 @@ const MyListings: React.FC<{ sellerId: string }> = ({ sellerId }) => {
                 </p>
                 <p className="text-amber-800/80">
                     {t('seller:draft.keptUntil', 'Saved as a draft on this device until {{date}}.', {
-                        date: new Date(draft.expiresAt).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }),
+                        date: new Date(draft.expiresAt).toLocaleString(dateLocale(), { dateStyle: 'medium', timeStyle: 'short' }),
                     })}
                 </p>
             </div>
@@ -409,40 +396,7 @@ const MyListings: React.FC<{ sellerId: string }> = ({ sellerId }) => {
                 </div>
             </Modal>
 
-            {/* Mark as Rented with date picker */}
-            {askAboutRented}
-            <Modal
-                isOpen={showRentedModal}
-                onClose={requestCloseRented}
-                title={t('rental:status.markAsRented')}
-            >
-                <div className="space-y-4">
-                    <p className="text-neutral-600 text-center text-sm">
-                        {t('rental:status.markAsRentedDesc')}
-                    </p>
-                    <div>
-                        <label htmlFor="rented-until" className="block text-sm font-medium text-neutral-700 mb-1">{t('rental:status.rentedUntilLabel')}</label>
-                        <input
-                            id="rented-until"
-                            type="date"
-                            value={rentedUntilDate}
-                            onChange={(e) => { setRentedUntilDate(e.target.value); setRentedUntilError(null); }}
-                            min={new Date().toISOString().split('T')[0]}
-                            aria-invalid={rentedUntilError ? true : undefined}
-                            aria-describedby={rentedUntilError ? 'rented-until-error' : undefined}
-                            className={`w-full min-h-[44px] px-3 py-2 border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary text-sm ${rentedUntilError ? 'border-red-400' : 'border-neutral-300'}`}
-                        />
-                        {rentedUntilError && (
-                            <p id="rented-until-error" role="alert" className="text-xs text-red-600 mt-1">{rentedUntilError}</p>
-                        )}
-                        <p className="text-xs text-neutral-400 mt-1">{t('rental:status.leaveEmptyHint')}</p>
-                    </div>
-                    <div className="flex justify-center gap-4 pt-2">
-                        <button onClick={requestCloseRented} className="px-6 py-2 border border-neutral-300 text-neutral-700 font-semibold rounded-lg hover:bg-neutral-100">{t('common:cancel')}</button>
-                        <button onClick={confirmMarkAsRented} className="px-6 py-2 bg-primary text-white font-semibold rounded-lg hover:bg-primary">{t('rental:status.markAsRented')}</button>
-                    </div>
-                </div>
-            </Modal>
+            {showRentedModal && <MarkRentedDialog onClose={closeRentedModal} onSave={({ until }) => confirmMarkAsRented(until)} />}
 
             {/* Mark as Available confirm */}
             <Modal

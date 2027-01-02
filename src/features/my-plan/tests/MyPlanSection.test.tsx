@@ -84,7 +84,7 @@ describe('my plan on the account page', () => {
 
   it('lets somebody choose which three stay online', async () => {
     show(planWith({ own: own('online', 3, 4), agency: null }, { hiding: { hideOn: RENEWS, limit: 3, online: 4, toHide: 1, keep: [], counts: 'all' } }));
-    expect(await screen.findByText('Only 3 listings stay online after January 20, 2027')).toBeInTheDocument();
+    expect(await screen.findByText('Only 3 listings stay online after 20 January 2027')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Choose what stays online' }));
     const dialog = await screen.findByRole('dialog');
     for (const name of [/One/, /Two/, /Four/]) fireEvent.click(await within(dialog).findByRole('checkbox', { name }));

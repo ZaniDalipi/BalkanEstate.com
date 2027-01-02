@@ -1,3 +1,4 @@
+import { toIntlLocale } from '@/src/shared/utils/intlLocale';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { navigate } from '@/src/app/router/navigation';
@@ -27,7 +28,7 @@ export const ResidenceCodeRow: React.FC<ResidenceCodeRowProps> = ({ code, copied
   const { t, i18n } = useTranslation(['admin']);
   const { kindLabel, discountLabel } = useResidenceCodeText();
   const [confirming, setConfirming] = useState(false);
-  const day = (iso: string) => new Date(iso).toLocaleDateString(i18n.language, { dateStyle: 'medium' });
+  const day = (iso: string) => new Date(iso).toLocaleDateString(toIntlLocale(i18n.language), { dateStyle: 'medium' });
 
   return (
     <li className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">

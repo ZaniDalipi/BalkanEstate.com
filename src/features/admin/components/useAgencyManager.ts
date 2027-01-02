@@ -1,3 +1,4 @@
+import { dateLocale } from '@/src/shared/utils/dateText';
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Agency } from '@/types';
@@ -278,7 +279,7 @@ export function useAgencyManager() {
   };
 
   const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
+    return new Date(dateString).toLocaleDateString(dateLocale(), {
       year: 'numeric',
       month: 'short',
       day: 'numeric',

@@ -1,3 +1,4 @@
+import { dateLocale } from '@/src/shared/utils/dateText';
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useConfirmation } from '@/src/shared/hooks/useConfirmation';
@@ -321,7 +322,7 @@ export function usePropertyManager() {
   // show created/updated timestamps, so admins can see precisely when each
   // happened, not just the day.
   const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleString('en-US', {
+    return new Date(dateString).toLocaleString(dateLocale(), {
       year: 'numeric',
       month: 'short',
       day: 'numeric',

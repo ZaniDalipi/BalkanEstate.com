@@ -1,3 +1,4 @@
+import { formatDMY } from '@/src/shared/utils/dmyDate';
 import React, { useState, useEffect, useCallback } from 'react';
 import ArticleManagerForm from './ArticleManagerForm';
 import { apiRequest } from '@/src/shared/api';
@@ -185,7 +186,7 @@ const ArticleManager: React.FC = () => {
                       </span>
                     </td>
                     <td className="py-3 px-4 text-slate-500 text-xs hidden lg:table-cell">
-                      {article.publishedAt ? new Date(article.publishedAt).toLocaleDateString() : '—'}
+                      {article.publishedAt ? formatDMY(article.publishedAt) : '—'}
                     </td>
                     <td className="py-3 px-4 text-slate-500 hidden lg:table-cell">{article.viewCount ?? 0}</td>
                     <td className="py-3 px-4">

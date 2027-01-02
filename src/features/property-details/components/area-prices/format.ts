@@ -1,5 +1,6 @@
 /** Shared formatting and colours for the neighbourhood prices section. */
 
+import { dateLocale } from '@/src/shared/utils/dateText';
 import type { NeighbourStatus } from '../../api/areaPricesApi';
 
 /**
@@ -32,7 +33,7 @@ export const fmtDistance = (m: number): string =>
   m < 1000 ? `${Math.max(10, Math.round(m / 10) * 10)} m` : `${(m / 1000).toFixed(1)} km`;
 
 export const fmtMonthYear = (iso: string): string =>
-  new Date(iso).toLocaleDateString(undefined, { month: 'short', year: 'numeric' });
+  new Date(iso).toLocaleDateString(dateLocale(), { month: 'short', year: 'numeric' });
 
 /** "2026-Q3" → "Q3 '26" */
 export const fmtQuarter = (period: string): string => {

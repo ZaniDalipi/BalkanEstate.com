@@ -1,3 +1,4 @@
+import { dateLocale } from '@/src/shared/utils/dateText';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { TimeSeriesPoint } from '../../types';
@@ -34,7 +35,7 @@ const BarChartSection: React.FC<BarChartSectionProps> = ({
   const formatLabel = (dateStr: string): string => {
     try {
       const date = new Date(dateStr);
-      return date.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+      return date.toLocaleDateString(dateLocale(), { month: 'short', day: 'numeric' });
     } catch {
       return dateStr;
     }

@@ -2,6 +2,8 @@
 // Orchestrates all property detail subcomponents
 // Real-time updates via WebSocket for instant price/status changes
 
+import { MarkRentedDialog, type RentedDetails } from '@/src/features/rental/components/MarkRentedDialog';
+import { toIntlLocale } from '@/src/shared/utils/intlLocale';
 import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Property, PropertyImageTag } from '@/types';
@@ -12,6 +14,8 @@ import { SoftIcon } from '@/src/shared/illustrations';
 import { formatPrice } from '@/utils/currency';
 import DefaultAvatar from '@/components/shared/DefaultAvatar';
 import ImageViewerModal from './ImageViewerModal';
+import { MarkAvailableDialog } from './MarkAvailableDialog';
+import { useRentalStatusChange } from '../hooks/useRentalStatusChange';
 import { usePhotoViewerUrl } from '../hooks/usePhotoViewerUrl';
 import { resolveViewerImages } from '../utils/photoParam';
 import FloorPlanViewerModal from './FloorPlanViewerModal';
@@ -50,7 +54,6 @@ import ScheduleViewingModal from '@/src/features/rental/components/ScheduleViewi
 import ListingEventBanner from '@/src/features/listing-events/components/ListingEventBanner';
 import OriginalListingLink from '@/src/features/properties/components/OriginalListingLink';
 import { originalListingUrl } from '@/src/features/properties/utils/originalListingUrl';
-import { useAskBeforeClosing } from '@/src/shared/hooks/useAskBeforeClosing';
 import { useNotification } from '@/src/shared/hooks/useNotification';
 import { getSellerDisplayName, getSellerRoleLabel } from '@/src/shared/utils/seller';
 import { buildMapFocusTarget, resolveMapDestination } from '@/shared/map/mapDestination';
@@ -165,10 +168,6 @@ const PropertyDetailsPage: React.FC<{ property: Property }> = ({ property: cache
   // State for rental status management
   const [showRentedModal, setShowRentedModal] = useState(false);
   const [showAvailableConfirm, setShowAvailableConfirm] = useState(false);
-  const [rentedUntilDate, setRentedUntilDate] = useState('');
-  const [tenantName, setTenantName] = useState('');
-  const [rentalNotes, setRentalNotes] = useState('');
-  const rented = useAskBeforeClosing(!!(rentedUntilDate || tenantName || rentalNotes), () => { setShowRentedModal(false); setRentedUntilDate(''); setTenantName(''); setRentalNotes(''); });
   // Auto-release: if rentedUntil date has fully passed (the day after), treat as active
   // e.g. rentedUntil = March 22 → stays rented on March 22, becomes active on March 23
   const isRentalExpired = (() => {
@@ -526,52 +525,17 @@ const PropertyDetailsPage: React.FC<{ property: Property }> = ({ property: cache
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
-  // Rental status handlers
-  const handleMarkAsRented = useCallback(async () => {
-    // Validate date is not in the past
-    if (rentedUntilDate) {
-      const selected = new Date(rentedUntilDate);
-      selected.setHours(0, 0, 0, 0);
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      if (selected < today) return;
-    }
+  const rentalStatus = useRentalStatusChange(property.id, setLocalStatus);
 
-    setShowRentedModal(false);
-    setLocalStatus('rented');
-    const rentedAt = Date.now();
-    const until = rentedUntilDate ? new Date(rentedUntilDate).getTime() : undefined;
-    dispatch({ type: 'MARK_PROPERTY_RENTED', payload: { id: property.id, rentedAt, rentedUntil: until } });
-    window.dispatchEvent(new CustomEvent('property-status-update', { detail: { id: property.id, status: 'rented', rentedAt, rentedUntil: until } }));
-    const savedTenantName = tenantName.trim();
-    const savedNotes = rentalNotes.trim();
-    setRentedUntilDate('');
-    setTenantName('');
-    setRentalNotes('');
-    try {
-      await api.markPropertyAsRented(property.id, rentedUntilDate || undefined, savedTenantName || undefined, savedNotes || undefined);
-      fetchProperties?.();
-      window.dispatchEvent(new CustomEvent('property-status-changed'));
-    } catch {
-      setLocalStatus('active');
-      dispatch({ type: 'MARK_PROPERTY_AVAILABLE', payload: property.id });
-    }
-  }, [property.id, rentedUntilDate, tenantName, rentalNotes, fetchProperties, dispatch]);
+  // After a failure the dialog stays open with what was typed
+  const handleMarkAsRented = async (details: RentedDetails) => {
+    if (await rentalStatus.markRented(details)) setShowRentedModal(false);
+  };
 
-  const handleMarkAsAvailable = useCallback(async () => {
+  const handleMarkAsAvailable = async () => {
+    await rentalStatus.markAvailable();
     setShowAvailableConfirm(false);
-    setLocalStatus('active');
-    dispatch({ type: 'MARK_PROPERTY_AVAILABLE', payload: property.id });
-    window.dispatchEvent(new CustomEvent('property-status-update', { detail: { id: property.id, status: 'active', rentedAt: undefined, rentedUntil: undefined } }));
-    try {
-      await api.markPropertyAsAvailable(property.id);
-      fetchProperties?.();
-      window.dispatchEvent(new CustomEvent('property-status-changed'));
-    } catch {
-      setLocalStatus('rented');
-      dispatch({ type: 'MARK_PROPERTY_RENTED', payload: { id: property.id } });
-    }
-  }, [property.id, fetchProperties, dispatch]);
+  };
 
   // Keep localStatus in sync with property
   useEffect(() => {
@@ -768,84 +732,12 @@ const PropertyDetailsPage: React.FC<{ property: Property }> = ({ property: cache
         />
       )}
 
-      {/* Mark as Rented Modal */}
-      {rented.question}
-      <Modal
-        isOpen={showRentedModal}
-        onClose={rented.requestClose}
-        title={t('rental:status.markAsRented')}
-      >
-        <div className="space-y-4">
-          <p className="text-neutral-600 text-center text-sm">
-            {t('rental:status.markAsRentedDesc')}
-          </p>
-          <div>
-            <label className="block text-sm font-medium text-neutral-700 mb-1">{t('rental:status.rentedUntilLabel')}</label>
-            <input
-              type="date"
-              value={rentedUntilDate}
-              onChange={(e) => setRentedUntilDate(e.target.value)}
-              min={new Date().toISOString().split('T')[0]}
-              className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary text-sm ${
-                rentedUntilDate && new Date(rentedUntilDate) < new Date(new Date().toISOString().split('T')[0])
-                  ? 'border-red-400 bg-red-50'
-                  : 'border-neutral-300'
-              }`}
-            />
-            {rentedUntilDate && new Date(rentedUntilDate) < new Date(new Date().toISOString().split('T')[0]) ? (
-              <p className="text-xs text-red-500 mt-1">{t('rental:status.dateInPastError')}</p>
-            ) : (
-              <p className="text-xs text-neutral-400 mt-1">{t('rental:status.leaveEmptyHint')}</p>
-            )}
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-neutral-700 mb-1">{t('rental:status.tenantNameLabel')}</label>
-            <input
-              type="text"
-              value={tenantName}
-              onChange={(e) => setTenantName(e.target.value)}
-              placeholder={t('rental:status.tenantNamePlaceholder')}
-              className="w-full px-3 py-2 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary text-sm"
-            />
-            <p className="text-xs text-neutral-400 mt-1">{t('rental:status.tenantNameHint')}</p>
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-neutral-700 mb-1">{t('rental:status.rentalNotesLabel')}</label>
-            <textarea
-              value={rentalNotes}
-              onChange={(e) => setRentalNotes(e.target.value)}
-              placeholder={t('rental:status.rentalNotesPlaceholder')}
-              rows={2}
-              className="w-full px-3 py-2 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary text-sm resize-none"
-            />
-          </div>
-          <div className="flex justify-center gap-4 pt-2">
-            <button onClick={rented.requestClose} className="px-6 py-2 border border-neutral-300 text-neutral-700 font-semibold rounded-lg hover:bg-neutral-100">{t('common:cancel')}</button>
-            <button
-              onClick={handleMarkAsRented}
-              disabled={!!(rentedUntilDate && new Date(rentedUntilDate) < new Date(new Date().toISOString().split('T')[0]))}
-              className="px-6 py-2 bg-orange-500 text-white font-semibold rounded-lg hover:bg-orange-600 disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              {t('rental:status.markAsRented')}
-            </button>
-          </div>
-        </div>
-      </Modal>
-
-      {/* Mark as Available Confirm Modal */}
-      <Modal
-        isOpen={showAvailableConfirm}
-        onClose={() => setShowAvailableConfirm(false)}
-        title={t('rental:status.markAsAvailable')}
-      >
-        <p className="text-neutral-600 mb-6 text-center">
-          {t('rental:status.markAsAvailableDesc')}
-        </p>
-        <div className="flex justify-center gap-4">
-          <button onClick={() => setShowAvailableConfirm(false)} className="px-6 py-2 border border-neutral-300 text-neutral-700 font-semibold rounded-lg hover:bg-neutral-100">{t('common:cancel')}</button>
-          <button onClick={handleMarkAsAvailable} className="px-6 py-2 bg-primary text-white font-semibold rounded-lg hover:bg-primary">{t('rental:status.markAsAvailable')}</button>
-        </div>
-      </Modal>
+      {showRentedModal && (
+        <MarkRentedDialog withTenant isSaving={rentalStatus.changing === 'markRented'} onClose={() => setShowRentedModal(false)}
+          onSave={(details) => { void handleMarkAsRented(details); }} />
+      )}
+      <MarkAvailableDialog isOpen={showAvailableConfirm} isSaving={rentalStatus.changing === 'markAvailable'}
+        onClose={() => setShowAvailableConfirm(false)} onConfirm={() => { void handleMarkAsAvailable(); }} />
 
       {/* Copied Toast */}
       {showCopiedToast && (
@@ -876,7 +768,7 @@ const PropertyDetailsPage: React.FC<{ property: Property }> = ({ property: cache
                 <>
                   {t('property:status.rentedBanner', 'This property has been rented')}
                   {' — '}
-                  {t('property:status.rentedUntil', { date: new Date(property.rentedUntil).toLocaleDateString(i18n.language === 'me' ? 'sr-Latn-ME' : i18n.language === 'sq' ? 'sq-AL' : i18n.language, { day: 'numeric', month: 'long', year: 'numeric' }), defaultValue: `Available from {{date}}` })}
+                  {t('property:status.rentedUntil', { date: new Date(property.rentedUntil).toLocaleDateString(toIntlLocale(i18n.language), { day: 'numeric', month: 'long', year: 'numeric' }), defaultValue: `Available from {{date}}` })}
                 </>
               ) : (
                 t('property:status.rentedBanner', 'This property has been rented')

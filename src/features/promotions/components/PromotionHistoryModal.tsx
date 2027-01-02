@@ -1,3 +1,4 @@
+import { formatDMY } from '@/src/shared/utils/dmyDate';
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { XMarkIcon } from '@/constants';
@@ -221,9 +222,9 @@ const PromotionHistoryModal: React.FC<PromotionHistoryModalProps> = ({
                           <div className="flex items-center gap-4 text-sm text-neutral-600 mb-3">
                             <div className="flex items-center gap-1">
                               <SoftIcon name="clock" className="w-5 h-5" />
-                              <span>{new Date(item.startDate).toLocaleDateString()}</span>
+                              <span>{formatDMY(item.startDate)}</span>
                               <span className="text-neutral-400">→</span>
-                              <span>{new Date(item.endDate).toLocaleDateString()}</span>
+                              <span>{formatDMY(item.endDate)}</span>
                             </div>
                             {item.isActive && (
                               <span className="text-green-600 font-medium">

@@ -4,6 +4,7 @@
  * Uses React Query for real-time updates (auto-refresh every 10s)
  */
 
+import { dateLocale } from '@/src/shared/utils/dateText';
 import { optimizeImageUrl } from '@/config/mediaConfig';
 import React, { useState, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -88,7 +89,7 @@ const MyPromotions: React.FC = () => {
 
   // Format last updated time
   const formatLastUpdated = (timestamp: number) => {
-    return new Date(timestamp).toLocaleTimeString('en-US', {
+    return new Date(timestamp).toLocaleTimeString(dateLocale(), {
       hour: '2-digit',
       minute: '2-digit',
       second: '2-digit',

@@ -1,3 +1,4 @@
+import { formatDMY } from '@/src/shared/utils/dmyDate';
 import { useState, useEffect } from 'react';
 import { apiRequest } from '@/src/shared/api';
 
@@ -170,7 +171,7 @@ export function useActivityLog() {
     if (diffMins < 60) return `${diffMins}m ago`;
     if (diffHours < 24) return `${diffHours}h ago`;
     if (diffDays < 7) return `${diffDays}d ago`;
-    return date.toLocaleDateString();
+    return formatDMY(date);
   };
 
   return {

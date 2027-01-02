@@ -1,3 +1,4 @@
+import { dateLocale } from '@/src/shared/utils/dateText';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -52,7 +53,7 @@ const UsageMeter: React.FC<UsageMeterProps> = ({
                 : 'bg-emerald-500';
 
     const resetFormatted = resetDate
-        ? new Date(resetDate).toLocaleDateString(undefined, { month: 'long', day: 'numeric' })
+        ? new Date(resetDate).toLocaleDateString(dateLocale(), { month: 'long', day: 'numeric' })
         : '';
 
     return (

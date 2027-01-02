@@ -1,3 +1,4 @@
+import { fromISODate } from '@/src/shared/utils/dmyDate';
 import React from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react';
@@ -42,7 +43,7 @@ describe('giving a user a plan', () => {
   it('fills in the usual length and shows the plan as active', async () => {
     render(<Panel user={free} />, { wrapper });
     await choose('agency_yearly');
-    expect(screen.getByLabelText('Expiration Date')).toHaveValue(usualExpiry('yearly'));
+    expect(screen.getByLabelText('Expiration Date')).toHaveValue(fromISODate(usualExpiry('yearly')));
     fireEvent.click(screen.getByRole('button', { name: 'Activate Subscription' }));
     expect(await screen.findByRole('status')).toHaveTextContent('active on the user’s account');
     expect(changes()).toEqual([['/admin/subscriptions/manage/u1', expect.objectContaining({

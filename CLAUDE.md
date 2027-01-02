@@ -195,6 +195,9 @@ holds the detailed React/TypeScript guidance.
 - **Translate every new text into all 10 locales** (en, sq, bs, hr, me, sr,
   mk, bg, el, ro) in the same change, and keep an English `defaultValue` in
   code.
+- **Dates are day, month, year, everywhere.** Show them with `formatDMY` (`dmyDate.ts`) or
+  `toLocaleDateString(dateLocale(), …)` (`dateText.ts`), never without a locale or with `'en-US'`. Ask for them
+  with `DateInput`, `DateField` or `DateTimeInput`, never `<input type="date">`: the browser decides its order.
 - **Accessibility:** buttons have names, dialogs have labels, Esc closes the
   top layer (`useEscapeLayer`), touch targets are at least 44px.
 - **Tests:** unit-test the pure logic, and add a component test for the user

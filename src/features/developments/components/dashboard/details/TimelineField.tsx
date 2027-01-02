@@ -1,6 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Input } from '@/src/shared/components/ui/Input';
+import { DateField } from '@/src/shared/components/ui/DateField';
 import { MIN_YEAR_BUILT } from '../../../validation/developmentValidation';
 
 interface TimelineFieldProps {
@@ -37,11 +38,10 @@ export const TimelineField: React.FC<TimelineFieldProps> = ({ constructionStatus
     );
   }
   return (
-    <Input
-      type="date"
+    <DateField
       label={t('details.completion', 'Expected completion')}
       value={expectedCompletionDate}
-      onChange={(e) => onChange({ expectedCompletionDate: e.target.value })}
+      onChange={(day) => onChange({ expectedCompletionDate: day })}
       disabled={disabled}
     />
   );

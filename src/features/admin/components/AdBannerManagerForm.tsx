@@ -1,3 +1,4 @@
+import { DateInput } from '@/src/shared/components/forms/DateInput';
 import { optimizeImageUrl } from '@/config/mediaConfig';
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -337,20 +338,20 @@ const AdBannerManagerForm: React.FC<Props> = ({
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
               <label className={labelCls}>{t('admin:adBanners.startDate', 'Start Date')}</label>
-              <input
-                type="date"
+              <DateInput
                 value={formData.startDate}
-                onChange={(e) => set('startDate', e.target.value)}
+                onChange={(day) => set('startDate', day)}
+                aria-label={t('admin:adBanners.startDate', 'Start Date')}
                 className={inputCls}
               />
               <p className={hintCls}>{t('admin:adBanners.startHint', 'Optional — hidden before this date.')}</p>
             </div>
             <div>
               <label className={labelCls}>{t('admin:adBanners.endDate', 'End Date')}</label>
-              <input
-                type="date"
+              <DateInput
                 value={formData.endDate}
-                onChange={(e) => set('endDate', e.target.value)}
+                onChange={(day) => set('endDate', day)}
+                aria-label={t('admin:adBanners.endDate', 'End Date')}
                 className={inputCls}
               />
               <p className={hintCls}>{t('admin:adBanners.endHint', 'Optional — hidden after this date.')}</p>

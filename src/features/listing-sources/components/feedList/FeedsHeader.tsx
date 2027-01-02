@@ -1,3 +1,4 @@
+import { dateLocale } from '@/src/shared/utils/dateText';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { SoftIcon } from '@/src/shared/illustrations';
@@ -26,7 +27,7 @@ const FeedsHeader: React.FC<Props> = ({ acceptedAt, onAdd }) => {
           {acceptedAt && (
             <p className="mt-1 text-xs text-gray-400">
               {t('termsAcceptedOn', 'Terms accepted on')}{' '}
-              {new Date(acceptedAt).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })}
+              {new Date(acceptedAt).toLocaleDateString(dateLocale(), { year: 'numeric', month: 'long', day: 'numeric' })}
             </p>
           )}
         </div>

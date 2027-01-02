@@ -6,6 +6,7 @@
 // dragging, a picker popover) that float over the map and hide the shadows
 // being inspected. Everything here is drawn by us and stays inside the panel.
 
+import { toIntlLocale } from '@/src/shared/utils/intlLocale';
 import React, { useCallback, useRef } from 'react';
 
 interface SunTimeScrubberProps {
@@ -100,12 +101,7 @@ const shiftDate = (date: Date, days: number, months: number): Date => {
 
 /** Date picker made of step buttons; tapping the date jumps back to today. */
 export const SunDateStepper: React.FC<SunDateStepperProps> = ({ date, onChange, locale, labels }) => {
-  let formatted: string;
-  try {
-    formatted = date.toLocaleDateString(locale, { day: 'numeric', month: 'short' });
-  } catch {
-    formatted = date.toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
-  }
+  const formatted = date.toLocaleDateString(toIntlLocale(locale), { day: 'numeric', month: 'short' });
   const button = 'px-1.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 text-[10px] sm:text-xs leading-none transition-colors';
 
   return (

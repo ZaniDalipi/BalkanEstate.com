@@ -34,7 +34,7 @@ export const usableCoupon = async (rawCode: unknown, userId: string, use: Coupon
     return refuse('This coupon has reached its maximum number of uses and is no longer available.', 'used_up');
   }
   if (new Date() < coupon.validFrom) return refuse('This coupon is not valid yet.', 'too_early');
-  if (!coupon.isValid()) return refuse(`This coupon expired on ${coupon.validUntil.toLocaleDateString()}. It is no longer valid.`, 'expired');
+  if (!coupon.isValid()) return refuse(`This coupon expired on ${coupon.validUntil.toLocaleDateString('en-GB')}. It is no longer valid.`, 'expired');
   if (!(await coupon.canBeUsedBy(userId as never))) return refuse('You have already used this coupon the maximum number of times allowed.', 'used_by_account');
   const misfit = couponMisfit(coupon, use);
   if (misfit) return refuse(misfit, 'does_not_fit');

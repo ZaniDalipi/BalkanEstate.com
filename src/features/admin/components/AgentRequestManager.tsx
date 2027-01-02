@@ -1,3 +1,5 @@
+import { formatDMYTime } from '@/src/shared/utils/dateText';
+import { formatDMY } from '@/src/shared/utils/dmyDate';
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -351,7 +353,7 @@ const AgentRequestManager: React.FC = () => {
                       <span className="text-gray-700">{request.emailsSent || 0}</span>
                     </td>
                     <td className="px-4 py-3 text-sm text-gray-500">
-                      {new Date(request.createdAt).toLocaleDateString()}
+                      {formatDMY(request.createdAt)}
                     </td>
                     <td className="px-4 py-3 text-right">
                       <button
@@ -496,10 +498,10 @@ const AgentRequestManager: React.FC = () => {
 
               {/* Metadata */}
               <div className="flex flex-wrap gap-4 text-sm text-gray-500">
-                <span>{t('agentConnections.created')} {new Date(selectedRequest.createdAt).toLocaleString()}</span>
+                <span>{t('agentConnections.created')} {formatDMYTime(selectedRequest.createdAt)}</span>
                 <span>{t('agentConnections.emailsSent')}: {selectedRequest.emailsSent}</span>
                 {selectedRequest.completedAt && (
-                  <span>{t('agentConnections.completedAt')} {new Date(selectedRequest.completedAt).toLocaleString()}</span>
+                  <span>{t('agentConnections.completedAt')} {formatDMYTime(selectedRequest.completedAt)}</span>
                 )}
               </div>
 

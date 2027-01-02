@@ -1,3 +1,4 @@
+import { toIntlLocale } from '@/src/shared/utils/intlLocale';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { SoftIcon } from '@/src/shared/illustrations';
@@ -15,7 +16,7 @@ export const CreatedCodes: React.FC<CreatedCodesProps> = ({ result, onDone }) =>
   const { t, i18n } = useTranslation(['admin']);
   const { kindLabel, discountLabel } = useResidenceCodeText();
   const { copied, failed, copy } = useCopyText();
-  const until = new Date(result.validUntil).toLocaleDateString(i18n.language, { dateStyle: 'medium' });
+  const until = new Date(result.validUntil).toLocaleDateString(toIntlLocale(i18n.language), { dateStyle: 'medium' });
 
   return (
     <section aria-labelledby="created-codes-heading" className="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-4 sm:p-5">

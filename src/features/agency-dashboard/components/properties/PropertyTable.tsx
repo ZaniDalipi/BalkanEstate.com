@@ -1,3 +1,4 @@
+import { formatDMY } from '@/src/shared/utils/dmyDate';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { ChevronLeftIcon, ChevronRightIcon } from '@/constants';
@@ -112,7 +113,7 @@ const PropertyTable: React.FC<PropertyTableProps> = ({
                   <td className="px-4 py-3 text-gray-600">
                     <span className="inline-flex items-center gap-1"><SoftIcon name="envelope" className="w-4 h-4 flex-shrink-0" />{prop.inquiries}</span>
                   </td>
-                  <td className="px-4 py-3 text-gray-500 text-xs">{new Date(prop.listedAt).toLocaleDateString()}</td>
+                  <td className="px-4 py-3 text-gray-500 text-xs">{formatDMY(prop.listedAt)}</td>
                 </tr>
               ))}
           </tbody>

@@ -33,7 +33,7 @@ describe('RoleSelector', () => {
 
   it('shows Pro with what is left of the month, and when new ones start', async () => {
     show(account('pro'), planWith({ own: own('month', 30, 2), agency: null }));
-    expect(await screen.findByText(/2 of 30 used/)).toHaveTextContent('New ones on January 20, 2027');
+    expect(await screen.findByText(/2 of 30 used/)).toHaveTextContent('New ones on 20 January 2027');
     expect(screen.getByText('28')).toBeInTheDocument();
     expect(screen.getByText('Pro')).toBeInTheDocument();
   });

@@ -1,3 +1,4 @@
+import { DateInput } from '@/src/shared/components/forms/DateInput';
 import React, { useState, useEffect, useMemo, useRef, useId } from 'react';
 import { useAppContext } from '@/context/AppContext';
 import { useFormDraft, useDraftAutosave } from '@/src/shared/hooks/useFormDraft';
@@ -341,28 +342,27 @@ const VillaBookingModal: React.FC<VillaBookingModalProps> = ({
                 <form onSubmit={handleSubmit} className="space-y-5" onKeyDown={handleFormEnterKey}>
                   {isForRent && (<>
                   {/* Dates */}
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3">
                     <div>
                       <label className={labelCls} htmlFor="vbk-in">{t('villas:booking.checkIn', 'Check-in')} *</label>
-                      <input
-                        id="vbk-in" type="date" className={inputCls}
+                      <DateInput
+                        id="vbk-in" className={inputCls}
                         min={todayISO()}
                         value={form.checkIn}
-                        onChange={(e) => {
-                          const v = e.target.value;
+                        onChange={(v) => {
                           update('checkIn', v);
-                          if (form.checkOut && nightsBetween(v, form.checkOut) <= 0) update('checkOut', addDaysISO(v, 1));
+                          if (v && form.checkOut && nightsBetween(v, form.checkOut) <= 0) update('checkOut', addDaysISO(v, 1));
                         }}
                         required
                       />
                     </div>
                     <div>
                       <label className={labelCls} htmlFor="vbk-out">{t('villas:booking.checkOut', 'Check-out')} *</label>
-                      <input
-                        id="vbk-out" type="date" className={inputCls}
+                      <DateInput
+                        id="vbk-out" className={inputCls}
                         min={form.checkIn ? addDaysISO(form.checkIn, 1) : addDaysISO(todayISO(), 1)}
                         value={form.checkOut}
-                        onChange={(e) => update('checkOut', e.target.value)}
+                        onChange={(day) => update('checkOut', day)}
                         required
                       />
                     </div>

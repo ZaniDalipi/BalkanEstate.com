@@ -1,3 +1,4 @@
+import { dateLocale } from '@/src/shared/utils/dateText';
 import React, { useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ClipboardDocumentIcon } from '@/constants';
@@ -197,7 +198,7 @@ const InviteAgentPanel: React.FC<InviteAgentPanelProps> = ({ agencyId }) => {
                       )}
                       {coupon.status === 'used' && coupon.usedAt && (
                         <span className="text-gray-400">
-                          {new Date(coupon.usedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}
+                          {new Date(coupon.usedAt).toLocaleDateString(dateLocale(), { month: 'short', day: 'numeric' })}
                         </span>
                       )}
                       <span className={`inline-flex px-1.5 py-0.5 rounded text-[10px] font-semibold capitalize ${style.bg} ${style.text}`}>

@@ -3,6 +3,7 @@
  * Displays a single promoted property with actions
  */
 
+import { formatDMY } from '@/src/shared/utils/dmyDate';
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Property } from '@/types';
@@ -246,8 +247,8 @@ const PromotedPropertyCard: React.FC<PromotedPropertyCardProps> = ({
             <div className={`h-full rounded-full transition-all duration-300 ${progressBarClass}`} style={{ width: `${100 - progressPercent}%` }} />
           </div>
           <div className="flex justify-between text-xs text-neutral-400 mt-1">
-            <span>{t('promotionCard.started', 'Started:')} {new Date(startDate).toLocaleDateString()}</span>
-            <span>{t('promotionCard.ends', 'Ends:')} {new Date(endDate).toLocaleDateString()}</span>
+            <span>{t('promotionCard.started', 'Started:')} {formatDMY(startDate)}</span>
+            <span>{t('promotionCard.ends', 'Ends:')} {formatDMY(endDate)}</span>
           </div>
         </div>
 

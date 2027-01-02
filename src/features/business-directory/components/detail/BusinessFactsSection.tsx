@@ -1,3 +1,4 @@
+import { toIntlLocale } from '@/src/shared/utils/intlLocale';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { SoftIcon, type SoftIconName } from '@/src/shared/illustrations';
@@ -33,7 +34,7 @@ const Chips: React.FC<{ items: string[] }> = ({ items }) => (
  */
 export const BusinessFactsSection: React.FC<{ listing: BusinessListing; now: Date }> = ({ listing: l, now }) => {
   const { t, i18n } = useTranslation('businessDirectory');
-  const locale = i18n.language || 'en';
+  const locale = toIntlLocale(i18n.language);
   const years = yearsInBusiness(l.yearEstablished, now);
   const facts: Fact[] = [];
 

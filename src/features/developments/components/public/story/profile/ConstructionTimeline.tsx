@@ -1,3 +1,4 @@
+import { toIntlLocale } from '@/src/shared/utils/intlLocale';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Check } from 'lucide-react';
@@ -10,7 +11,7 @@ import { Reveal } from '../Reveal';
 import { SectionIntro } from '../SectionIntro';
 
 /** "March 2026", read in UTC like it is stored. */
-const monthLabel = (iso: string, lang: string) => new Date(iso).toLocaleDateString(lang || 'en', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const monthLabel = (iso: string, lang: string) => new Date(iso).toLocaleDateString(toIntlLocale(lang), { month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 /**
  * "Construction timeline": milestones down a line, done ones ticked, the first

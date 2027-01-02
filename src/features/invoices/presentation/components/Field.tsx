@@ -1,5 +1,6 @@
 import React, { useId } from 'react';
 import { Input } from '@/src/shared/components/ui/Input';
+import { DateField } from '@/src/shared/components/ui/DateField';
 import type { Problem } from '../../domain/fields';
 import { useInvoiceTexts } from '../hooks/useInvoiceTexts';
 
@@ -15,6 +16,12 @@ interface Props extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'onCha
 export const Field: React.FC<Props> = ({ onValue, problem, hint, ...input }) => {
   const texts = useInvoiceTexts();
   return <Input {...input} onChange={(event) => onValue(event.target.value)} error={texts.problem(problem)} helperText={hint} />;
+};
+
+/** The same for a day, as day, month, year. */
+export const DayField: React.FC<Pick<Props, 'label' | 'value' | 'onValue' | 'problem' | 'hint' | 'disabled'> & { min: string; max: string }> = ({ onValue, problem, hint, ...field }) => {
+  const texts = useInvoiceTexts();
+  return <DateField {...field} onChange={onValue} error={texts.problem(problem)} helperText={hint} />;
 };
 
 /** The same with room for a few lines. */

@@ -1,3 +1,5 @@
+import { DateInput } from '@/src/shared/components/forms/DateInput';
+import { dateLocale } from '@/src/shared/utils/dateText';
 import React from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
@@ -199,7 +201,7 @@ const GeminiDescriptionGenerator: React.FC<{
                     <p className="flex-1 text-amber-900">
                         <span className="font-semibold">{t('seller:draft.restoredTitle', 'We restored your unfinished listing.')}</span>{' '}
                         {t('seller:draft.restoredMessage', 'It is kept on this device until {{date}}.', {
-                            date: new Date(restoredDraft.expiresAt).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }),
+                            date: new Date(restoredDraft.expiresAt).toLocaleString(dateLocale(), { dateStyle: 'medium', timeStyle: 'short' }),
                         })}
                     </p>
                     <button
@@ -518,12 +520,10 @@ const GeminiDescriptionGenerator: React.FC<{
                                 {/* Available From */}
                                 <div>
                                     <label htmlFor="availableFrom" className={`${labelClasses} !text-blue-500`}>{t('rental:form.availableFrom')}</label>
-                                    <input
-                                        type="date"
+                                    <DateInput
                                         id="availableFrom"
-                                        lang="en-GB"
                                         value={listingData.availableFrom}
-                                        onChange={(e) => setListingData(prev => ({ ...prev, availableFrom: e.target.value }))}
+                                        onChange={(availableFrom) => setListingData(prev => ({ ...prev, availableFrom }))}
                                         className={inputBaseClasses}
                                         min={new Date().toISOString().split('T')[0]}
                                     />

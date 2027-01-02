@@ -1,3 +1,4 @@
+import { DateInput } from '@/src/shared/components/forms/DateInput';
 import React, { useEffect, useId, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useProducts } from '../../hooks/useAdminData';
@@ -45,16 +46,16 @@ export const UserPlanPanel: React.FC<{ form: UserPlanForm; source?: string }> = 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
           <label htmlFor={`${id}-start`} className="block text-xs font-medium text-gray-600 mb-1">{t('admin:ui.userManagerDetail.startDate', 'Start Date')}</label>
-          <input
-            id={`${id}-start`} type="date" value={form.draft.start} max={dayOf(new Date())} className={DATE_FIELD}
-            aria-invalid={badField === 'start'} aria-describedby={errorFor('start')} onChange={(e) => form.edit({ start: e.target.value })}
+          <DateInput
+            id={`${id}-start`} value={form.draft.start} max={dayOf(new Date())} className={DATE_FIELD}
+            aria-invalid={badField === 'start'} aria-describedby={errorFor('start')} onChange={(start) => form.edit({ start })}
           />
         </div>
         <div>
           <label htmlFor={`${id}-expires`} className="block text-xs font-medium text-gray-600 mb-1">{t('admin:ui.userManagerDetail.expirationDate', 'Expiration Date')}</label>
-          <input
-            id={`${id}-expires`} type="date" value={form.draft.expires} min={dayOf(new Date())} className={DATE_FIELD}
-            aria-invalid={badField === 'expires'} aria-describedby={errorFor('expires')} onChange={(e) => form.edit({ expires: e.target.value })}
+          <DateInput
+            id={`${id}-expires`} value={form.draft.expires} min={dayOf(new Date())} className={DATE_FIELD}
+            aria-invalid={badField === 'expires'} aria-describedby={errorFor('expires')} onChange={(expires) => form.edit({ expires })}
           />
         </div>
       </div>

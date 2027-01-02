@@ -45,7 +45,7 @@ function generateReportHtml(summary: Awaited<ReturnType<typeof activityLogger.ge
         </tr>
         ${recentCritical.map((event: any) => `
           <tr>
-            <td style="padding: 10px; border: 1px solid #ddd;">${new Date(event.createdAt).toLocaleString()}</td>
+            <td style="padding: 10px; border: 1px solid #ddd;">${new Date(event.createdAt).toLocaleString('en-GB')}</td>
             <td style="padding: 10px; border: 1px solid #ddd;">${escapeHtml(event.action)}</td>
             <td style="padding: 10px; border: 1px solid #ddd;">${escapeHtml(event.userEmail || 'N/A')}</td>
           </tr>
@@ -171,7 +171,7 @@ export async function sendDailyActivityReport(): Promise<void> {
     }
 
     const html = generateReportHtml(summary);
-    const today = new Date().toLocaleDateString('en-US', {
+    const today = new Date().toLocaleDateString('en-GB', {
       weekday: 'long',
       year: 'numeric',
       month: 'long',

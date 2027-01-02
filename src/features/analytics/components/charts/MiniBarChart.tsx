@@ -1,3 +1,4 @@
+import { dateLocale } from '@/src/shared/utils/dateText';
 import React, { useState, useEffect } from 'react';
 
 interface MiniBarChartProps {
@@ -23,7 +24,7 @@ const MiniBarChart: React.FC<MiniBarChartProps> = ({
   const dayLabels = labels || data.map((_, i) => {
     const date = new Date();
     date.setDate(date.getDate() - (data.length - 1 - i));
-    return date.toLocaleDateString('en-US', { weekday: 'short' });
+    return date.toLocaleDateString(dateLocale(), { weekday: 'short' });
   });
 
   useEffect(() => {

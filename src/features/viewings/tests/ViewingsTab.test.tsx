@@ -31,7 +31,7 @@ describe('viewings in the account', () => {
     expect(screen.getByRole('status')).toBeInTheDocument();
     expect(await screen.findByText('Test flat')).toBeInTheDocument();
     expect(screen.getByText('Pending')).toBeInTheDocument();
-    expect(screen.getByText(/January 5, 2027/)).toBeInTheDocument();
+    expect(screen.getByText(/5 January 2027/)).toBeInTheDocument();
     apiRequest.mockResolvedValue({ viewings: [{ ...viewing, status: 'confirmed' }] });
     act(() => live.notify({ type: 'viewing_approved' }));
     expect(await screen.findByText('Approved')).toBeInTheDocument();

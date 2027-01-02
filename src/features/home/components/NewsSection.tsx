@@ -1,3 +1,4 @@
+import { dateLocale } from '@/src/shared/utils/dateText';
 import React, { useState } from 'react';
 import { HomeEyebrow } from './HomeEyebrow';
 import { useTranslation } from 'react-i18next';
@@ -45,7 +46,7 @@ const ARTICLE_CATEGORY_COLORS: Record<string, { pill: string; gradient: string }
 };
 
 const NewsCard: React.FC<{ item: NewsItem; index: number; t: (key: string, fallback?: string) => string }> = ({ item, index, t }) => {
-  const formattedDate = new Date(item.date).toLocaleDateString('en-US', {
+  const formattedDate = new Date(item.date).toLocaleDateString(dateLocale(), {
     month: 'short',
     day: 'numeric',
     year: 'numeric',
@@ -130,7 +131,7 @@ const ArticleMiniCard: React.FC<{ article: ArticleListItem; index: number; onNav
   const cat = ARTICLE_CATEGORY_COLORS[article.category] ?? { pill: 'bg-neutral-100 text-neutral-700', gradient: 'bg-slate-500' };
   const flag = article.country ? COUNTRY_FLAGS[article.country] : '';
   const formattedDate = article.publishedAt
-    ? new Date(article.publishedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+    ? new Date(article.publishedAt).toLocaleDateString(dateLocale(), { month: 'short', day: 'numeric', year: 'numeric' })
     : '';
 
   return (

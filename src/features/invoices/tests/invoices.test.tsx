@@ -210,7 +210,7 @@ describe('Invoices & codes', () => {
     show();
     press('Refund', within(await screen.findByRole('listitem')));
     expect(screen.getByLabelText('Refund it anyway')).toBeInTheDocument();
-    type(/Asked for it on/, '2026-12-27');
+    type(/Asked for it on/, '27/12/2026');
     expect(screen.queryByLabelText('Refund it anyway')).toBeNull();
     expect(screen.getByText(/The refund policy covers this payment until/)).toBeInTheDocument();
     type(/Reason/, 'By email');

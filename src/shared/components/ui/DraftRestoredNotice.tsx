@@ -1,3 +1,4 @@
+import { dateLocale } from '@/src/shared/utils/dateText';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -14,7 +15,7 @@ const DraftRestoredNotice: React.FC<DraftRestoredNoticeProps> = ({ savedAt, onDi
   const { t } = useTranslation('common');
   if (savedAt === null) return null;
 
-  const date = new Date(savedAt).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+  const date = new Date(savedAt).toLocaleString(dateLocale(), { dateStyle: 'medium', timeStyle: 'short' });
 
   return (
     <div

@@ -1,3 +1,5 @@
+import { DateInput } from '@/src/shared/components/forms/DateInput';
+import { toIntlLocale } from '@/src/shared/utils/intlLocale';
 import React, { useState, useMemo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Property } from '@/types';
@@ -20,7 +22,7 @@ const RentalHistorySection: React.FC<RentalHistorySectionProps> = ({ property, i
 
   const currencySymbol = getCurrencySymbol(property.country);
 
-  const locale = i18n.language === 'me' ? 'sr-Latn-ME' : i18n.language === 'sq' ? 'sq-AL' : i18n.language;
+  const locale = toIntlLocale(i18n.language);
 
   // Build combined history: past entries + current rental if rented
   const allEntries = useMemo(() => {
@@ -171,14 +173,14 @@ const RentalHistorySection: React.FC<RentalHistorySectionProps> = ({ property, i
         {showAddForm && isOwner && (
           <div className="mb-5 p-4 bg-neutral-50 rounded-lg border border-neutral-200">
             <h4 className="text-sm font-semibold text-neutral-700 mb-3">{t('rental:history.addPastRental')}</h4>
-            <div className="grid grid-cols-2 gap-3 mb-3">
+            <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3 mb-3">
               <div>
                 <label className={labelClasses}>{t('rental:history.startDate')}</label>
-                <input type="date" value={formData.startDate} onChange={e => setFormData(p => ({ ...p, startDate: e.target.value }))} className={inputClasses} />
+                <DateInput value={formData.startDate} onChange={startDate => setFormData(p => ({ ...p, startDate }))} className={inputClasses} aria-label={t('rental:history.startDate')} />
               </div>
               <div>
                 <label className={labelClasses}>{t('rental:history.endDate')}</label>
-                <input type="date" value={formData.endDate} onChange={e => setFormData(p => ({ ...p, endDate: e.target.value }))} className={inputClasses} />
+                <DateInput value={formData.endDate} onChange={endDate => setFormData(p => ({ ...p, endDate }))} className={inputClasses} aria-label={t('rental:history.endDate')} />
               </div>
             </div>
             <div className="grid grid-cols-2 gap-3 mb-3">

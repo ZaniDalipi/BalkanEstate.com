@@ -1,3 +1,5 @@
+import { isoDay } from '@/src/shared/utils/calendarDays';
+import { DateTimeInput } from '@/src/shared/components/forms/DateTimeInput';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { XMarkIcon } from '@/constants';
@@ -163,22 +165,21 @@ export const CreateCouponModal: React.FC<CreateCouponModalProps> = ({
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 {t('admin:promotionCoupons.form.validUntil', 'Valid Until')} <span className="text-red-500">*</span>
               </label>
-              <input
-                type="datetime-local"
+              <DateTimeInput
                 value={newCoupon.validUntil}
-                onChange={(e) => {
+                onChange={(validUntil) => {
                   setCouponDuration(0); // Switch to custom when manually editing
-                  setNewCoupon({ ...newCoupon, validUntil: e.target.value });
+                  setNewCoupon({ ...newCoupon, validUntil });
                 }}
                 className={`w-full px-4 py-2 border border-gray-300 rounded-lg ${
                   couponDuration !== 0 ? 'bg-gray-50 text-gray-500' : ''
                 }`}
-                min={new Date().toISOString().slice(0, 16)}
+                min={isoDay(new Date())}
                 required
               />
               {couponDuration !== 0 && (

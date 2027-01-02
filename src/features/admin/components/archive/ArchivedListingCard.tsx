@@ -1,3 +1,4 @@
+import { toIntlLocale } from '@/src/shared/utils/intlLocale';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { optimizeImageUrl } from '@/config/mediaConfig';
@@ -14,7 +15,7 @@ export const ArchivedListingCard: React.FC<ArchivedListingCardProps> = ({ listin
   const price = archivePrice(listing, i18n.language);
   const place = archivePlace(listing);
   const actor = archiveActorName(listing);
-  const date = (iso: string) => new Date(iso).toLocaleDateString(i18n.language, { dateStyle: 'medium' });
+  const date = (iso: string) => new Date(iso).toLocaleDateString(toIntlLocale(i18n.language), { dateStyle: 'medium' });
   const thumb = listing.mediaPurgedAt ? undefined : listing.thumbnailUrl;
 
   return (

@@ -153,8 +153,8 @@ export function usePromotionPlansManager() {
       cardStyle: defaultCardStyle,
       isSpecialOffer,
       ...(isSpecialOffer && {
-        availableFrom: now.toISOString().slice(0, 16),
-        availableTo: weekFromNow.toISOString().slice(0, 16),
+        availableFrom: now.toISOString(),
+        availableTo: weekFromNow.toISOString(),
         offerLabel: '',
       }),
     });

@@ -1,3 +1,5 @@
+import { dateLocale } from '@/src/shared/utils/dateText';
+import { formatDMY } from '@/src/shared/utils/dmyDate';
 import { trackedButtonName } from '@/src/shared/analytics/trackedButtons';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -482,10 +484,10 @@ export const ActivityList: React.FC<ActivityListProps> = ({
 
               <div className="hidden lg:block text-right">
                 <div className="text-sm text-gray-500">
-                  {new Date(activity.timestamp).toLocaleDateString()}
+                  {formatDMY(activity.timestamp)}
                 </div>
                 <div className="text-xs text-gray-400">
-                  {new Date(activity.timestamp).toLocaleTimeString()}
+                  {new Date(activity.timestamp).toLocaleTimeString(dateLocale())}
                 </div>
               </div>
             </div>

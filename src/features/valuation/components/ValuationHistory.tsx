@@ -1,3 +1,4 @@
+import { toIntlLocale } from '@/src/shared/utils/intlLocale';
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SoftIcon } from '@/src/shared/illustrations';
@@ -18,7 +19,7 @@ const formatDate = (iso?: string, locale?: string): string => {
   if (!iso) return '';
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return '';
-  return new Intl.DateTimeFormat(locale || undefined, {
+  return new Intl.DateTimeFormat(toIntlLocale(locale), {
     day: 'numeric', month: 'short', year: 'numeric',
   }).format(d);
 };

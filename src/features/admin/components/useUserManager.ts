@@ -1,3 +1,4 @@
+import { dateLocale } from '@/src/shared/utils/dateText';
 import React, { useState, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useConfirmation } from '@/src/shared/hooks/useConfirmation';
@@ -268,7 +269,7 @@ export function useUserManager() {
   };
 
   const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
+    return new Date(dateString).toLocaleDateString(dateLocale(), {
       year: 'numeric',
       month: 'short',
       day: 'numeric',
@@ -278,7 +279,7 @@ export function useUserManager() {
   // Like formatDate but also includes the time (hour and minute) — used for the
   // "Joined" column so admins can see exactly when a user registered.
   const formatDateTime = (dateString: string) => {
-    return new Date(dateString).toLocaleString('en-US', {
+    return new Date(dateString).toLocaleString(dateLocale(), {
       year: 'numeric',
       month: 'short',
       day: 'numeric',

@@ -1,3 +1,4 @@
+import { formatDMY } from '@/src/shared/utils/dmyDate';
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import Modal from './Modal';
@@ -712,7 +713,7 @@ const PaymentWindow: React.FC<PaymentWindowProps> = ({
                   <div className="text-right">
                     <p className="text-xs text-neutral-500">{t('payment:subscription.renewsOn')}</p>
                     <p className="text-sm font-medium text-neutral-700">
-                      {new Date(state.currentUser.subscriptionExpiresAt).toLocaleDateString()}
+                      {formatDMY(state.currentUser.subscriptionExpiresAt)}
                     </p>
                   </div>
                 )}

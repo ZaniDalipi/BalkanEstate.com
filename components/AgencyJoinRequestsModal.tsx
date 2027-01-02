@@ -1,3 +1,4 @@
+import { formatDMY } from '@/src/shared/utils/dmyDate';
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { XMarkIcon, CheckCircleIcon, XCircleIcon, ClockIcon } from '../constants';
@@ -260,9 +261,9 @@ const AgencyJoinRequestsModal: React.FC<AgencyJoinRequestsModalProps> = ({
 
                       {/* Dates */}
                       <div className="mt-3 text-xs text-gray-500">
-                        <p>{t('agencies:joinRequests.requestedLabel', 'Requested:')} {new Date(request.requestedAt).toLocaleDateString()}</p>
+                        <p>{t('agencies:joinRequests.requestedLabel', 'Requested:')} {formatDMY(request.requestedAt)}</p>
                         {request.respondedAt && (
-                          <p>{t('agencies:joinRequests.respondedLabel', 'Responded:')} {new Date(request.respondedAt).toLocaleDateString()}</p>
+                          <p>{t('agencies:joinRequests.respondedLabel', 'Responded:')} {formatDMY(request.respondedAt)}</p>
                         )}
                       </div>
 

@@ -1,3 +1,4 @@
+import { formatDMY } from '@/src/shared/utils/dmyDate';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Property } from '@/types';
@@ -158,7 +159,7 @@ const RentalTermsSection: React.FC<RentalTermsSectionProps> = ({ property }) => 
                             <p className="text-sm font-semibold text-neutral-800">
                                 {isAvailableNow
                                     ? t('rental:details.immediately')
-                                    : availableDate!.toLocaleDateString('en-GB')}
+                                    : formatDMY(availableDate!)}
                             </p>
                         </div>
                     </div>

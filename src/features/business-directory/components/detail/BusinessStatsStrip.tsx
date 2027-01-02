@@ -1,3 +1,4 @@
+import { toIntlLocale } from '@/src/shared/utils/intlLocale';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { BusinessListing } from '@/src/shared/types/businessListing.types';
@@ -17,7 +18,7 @@ interface Stat {
  */
 export const BusinessStatsStrip: React.FC<{ listing: BusinessListing; now: Date }> = ({ listing: l, now }) => {
   const { t, i18n } = useTranslation('businessDirectory');
-  const locale = i18n.language || 'en';
+  const locale = toIntlLocale(i18n.language);
   const years = yearsInBusiness(l.yearEstablished, now);
   const since = new Date(l.createdAt);
   const stats: Stat[] = [

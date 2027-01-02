@@ -1,3 +1,4 @@
+import { dateLocale } from '@/src/shared/utils/dateText';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { SoftIcon } from '@/src/shared/illustrations';
@@ -22,7 +23,7 @@ const TimeSeriesChart: React.FC<TimeSeriesChartProps> = ({ title, data, color, i
   const formatDate = (dateStr: string): string => {
     try {
       const date = new Date(dateStr);
-      return date.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+      return date.toLocaleDateString(dateLocale(), { month: 'short', day: 'numeric' });
     } catch {
       return dateStr;
     }

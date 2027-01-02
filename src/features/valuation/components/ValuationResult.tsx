@@ -1,3 +1,4 @@
+import { toIntlLocale } from '@/src/shared/utils/intlLocale';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SoftIcon } from '@/src/shared/illustrations';
@@ -62,7 +63,7 @@ const ValuationResult: React.FC<ValuationResultProps> = ({ valuation, onNewValua
   const reference = (valuation._id || '')
     .slice(-6).toUpperCase() || 'LOCAL';
   const valuedOn = valuation.createdAt ? new Date(valuation.createdAt) : new Date();
-  const valuedOnLabel = new Intl.DateTimeFormat(i18n.language || undefined, {
+  const valuedOnLabel = new Intl.DateTimeFormat(toIntlLocale(i18n.language), {
     day: 'numeric', month: 'short', year: 'numeric',
   }).format(Number.isNaN(valuedOn.getTime()) ? new Date() : valuedOn);
 

@@ -1,3 +1,4 @@
+import { formatDMY } from '@/src/shared/utils/dmyDate';
 import React, { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { optimizeImageUrl } from '@/config/mediaConfig';
@@ -94,7 +95,7 @@ const ImportDraftCard: React.FC<ImportDraftCardProps> = ({
 
         <div className="flex items-center justify-between gap-3 flex-wrap mt-3">
           <div className="text-xs text-gray-400 flex gap-3">
-            <span>{t('listingFeeds:review.fetchedAt', { date: new Date(draft.fetchedAt).toLocaleDateString() })}</span>
+            <span>{t('listingFeeds:review.fetchedAt', { date: formatDMY(draft.fetchedAt) })}</span>
             {draft.sourceUrl && (
               <a href={draft.sourceUrl} target="_blank" rel="noopener noreferrer nofollow" className="text-primary hover:underline">
                 {t('listingFeeds:review.viewSource')}

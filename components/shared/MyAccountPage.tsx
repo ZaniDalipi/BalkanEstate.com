@@ -1,3 +1,4 @@
+import { dateLocale } from '@/src/shared/utils/dateText';
 import { optimizeImageUrl } from '@/config/mediaConfig';
 import React, { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import { useShowOpenedPart } from '@/src/shared/hooks/useShowOpenedPart';
@@ -424,7 +425,7 @@ const LoginHistorySection: React.FC = () => {
 
     const formatTimestamp = (timestamp: Date) => {
         const date = new Date(timestamp);
-        return date.toLocaleString('en-US', {
+        return date.toLocaleString(dateLocale(), {
             month: 'short',
             day: 'numeric',
             year: 'numeric',

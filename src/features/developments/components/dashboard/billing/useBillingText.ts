@@ -1,3 +1,4 @@
+import { toIntlLocale } from '@/src/shared/utils/intlLocale';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ResidenceBilling } from '../../../types';
@@ -21,7 +22,7 @@ export const COUPON_REASON_TEXT: Record<string, string> = {
 export function useBillingText() {
   const { t, i18n } = useTranslation('developments');
   const day = useCallback(
-    (iso: string | null) => (iso ? new Date(iso).toLocaleDateString(i18n.language, { dateStyle: 'medium' }) : ''),
+    (iso: string | null) => (iso ? new Date(iso).toLocaleDateString(toIntlLocale(i18n.language), { dateStyle: 'medium' }) : ''),
     [i18n.language]
   );
 

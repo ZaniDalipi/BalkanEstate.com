@@ -16,11 +16,11 @@ export type Translate = (key: string, options?: TranslateOptions) => string;
 
 /** Number and date formatting locale for each URL language ("me" is not a locale). */
 const INTL_LOCALE: Record<string, string> = {
-  en: 'en-US', sq: 'sq-AL', sr: 'sr-Cyrl-RS', mk: 'mk-MK', bs: 'bs-Latn-BA',
+  en: 'en-GB', sq: 'sq-AL', sr: 'sr-Cyrl-RS', mk: 'mk-MK', bs: 'bs-Latn-BA',
   hr: 'hr-HR', bg: 'bg-BG', ro: 'ro-RO', el: 'el-GR', me: 'sr-Latn-ME',
 };
 
-export const intlLocale = (lang: string): string => INTL_LOCALE[lang] ?? 'en-US';
+export const intlLocale = (lang: string): string => INTL_LOCALE[lang] ?? 'en-GB';
 
 /** "€120,000" in the reader's number format; small figures (rent per m²) keep one decimal. */
 export const formatEuro = (value: number, lang: string): string =>

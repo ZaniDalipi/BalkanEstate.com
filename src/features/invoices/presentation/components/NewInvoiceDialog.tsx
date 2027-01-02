@@ -4,7 +4,7 @@ import { filledIn, INVOICE_CHECKS, readAmount, today, yearAgo } from '../../doma
 import { useInvoiceForm } from '../hooks/useInvoiceForm';
 import { useInvoiceActions } from '../hooks/useInvoices';
 import { useInvoiceTexts } from '../hooks/useInvoiceTexts';
-import { Field, TextField, Tick } from './Field';
+import { DayField, Field, TextField, Tick } from './Field';
 import { FormDialog } from './FormDialog';
 import { PlanField } from './PlanField';
 
@@ -43,7 +43,7 @@ export const NewInvoiceDialog: React.FC<{ onClose: () => void; onDone: (answer: 
       <Tick label={t('admin:invoices.form.alreadyPaid', 'The money has already arrived')} checked={isPaid} disabled={isSending} onChange={(paid) => { setIsPaid(paid); if (paid && !values.paidOn) edit({ paidOn: today() }); }} />
       {isPaid ? (
         <div className="grid gap-4 sm:grid-cols-2">
-          {line('paidOn', t('admin:invoices.form.paidOn', 'Arrived on'), { type: 'date', max: today(), min: yearAgo() })}
+          <DayField label={t('admin:invoices.form.paidOn', 'Arrived on')} max={today()} min={yearAgo()} value={values.paidOn} onValue={(paidOn) => edit({ paidOn })} problem={problems.paidOn} disabled={isSending} />
           {line('paymentReference', t('admin:invoices.form.reference', 'Bank reference (optional)'))}
         </div>
       ) : line('dueDays', t('admin:invoices.form.dueDays', 'Days to pay'), { inputMode: 'numeric', hint: t('admin:invoices.form.dueDaysHint', '1 to 90 days') })}

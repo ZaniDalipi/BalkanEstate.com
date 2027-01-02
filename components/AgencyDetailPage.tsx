@@ -1,3 +1,4 @@
+import { formatDMY } from '@/src/shared/utils/dmyDate';
 import { optimizeImageUrl } from '@/config/mediaConfig';
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -2023,14 +2024,14 @@ const AgencyDetailPage: React.FC<AgencyDetailPageProps> = ({ agency, loaded }) =
                         <div className="flex items-center justify-between text-sm">
                           <span className="text-slate-500">{t('adminStats.featuredUntil', 'Featured Until')}</span>
                           <span className="font-semibold text-slate-800">
-                            {new Date((agencyData as any).featuredEndDate).toLocaleDateString()}
+                            {formatDMY((agencyData as any).featuredEndDate)}
                           </span>
                         </div>
                       )}
                       <div className="flex items-center justify-between text-sm">
                         <span className="text-slate-500">{t('adminStats.memberSince', 'Member Since')}</span>
                         <span className="font-semibold text-slate-800">
-                          {agencyData.createdAt ? new Date(agencyData.createdAt).toLocaleDateString() : '—'}
+                          {agencyData.createdAt ? formatDMY(agencyData.createdAt) : '—'}
                         </span>
                       </div>
                     </div>

@@ -1,3 +1,4 @@
+import { dateLocale } from '@/src/shared/utils/dateText';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { SoftIcon } from '@/src/shared/illustrations';
@@ -11,7 +12,7 @@ interface BusinessDraftCardProps {
 }
 
 const formatDate = (ms: number) =>
-  new Date(ms).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+  new Date(ms).toLocaleString(dateLocale(), { dateStyle: 'medium', timeStyle: 'short' });
 
 /** A new business that was started on this device but not published yet. */
 const BusinessDraftCard: React.FC<BusinessDraftCardProps> = ({ draft, onContinue, onDiscard }) => {

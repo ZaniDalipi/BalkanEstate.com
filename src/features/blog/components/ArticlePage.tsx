@@ -1,3 +1,4 @@
+import { dateLocale } from '@/src/shared/utils/dateText';
 import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SoftIcon } from '@/src/shared/illustrations';
@@ -291,17 +292,17 @@ const ArticlePage: React.FC<ArticlePageProps> = ({ slug, onTagClick }) => {
   const shareUrl = getShareUrl();
   const links = shareLinks(article.title, shareUrl);
   const publishedDate = article.publishedAt
-    ? new Date(article.publishedAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
+    ? new Date(article.publishedAt).toLocaleDateString(dateLocale(), { month: 'long', day: 'numeric', year: 'numeric' })
     : '';
   // Shown when the article was edited after it went out, so readers can see
   // how current it is (a day's grace for same-day typo fixes).
   const updatedDate =
     article.updatedAt && article.publishedAt &&
     new Date(article.updatedAt).getTime() - new Date(article.publishedAt).getTime() > 24 * 60 * 60 * 1000
-      ? new Date(article.updatedAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
+      ? new Date(article.updatedAt).toLocaleDateString(dateLocale(), { month: 'long', day: 'numeric', year: 'numeric' })
       : null;
   const publishedTime = article.publishedAt
-    ? new Date(article.publishedAt).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })
+    ? new Date(article.publishedAt).toLocaleTimeString(dateLocale(), { hour: '2-digit', minute: '2-digit' })
     : '';
   const countryFlag = article.country ? COUNTRY_FLAGS[article.country] : '';
   const pageTitle = `${article.title} | BalkanEstate Blog`;

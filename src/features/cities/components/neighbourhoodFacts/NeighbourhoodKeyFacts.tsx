@@ -1,3 +1,4 @@
+import { toIntlLocale } from '@/src/shared/utils/intlLocale';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { SoftIcon } from '@/src/shared/illustrations';
@@ -8,7 +9,7 @@ import { populationDensity } from '../../utils/neighbourhoodFacts';
 const NeighbourhoodKeyFacts: React.FC<{ facts: NeighbourhoodFacts }> = ({ facts }) => {
   const { t, i18n } = useTranslation();
   const fmt = (n: number, digits = 0) =>
-    n.toLocaleString(i18n.language, { maximumFractionDigits: digits });
+    n.toLocaleString(toIntlLocale(i18n.language), { maximumFractionDigits: digits });
   const density = populationDensity(facts);
 
   return (

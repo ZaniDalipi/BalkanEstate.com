@@ -5,7 +5,7 @@ import type { Invoice } from '../../domain/invoice';
 import { useInvoiceForm } from '../hooks/useInvoiceForm';
 import { useInvoiceActions } from '../hooks/useInvoices';
 import { useInvoiceTexts } from '../hooks/useInvoiceTexts';
-import { Field } from './Field';
+import { DayField, Field } from './Field';
 import { FormDialog } from './FormDialog';
 
 /** The money has arrived: makes the code that starts the plan. */
@@ -22,7 +22,7 @@ export const PaidDialog: React.FC<{ invoice: Invoice; onClose: () => void; onDon
       content={values} isSending={isSending} failure={failure} onSubmit={() => void save()} onClose={onClose}>
       <p className="text-sm text-gray-700">{t('admin:invoices.paid.intro', { amount: money(invoice.amount, invoice.currency), plan: invoice.planName, defaultValue: 'Check your bank first: {{amount}} for {{plan}}. We then make a code that starts the plan. It works once.' })}</p>
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label={t('admin:invoices.form.paidOn', 'Arrived on')} type="date" max={today()} min={yearAgo()} value={values.paidOn} onValue={(paidOn) => edit({ paidOn })} problem={problems.paidOn} disabled={isSending} />
+        <DayField label={t('admin:invoices.form.paidOn', 'Arrived on')} max={today()} min={yearAgo()} value={values.paidOn} onValue={(paidOn) => edit({ paidOn })} problem={problems.paidOn} disabled={isSending} />
         <Field label={t('admin:invoices.form.reference', 'Bank reference (optional)')} value={values.paymentReference} onValue={(paymentReference) => edit({ paymentReference })} problem={problems.paymentReference} disabled={isSending} />
       </div>
     </FormDialog>

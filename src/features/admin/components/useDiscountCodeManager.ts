@@ -1,3 +1,4 @@
+import { dateLocale } from '@/src/shared/utils/dateText';
 import React, { useState, useMemo } from 'react';
 import { useConfirmation } from '@/src/shared/hooks/useConfirmation';
 import {
@@ -244,7 +245,7 @@ export function useDiscountCodeManager() {
   }), [codes, filterStatus, filterSource]);
 
   const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
+    return new Date(dateString).toLocaleDateString(dateLocale(), {
       year: 'numeric',
       month: 'short',
       day: 'numeric',

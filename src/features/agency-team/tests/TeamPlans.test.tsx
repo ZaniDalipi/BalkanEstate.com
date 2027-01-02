@@ -55,7 +55,7 @@ describe('TeamPlans', () => {
     expect(await screen.findByText('2 of 5 taken')).toBeInTheDocument();
     expect(screen.getByText('5400')).toBeInTheDocument();
     expect(screen.getByText('From agents with Pro: 530')).toBeInTheDocument();
-    expect(row('Agent pro')).toHaveTextContent('Own ProPosted for the agency: 20Adds: 500Plan until June 1, 2027');
+    expect(row('Agent pro')).toHaveTextContent('Own ProPosted for the agency: 20Adds: 500Plan until 1 June 2027');
     expect(row('Agent waits')).toHaveTextContent('Days left: 6');
     expect(row('Agent owner')).not.toHaveTextContent('Adds');
   });

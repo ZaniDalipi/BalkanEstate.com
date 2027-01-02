@@ -1,3 +1,4 @@
+import { dateLocale } from '@/src/shared/utils/dateText';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { SoftIcon } from '@/src/shared/illustrations';
@@ -29,7 +30,7 @@ const SubscriptionCard: React.FC<SubscriptionCardProps> = ({ subscription, isLoa
   const formatDate = (dateStr: string): string => {
     if (!dateStr) return '-';
     try {
-      return new Date(dateStr).toLocaleDateString(undefined, {
+      return new Date(dateStr).toLocaleDateString(dateLocale(), {
         year: 'numeric', month: 'short', day: 'numeric',
       });
     } catch {

@@ -1,3 +1,4 @@
+import { dateLocale } from '@/src/shared/utils/dateText';
 import React, { useRef, useEffect, useState, useCallback } from 'react';
 import { ArticleListItem } from '../types/article.types';
 import { SoftIcon } from '@/src/shared/illustrations';
@@ -108,7 +109,7 @@ const ArticleCard: React.FC<ArticleCardProps> = ({ article, index, t, onTagClick
   };
 
   const publishedDate = article.publishedAt
-    ? new Date(article.publishedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+    ? new Date(article.publishedAt).toLocaleDateString(dateLocale(), { month: 'short', day: 'numeric', year: 'numeric' })
     : '';
 
   const cat = CATEGORY_COLORS[article.category] ?? { pill: 'bg-neutral-100 text-neutral-700', accent: 'bg-slate-500' };

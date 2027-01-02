@@ -1,3 +1,4 @@
+import { dateLocale } from '@/src/shared/utils/dateText';
 import React, { useEffect, useState, Suspense, lazy } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useCityMarketData, useCitiesByCountry } from '../hooks/useCityQueries';
@@ -48,11 +49,11 @@ function clamp(val: number, min: number, max: number): number {
 }
 
 /** Safely format a date string, returning fallback on invalid dates */
-function safeFormatDate(dateStr: string | undefined | null, locale = 'en-US'): string {
+function safeFormatDate(dateStr: string | undefined | null): string {
   if (!dateStr) return '—';
   const d = new Date(dateStr);
   if (isNaN(d.getTime())) return '—';
-  return d.toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric' });
+  return d.toLocaleDateString(dateLocale(), { year: 'numeric', month: 'long', day: 'numeric' });
 }
 
 const CityDashboard: React.FC = () => {

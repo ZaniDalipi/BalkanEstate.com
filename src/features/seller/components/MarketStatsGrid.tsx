@@ -1,3 +1,4 @@
+import { formatDMY } from '@/src/shared/utils/dmyDate';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { CityMarketData } from '@/src/shared/types';
@@ -39,7 +40,7 @@ const MarketStatsGrid: React.FC<{ market: CityMarketData }> = ({ market }) => {
         <p className="mt-4 text-xs text-neutral-500 text-center">
           <SoftIcon name="chart" className="inline-block w-4 h-4 mr-1 align-[-3px]" />
           {t('seller:ui.marketInsightsAnimation.liveMarketDataPoweredBy', 'Live market data powered by AI • Updated')}{' '}
-          {new Date(market.lastUpdated).toLocaleDateString()}
+          {formatDMY(market.lastUpdated)}
         </p>
       )}
     </>

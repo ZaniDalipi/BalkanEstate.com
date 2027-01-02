@@ -1,3 +1,4 @@
+import { formatDMY } from '@/src/shared/utils/dmyDate';
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { XMarkIcon } from '@/constants';
@@ -118,7 +119,7 @@ const MarketReportModal: React.FC<MarketReportModalProps> = ({
                                 </span>
                                 {marketData.lastUpdated && (
                                     <span className="text-xs text-gray-400">
-                                        {t('agents:ui.marketReportModal.updated', 'Updated')} {new Date(marketData.lastUpdated).toLocaleDateString()}
+                                        {t('agents:ui.marketReportModal.updated', 'Updated')} {formatDMY(marketData.lastUpdated)}
                                     </span>
                                 )}
                             </div>
