@@ -266,7 +266,7 @@ export const EditPlanModal: React.FC<{
         </div>
 
         <div className="flex-1 overflow-y-auto p-6">
-          <div className={`grid gap-6 ${showPreview ? 'lg:grid-cols-2' : ''}`}>
+          <div className={`grid grid-cols-1 gap-6 ${showPreview ? 'lg:grid-cols-2' : ''}`}>
             {/* Form */}
             <div className="space-y-6">
               {/* Basic Info */}
@@ -461,7 +461,7 @@ export const EditPlanModal: React.FC<{
                     onChange={(e) => setNewFeature(e.target.value)}
                     onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), onAddFeature())}
                     placeholder={t('admin:promotionPlans.addFeature', 'Add a feature...')}
-                    className="flex-1 px-3 py-2 border rounded-lg"
+                    className="min-w-0 flex-1 px-3 py-2 border rounded-lg"
                   />
                   <button
                     onClick={onAddFeature}

@@ -56,6 +56,8 @@ const prepareSite = async () => {
 };
 
 const start = async (): Promise<void> => {
+  const { stopOlderTestSite } = await import('./olderTestSite');
+  if (await stopOlderTestSite()) say('An older test site was still running. It is stopped, this one takes its place.');
   say('Preparing the test site …');
   const { ACCOUNTS, PASSWORD } = await quietly(prepareSite);
   await mongoose.disconnect();

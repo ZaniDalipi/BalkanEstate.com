@@ -1,5 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { useTranslation } from 'react-i18next';
 import { placePopover, type PopoverPlace } from '@/src/shared/utils/popoverPlace';
 import { isoDay } from '@/src/shared/utils/calendarDays';
 import MonthCalendar from './MonthCalendar';
@@ -18,6 +19,7 @@ const WIDTH = 320;
 
 /** The calendar above the page, next to its field: no dialog or narrow column can cut it off. */
 export const CalendarPopover: React.FC<Props> = ({ anchor, onDismiss, ...calendar }) => {
+  const { t } = useTranslation('common');
   const box = useRef<HTMLDivElement>(null);
   const [place, setPlace] = useState<PopoverPlace | null>(null);
   const dismiss = useRef(onDismiss);
@@ -46,7 +48,8 @@ export const CalendarPopover: React.FC<Props> = ({ anchor, onDismiss, ...calenda
 
   return createPortal(
     // stopPropagation: Esc closes the calendar, not the dialog around the field
-    <div ref={box} className="fixed z-[9990]" style={{ width: place?.width ?? WIDTH, left: place?.left ?? 0, top: place?.top ?? 0 }}
+    // role="dialog": forms that listen for Esc see a layer above them; z: above the highest of them (99999)
+    <div ref={box} role="dialog" aria-label={t('calendar.chooseDate', { defaultValue: 'Choose a date' })} className="fixed z-[100000]" style={{ width: place?.width ?? WIDTH, left: place?.left ?? 0, top: place?.top ?? 0 }}
       onKeyDown={(event) => { if (event.key === 'Escape') event.stopPropagation(); }}>
       <MonthCalendar {...calendar} openAt={isoDay(new Date())} onDismiss={onDismiss} className="shadow-xl" />
     </div>,

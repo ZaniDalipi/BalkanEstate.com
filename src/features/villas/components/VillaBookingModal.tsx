@@ -1,4 +1,5 @@
 import { DateInput } from '@/src/shared/components/forms/DateInput';
+import { isTopmostLayer } from '@/src/features/developments/components/public/explorer/isTopmostLayer';
 import React, { useState, useEffect, useMemo, useRef, useId } from 'react';
 import { useAppContext } from '@/context/AppContext';
 import { useFormDraft, useDraftAutosave } from '@/src/shared/hooks/useFormDraft';
@@ -116,6 +117,8 @@ const VillaBookingModal: React.FC<VillaBookingModalProps> = ({
     focusable()[0]?.focus();
 
     const onKeyDown = (e: KeyboardEvent) => {
+      // The date calendar above this form takes its own keys
+      if (!isTopmostLayer(dialogRef.current)) return;
       if (e.key === 'Escape') {
         e.stopPropagation();
         requestClose();

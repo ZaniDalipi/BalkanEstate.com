@@ -7,7 +7,7 @@ accounts. It can't reach the real database, and it sends no emails and takes no 
 
 You need three terminals. The first start downloads the test database once (about 100 MB).
 
-1. In `backend`: `npm install`, then `npm run try:plans`. Wait for **Ready**.
+1. In `backend`: `npm install`, then `npm run try:plans`. Wait for **Ready**. If an older test site still runs in another terminal, it is stopped and this one takes its place.
 2. In the main folder: `npm install`, then `npm run try:plans`. Open <http://localhost:3000>.
 3. In `backend`, for the commands below.
 
