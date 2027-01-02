@@ -272,6 +272,17 @@ describe('Properties API', () => {
 
       expect(response.status).toBe(401);
     });
+
+    it('may shorten the description, or take it away', async () => {
+      const app = createTestApp();
+      const { accessToken } = await getAuthToken(app, { role: 'private_seller' });
+      const created = await request(app).post('/api/properties').set('Authorization', `Bearer ${accessToken}`).send(validListing());
+      const address = `/api/properties/${created.body.property._id}`;
+      for (const description of ['Nice', '']) {
+        expect((await request(app).put(address).set('Authorization', `Bearer ${accessToken}`).send({ description })).status).toBe(200);
+        expect((await request(app).get(address)).body.property.description).toBe(description);
+      }
+    });
   });
 
   describe('DELETE /api/properties/:id', () => {

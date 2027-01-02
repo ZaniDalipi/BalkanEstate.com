@@ -65,6 +65,19 @@ describe('a shop is described by its working space', () => {
     });
 });
 
+describe("the seller's own words", () => {
+    it('are shown when there are any, however short', () => {
+        render(<PropertyInfo onOpenFloorPlan={vi.fn()} property={listing({ description: 'Nice' })} />);
+        expect(screen.getByRole('heading', { name: /about/i })).toBeTruthy();
+        expect(screen.getByText('Nice')).toBeTruthy();
+    });
+
+    it.each([['empty', ''], ['only spaces', '  '], ['missing', undefined]])('leave no empty box when %s', (_what, description) => {
+        render(<PropertyInfo onOpenFloorPlan={vi.fn()} property={listing({ description })} />);
+        expect(screen.queryByRole('heading', { name: /about/i })).toBeNull();
+    });
+});
+
 describe('a garage is described by its spaces and arrangement', () => {
     it('shows how it is arranged', () => {
         render(<PropertyInfo onOpenFloorPlan={vi.fn()} property={listing({ propertyType: 'parking', parking: 2, parkingType: 'underground' })} />);

@@ -186,6 +186,15 @@ describe('acceptDraft', () => {
     await expect(acceptDraft(userId, 'id')).rejects.toMatchObject({ code: 'DRAFT_INCOMPLETE' });
   });
 
+  it.each([['empty', ''], ['missing', undefined]])('publishes a listing whose description is %s', async (_what, description) => {
+    mockDraftFindOne.mockResolvedValue({ ...pendingNew(), data: { ...incoming, description } });
+    mockSourceFindOne.mockResolvedValue({ slug: 'user-feed' });
+    mockPropertyFindOne.mockReturnValue({ select: () => lean(null) });
+    mockReserveStatus.mockResolvedValue({ ok: true, keep: jest.fn(), release: jest.fn() });
+    mockPropertyFindOneAndUpdate.mockResolvedValue({ _id: new Types.ObjectId(), toObject: () => ({}) });
+    await expect(acceptDraft(userId, 'id')).resolves.toMatchObject({ kind: 'new' });
+  });
+
   it('publishes the edited listing as active and marks the draft accepted', async () => {
     const draft = pendingNew();
     const propertyId = new Types.ObjectId();

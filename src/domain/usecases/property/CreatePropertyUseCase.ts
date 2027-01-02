@@ -36,10 +36,6 @@ export class CreatePropertyUseCase {
       throw new Error('Address, city, and country are required');
     }
 
-    if (!data.description || data.description.length < 20) {
-      throw new Error('Description must be at least 20 characters');
-    }
-
     if (!data.imageUrl) {
       throw new Error('At least one image is required');
     }
