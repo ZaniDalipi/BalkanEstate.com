@@ -1,5 +1,7 @@
 import Product from '../models/Product';
 import Subscription from '../models/Subscription';
+import { extraUsesOf } from '../modules/usage/infrastructure/extraUses';
+import { freePlan } from '../modules/billing/infrastructure/freePlan';
 import {
   FREE_TIER_LIMITS,
   PRO_TIER_LIMITS,
@@ -65,22 +67,35 @@ const limitFromTier = (tier: string, feature: PlanFeature): number => {
   }
 };
 
+/** What an account without a plan may use. */
+export const freeLimit = async (feature: PlanFeature): Promise<number> => {
+  const set = (await freePlan()).product?.[PRODUCT_FIELDS[feature]];
+  return typeof set === 'number' ? set : FREE_TIER_LIMITS[feature];
+};
+
+/** Whether a limit is more than everybody has for free. */
+const isMoreThanFree = async (limit: number, feature: PlanFeature): Promise<boolean> => {
+  if (limit === UNLIMITED_USES) return true;
+  const free = await freeLimit(feature);
+  return free !== UNLIMITED_USES && limit > free;
+};
+
 /** The number staff set for the plan; without one, what the plan's name or tier stands for. */
-const limitFromProductId = async (productId: string, feature: PlanFeature, tier?: string): Promise<number> => {
-  const product = await Product.findOne({ productId }).lean();
+export const limitFromProductId = async (productId: string, feature: PlanFeature, tier?: string): Promise<number> => {
+  const [product, free] = await Promise.all([Product.findOne({ productId }).lean(), freeLimit(feature)]);
   const raw = product?.[PRODUCT_FIELDS[feature]];
   const limit = typeof raw === 'number' ? raw : tier ? limitFromTier(tier, feature) : limitFromPlanString(productId, feature);
   // Buying something never leaves an account with less than it had for free.
-  return limit === -1 ? -1 : Math.max(limit, FREE_TIER_LIMITS[feature]);
+  return limit === -1 || free === -1 ? -1 : Math.max(limit, free);
 };
 
 /**
- * Resolve the effective limit for a user.
+ * What the user's plan gives.
  * Returns -1 for unlimited, otherwise the number of uses.
  * Checks (in priority order): embedded subscription tier → isSubscribed+plan →
  * active Subscription document → legacy proSubscription → free tier.
  */
-export const resolvePlanLimit = async (user: any, feature: PlanFeature): Promise<number> => {
+const planLimitOf = async (user: any, feature: PlanFeature): Promise<number> => {
   const now = new Date();
 
   // 1. Embedded, getMe-synced subscription (covers agency owners/agents, pro, buyer).
@@ -125,5 +140,14 @@ export const resolvePlanLimit = async (user: any, feature: PlanFeature): Promise
   }
 
   // 5. Free tier.
-  return FREE_TIER_LIMITS[feature];
+  return freeLimit(feature);
 };
+
+/** What a user may use: what the plan gives, and what the team added for this account. */
+export const resolvePlanLimit = async (user: any, feature: PlanFeature): Promise<number> => {
+  const limit = await planLimitOf(user, feature);
+  return limit === UNLIMITED_USES ? limit : limit + await extraUsesOf(user?._id, feature);
+};
+
+/** Whether the user's plan gives more than everybody has for free. What the team added does not count. */
+export const hasMoreThanFree = async (user: any, feature: PlanFeature): Promise<boolean> => isMoreThanFree(await planLimitOf(user, feature), feature);

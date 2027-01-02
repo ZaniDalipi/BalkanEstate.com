@@ -147,7 +147,7 @@
     "formatHintInvitation": "Formati: AGY-XXXXXX-XXXXXX",
     "formatHintCoupon": "Formati: IND-XXXXXXXX",
     "invitationCodeInfo": "Kodi i ftesës ju lejon të kërkoni anëtarësim në agjenci. Administratori do ta shqyrtojë kërkesën tuaj.",
-    "couponCodeInfo": "Kuponi i agjentit ju jep menjëherë një plan agjenti: 30 shpallje private në muaj, dhe për agjencinë publikoni nga shpalljet e saj të përbashkëta.",
+    "couponCodeInfo": "Kuponi i agjentit ju jep menjëherë një plan agjenti: {{listings}} shpallje private në muaj, dhe për agjencinë publikoni nga shpalljet e saj të përbashkëta.",
     "submitRequest": "Dërgo kërkesën",
     "redeemCoupon": "Përdor kuponin",
     "proRequiredForInvite": "Kodet e ftesës kërkojnë abonim Pro. Përdorni një kod kuponi të ofruar nga agjencia për t'u bashkuar dhe për të marrë Pro automatikisht.",

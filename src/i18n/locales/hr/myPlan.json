@@ -51,16 +51,6 @@
       "short": "Plan vaše agencije je istekao, pa sada nitko ne može objavljivati za nju."
     }
   },
-  "request": {
-    "intro": "Naš tim može dodati više oglasa za ovu godinu. Recite nam koliko trebate.",
-    "message": "Vaša poruka (neobavezno)",
-    "send": "Pošalji zahtjev",
-    "sending": "Šaljem…",
-    "sentTitle": "Zahtjev je poslan",
-    "sentText": "Naš tim će ga pogledati i pisati vam.",
-    "failedTitle": "Zahtjev nije poslan",
-    "failedText": "Provjerite internetsku vezu i pokušajte ponovno."
-  },
   "membership": {
     "label": "Vaša agencija",
     "daysLeft": "Preostalo dana: {{days}}",

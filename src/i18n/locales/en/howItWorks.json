@@ -537,10 +537,7 @@
       "whatsIncluded": "What's Included",
       "features": {
         "listings": "Yearly listings, shared by the team",
-        "teamMembers": "5 team members included",
-        "promotions": "5 promotion coupons/month",
         "branding": "Agency branding page",
-        "ai": "Unlimited AI usage for all agents",
         "accountManager": "Dedicated account manager",
         "analytics": "Team analytics dashboard"
       }
@@ -557,7 +554,7 @@
       },
       "generateCoupons": {
         "title": "Generate Coupons",
-        "desc": "Create up to 5 coupon codes to invite agents to your team"
+        "desc": "Create up to {{seats}} coupon codes to invite agents to your team"
       },
       "growTogether": {
         "title": "Grow Together",
@@ -585,12 +582,10 @@
       "planType": "Pro Subscription",
       "price": "€25",
       "period": "/month",
-      "yearlyNote": "or €200/year (save 33%)",
+      "yearlyNote": "or €{{price}}/year (save {{percent}}%)",
       "features": {
         "listings": "Monthly listing allowance",
-        "promotions": "3 promotion coupons/month",
         "profile": "Personal agent profile",
-        "ai": "Unlimited AI chat",
         "analytics": "Advanced analytics dashboard",
         "support": "Priority support"
       }
@@ -645,13 +640,12 @@
     },
     "proPlan": {
       "title": "Buyer Pro",
-      "trial": "7-DAY FREE TRIAL",
+      "trial": "{{days}}-DAY FREE TRIAL",
       "price": "€3",
       "period": "/month",
       "tagline": "Get ahead of other buyers with premium features",
       "features": {
         "notifications": "Instant email & SMS notifications",
-        "savedSearches": "Unlimited saved searches",
         "earlyAccess": "Early access to new listings",
         "insights": "Advanced market insights",
         "priceDrops": "Price drop notifications",
@@ -735,9 +729,6 @@
       "period": "/month",
       "tagline": "Perfect for private sellers with just a few properties",
       "features": {
-        "listings": "3 active listings",
-        "searches": "3 saved searches",
-        "ai": "3 AI chat messages",
         "photos": "Photo gallery (up to 10 images)",
         "messaging": "Direct messaging",
         "analytics": "Basic analytics"
@@ -748,13 +739,10 @@
       "popular": "MOST POPULAR",
       "price": "€25",
       "period": "/month",
-      "yearlyNote": "or €200/year (save 33%)",
+      "yearlyNote": "or €{{price}}/year (save {{percent}}%)",
       "tagline": "For serious sellers who want maximum exposure",
       "features": {
         "listings": "Monthly listing allowance",
-        "promotions": "3 promotion coupons/month",
-        "ai": "Unlimited AI chat",
-        "searches": "50 saved searches",
         "analytics": "Advanced analytics dashboard",
         "leads": "Lead management tools",
         "support": "Priority support"
@@ -839,7 +827,7 @@
     },
     "q2": {
       "question": "How do agency coupon codes work?",
-      "answer": "An agency has 5 seats and can make a coupon code for each. An agent who redeems a code joins the agency with a free agent plan. It runs while they are in the agency and the agency's plan runs."
+      "answer": "An agency has {{seats}} seats and can make a coupon code for each. An agent who redeems a code joins the agency with a free agent plan. It runs while they are in the agency and the agency's plan runs."
     },
     "q3": {
       "question": "Can I switch from independent agent to agency agent?",
@@ -851,7 +839,7 @@
     },
     "q5": {
       "question": "How do promotion credits work?",
-      "answer": "Promotion credits let you boost your listings to appear higher in search results. Pro users get 3 credits/month, agencies get 15 to share among their team."
+      "answer": "Promotion credits let you boost your listings to appear higher in search results. Pro users get {{pro}} credits/month, agencies get {{agency}} to share among their team."
     }
   },
   "guide": {

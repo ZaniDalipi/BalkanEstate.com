@@ -36,8 +36,5 @@ export const sideOf = ({ listings }: MyPlan, role: PostingRole): Side =>
 /** No more listings can be posted on this side now. */
 export const isUsedUp = (side: Side): boolean => side.amount.left <= 0 || (side.of === 'agency' && !side.amount.runs);
 
-/** Only a year's amount can be raised by the team; a month starts again soon, and the free number is fixed. */
-export const canAskForMore = (side: Side): boolean => (side.of === 'agency' ? side.amount.runs : side.amount.per === 'year');
-
 /** Close to the end: 80% used. */
 export const isNearlyUsedUp = ({ amount }: Side): boolean => amount.limit > 0 && amount.used / amount.limit >= 0.8;

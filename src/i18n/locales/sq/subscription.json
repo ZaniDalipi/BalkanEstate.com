@@ -111,7 +111,6 @@
     "features": {
       "prioritySupport": "Mbështetje Prioritare",
       "advancedAnalytics": "Analitika të Avancuara",
-      "listings25": "30 Listime",
       "premiumPlacement": "Vendosje Premium"
     },
     "cancelModal": {
@@ -124,11 +123,11 @@
       "trialContinues": "Prova juaj falas vazhdon deri më {{date}}",
       "keepPremium": "Do t'i mbani të gjitha veçoritë premium deri atëherë",
       "noChargeAfter": "Nuk do të tarifoheni pas përfundimit të provës",
-      "revertToFree": "Pas skadimit, do të ktheheni në planin falas (maks. 3 shpallje)",
+      "revertToFree": "Pas skadimit, do të ktheheni në planin falas (maks. {{listings}} shpallje)",
       "nothingToRefund": "Nuk keni paguar asgjë për këtë plan, prandaj nuk ka rimbursim. Ai përfundon vetë dhe nuk do t'ju tarifohet asgjë.",
       "keepAccessUntil": "Do të keni qasje deri më {{date}}",
       "listingsActive": "Shpalljet tuaja do të mbeten aktive gjatë kësaj kohe",
-      "revertToFreePaid": "Pas kësaj, do të ktheheni në planin falas (maks. 3 shpallje)",
+      "revertToFreePaid": "Pas kësaj, do të ktheheni në planin falas (maks. {{listings}} shpallje)",
       "cancellingAction": "Po anulohet...",
       "yesCancel": "Po, anulo",
       "keepSub": "Mbaj abonimin"
@@ -157,7 +156,7 @@
       "verifiedBadgeDesc": "Tregoni blerësve se jeni një shitës i besuar",
       "noBadgeDesc": "Përmirësohu për të marrë distinktiv Pro",
       "wantMoreFeatures": "Dëshironi më shumë veçori?",
-      "upgradeToProDesc": "Përmirësohu në Pro për 30 listime, promocione dhe më shumë!"
+      "upgradeToProDesc": "Përmirësohu në Pro për {{listings}} listime, promocione dhe më shumë!"
     },
     "validation": {
       "confirmCancel": "Jeni i sigurt që dëshironi të anuloni abonimin tuaj?",
@@ -403,15 +402,6 @@
     "perWeek": "në javë",
     "perMonth": "në muaj",
     "perYear": "në vit"
-  },
-  "noSubscription": {
-    "title": "Përmirësoni shpalljet tuaja",
-    "subtitle": "Publikoni më shumë shpallje, rritni dukshmërinë dhe zhvilloni biznesin tuaj",
-    "benefit1": "Më shumë shpallje çdo muaj",
-    "benefit2": "3 kupona promovimi/muaj",
-    "benefit3": "Bisedë AI pa kufi",
-    "benefit4": "30 analiza/muaj",
-    "viewPlans": "Shiko planet dhe çmimet"
   },
   "errors": {
     "loadingPlans": "Ngarkimi i planeve dështoi",

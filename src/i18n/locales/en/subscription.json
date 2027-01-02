@@ -202,7 +202,6 @@
     "features": {
       "prioritySupport": "Priority Support",
       "advancedAnalytics": "Advanced Analytics",
-      "listings25": "30 Listings",
       "premiumPlacement": "Premium Placement"
     },
     "cancelModal": {
@@ -215,11 +214,11 @@
       "trialContinues": "Your free trial continues until {{date}}",
       "keepPremium": "You'll keep all premium features until then",
       "noChargeAfter": "You won't be charged after the trial ends",
-      "revertToFree": "After expiration, you'll revert to the free plan (3 listings max)",
+      "revertToFree": "After expiration, you'll revert to the free plan ({{listings}} listings max)",
       "nothingToRefund": "You paid nothing for this plan, so there is no refund. It ends by itself and nothing will be charged.",
       "keepAccessUntil": "You'll keep access until {{date}}",
       "listingsActive": "Your listings will remain active during this time",
-      "revertToFreePaid": "After that, you'll revert to the free plan (3 listings max)",
+      "revertToFreePaid": "After that, you'll revert to the free plan ({{listings}} listings max)",
       "cancellingAction": "Cancelling...",
       "yesCancel": "Yes, Cancel",
       "keepSub": "Keep Subscription"
@@ -256,7 +255,7 @@
       "verifiedBadgeDesc": "Show buyers you're a trusted seller",
       "noBadgeDesc": "Upgrade to get the Pro badge",
       "wantMoreFeatures": "Want more features?",
-      "upgradeToProDesc": "Upgrade to Pro for 30 listings, promotions, and more!"
+      "upgradeToProDesc": "Upgrade to Pro for {{listings}} listings, promotions, and more!"
     },
     "validation": {
       "confirmCancel": "Are you sure you want to cancel your subscription?",
@@ -401,15 +400,6 @@
     "perWeek": "per week",
     "perMonth": "per month",
     "perYear": "per year"
-  },
-  "noSubscription": {
-    "title": "Upgrade Your Listings",
-    "subtitle": "Publish more listings, boost visibility, and grow your business",
-    "benefit1": "More listings every month",
-    "benefit2": "3 Promo Coupons/Month",
-    "benefit3": "Unlimited AI Chat",
-    "benefit4": "30 Insights/Month",
-    "viewPlans": "View Plans & Pricing"
   },
   "errors": {
     "loadingPlans": "Failed to load plans",

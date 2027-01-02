@@ -14,7 +14,7 @@ vi.mock('react-i18next', async (original) => ({
 vi.mock('@/context/AppContext', () => ({ useAppContext: () => ({ state: { currentUser: { id: 'u1' } }, dispatch: vi.fn() }) }));
 
 const { default: RsvpDialog } = await import('@/src/features/open-houses/components/RsvpDialog');
-const { default: RequestMoreDialog } = await import('@/src/features/my-plan/presentation/components/RequestMoreDialog');
+const { default: AskForMoreDialog } = await import('@/src/features/usage/presentation/components/AskForMoreDialog');
 const { default: FeaturedSubscriptionDialog } = await import('@/components/shared/FeaturedSubscriptionDialog');
 const { default: AgentInquiryModal } = await import('@/src/features/inquiries/components/AgentInquiryModal');
 const { NumberDialog } = await import('@/src/features/admin/components/residences/NumberDialog');
@@ -44,7 +44,7 @@ const FORMS: [string, () => React.ReactElement, () => HTMLElement, () => void][]
   ['the open house sign-up, with Esc',
     () => <RsvpDialog open whenLabel="Sat" defaults={{ name: 'Ana', email: 'ana@try.test', phone: '' }} submitting={false} serverError={null} onSubmit={vi.fn()} onClose={onClose} />,
     () => screen.getByLabelText('Your name'), esc],
-  ['asking for more listings, with Esc', () => <RequestMoreDialog onClose={onClose} />, () => screen.getByRole('textbox'), esc],
+  ['asking for more listings, with Esc', () => <AskForMoreDialog name="listings" onClose={onClose} />, () => screen.getAllByRole('textbox')[1], esc],
   ['the coupon in "Get Featured", by clicking outside', () => <FeaturedSubscriptionDialog isOpen onClose={onClose} agencyId="a1" />, () => screen.getByRole('textbox'), clickOutside],
   ['a number in admin, by clicking outside',
     () => <NumberDialog title="Limit" label="Limit" initial="5" validate={() => null} submitLabel="Save" onSubmit={vi.fn()} onClose={onClose} />,

@@ -2,6 +2,7 @@ import User, { IUser } from '../models/User';
 import { sendEmail } from './emailService';
 import { TRIAL_LIMITS, FREE_TIER_LIMITS } from '../config/subscriptionConstants';
 import { subscriptionLogger } from '../utils/logger';
+import { planNumbers } from '../modules/billing/application/planNumbers';
 import { clearUserPlan } from '../modules/billing/infrastructure/userPlan';
 import { escapeHtml } from '../utils/escapeHtml';
 
@@ -76,6 +77,7 @@ export const startAgentTrial = async (user: IUser): Promise<void> => {
  * Send trial start email
  */
 const sendTrialStartEmail = async (user: IUser): Promise<void> => {
+  const plans = await planNumbers();
   const trialEndDate = user.trialEndDate!.toLocaleDateString('en-GB', {
     year: 'numeric',
     month: 'long',
@@ -180,7 +182,7 @@ const sendTrialStartEmail = async (user: IUser): Promise<void> => {
         <h3>After Your Trial:</h3>
         <p>To continue enjoying these premium features, subscribe to our Agent Plan. If you choose not to subscribe, you'll be automatically switched to a Private Seller account with:</p>
         <ul>
-          <li>3 active listings (free)</li>
+          <li>${plans.free.listings} active listings (free)</li>
           <li>Basic property management</li>
           <li>Standard messaging features</li>
         </ul>
@@ -208,6 +210,7 @@ const sendTrialStartEmail = async (user: IUser): Promise<void> => {
  * Send trial expiration reminder (3 days before)
  */
 export const sendTrialExpirationReminder = async (user: IUser): Promise<void> => {
+  const plans = await planNumbers();
   const trialEndDate = user.trialEndDate!.toLocaleDateString('en-GB', {
     year: 'numeric',
     month: 'long',
@@ -303,7 +306,7 @@ export const sendTrialExpirationReminder = async (user: IUser): Promise<void> =>
 
           <h4>If You Don't Subscribe (Private Seller - Free):</h4>
           <ul>
-            <li>📝 3 active listings (free)</li>
+            <li>📝 ${plans.free.listings} active listings (free)</li>
             <li>📊 Basic analytics</li>
             <li>💬 Standard messaging</li>
             <li>🔄 Option to pay per additional listing</li>
@@ -316,9 +319,9 @@ export const sendTrialExpirationReminder = async (user: IUser): Promise<void> =>
 
         <p><strong>Monthly Plan Pricing:</strong></p>
         <ul>
-          <li><strong>Pro Monthly:</strong> 30 listings a month + premium features</li>
-          <li><strong>Pro Yearly:</strong> 500 listings a year + premium features</li>
-          <li><strong>Free Plan:</strong> 3 active listings</li>
+          <li><strong>Pro Monthly:</strong> ${plans.pro.listings} listings a month + premium features</li>
+          <li><strong>Pro Yearly:</strong> ${plans.proYearly.listings} listings a year + premium features</li>
+          <li><strong>Free Plan:</strong> ${plans.free.listings} active listings</li>
         </ul>
 
         <p>Have questions? Our team is here to help you choose the right plan for your needs.</p>
@@ -344,6 +347,7 @@ export const sendTrialExpirationReminder = async (user: IUser): Promise<void> =>
  * Send trial expired notification
  */
 const sendTrialExpiredEmail = async (user: IUser): Promise<void> => {
+  const plans = await planNumbers();
   const emailHtml = `
     <!DOCTYPE html>
     <html>
@@ -401,7 +405,7 @@ const sendTrialExpiredEmail = async (user: IUser): Promise<void> => {
 
         <div class="info-box">
           <strong>Your Current Plan (Free):</strong><br>
-          • 3 active listings<br>
+          • ${plans.free.listings} active listings<br>
           • Basic property management<br>
           • Standard messaging<br>
           • Option to purchase additional listings
@@ -410,8 +414,8 @@ const sendTrialExpiredEmail = async (user: IUser): Promise<void> => {
         <h3>Want More Features?</h3>
         <p>You can upgrade anytime to access premium features:</p>
         <ul>
-          <li><strong>Pro Monthly:</strong> 30 listings a month + advanced features</li>
-          <li><strong>Pro Yearly:</strong> 500 listings a year + advanced features</li>
+          <li><strong>Pro Monthly:</strong> ${plans.pro.listings} listings a month + advanced features</li>
+          <li><strong>Pro Yearly:</strong> ${plans.proYearly.listings} listings a year + advanced features</li>
           <li><strong>Pay Per Listing:</strong> Need more? Pay for individual extra listings</li>
         </ul>
 

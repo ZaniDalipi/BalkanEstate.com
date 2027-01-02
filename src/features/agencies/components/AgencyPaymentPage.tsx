@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { clearAgencyDraft } from '../utils/agencyDraft';
 import { useTranslation } from 'react-i18next';
+import WithPlanNumbers from '@/src/features/pricing/components/WithPlanNumbers';
+import { amountText } from '@/src/features/pricing/domain/planNumbers';
 import { useAppContext } from '@/context/AppContext';
 import { createAgency } from '@/src/features/agencies/api/agencyApi';
 import Footer from '@/components/shared/Footer';
@@ -29,13 +31,9 @@ const DEFAULT_ENTERPRISE_PLAN: EnterprisePlan = {
   interval: 'year',
   productId: 'seller_enterprise_yearly',
   features: [
-    '5,000 listings per year, shared by the team (expandable)',
     'Create & Manage Your Agency',
-    '5 Agent Invitation Coupons',
-    '50 saved searches',
     'Full Analytics Dashboard',
     'Priority Support',
-    '5 promo coupons/month',
     'Team Management Tools',
   ],
 };
@@ -227,7 +225,7 @@ const AgencyPaymentPage: React.FC = () => {
       const msg = [t('confirm.created', { name: pendingAgencyData.name, defaultValue: 'Your agency "{{name}}" has been created.' })];
       if (data.agentCoupons?.generated) {
         const codes = data.agentCoupons.codes?.map((c: { code: string }) => c.code).join(', ');
-        if (data.agentCoupons.emailSent) msg.push(t('confirm.codesEmailed', 'We emailed you the 5 codes for your agents.'));
+        if (data.agentCoupons.emailSent) msg.push(t('confirm.codesEmailed', 'We emailed you the codes for your agents.'));
         else if (codes) msg.push(t('confirm.codes', { codes, defaultValue: 'The codes for your agents: {{codes}}.' }));
         else msg.push(t('confirm.codesInDashboard', 'The codes for your agents are in the agency dashboard.'));
       }
@@ -351,7 +349,7 @@ const AgencyPaymentPage: React.FC = () => {
               <div className="rounded-xl p-4 mb-6 border border-slate-700" style={{ background: '#1e293b' }}>
                 <p className="text-amber-400 font-semibold text-sm mb-2">{t('agencies:ui.agencyPaymentPage.enterprisePlanActive', '✓ Enterprise Plan Active')}</p>
                 <ul className="text-slate-300 text-sm space-y-1">
-                  <li>{t('agencies:ui.agencyPaymentPage.n5AgentRegistrationCodesWill', '• 5 agent registration codes will be emailed to you')}</li>
+                  <li><WithPlanNumbers>{({ agency }) => t('agencies:ui.agencyPaymentPage.agentCodesWillBeEmailed', { codes: amountText(agency.seats), defaultValue: '• {{codes}} agent registration codes will be emailed to you' })}</WithPlanNumbers></li>
                   <li>{t('agencies:ui.agencyPaymentPage.monthlyListingPromotionCouponsIncluded', '• Monthly listing promotion coupons included')}</li>
                   <li>{t('agencies:ui.agencyPaymentPage.n7DayFeaturedAgencyTrial', '• 7-day featured agency trial starts immediately')}</li>
                 </ul>

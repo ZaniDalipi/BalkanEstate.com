@@ -56,7 +56,8 @@
     "siteSettings": "Setările site-ului",
     "residences": "Proiecte noi & rezidențe",
     "archivedListings": "Anunțuri arhivate",
-    "invoices": "Facturi și coduri"
+    "invoices": "Facturi și coduri",
+    "limitRequests": "Cereri pentru mai multe"
   },
   "properties": {
     "title": "Manager proprietăți",
@@ -685,7 +686,11 @@
       "price": "Preț",
       "priceDesc": "Prețul produsului",
       "durationDays": "Zile Durată",
-      "durationDaysDesc": "Durata abonamentului în zile"
+      "durationDaysDesc": "Durata abonamentului în zile",
+      "roomStyleLimit": "Stiluri de Cameră",
+      "roomStyleLimitDesc": "Stiluri de cameră AI pe lună (-1 = nelimitat)",
+      "privateListings": "Anunțuri Private",
+      "privateListingsDesc": "Anunțuri private pe lună pentru un membru al agenției"
     }
   },
   "promotionPlans": {
@@ -1201,6 +1206,12 @@
       "welcome": "Reducere de bun venit",
       "seasonal": "Promoție sezonieră",
       "test100": "Reducere de test 100%"
+    },
+    "owner": {
+      "agency": "Agenție",
+      "agent": "Agent",
+      "user": "Utilizator",
+      "gone": "Contul a fost șters"
     }
   },
   "scoring": {
@@ -2522,5 +2533,46 @@
     "downloadPdf": "Descarcă PDF",
     "oldServer": "Serverul nu cunoaște încă această pagină: rulează o versiune mai veche. Reporniți sau actualizați serverul, apoi încercați din nou.",
     "notAllowed": "Acest cont nu are voie să vadă facturile. Conectați-vă din nou cu un cont care are voie."
+  },
+  "limitRequests": {
+    "intro": "Persoane care au nevoie de mai mult decât oferă planul. Ce adaugi contează imediat, iar ele sunt anunțate.",
+    "filter": "Arată",
+    "status": {
+      "open": "În așteptare",
+      "granted": "Adăugate",
+      "declined": "Refuzate"
+    },
+    "empty": {
+      "open": "Nimeni nu așteaptă un răspuns.",
+      "done": "Încă nu este nimic aici."
+    },
+    "loadFailed": "Cererile nu s-au putut încărca. Verifică conexiunea.",
+    "gone": "Cont șters",
+    "noPlan": "Fără plan plătit",
+    "unlimited": "Acum nelimitat",
+    "used": "{{used}} din {{allowed}} folosite",
+    "renews": "Altele noi pe {{date}}",
+    "askedOn": "Cerut pe {{date}}",
+    "wants": "vrea încă {{amount}}",
+    "give": "Adaugă mai multe",
+    "decline": "Refuză",
+    "addedOn": "{{amount}} adăugate pe {{date}}",
+    "declinedOn": "Refuzat pe {{date}}",
+    "amount": "Câte în plus?",
+    "amountProblem": "Introdu un număr întreg de la 1 la 10000.",
+    "tier": "Ce cupoane",
+    "tiers": {
+      "highlight": "Highlight",
+      "premium": "Premium",
+      "featured": "Featured"
+    },
+    "forCoupons": "Primesc codurile într-un mesaj. Fiecare este valabil o dată, timp de 30 de zile.",
+    "forNow": "Le pot folosi până pe {{date}}. Apoi contează din nou planul lor.",
+    "forGood": "Le păstrează: aceasta nu reîncepe în fiecare lună.",
+    "save": "Adaugă-le",
+    "declineTitle": "Refuză cererea",
+    "reason": "Motiv (opțional, îl văd)",
+    "answered": "Cineva a răspuns deja la această cerere. Închide fereastra și uită-te din nou la listă.",
+    "failed": "Nu a funcționat. Verifică conexiunea și încearcă din nou."
   }
 }

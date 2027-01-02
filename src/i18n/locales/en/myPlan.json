@@ -51,16 +51,6 @@
       "short": "Your agency's plan has ended, so nobody can post for it now."
     }
   },
-  "request": {
-    "intro": "Our team can add more listings for this year. Tell us how many you need.",
-    "message": "Your message (optional)",
-    "send": "Send request",
-    "sending": "Sending…",
-    "sentTitle": "Request sent",
-    "sentText": "Our team will look at it and write to you.",
-    "failedTitle": "The request was not sent",
-    "failedText": "Check your connection and try again."
-  },
   "membership": {
     "label": "Your agency",
     "daysLeft": "Days left: {{days}}",

@@ -1,11 +1,14 @@
 import { dateLocale } from '@/src/shared/utils/dateText';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import WithPlanNumbers from '@/src/features/pricing/components/WithPlanNumbers';
+import { amountText, UNLIMITED } from '@/src/features/pricing/domain/planNumbers';
 import Modal from '@/components/shared/Modal';
 import { useAppContext } from '@/context/AppContext';
 import { UserRole } from '@/types';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
+import { AskForMore } from '@/src/features/usage';
 import { SoftIcon } from '@/src/shared/illustrations';
 
 interface AiMessageLimitInfo {
@@ -32,11 +35,15 @@ const AiMessageLimitModal: React.FC<AiMessageLimitModalProps> = ({
   onClose,
   limitInfo,
 }) => {
-  const { t } = useTranslation(['search', 'modals']);
+  const { t } = useTranslation(['search', 'modals', 'pricing']);
   const { state } = useAppContext();
 
   const userRole = state.currentUser?.role;
   const isSeller = userRole === UserRole.PRIVATE_SELLER || userRole === UserRole.AGENT;
+
+  const aiMessagesText = (amount: number): string => amount === UNLIMITED
+    ? t('search:ai.limitReached.benefit1', 'Unlimited AI property assistant messages')
+    : t('pricing:featureTranslations.limitedAiMessages', { count: amountText(amount) as unknown as number, defaultValue: '{{count}} AI messages per month' });
 
   const resetDateFormatted = limitInfo?.resetDate
     ? new Date(limitInfo.resetDate).toLocaleDateString(dateLocale(), {
@@ -76,13 +83,13 @@ const AiMessageLimitModal: React.FC<AiMessageLimitModalProps> = ({
         <div className="bg-blue-50 border-2 border-violet-200 rounded-xl p-4 mb-6 text-left">
           <p className="font-bold text-violet-800 text-base mb-3">
             {isSeller
-              ? t('search:ai.limitReached.upgradeToSellerPro')
-              : t('search:ai.limitReached.upgradeToBuyerPro')}
+              ? t('search:ai.limitReached.upgradeToSellerPro', 'Upgrade to Seller Pro:')
+              : t('search:ai.limitReached.upgradeToBuyerPro', 'Upgrade to Buyer Pro:')}
           </p>
           <ul className="space-y-2">
             <li className="flex items-start gap-2 text-sm text-violet-700">
               <SoftIcon name="check" className="w-5 h-5 flex-shrink-0" />
-              {t('search:ai.limitReached.benefit1')}
+              <WithPlanNumbers>{({ pro, buyer }) => aiMessagesText((isSeller ? pro : buyer).aiMessages)}</WithPlanNumbers>
             </li>
             <li className="flex items-start gap-2 text-sm text-violet-700">
               <SoftIcon name="check" className="w-5 h-5 flex-shrink-0" />
@@ -117,6 +124,8 @@ const AiMessageLimitModal: React.FC<AiMessageLimitModalProps> = ({
             {t('modals:common.maybeLater')}
           </button>
         </div>
+
+        <AskForMore name="ai_messages" atOnce className="mt-3" />
 
         {/* Reset note */}
         <p className="text-xs text-neutral-500 mt-4">

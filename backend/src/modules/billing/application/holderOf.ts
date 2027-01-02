@@ -4,10 +4,12 @@ import Product from '../../../models/Product';
 import Subscription, { type ISubscription } from '../../../models/Subscription';
 import User, { type IUser } from '../../../models/User';
 import { isAgencyAgentProduct } from '../../../utils/planListingLimit';
+import { extraUsesOf, LISTINGS_ONLINE } from '../../usage/infrastructure/extraUses';
 import { memberAgencyOf } from '../../identity/infrastructure/memberAgency';
 import { AGENCY_PLAN_ID, agencyPlanRuns } from '../domain/agencyYear';
 import type { HeldPlan, Holder, ListingNumbers, Membership } from '../domain/listingPlan';
 import { planKindOf } from '../domain/planAccess';
+import { freePlan } from '../infrastructure/freePlan';
 
 const YEAR = 365 * 86_400_000;
 const RUNNING = ['active', 'trial', 'grace'];
@@ -68,5 +70,6 @@ export interface HolderAccount extends Holder { userId: Types.ObjectId }
 export const holderOf = async (user: Pick<IUser, '_id'>, now = new Date()): Promise<HolderAccount> => {
   const agency = await memberAgencyOf(user._id);
   const membership = agency ? await membershipIn(agency, user._id, now) : null;
-  return { userId: user._id as Types.ObjectId, plans: await heldPlans(user._id, membership?.runs === true, now), membership };
+  const [plans, free, added] = await Promise.all([heldPlans(user._id, membership?.runs === true, now), freePlan(), extraUsesOf(user._id, LISTINGS_ONLINE, now)]);
+  return { userId: user._id as Types.ObjectId, plans, membership, freeListings: free.listings + added };
 };

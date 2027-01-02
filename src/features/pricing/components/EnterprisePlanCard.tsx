@@ -85,8 +85,8 @@ const EnterprisePlanCard: React.FC<EnterprisePlanCardProps> = ({
                 '{listingsLimit} listings per year, shared by the team (expandable)',
                 '{teamMembersLimit} team members included',
                 'Agency branding page',
-                '5 promo coupons/month',
-                'Unlimited AI chat',
+                '{promotionCoupons} promo coupons/month',
+                '{aiMessagesLimit} AI messages per month',
                 'Dedicated account manager',
               ]
           ).map((feature, index) => (

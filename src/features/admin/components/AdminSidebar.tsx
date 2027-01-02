@@ -14,6 +14,7 @@ import {
   EnvelopeIcon,
   Cog6ToothIcon,
   ClockIcon,
+  PlusIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
   ChevronDownIcon,
@@ -201,6 +202,11 @@ const AdminSidebar: React.FC<AdminSidebarProps> = ({
           id: 'invoices',
           label: t('admin:sidebar.invoices', 'Invoices & codes'),
           icon: <CreditCardIcon className="w-5 h-5" />
+        },
+        {
+          id: 'limitRequests',
+          label: t('admin:sidebar.limitRequests', 'Requests for more'),
+          icon: <PlusIcon className="w-5 h-5" />
         },
         {
           id: 'promotionPlans',

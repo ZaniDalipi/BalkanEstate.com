@@ -1,0 +1,44 @@
+{
+  "title": "Šta ste iskoristili",
+  "names": {
+    "listings": "Oglasi",
+    "agency_listings": "Oglasi agencije",
+    "saved_searches": "Sačuvane pretrage",
+    "ai_messages": "AI poruke",
+    "ai_insights": "Uvidi o naselju",
+    "image_descriptions": "AI opisi fotografija",
+    "room_styles": "AI stilovi soba",
+    "promotion_coupons": "Kuponi za promociju"
+  },
+  "used": "Iskorišteno {{used}} od {{allowed}}",
+  "unlimited": "Neograničeno",
+  "notIncluded": "Nije u vašem planu",
+  "shared": "Zajedničko u agenciji {{agency}}",
+  "renews": "Novi od {{date}}",
+  "getPro": "Uzmite Pro",
+  "requestMore": "Zatražite više",
+  "requestMoreOf": "Zatražite više: {{name}}",
+  "asked": "Zatražili ste više {{date}}. Naš tim će vam pisati.",
+  "loadFailed": "Vaša potrošnja se nije učitala. Provjerite internet vezu.",
+  "newOn": "Novi počinju {{date}}.",
+  "helpPro": "Trebate više sada? Uzmite Pro ili pitajte naš tim.",
+  "helpAsk": "Trebate više prije toga? Pitajte naš tim.",
+  "reached": {
+    "ai_messages": "Iskoristili ste sve AI poruke za ovaj mjesec ({{allowed}})",
+    "ai_insights": "Iskoristili ste sve uvide za ovaj mjesec ({{allowed}})",
+    "image_descriptions": "Iskoristili ste sve AI opise fotografija za ovaj mjesec ({{allowed}})",
+    "room_styles": "Iskoristili ste sve stilove soba za ovaj mjesec ({{allowed}})"
+  },
+  "ask": {
+    "intro": "Naš tim može dodati više na vaš račun. Recite nam šta vam treba.",
+    "wanted": "Koliko više? (neobavezno)",
+    "wantedProblem": "Unesite cijeli broj od 1 do 10000 ili ostavite prazno.",
+    "message": "Vaša poruka (neobavezno)",
+    "send": "Pošalji zahtjev",
+    "sending": "Šaljem…",
+    "sentTitle": "Zahtjev je poslan",
+    "sentText": "Naš tim će ga pogledati i pisati vam.",
+    "failedTitle": "Zahtjev nije poslan",
+    "failedText": "Provjerite internet vezu i pokušajte ponovo."
+  }
+}

@@ -34,7 +34,7 @@ const factsOf = async (plan: ISubscription, now: Date): Promise<EndingPlan | nul
   const agency = await memberAgencyOf(user._id);
   const member = agency && agencyPlanRuns(agency, now) && String(agency.ownerId) !== String(user._id) ? agency : null;
   return {
-    endsAt: plan.expirationDate, listings: rule.limit, per: rule.kind === 'year' ? 'year' : 'month', freeListings: FREE_LISTINGS_ONLINE,
+    endsAt: plan.expirationDate, listings: rule.limit, per: rule.kind === 'year' ? 'year' : 'month', freeListings: holder.freeListings ?? FREE_LISTINGS_ONLINE,
     online: await countOnline(user._id, member ? 'private' : 'all'), agency: member ? await agencyFacts(member, proShare(holder.plans, now)) : null,
   };
 };

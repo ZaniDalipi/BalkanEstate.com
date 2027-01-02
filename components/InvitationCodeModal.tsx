@@ -1,5 +1,7 @@
 import React, { useState, useCallback, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import WithPlanNumbers from '@/src/features/pricing/components/WithPlanNumbers';
+import { amountText } from '@/src/features/pricing/domain/planNumbers';
 import Modal from './shared/Modal';
 import { useAskBeforeClosing } from '@/src/shared/hooks/useAskBeforeClosing';
 import { navigate } from '@/src/app/router/navigation';
@@ -293,7 +295,7 @@ const InvitationCodeModal: React.FC<InvitationCodeModalProps> = ({
             }`}>
               {codeType === 'invitation'
                 ? t('invitationCode.invitationCodeInfo')
-                : t('invitationCode.couponCodeInfo')}
+                : <WithPlanNumbers>{({ agencyAgent }) => t('invitationCode.couponCodeInfo', { listings: amountText(agencyAgent.listings) })}</WithPlanNumbers>}
             </p>
           </div>
 

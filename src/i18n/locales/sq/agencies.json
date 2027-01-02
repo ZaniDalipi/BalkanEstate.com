@@ -465,7 +465,7 @@
     "reviewDetails": "Rishikoni detajet e agjencisë",
     "createAgency": "Krijo agjencinë time",
     "created": "Agjencia juaj \"{{name}}\" u krijua.",
-    "codesEmailed": "Ju dërguam me email 5 kodet për agjentët tuaj.",
+    "codesEmailed": "Ju dërguam me email kodet për agjentët tuaj.",
     "codes": "Kodet për agjentët tuaj: {{codes}}.",
     "codesInDashboard": "Kodet për agjentët tuaj janë në panelin e agjencisë."
   },
@@ -512,11 +512,11 @@
       "phone": "Telefoni",
       "license": "Licenca",
       "enterprisePlanActive": "✓ Plani Enterprise aktiv",
-      "n5AgentRegistrationCodesWill": "• 5 kode regjistrimi për agjentë do t'ju dërgohen me email",
       "monthlyListingPromotionCouponsIncluded": "• Përfshihen kupona mujorë për promovimin e shpalljeve",
       "n7DayFeaturedAgencyTrial": "• Prova 7-ditore si agjenci e veçuar fillon menjëherë",
       "plan": "Plani",
-      "coupon": "Kuponi ("
+      "coupon": "Kuponi (",
+      "agentCodesWillBeEmailed": "• {{codes}} kode regjistrimi për agjentë do t'ju dërgohen me email"
     },
     "createAgencyPage": {
       "n900Am500": "9:00 - 17:00"

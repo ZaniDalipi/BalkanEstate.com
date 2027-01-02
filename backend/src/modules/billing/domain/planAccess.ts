@@ -52,10 +52,11 @@ export const planAccess = (
   productId: string,
   product: PlanNumbers | null | undefined,
   agency: { isMember: boolean; isOwner: boolean },
+  free: PlanAccess = FREE_ACCESS,
 ): PlanAccess => {
   if (isAgencyAgentProduct(productId) && !agency.isOwner) {
     // Included in the agency's own plan: someone who left the agency no longer has it
-    if (!agency.isMember) return FREE_ACCESS;
+    if (!agency.isMember) return free;
     return {
       tier: 'agency_agent',
       listingsLimit: agencyAgentListingLimit(product),
@@ -84,11 +85,11 @@ export const planAccess = (
       return {
         tier: 'buyer',
         // A paid plan never leaves an account with less than it had for free
-        listingsLimit: Math.max(product?.listingsLimit ?? 0, FREE_ACCESS.listingsLimit),
-        savedSearchesLimit: product?.savedSearchesLimit ?? FREE_ACCESS.savedSearchesLimit,
+        listingsLimit: Math.max(product?.listingsLimit ?? 0, free.listingsLimit),
+        savedSearchesLimit: product?.savedSearchesLimit ?? free.savedSearchesLimit,
         promotionCoupons: product?.promotionCoupons ?? 0,
       };
     default:
-      return FREE_ACCESS;
+      return free;
   }
 };

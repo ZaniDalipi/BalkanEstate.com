@@ -95,16 +95,28 @@ describe('my plan on the account page', () => {
     expect(sent('PUT')[0][1]?.body).toEqual({ listingIds: ['1', '2', '4'] });
   });
 
-  it('asks the team for more when most of the year is used', async () => {
-    show(planWith({ own: own('year', 500, 480), agency: null }));
-    fireEvent.click(await screen.findByRole('button', { name: 'Ask for more listings' }));
+  it('asks the team for more listings, and then says since when it waits', async () => {
+    answers['/my-usage'] = () => ({ data: [{ name: 'listings', allowed: 30, used: 2, left: 28, renewsAt: RENEWS, proHelps: false, mayAsk: true, sharedBy: null, askedAt: null }] });
+    show(planWith({ own: own('month', 30, 2), agency: null }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Request more: Listings' }));
     fireEvent.change(screen.getByLabelText('Your message (optional)'), { target: { value: ' 100 more ' } });
     fireEvent.click(screen.getByRole('button', { name: 'Send request' }));
     expect(await screen.findByRole('alert')).toHaveTextContent('The request was not sent');
-    answers['/subscriptions/request-more-listings'] = () => ({});
+    answers['/my-usage/requests'] = () => ({ data: { name: 'listings', askedAt: RENEWS } });
     fireEvent.click(screen.getByRole('button', { name: 'Send request' }));
     expect(await screen.findByText('Our team will look at it and write to you.')).toBeInTheDocument();
-    expect(sent('POST')[1][1]?.body).toEqual({ message: '100 more' });
+    expect(sent('POST')[1][1]?.body).toEqual({ name: 'listings', message: '100 more' });
+    expect(screen.getByText(/You asked for more on 20 January 2027/)).toBeInTheDocument();
+  });
+
+  it("lets only the owner ask for more of the agency's listings", async () => {
+    answers['/my-usage'] = () => ({ data: [
+      { name: 'listings', allowed: 30, used: 2, left: 28, renewsAt: RENEWS, proHelps: false, mayAsk: true, sharedBy: null, askedAt: null },
+      { name: 'agency_listings', allowed: 5000, used: 2, left: 4998, renewsAt: RENEWS, proHelps: false, mayAsk: false, sharedBy: 'Adria Homes', askedAt: null },
+    ] });
+    show(planWith({ own: own('month', 30, 2), agency: shared(5000, 2) }, { membership: member('code') }));
+    expect(await screen.findByRole('button', { name: 'Request more: Listings' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /agency's listings/ })).toBeNull();
   });
 
   it('tells the owner of an agency whose plan ended to renew it, and an agent only why they cannot post', async () => {

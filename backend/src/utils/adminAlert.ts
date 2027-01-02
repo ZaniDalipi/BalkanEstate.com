@@ -44,6 +44,18 @@ export type AdminAlertEvent =
       /** Our invoice number, when they paid by bank transfer. */
       invoice?: string;
       note?: string;
+    }
+  | {
+      kind: 'limit_requested';
+      name: string;
+      email: string;
+      /** In words, such as "AI messages". */
+      what: string;
+      used: number;
+      allowed: number;
+      wanted?: number;
+      note?: string;
+      agency?: string;
     };
 
 export interface AdminAlert {
@@ -151,6 +163,24 @@ export function buildAdminAlert(event: AdminAlertEvent, siteUrl: string): AdminA
       message: `${who} · ${event.amount}${event.invoice ? ` · ${oneLine(event.invoice)}` : ''}`,
       actionUrl,
       html: render(heading, rows, `${base}${actionUrl}`, 'Open invoices'),
+      text: textOf(heading, rows, `${base}${actionUrl}`),
+    };
+  }
+
+  if (event.kind === 'limit_requested') {
+    const who = `${oneLine(event.name) || 'Unnamed user'} (${oneLine(event.email)})`;
+    const rows: Array<[string, string]> = [
+      ['User', who], ...(event.agency ? [['Agency', oneLine(event.agency)] as [string, string]] : []), ['Wants more', event.what], ['Used now', `${event.used} of ${event.allowed}`],
+      ['How many more', event.wanted ? String(event.wanted) : '-'], ['Message', oneLine(event.note, 500) || '-'],
+    ];
+    const actionUrl = '/admin/limit-requests';
+    const heading = `Request for more ${event.what}`;
+    return {
+      subject: `${heading}: ${who}`,
+      title: heading,
+      message: `${who} · ${event.used} of ${event.allowed} used${event.wanted ? ` · wants ${event.wanted} more` : ''}`,
+      actionUrl,
+      html: render(heading, rows, `${base}${actionUrl}`, 'Open requests'),
       text: textOf(heading, rows, `${base}${actionUrl}`),
     };
   }

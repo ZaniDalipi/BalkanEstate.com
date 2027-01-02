@@ -11,6 +11,7 @@ import MapLocationPicker from './MapLocationPicker';
 import PromotionSelector from '@/src/features/promotions/components/PromotionSelector';
 import Modal from '@/src/shared/components/ui/Modal';
 import RoleSelector from './RoleSelector';
+import SwitchRoleDialog from './roleSelector/SwitchRoleDialog';
 import { BALKAN_LOCATIONS } from '@/utils/balkanLocations';
 import { PROPERTY_TYPE_OPTIONS } from '@/shared/constants/propertyTypes';
 import { isPropertyType } from '@/shared/types/property.types';
@@ -62,7 +63,7 @@ const GeminiDescriptionGenerator: React.FC<{
         isGenerating,
         wantToPromote, setWantToPromote,
         pendingPropertyData,
-        selectedRole, setSelectedRole,
+        selectedRole, setSelectedRole, isSwitchingRole, setIsSwitchingRole,
         uploadProgress,
         isCompressing,
         isUploading,
@@ -292,6 +293,7 @@ const GeminiDescriptionGenerator: React.FC<{
                         currentUser={currentUser}
                         selectedRole={selectedRole}
                         onRoleSelect={setSelectedRole}
+                        onSwitchRole={() => setIsSwitchingRole(true)}
                     />
                 ) : null
             )}
@@ -1002,6 +1004,14 @@ const GeminiDescriptionGenerator: React.FC<{
                  </div>
             )}
         </form>
+
+        {isSwitchingRole && currentUser && (
+            <SwitchRoleDialog
+                user={currentUser}
+                onClose={() => setIsSwitchingRole(false)}
+                onSwitched={(role) => { setSelectedRole(role); setIsSwitchingRole(false); }}
+            />
+        )}
 
         {/* Promotion Selector Modal - shown when step is 'payment' */}
         <Modal

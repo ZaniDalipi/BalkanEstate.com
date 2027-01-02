@@ -136,28 +136,28 @@ export function useHowItWorksPrices() {
     },
 
     sellerFree: {
-      productId: 'seller_free',
-      product: findProductById(sellerProducts, 'seller_free'),
-      price: findProductById(sellerProducts, 'seller_free')?.price ?? 0,
-      features: findProductById(sellerProducts, 'seller_free')?.features,
-      listingsLimit: findProductById(sellerProducts, 'seller_free')?.listingsLimit,
+      productId: 'free_tier',
+      product: findProductById(sellerProducts, 'free_tier'),
+      price: findProductById(sellerProducts, 'free_tier')?.price ?? 0,
+      features: findProductById(sellerProducts, 'free_tier')?.features,
+      listingsLimit: findProductById(sellerProducts, 'free_tier')?.listingsLimit,
     },
 
     // Agents
     agentPro: {
-      productId: 'agent_pro',
-      productMonthly: findProductById(agentProducts, 'agent_pro_monthly'),
-      productYearly: findProductById(agentProducts, 'agent_pro_yearly'),
-      monthlyPrice: findProductById(agentProducts, 'agent_pro_monthly')?.price,
-      monthlyBillingPeriod: findProductById(agentProducts, 'agent_pro_monthly')?.billingPeriod,
-      yearlyPrice: findProductById(agentProducts, 'agent_pro_yearly')?.price,
-      yearlyBillingPeriod: findProductById(agentProducts, 'agent_pro_yearly')?.billingPeriod,
-      monthlyName: findProductById(agentProducts, 'agent_pro_monthly')?.name,
-      yearlyName: findProductById(agentProducts, 'agent_pro_yearly')?.name,
-      monthlyFeatures: findProductById(agentProducts, 'agent_pro_monthly')?.features,
-      yearlyFeatures: findProductById(agentProducts, 'agent_pro_yearly')?.features,
-      listingsLimit: findProductById(agentProducts, 'agent_pro_monthly')?.listingsLimit,
-      promotionCoupons: findProductById(agentProducts, 'agent_pro_monthly')?.promotionCoupons,
+      productId: 'pro_monthly',
+      productMonthly: findProductById(sellerProducts, 'pro_monthly'),
+      productYearly: findProductById(sellerProducts, 'pro_yearly'),
+      monthlyPrice: findProductById(sellerProducts, 'pro_monthly')?.price,
+      monthlyBillingPeriod: findProductById(sellerProducts, 'pro_monthly')?.billingPeriod,
+      yearlyPrice: findProductById(sellerProducts, 'pro_yearly')?.price,
+      yearlyBillingPeriod: findProductById(sellerProducts, 'pro_yearly')?.billingPeriod,
+      monthlyName: findProductById(sellerProducts, 'pro_monthly')?.name,
+      yearlyName: findProductById(sellerProducts, 'pro_yearly')?.name,
+      monthlyFeatures: findProductById(sellerProducts, 'pro_monthly')?.features,
+      yearlyFeatures: findProductById(sellerProducts, 'pro_yearly')?.features,
+      listingsLimit: findProductById(sellerProducts, 'pro_monthly')?.listingsLimit,
+      promotionCoupons: findProductById(sellerProducts, 'pro_monthly')?.promotionCoupons,
     },
 
     agencyAgent: {
@@ -177,13 +177,13 @@ export function useHowItWorksPrices() {
     },
 
     buyerPro: {
-      productId: 'buyer_pro',
-      product: findProductById(buyerProducts, 'buyer_pro'),
-      price: findProductById(buyerProducts, 'buyer_pro')?.price,
-      billingPeriod: findProductById(buyerProducts, 'buyer_pro')?.billingPeriod,
-      trialPeriodDays: findProductById(buyerProducts, 'buyer_pro')?.trialPeriodDays,
-      name: findProductById(buyerProducts, 'buyer_pro')?.name,
-      features: findProductById(buyerProducts, 'buyer_pro')?.features,
+      productId: 'buyer_monthly',
+      product: findProductById(buyerProducts, 'buyer_monthly'),
+      price: findProductById(buyerProducts, 'buyer_monthly')?.price,
+      billingPeriod: findProductById(buyerProducts, 'buyer_monthly')?.billingPeriod,
+      trialPeriodDays: findProductById(buyerProducts, 'buyer_monthly')?.trialPeriodDays,
+      name: findProductById(buyerProducts, 'buyer_monthly')?.name,
+      features: findProductById(buyerProducts, 'buyer_monthly')?.features,
     },
   };
 

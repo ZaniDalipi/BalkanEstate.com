@@ -36,3 +36,6 @@ export { refundVerdictOf } from './application/refundOffer';
 export { takeBackPayment } from './application/takeBackPayment';
 export { paymentOfInvoice } from './domain/invoicePayment';
 export type { NoRefund, RefundVerdict } from './domain/refundPolicy';
+export { planNumbers } from './application/planNumbers';
+export { otherNameOf, sharedPart } from './domain/samePlan';
+export { freePlan } from './infrastructure/freePlan';

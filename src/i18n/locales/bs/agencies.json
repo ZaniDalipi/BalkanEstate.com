@@ -465,7 +465,7 @@
     "reviewDetails": "Pregledajte detalje agencije",
     "createAgency": "Napravi moju agenciju",
     "created": "Vaša agencija \"{{name}}\" je kreirana.",
-    "codesEmailed": "Poslali smo vam e-poštom 5 kodova za vaše agente.",
+    "codesEmailed": "Poslali smo vam e-poštom kodove za vaše agente.",
     "codes": "Kodovi za vaše agente: {{codes}}.",
     "codesInDashboard": "Kodovi za vaše agente su na kontrolnoj tabli agencije."
   },
@@ -512,11 +512,11 @@
       "phone": "Telefon",
       "license": "Licenca",
       "enterprisePlanActive": "✓ Enterprise plan je aktivan",
-      "n5AgentRegistrationCodesWill": "• 5 kodova za registraciju agenata bit će vam poslano e-mailom",
       "monthlyListingPromotionCouponsIncluded": "• Uključeni mjesečni kuponi za promociju oglasa",
       "n7DayFeaturedAgencyTrial": "• Sedmodnevni probni period istaknute agencije počinje odmah",
       "plan": "Plan",
-      "coupon": "Kupon ("
+      "coupon": "Kupon (",
+      "agentCodesWillBeEmailed": "• {{codes}} kodova za registraciju agenata bit će vam poslano e-mailom"
     },
     "createAgencyPage": {
       "n900Am500": "9:00 - 17:00"

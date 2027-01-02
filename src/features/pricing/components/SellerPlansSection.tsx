@@ -79,9 +79,9 @@ const SellerPlansSection: React.FC<SellerPlansSectionProps> = ({
               ? proYearlyProduct.features
               : [
                   '{listingsLimit} listings per year',
-                  '3 promo coupons/month',
-                  'Unlimited AI chat',
-                  '50 saved searches',
+                  '{promotionCoupons} promo coupons/month',
+                  '{aiMessagesLimit} AI messages per month',
+                  '{savedSearchesLimit} saved searches',
                   'Advanced analytics',
                   'Priority support',
                 ]
@@ -141,9 +141,9 @@ const SellerPlansSection: React.FC<SellerPlansSectionProps> = ({
               ? proMonthlyProduct.features
               : [
                   '{listingsLimit} listings per month',
-                  '3 promo coupons/month',
-                  'Unlimited AI chat',
-                  '50 saved searches',
+                  '{promotionCoupons} promo coupons/month',
+                  '{aiMessagesLimit} AI messages per month',
+                  '{savedSearchesLimit} saved searches',
                   'Basic analytics',
                 ]
             ).map((feature, index) => (

@@ -56,7 +56,8 @@
     "siteSettings": "Postavke stranice",
     "residences": "Novogradnja i rezidencije",
     "archivedListings": "Arhivirani oglasi",
-    "invoices": "Računi i kodovi"
+    "invoices": "Računi i kodovi",
+    "limitRequests": "Zahtjevi za više"
   },
   "properties": {
     "title": "Upravljanje Nekretninama",
@@ -685,7 +686,11 @@
       "price": "Cijena",
       "priceDesc": "Cijena proizvoda",
       "durationDays": "Trajanje u Danima",
-      "durationDaysDesc": "Trajanje pretplate u danima"
+      "durationDaysDesc": "Trajanje pretplate u danima",
+      "roomStyleLimit": "Stilovi Soba",
+      "roomStyleLimitDesc": "AI stilovi soba mjesečno (-1 = neograničeno)",
+      "privateListings": "Privatni Oglasi",
+      "privateListingsDesc": "Privatni oglasi mjesečno za člana agencije"
     }
   },
   "promotionPlans": {
@@ -1201,6 +1206,12 @@
       "welcome": "Popust dobrodošlice",
       "seasonal": "Sezonska promocija",
       "test100": "Test popust 100%"
+    },
+    "owner": {
+      "agency": "Agencija",
+      "agent": "Agent",
+      "user": "Korisnik",
+      "gone": "Račun je obrisan"
     }
   },
   "scoring": {
@@ -2530,5 +2541,46 @@
     "downloadPdf": "Preuzmi PDF",
     "oldServer": "Server još ne poznaje ovu stranicu: na njemu je starija verzija. Ponovo pokrenite ili ažurirajte server, pa pokušajte ponovo.",
     "notAllowed": "Ovaj račun ne smije vidjeti fakture. Prijavite se ponovo računom koji smije."
+  },
+  "limitRequests": {
+    "intro": "Ljudi kojima treba više nego što plan daje. Ono što dodate važi odmah i oni dobiju obavijest.",
+    "filter": "Prikaži",
+    "status": {
+      "open": "Na čekanju",
+      "granted": "Dodano",
+      "declined": "Odbijeno"
+    },
+    "empty": {
+      "open": "Niko ne čeka odgovor.",
+      "done": "Ovdje još nema ničega."
+    },
+    "loadFailed": "Zahtjevi se nisu učitali. Provjerite internet vezu.",
+    "gone": "Račun je obrisan",
+    "noPlan": "Bez plaćenog plana",
+    "unlimited": "Sada neograničeno",
+    "used": "Iskorišteno {{used}} od {{allowed}}",
+    "renews": "Novi od {{date}}",
+    "askedOn": "Zatraženo {{date}}",
+    "wants": "želi još {{amount}}",
+    "give": "Dodaj više",
+    "decline": "Odbij",
+    "addedOn": "Dodano {{amount}}, {{date}}",
+    "declinedOn": "Odbijeno {{date}}",
+    "amount": "Koliko više?",
+    "amountProblem": "Unesite cijeli broj od 1 do 10000.",
+    "tier": "Koji kuponi",
+    "tiers": {
+      "highlight": "Highlight",
+      "premium": "Premium",
+      "featured": "Featured"
+    },
+    "forCoupons": "Kodove dobiju u poruci. Svaki vrijedi jednom, 30 dana.",
+    "forNow": "Mogu ih koristiti do {{date}}. Poslije toga opet važi njihov plan.",
+    "forGood": "Ostaju im: ovo ne počinje iznova svaki mjesec.",
+    "save": "Dodaj",
+    "declineTitle": "Odbij zahtjev",
+    "reason": "Razlog (neobavezno, oni ga vide)",
+    "answered": "Neko je već odgovorio na ovaj zahtjev. Zatvorite prozor i pogledajte listu ponovo.",
+    "failed": "Nije uspjelo. Provjerite internet vezu i pokušajte ponovo."
   }
 }

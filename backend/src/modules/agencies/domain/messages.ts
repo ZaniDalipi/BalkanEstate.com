@@ -24,9 +24,9 @@ const toOwner = (agency: AgencyName, message: Omit<Message, 'type' | 'data' | 'a
   ({ type: 'agency_member_plan', data: { agencyName: agency.name }, action: TEAM, ...message });
 
 export const messages = {
-  seatTaken: (agency: AgencyName) => toAgent(agency, {
+  seatTaken: (agency: AgencyName, listings: { free: number; pro: number }) => toAgent(agency, {
     title: 'Your Pro has ended, you stay in your agency', icon: 'user', action: GET_PRO,
-    message: `You keep your place in ${agency.name} and can keep posting for it. As a private seller you can now have 3 listings online. Get Pro again to have 30 private listings a month.`,
+    message: `You keep your place in ${agency.name} and can keep posting for it. As a private seller you can now have ${listings.free} listings online. Get Pro again to have ${listings.pro} private listings a month.`,
   }),
   ownerSeatTaken: (agency: AgencyName, agent: string) => toOwner(agency, {
     title: `${agent} now uses one of your seats`, icon: 'user', priority: 'normal',

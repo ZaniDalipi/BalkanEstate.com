@@ -13,6 +13,7 @@ import { PlusIcon } from '@/constants';
 import { SoftIcon } from '@/src/shared/illustrations';
 import { type PromotionCoupon } from '../hooks/usePromotionCouponData';
 import { usePromotionCouponManager } from './usePromotionCouponManager';
+import CouponOwnerLine from './CouponOwnerLine';
 import { CreateCouponModal } from './PromotionCouponManagerForm';
 
 const PromotionCouponManager: React.FC = () => {
@@ -148,6 +149,7 @@ const PromotionCouponManager: React.FC = () => {
               <tr key={coupon.id || `coupon-${index}`} className="hover:bg-gray-50">
                 <td className="px-6 py-4 whitespace-nowrap">
                   <div className="font-mono font-bold text-gray-900">{coupon.code}</div>
+                  {coupon.owner && <CouponOwnerLine owner={coupon.owner} />}
                   {coupon.description && (
                     <div className="text-xs text-gray-500 mt-1 max-w-xs truncate">
                       {coupon.description}

@@ -56,7 +56,8 @@
     "siteSettings": "Cilësimet e faqes",
     "residences": "Projekte & rezidenca",
     "archivedListings": "Njoftimet e arkivuara",
-    "invoices": "Faturat dhe kodet"
+    "invoices": "Faturat dhe kodet",
+    "limitRequests": "Kërkesa për më shumë"
   },
   "properties": {
     "title": "Menaxheri i Pronave",
@@ -685,7 +686,11 @@
       "price": "Çmimi",
       "priceDesc": "Çmimi i produktit",
       "durationDays": "Ditë Kohëzgjatje",
-      "durationDaysDesc": "Kohëzgjatja e abonimit në ditë"
+      "durationDaysDesc": "Kohëzgjatja e abonimit në ditë",
+      "roomStyleLimit": "Stile Dhomash",
+      "roomStyleLimitDesc": "Stile dhomash me AI në muaj (-1 = pa limit)",
+      "privateListings": "Shpallje Private",
+      "privateListingsDesc": "Shpallje private në muaj për një anëtar të agjencisë"
     }
   },
   "promotionPlans": {
@@ -1469,6 +1474,12 @@
       "welcome": "Zbritje mirëseardhjeje",
       "seasonal": "Promovim sezonal",
       "test100": "Zbritje testuese 100%"
+    },
+    "owner": {
+      "agency": "Agjenci",
+      "agent": "Agjent",
+      "user": "Përdorues",
+      "gone": "Llogaria u fshi"
     }
   },
   "adBanners": {
@@ -2537,5 +2548,46 @@
     "downloadPdf": "Shkarko PDF",
     "oldServer": "Serveri ende nuk e njeh këtë faqe: ai ka një version më të vjetër. Rinisni ose përditësoni serverin, pastaj provoni përsëri.",
     "notAllowed": "Kjo llogari nuk ka leje t’i shohë faturat. Hyni përsëri me një llogari që ka leje."
+  },
+  "limitRequests": {
+    "intro": "Njerëz që u duhet më shumë se sa jep plani. Ajo që shtoni vlen menjëherë dhe ata njoftohen.",
+    "filter": "Shfaq",
+    "status": {
+      "open": "Në pritje",
+      "granted": "Të shtuara",
+      "declined": "Të refuzuara"
+    },
+    "empty": {
+      "open": "Askush nuk pret përgjigje.",
+      "done": "Ende asgjë këtu."
+    },
+    "loadFailed": "Kërkesat nuk u ngarkuan. Kontrolloni lidhjen.",
+    "gone": "Llogaria u fshi",
+    "noPlan": "Pa plan me pagesë",
+    "unlimited": "Tani pa kufi",
+    "used": "{{used}} nga {{allowed}} të përdorura",
+    "renews": "Të reja më {{date}}",
+    "askedOn": "Kërkuar më {{date}}",
+    "wants": "do {{amount}} më shumë",
+    "give": "Shto më shumë",
+    "decline": "Refuzo",
+    "addedOn": "{{amount}} u shtuan më {{date}}",
+    "declinedOn": "Refuzuar më {{date}}",
+    "amount": "Sa më shumë?",
+    "amountProblem": "Shkruani një numër të plotë nga 1 deri në 10000.",
+    "tier": "Cilët kuponë",
+    "tiers": {
+      "highlight": "Highlight",
+      "premium": "Premium",
+      "featured": "Featured"
+    },
+    "forCoupons": "Ata i marrin kodet me një mesazh. Secili vlen një herë, për 30 ditë.",
+    "forNow": "Mund t'i përdorin deri më {{date}}. Pastaj vlen përsëri plani i tyre.",
+    "forGood": "I mbajnë: kjo nuk fillon nga e para çdo muaj.",
+    "save": "Shtoji",
+    "declineTitle": "Refuzo kërkesën",
+    "reason": "Arsyeja (opsionale, ata e shohin)",
+    "answered": "Dikush i është përgjigjur tashmë kësaj kërkese. Mbylleni dritaren dhe shihni përsëri listën.",
+    "failed": "Nuk funksionoi. Kontrolloni lidhjen dhe provoni përsëri."
   }
 }

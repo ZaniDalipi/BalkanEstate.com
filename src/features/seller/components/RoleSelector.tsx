@@ -11,6 +11,8 @@ interface RoleSelectorProps {
   currentUser: User;
   selectedRole: UserRole;
   onRoleSelect: (role: UserRole) => void;
+  /** A buyer wants to become a seller or an agent. */
+  onSwitchRole: () => void;
 }
 
 /** Somebody who registered as an agent, in any of the ways an account can show it. */
@@ -21,12 +23,12 @@ const isAgent = ({ availableRoles, role, agentId, licenseNumber }: User): boolea
 const mayNotPost = ({ role, subscription }: User): boolean => role === UserRole.BUYER && (subscription?.tier ?? 'free') === 'free';
 
 /** Private or agent: in an agency, an agent posts for the agency. Each card shows what is left on its side. */
-const RoleSelector: React.FC<RoleSelectorProps> = ({ currentUser, selectedRole, onRoleSelect }) => {
+const RoleSelector: React.FC<RoleSelectorProps> = ({ currentUser, selectedRole, onRoleSelect, onSwitchRole }) => {
   const { t } = useTranslation(['seller']);
   const { plan, isLoading } = useMyPlan(currentUser.id);
   const { subscription } = currentUser;
   const agent = isAgent(currentUser);
-  if (mayNotPost(currentUser)) return <div className="mb-6"><BuyerNotice /></div>;
+  if (mayNotPost(currentUser)) return <div className="mb-6"><BuyerNotice onSwitchRole={onSwitchRole} /></div>;
   const shared = { plan, isLoading, planName: planNameOf(subscription), coupons: couponsOf(subscription) };
 
   return (

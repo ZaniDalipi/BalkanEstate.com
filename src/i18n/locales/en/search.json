@@ -435,8 +435,8 @@
       "title": "AI Message Limit Reached",
       "message": "You've used all {{limit}} free AI messages this month.",
       "resetsOn": "Your free messages reset on {{date}}.",
-      "upgradeToSellerPro": "Upgrade to Seller Pro for unlimited AI messages:",
-      "upgradeToBuyerPro": "Upgrade to Buyer Pro for unlimited AI messages:",
+      "upgradeToSellerPro": "Upgrade to Seller Pro:",
+      "upgradeToBuyerPro": "Upgrade to Buyer Pro:",
       "benefit1": "Unlimited AI property assistant messages",
       "sellerBenefit2": "List up to 500 properties per year",
       "sellerBenefit3": "AI-powered property descriptions & insights",
@@ -445,7 +445,7 @@
       "viewSellerPlans": "View Seller Plans",
       "viewBuyerPlans": "View Buyer Plans",
       "freeNote": "Free plan includes {{limit}} AI messages per month.",
-      "chatMessage": "You've reached your monthly limit of {{limit}} free AI messages. Upgrade your plan for unlimited access."
+      "chatMessage": "You've reached your monthly limit of {{limit}} free AI messages. Upgrade your plan."
     }
   },
   "energyRatings": {

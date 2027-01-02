@@ -1,4 +1,6 @@
 /** Somebody who has paid for the agency plan makes their agency: they see that it worked and land on its page. */
+import { QueryClientProvider } from '@tanstack/react-query';
+import { createTestQueryClient } from '@/src/tests/test-utils';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -37,7 +39,7 @@ vi.mock('@/context/AppContext', () => ({
 const { default: AgencyPaymentPage } = await import('../components/AgencyPaymentPage');
 
 const create = async () => {
-  render(<AgencyPaymentPage />);
+  render(<QueryClientProvider client={createTestQueryClient()}><AgencyPaymentPage /></QueryClientProvider>);
   await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Create My Agency' })); });
 };
 
@@ -48,7 +50,7 @@ describe('making the agency', () => {
   it('says that it worked, then opens the new agency and never the empty form', async () => {
     createAgency.mockResolvedValue({ agency: { slug: 'montenegro/hundred-homes' }, agentCoupons: { generated: true, emailSent: true } });
     await create();
-    expect(screen.getByText(/"Hundred Homes" has been created\. We emailed you the 5 codes/)).toBeTruthy();
+    expect(screen.getByText(/"Hundred Homes" has been created\. We emailed you the codes/)).toBeTruthy();
     expect(navigate).not.toHaveBeenCalled();
 
     await act(async () => { vi.advanceTimersByTime(2500); });

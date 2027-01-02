@@ -252,8 +252,8 @@ Stop with Ctrl+C. The next start begins again from zero, so **start again before
   **Expected:** the agency plan can be chosen; the button opens the payment window.
 - [ ] **76. Other numbers** · `admin` → Admin → *Pricing & Plans* → Pro Monthly (`pro_monthly`; `seller_pro_monthly` is an older double) → *Edit* → change the listings → save. Open the pricing page.
   **Expected:** the new number is shown and applies to new payments.
-- [ ] **77. Asking for more** · `posted yearly 500`; `yearly` → My Account → Subscription → *Ask for more listings* → send.
-  **Expected:** "Request sent". On the real site the team gets an email; here it is only written in the first terminal. Staff add them as in case 35.
+- [ ] **77. Asking for more** · `yearly` → My Account → Subscription → *Request more* next to the listings → a number → *Send request*.
+  **Expected:** it says the request was sent, and then "You asked for more on …". `admin` finds it under Admin → *Requests for more* (case 91).
 - [ ] **78. A free coupon gives no money back** · `admin` → Admin → *Discount Codes* → *Create Code*, value 100 %. `five` → pricing page → Pro Monthly → the code → *Activate Free Subscription*; then My Account → Subscription → *Cancel Plan*.
   **Expected:** the window says that nothing was paid, so there is no refund. No amount and no refund button.
 
@@ -283,6 +283,25 @@ Saving as `admin` asks for the password once more.
   **Expected:** a refund is only for the first plan somebody buys, so there is none. The days are added to the running plan.
 - [ ] **88. Closing a half-filled invoice** · type a name in *New invoice*, then close it.
   **Expected:** it asks first. An empty one closes at once.
+
+## M. What is used, and asking for more
+
+- [ ] **89. What you have used** · `free` → My Account → Subscription → *What you have used*.
+  **Expected:** saved searches, AI messages, insights, photo descriptions, room styles and coupons, each with used and total, the date of new ones, and *Request more*.
+- [ ] **90. Closing a half-filled request** · `free` → *Request more* next to saved searches → type 7 → *Cancel*.
+  **Expected:** it asks first. *Keep Editing* keeps what was typed. A number like 1.5 is refused next to the field.
+- [ ] **91. Staff add more** · send the request of case 90. `admin` → *Requests for more* → *Add more* → *Add them*, with the password.
+  **Expected:** the name, email, plan and usage of the person are shown. Afterwards `free` has 7 saved searches more, and a notification.
+- [ ] **92. Staff decline** · another request → *Decline*, with a reason.
+  **Expected:** the person is told, with the reason, and can ask again.
+- [ ] **93. Insights used up** · `free` → a listing → *Neighborhood Insights*, until none are left.
+  **Expected:** how many are used, the date of new ones, *Get Pro* and *Request more*. With a paid plan there is no *Get Pro*.
+- [ ] **94. Switching role in the form** · `buyer` → *New Listing* → type a title → *Switch Role* → *Private Seller*.
+  **Expected:** the choice opens right there, the title is still filled in afterwards, and the listing can be posted.
+- [ ] **95. Numbers from admin** · `admin` → *Pricing & Plans* → change the saved searches of a plan. Look at the pricing page and My Account.
+  **Expected:** both show the new number within a minute. A text in which the number was typed shows it too.
+- [ ] **96. Whose coupon** · `admin` → *Promotion Coupons*.
+  **Expected:** the name of the agency, agent or user under each code, never a long id.
 
 ---
 

@@ -537,10 +537,7 @@
       "whatsIncluded": "Çfarë Përfshihet",
       "features": {
         "listings": "Shpallje vjetore, të përbashkëta për ekipin",
-        "teamMembers": "5 anëtarë ekipi të përfshirë",
-        "promotions": "5 kupona promovimi/muaj",
         "branding": "Faqe e markës së agjencisë",
-        "ai": "Përdorim i pakufizuar AI për të gjithë agjentët",
         "accountManager": "Menaxher i dedikuar llogarie",
         "analytics": "Dashboard analitik i ekipit"
       }
@@ -557,7 +554,7 @@
       },
       "generateCoupons": {
         "title": "Gjeneroni Kupona",
-        "desc": "Krijoni deri në 5 kode kuponash për të ftuar agjentë në ekipin tuaj"
+        "desc": "Krijoni deri në {{seats}} kode kuponash për të ftuar agjentë në ekipin tuaj"
       },
       "growTogether": {
         "title": "Rritet Së Bashku",
@@ -585,12 +582,10 @@
       "planType": "Abonimin Pro",
       "price": "€25",
       "period": "/muaj",
-      "yearlyNote": "ose €200/vit (kurseni 33%)",
+      "yearlyNote": "ose €{{price}}/vit (kurseni {{percent}}%)",
       "features": {
         "listings": "Kuotë mujore shpalljesh",
-        "promotions": "3 kupona promovimi/muaj",
         "profile": "Profil personal i agjentit",
-        "ai": "Chat AI i pakufizuar",
         "analytics": "Dashboard analitik i avancuar",
         "support": "Mbështetje me prioritet"
       }
@@ -645,13 +640,12 @@
     },
     "proPlan": {
       "title": "Blerës Pro",
-      "trial": "PROVO FALAS 7 DITË",
+      "trial": "PROVO FALAS {{days}} DITË",
       "price": "€3",
       "period": "/muaj",
       "tagline": "Jini para blerësve të tjerë me veçori premium",
       "features": {
         "notifications": "Njoftime të menjëhershme me email & SMS",
-        "savedSearches": "Kërkime të ruajtura të pakufizuara",
         "earlyAccess": "Qasje e hershme në listime të reja",
         "insights": "Njohuri të avancuara të tregut",
         "priceDrops": "Njoftime për uljen e çmimeve",
@@ -735,9 +729,6 @@
       "period": "/muaj",
       "tagline": "Perfekt për shitës privatë me vetëm disa prona",
       "features": {
-        "listings": "3 listime aktive",
-        "searches": "3 kërkime të ruajtura",
-        "ai": "3 mesazhe chat AI",
         "photos": "Galeri fotosh (deri në 10 imazhe)",
         "messaging": "Mesazhe të drejtpërdrejta",
         "analytics": "Analitikë bazë"
@@ -748,13 +739,10 @@
       "popular": "MË I POPULLARIZUAR",
       "price": "€25",
       "period": "/muaj",
-      "yearlyNote": "ose €200/vit (kurseni 33%)",
+      "yearlyNote": "ose €{{price}}/vit (kurseni {{percent}}%)",
       "tagline": "Për shitës seriozë që dëshirojnë ekspozim maksimal",
       "features": {
         "listings": "Kuotë mujore shpalljesh",
-        "promotions": "3 kupona promovimi/muaj",
-        "ai": "Chat AI i pakufizuar",
-        "searches": "50 kërkime të ruajtura",
         "analytics": "Dashboard analitik i avancuar",
         "leads": "Mjete menaxhimi të klientëve potencialë",
         "support": "Mbështetje me prioritet"
@@ -839,7 +827,7 @@
     },
     "q2": {
       "question": "Si funksionojnë kodet e kuponave të agjencisë?",
-      "answer": "Një agjenci ka 5 vende dhe mund të krijojë një kod kuponi për secilin. Agjenti që përdor një kod bashkohet me agjencinë me një plan agjenti falas. Ai vlen për sa kohë agjenti është në agjenci dhe plani i agjencisë është aktiv."
+      "answer": "Një agjenci ka {{seats}} vende dhe mund të krijojë një kod kuponi për secilin. Agjenti që përdor një kod bashkohet me agjencinë me një plan agjenti falas. Ai vlen për sa kohë agjenti është në agjenci dhe plani i agjencisë është aktiv."
     },
     "q3": {
       "question": "A mund të kaloj nga agjent i pavarur në agjent të agjencisë?",
@@ -851,7 +839,7 @@
     },
     "q5": {
       "question": "Si funksionojnë kreditë e promovimit?",
-      "answer": "Kreditë e promovimit ju lejojnë të rrisni listimet tuaja për t'u shfaqur më lart në rezultatet e kërkimit. Përdoruesit Pro marrin 3 kredite/muaj, agjencitë marrin 15 për t'i ndarë mes ekipit të tyre."
+      "answer": "Kreditë e promovimit ju lejojnë të rrisni listimet tuaja për t'u shfaqur më lart në rezultatet e kërkimit. Përdoruesit Pro marrin {{pro}} kredite/muaj, agjencitë marrin {{agency}} për t'i ndarë mes ekipit të tyre."
     }
   },
   "guide": {

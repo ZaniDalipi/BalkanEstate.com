@@ -50,8 +50,8 @@ describe('the rental status on the listing page', () => {
     const [title, text, actions] = alerts.showWarning.mock.lastCall!;
     expect(title).toBe('You already have 3 listings online');
     expect(text).toBe('Get Pro to post more, or take one offline first.');
-    expect(actions.map(({ label }: { label: string }) => label)).toEqual(['Get Pro', 'My listings']);
-    actions[1].onClick();
+    expect(actions.map(({ label }: { label: string }) => label)).toEqual(['Get Pro', 'Ask for more listings', 'My listings']);
+    actions[2].onClick();
     expect(navigate).toHaveBeenCalledWith(paths.account('listings'));
   });
 

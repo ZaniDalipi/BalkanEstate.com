@@ -324,9 +324,7 @@
       "listingFailed": "Trimiterea anunțului a eșuat."
     },
     "limits": {
-      "freeReached": "Ai atins limita gratuită de 3 anunțuri active. Abonează-te la Pro pentru 30 anunțuri active!",
       "proReached": "Ai atins limita de anunțuri Pro.",
-      "agentProRequired": "Agenții trebuie să aibă un abonament Pro activ pentru a posta anunțuri. Abonează-te acum pentru 30 anunțuri active!",
       "buyerCannotCreate": "Cumpărătorii nu pot crea anunțuri de proprietăți. Te rugăm să treci la rolul de Vânzător Privat sau Agent."
     },
     "video": {
@@ -1104,5 +1102,12 @@
     "enterpriseCreationForm": {
       "yourAgencyHasBeenCreated": "Agenția ta a fost creată cu succes. Acum ai o pagină dedicată agenției."
     }
+  },
+  "switchRole": {
+    "title": "Cum vrei să publici?",
+    "subtitle": "Anunțul tău rămâne așa cum l-ai completat.",
+    "agentHint": "Pentru profesioniști. Numărul de licență este opțional.",
+    "continue": "Continuă",
+    "failed": "Rolul tău nu a putut fi schimbat. Încearcă din nou."
   }
 }

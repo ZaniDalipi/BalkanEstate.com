@@ -1,3 +1,4 @@
+import { postMoreListings } from '../modules/usage';
 import express from 'express';
 import { createSubscription, verifySubscription } from '../modules/billing/presentation/storeController';
 import {
@@ -10,7 +11,6 @@ import {
   getSubscriptionPayments,
   syncProSubscription,
   getExpiryCheck,
-  requestMoreListings,
 } from '../controllers/subscriptionController';
 import { protect } from '../middleware/auth';
 
@@ -25,7 +25,7 @@ router.get('/', getUserSubscriptions);
 router.get('/current', getCurrentSubscription); // Must be before /:id to avoid conflict
 router.get('/expiry-check', getExpiryCheck); // Lightweight expiry status check for frontend modals
 router.post('/sync-pro', syncProSubscription); // Sync user.proSubscription with active Subscription
-router.post('/request-more-listings', requestMoreListings); // User request for more listings via email
+router.post('/request-more-listings', postMoreListings);
 
 router.get('/:id', getSubscriptionById);
 router.post('/:id/cancel', cancelSubscription);

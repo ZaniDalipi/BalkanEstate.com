@@ -3,6 +3,7 @@ import { PRODUCT_FIELDS } from '../config/productFields';
 import Product from '../models/Product';
 import { protect } from '../middleware/auth';
 import { forgetsOnChange } from '../middleware/cache';
+import { otherNameOf, planNumbers, sharedPart } from '../modules/billing';
 import { requireConfirmedChange } from '../modules/identity';
 import { requirePermission } from '../shared/authorization';
 import { pickFields } from '../shared/validation';
@@ -103,6 +104,16 @@ router.get('/', async (req: Request, res: Response): Promise<void> => {
   }
 });
 
+/** What each plan allows, for texts that name a number. Also plans that are not sold on their own. */
+router.get('/plan-numbers', async (_req: Request, res: Response): Promise<void> => {
+  try {
+    res.status(200).json({ success: true, plans: await planNumbers() });
+  } catch (error) {
+    apiLogger.error('Error reading the plan numbers:', error);
+    res.status(500).json({ success: false, message: 'The plans could not be read.' });
+  }
+});
+
 // ============================================================================
 // ADMIN ROUTES (Protected) - MUST be defined BEFORE /:id route
 // ============================================================================
@@ -196,6 +207,9 @@ router.put('/admin/:id', protect, requirePermission('billing.manage'), requireCo
       });
       return;
     }
+
+    const otherName = otherNameOf(product.productId);
+    if (otherName) await Product.updateOne({ productId: otherName }, { $set: sharedPart(updateData) }, { runValidators: true });
 
     apiLogger.info(`✅ Product updated successfully: ${product.productId}`);
     // Residence rules read their numbers from products; use the new ones at once.

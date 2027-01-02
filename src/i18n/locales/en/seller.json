@@ -335,9 +335,7 @@
       "listingFailed": "Failed to submit listing."
     },
     "limits": {
-      "freeReached": "You have reached your free limit of 3 active listings. Subscribe to Pro for 30 active listings!",
       "proReached": "You have reached your Pro listing limit.",
-      "agentProRequired": "Agents must have an active Pro subscription to post listings. Subscribe now to get 30 active listings!",
       "buyerCannotCreate": "Buyers cannot create property listings. Please switch to Private Seller or Agent role to create listings."
     },
     "listingType": {
@@ -1105,5 +1103,12 @@
     "enterpriseCreationForm": {
       "yourAgencyHasBeenCreated": "Your agency has been created successfully. You now have a dedicated agency page."
     }
+  },
+  "switchRole": {
+    "title": "How do you want to post?",
+    "subtitle": "Your listing stays as you filled it in.",
+    "agentHint": "For professionals. A license number is optional.",
+    "continue": "Continue",
+    "failed": "Your role could not be changed. Please try again."
   }
 }

@@ -111,7 +111,6 @@
     "features": {
       "prioritySupport": "Prioritetna Podrška",
       "advancedAnalytics": "Napredna Analitika",
-      "listings25": "30 Oglasa",
       "premiumPlacement": "Premium Pozicija"
     },
     "cancelModal": {
@@ -124,11 +123,11 @@
       "trialContinues": "Besplatno probno razdoblje traje do {{date}}",
       "keepPremium": "Do tada zadržavate sve premium značajke",
       "noChargeAfter": "Nećete biti naplaćeni nakon isteka probnog razdoblja",
-      "revertToFree": "Nakon isteka prelazite na besplatni plan (najviše 3 oglasa)",
+      "revertToFree": "Nakon isteka prelazite na besplatni plan (najviše {{listings}} oglasa)",
       "nothingToRefund": "Za ovaj plan niste ništa platili, pa nema povrata novca. Završava sam od sebe i ništa vam neće biti naplaćeno.",
       "keepAccessUntil": "Imat ćete pristup do {{date}}",
       "listingsActive": "Vaši oglasi ostaju aktivni u tom razdoblju",
-      "revertToFreePaid": "Nakon toga prelazite na besplatni plan (najviše 3 oglasa)",
+      "revertToFreePaid": "Nakon toga prelazite na besplatni plan (najviše {{listings}} oglasa)",
       "cancellingAction": "Otkazuje se...",
       "yesCancel": "Da, otkaži",
       "keepSub": "Zadrži pretplatu"
@@ -157,7 +156,7 @@
       "verifiedBadgeDesc": "Pokažite kupcima da ste pouzdan prodavatelj",
       "noBadgeDesc": "Nadogradite za Pro oznaku",
       "wantMoreFeatures": "Želite više značajki?",
-      "upgradeToProDesc": "Prijeđite na Pro za 30 oglasa, promocije i više!"
+      "upgradeToProDesc": "Prijeđite na Pro za {{listings}} oglasa, promocije i više!"
     },
     "validation": {
       "confirmCancel": "Jeste li sigurni da želite otkazati pretplatu?",
@@ -403,15 +402,6 @@
     "perWeek": "tjedno",
     "perMonth": "mjesečno",
     "perYear": "godišnje"
-  },
-  "noSubscription": {
-    "title": "Unaprijedite svoje oglase",
-    "subtitle": "Objavljujte više oglasa, povećajte vidljivost i razvijte posao",
-    "benefit1": "Više oglasa svakog mjeseca",
-    "benefit2": "3 promotivna kupona/mjesečno",
-    "benefit3": "Neograničen AI chat",
-    "benefit4": "30 analiza/mjesečno",
-    "viewPlans": "Pogledaj planove i cijene"
   },
   "errors": {
     "loadingPlans": "Učitavanje planova nije uspjelo",

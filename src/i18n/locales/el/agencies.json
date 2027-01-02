@@ -501,7 +501,7 @@
     "reviewDetails": "Έλεγχος στοιχείων γραφείου",
     "createAgency": "Δημιουργία του γραφείου μου",
     "created": "Το γραφείο σας «{{name}}» δημιουργήθηκε.",
-    "codesEmailed": "Σας στείλαμε με email τους 5 κωδικούς για τους συνεργάτες σας.",
+    "codesEmailed": "Σας στείλαμε με email τους κωδικούς για τους συνεργάτες σας.",
     "codes": "Οι κωδικοί για τους συνεργάτες σας: {{codes}}.",
     "codesInDashboard": "Οι κωδικοί για τους συνεργάτες σας βρίσκονται στον πίνακα του γραφείου."
   },
@@ -548,11 +548,11 @@
       "phone": "Τηλέφωνο",
       "license": "Άδεια",
       "enterprisePlanActive": "✓ Το πρόγραμμα Enterprise είναι ενεργό",
-      "n5AgentRegistrationCodesWill": "• 5 κωδικοί εγγραφής μεσιτών θα σας σταλούν με email",
       "monthlyListingPromotionCouponsIncluded": "• Περιλαμβάνονται μηνιαία κουπόνια προώθησης αγγελιών",
       "n7DayFeaturedAgencyTrial": "• Η 7ήμερη δοκιμή προβεβλημένου γραφείου ξεκινά αμέσως",
       "plan": "Πρόγραμμα",
-      "coupon": "Κουπόνι ("
+      "coupon": "Κουπόνι (",
+      "agentCodesWillBeEmailed": "• {{codes}} κωδικοί εγγραφής μεσιτών θα σας σταλούν με email"
     },
     "createAgencyPage": {
       "n900Am500": "9:00 - 17:00"

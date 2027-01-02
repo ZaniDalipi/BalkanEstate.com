@@ -56,7 +56,8 @@
     "siteSettings": "Site Settings",
     "residences": "Developments & residences",
     "archivedListings": "Archived Listings",
-    "invoices": "Invoices & codes"
+    "invoices": "Invoices & codes",
+    "limitRequests": "Requests for more"
   },
   "properties": {
     "title": "Property Manager",
@@ -685,7 +686,11 @@
       "price": "Price",
       "priceDesc": "Product price",
       "durationDays": "Duration Days",
-      "durationDaysDesc": "Subscription duration in days"
+      "durationDaysDesc": "Subscription duration in days",
+      "roomStyleLimit": "Room Styles",
+      "roomStyleLimitDesc": "AI room styles per month (-1 = unlimited)",
+      "privateListings": "Private Listings",
+      "privateListingsDesc": "Private listings per month for a member of an agency"
     }
   },
   "promotionPlans": {
@@ -1249,6 +1254,12 @@
       "welcome": "Welcome Discount",
       "seasonal": "Seasonal Promotion",
       "test100": "Test 100% Discount"
+    },
+    "owner": {
+      "agency": "Agency",
+      "agent": "Agent",
+      "user": "User",
+      "gone": "The account was deleted"
     }
   },
   "scoring": {
@@ -2544,5 +2555,46 @@
     "downloadPdf": "Download PDF",
     "oldServer": "The server does not know this page yet: it runs an older version. Restart or update the server, then try again.",
     "notAllowed": "This account may not see invoices. Sign in again with an account that may."
+  },
+  "limitRequests": {
+    "intro": "People who need more than their plan gives. What you add counts at once, and they are told.",
+    "filter": "Show",
+    "status": {
+      "open": "Waiting",
+      "granted": "Added",
+      "declined": "Declined"
+    },
+    "empty": {
+      "open": "Nobody is waiting for an answer.",
+      "done": "Nothing here yet."
+    },
+    "loadFailed": "The requests could not be loaded. Check your connection.",
+    "gone": "Account deleted",
+    "noPlan": "No paid plan",
+    "unlimited": "Unlimited now",
+    "used": "{{used}} of {{allowed}} used",
+    "renews": "New ones on {{date}}",
+    "askedOn": "Asked on {{date}}",
+    "wants": "wants {{amount}} more",
+    "give": "Add more",
+    "decline": "Decline",
+    "addedOn": "{{amount}} added on {{date}}",
+    "declinedOn": "Declined on {{date}}",
+    "amount": "How many more?",
+    "amountProblem": "Enter a whole number from 1 to 10000.",
+    "tier": "Which coupons",
+    "tiers": {
+      "highlight": "Highlight",
+      "premium": "Premium",
+      "featured": "Featured"
+    },
+    "forCoupons": "They get the codes in a message. Each works once, for 30 days.",
+    "forNow": "They can use them until {{date}}. After that their plan counts again.",
+    "forGood": "They keep them: this does not start again every month.",
+    "save": "Add them",
+    "declineTitle": "Decline the request",
+    "reason": "Reason (optional, they see it)",
+    "answered": "Somebody already answered this request. Close this window and look at the list again.",
+    "failed": "This did not work. Check your connection and try again."
   }
 }

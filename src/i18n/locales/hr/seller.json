@@ -324,9 +324,7 @@
       "listingFailed": "Slanje oglasa nije uspjelo."
     },
     "limits": {
-      "freeReached": "Dosegnuli ste besplatno ograničenje od 3 aktivna oglasa. Pretplatite se na Pro za 30 aktivnih oglasa!",
       "proReached": "Dosegnuli ste ograničenje oglasa za Pro.",
-      "agentProRequired": "Agenti moraju imati aktivnu Pro pretplatu za objavu oglasa. Pretplatite se sada i dobijte 30 aktivnih oglasa!",
       "buyerCannotCreate": "Kupci ne mogu izrađivati oglase. Prebacite se na ulogu Privatnog prodavatelja ili Agenta."
     },
     "video": {
@@ -1104,5 +1102,12 @@
     "enterpriseCreationForm": {
       "yourAgencyHasBeenCreated": "Vaša je agencija uspješno izrađena. Sada imate zasebnu stranicu agencije."
     }
+  },
+  "switchRole": {
+    "title": "Kako želite objavljivati?",
+    "subtitle": "Vaš oglas ostaje onako kako ste ga ispunili.",
+    "agentHint": "Za profesionalce. Broj licence nije obavezan.",
+    "continue": "Nastavi",
+    "failed": "Vaša uloga nije promijenjena. Pokušajte ponovno."
   }
 }

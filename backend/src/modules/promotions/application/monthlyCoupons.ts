@@ -21,7 +21,7 @@ const issueCoupons = async (userId: string, counts: CouponCounts, { until, days 
     for (let i = 0; i < counts[tier]; i += 1) {
       made.push(await PromotionCoupon.create({
         code: `${PREFIX[tier]}-${userId.slice(-5).toUpperCase()}-${generateSecureRandomString(6).toUpperCase()}`,
-        description: `Pro subscription ${tier} coupon for user ${userId}`,
+        description: `Monthly ${tier} coupon`,
         discountType: 'percentage', discountValue: 100, validFrom: now, validUntil, status: 'active',
         maxTotalUses: 1, maxUsesPerUser: 1, applicableTiers: [tier], isPublic: false,
         generatedForUserId: new mongoose.Types.ObjectId(userId), notes: `Auto-generated for userId:${userId}`,
@@ -83,3 +83,15 @@ export const proCoupons = (userId: string, plan: PlanCoupons | null, planEnds?: 
 /** The coupons an agency shares, in the owner's name. */
 export const agencyCoupons = (ownerId: string, plan: PlanCoupons | null, planEnds?: Date): Promise<MonthlyCoupons> =>
   monthlyCoupons(ownerId, couponsOf(plan, AGENCY_SHARE), { until: monthEnd(planEnds), days: AGENCY_DAYS });
+
+const NONE: CouponCounts = { highlight: 0, premium: 0, featured: 0 };
+
+/** The codes of this month of an account whose plan gives none: what the team added. */
+export const couponsThisMonth = (userId: string): Promise<MonthlyCoupons> => monthlyCoupons(userId, NONE, { until: monthOf(new Date()).until, days: PRO_DAYS });
+
+/** Codes the team adds on top of the month's own; they work as long as those of a Pro plan. */
+export const giveExtraCoupons = async (userId: string, tier: CouponTier, amount: number): Promise<{ codes: string[]; until: Date }> => {
+  const until = new Date(Date.now() + PRO_DAYS * DAY);
+  const made = await issueCoupons(userId, { ...NONE, [tier]: amount }, { until, days: PRO_DAYS });
+  return { codes: made.map(({ code }) => code), until };
+};

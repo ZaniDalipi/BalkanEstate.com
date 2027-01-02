@@ -35,7 +35,12 @@ export interface Membership {
   numbers?: ListingNumbers | null;
 }
 
-export interface Holder { plans: readonly HeldPlan[]; membership: Membership | null }
+export interface Holder {
+  plans: readonly HeldPlan[];
+  membership: Membership | null;
+  /** How many may be online without a plan, as staff set the Free plan. */
+  freeListings?: number;
+}
 
 export interface Period { from: Date; until: Date }
 
@@ -46,6 +51,7 @@ export interface AmountRule extends Period { type: 'amount'; kind: AmountKind; p
 export interface OnlineRule { type: 'online'; limit: number; /** Which of the person's listings count. */ counts: 'private' | 'all' }
 export type ListingRule = AmountRule | OnlineRule;
 
+/** Only while the database has no Free plan. */
 export const FREE_LISTINGS_ONLINE = FREE_TIER_LIMITS.LISTINGS;
 
 export const isMonthly = (plan: Pick<HeldPlan, 'productId' | 'numbers'>): boolean =>
@@ -104,8 +110,8 @@ const privateInAgency = ({ plans }: Holder, membership: Membership, now: Date): 
 
 /** What somebody may post for themselves: as a private seller, or as anything when they are in no agency. */
 export const ownListingRule = (holder: Holder, now = new Date()): ListingRule => {
-  const { plans, membership } = holder;
-  if (membership?.runs) return privateInAgency(holder, membership, now) ?? { type: 'online', limit: FREE_LISTINGS_ONLINE, counts: 'private' };
+  const { plans, membership, freeListings = FREE_LISTINGS_ONLINE } = holder;
+  if (membership?.runs) return privateInAgency(holder, membership, now) ?? { type: 'online', limit: freeListings, counts: 'private' };
 
   const pro = ownPro(plans);
   if (pro) return isMonthly(pro) ? monthOf(pro, pro.numbers?.listingsLimit ?? PRO_TIER_LIMITS.MONTHLY.LISTINGS, now) : yearOf(pro, now);
@@ -116,7 +122,7 @@ export const ownListingRule = (holder: Holder, now = new Date()): ListingRule =>
   const agency = plans.find(isAgencyPlan);
   if (agency) return monthOf(agency, agency.numbers?.privateListings ?? ENTERPRISE_TIER_LIMITS.PRIVATE_LISTINGS, now);
   const buyer = plans.find(isBuyer);
-  return { type: 'online', limit: Math.max(buyer?.numbers?.listingsLimit ?? 0, FREE_LISTINGS_ONLINE), counts: 'all' };
+  return { type: 'online', limit: Math.max(buyer?.numbers?.listingsLimit ?? 0, freeListings), counts: 'all' };
 };
 
 /** What a member's own Pro adds to the total of their agency. */

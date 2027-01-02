@@ -25,6 +25,9 @@ export const productKeys = {
   publicProduct: (productId: string) =>
     [...productKeys.public(), productId] as const,
 
+  /** What each plan allows, for texts that name a number. */
+  numbers: () => [...productKeys.all, 'numbers'] as const,
+
   // Admin endpoints (all products including hidden)
   admin: () => [...productKeys.all, 'admin'] as const,
   adminAll: () => [...productKeys.admin(), 'all'] as const,
@@ -529,6 +532,13 @@ export const myPlanKeys = {
   all: ['myPlan'] as const,
   mine: (userId: string) => [...myPlanKeys.all, userId] as const,
   refund: (userId: string) => [...myPlanKeys.all, 'refund', userId] as const,
+};
+
+// What somebody used of each limit, and the requests for more that staff answer
+export const usageKeys = {
+  all: ['usage'] as const,
+  mine: () => [...usageKeys.all, 'mine'] as const,
+  requests: (status: string, page: number) => [...usageKeys.all, 'requests', status, page] as const,
 };
 
 // Admin: invoices, the codes that start plans, and the company details on them

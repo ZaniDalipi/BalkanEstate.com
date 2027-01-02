@@ -12,8 +12,7 @@ import { useImageAspect } from '../hooks/useImageAspect';
 import { useRoomStylerUsage } from '../hooks/useRoomStylerUsage';
 import type { PhotoOwner } from '../types/photoOwner';
 import BeforeAfterSlider from './BeforeAfterSlider';
-import { navigate } from '@/src/app/router/navigation';
-import { paths } from '@/src/app/router/paths';
+import { LimitNotice } from '@/src/features/usage';
 import { isPaidPlan } from '@/src/shared/utils/subscriptionHelpers';
 import { saveImage } from '@/src/shared/utils/pwa';
 import { useEscapeLayer } from '@/src/features/developments/components/public/explorer/useEscapeLayer';
@@ -102,13 +101,7 @@ const RoomStylerModal: React.FC<RoomStylerModalProps> = ({ imageUrl, owner, onCl
         saveImage(resultUrl, `balkanestate-${selectedStyle}.${ext}`).catch(() => {});
     }, [resultUrl, selectedStyle]);
 
-    const goToPricing = useCallback(() => {
-        onClose();
-        navigate(paths.pricing());
-    }, [onClose]);
-
     const selectedLabel = styleOptions.find(s => s.id === selectedStyle)?.label ?? '';
-    // Somebody on a paid plan has the largest amount already: the date of the new ones is above
     const hasPaidPlan = isPaidPlan(state.currentUser?.subscription);
     const showUpgrade = isExhausted || (status === 'error' && !!errorMsg?.toLowerCase().includes('limit'));
     const generateDisabled = status === 'loading' || isExhausted;
@@ -217,25 +210,8 @@ const RoomStylerModal: React.FC<RoomStylerModalProps> = ({ imageUrl, owner, onCl
                         </div>
                     )}
 
-                    {/* Limit-reached upsell — proactive when quota is spent */}
                     {showUpgrade && (
-                        <div className="mb-4 rounded-xl border border-violet-200 bg-blue-50 dark:border-violet-900/50 p-4">
-                            <p className="text-sm font-semibold text-violet-800 dark:text-violet-200">
-                                {t('property:roomStyler.limitTitle', "You've used all your restyles this month")}
-                            </p>
-                            {!hasPaidPlan && <>
-                            <p className="mt-1 text-xs text-violet-700 dark:text-violet-300">
-                                {t('property:roomStyler.limitMessage', 'Upgrade to Pro Buyer or another plan to keep reimagining rooms — or wait until your quota resets.')}
-                            </p>
-                            <button
-                                type="button"
-                                onClick={goToPricing}
-                                className="mt-3 rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-white hover:bg-primary/90 transition-colors"
-                            >
-                                {t('property:roomStyler.upgrade', 'View plans')}
-                            </button>
-                            </>}
-                        </div>
+                        <LimitNotice name="room_styles" allowed={usage?.limit ?? 0} renewsAt={usage?.resetDate ?? null} proHelps={!hasPaidPlan} onLeave={onClose} atOnce className="mb-4" />
                     )}
 
                     {/* Interior / Exterior toggle */}

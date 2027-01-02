@@ -21,6 +21,7 @@ export type AdminView =
   | 'agencies'
   | 'residences'
   | 'invoices'
+  | 'limitRequests'
   | 'inquiries'
   | 'agentRequests'
   | 'settings'

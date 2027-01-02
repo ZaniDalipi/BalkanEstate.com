@@ -51,16 +51,6 @@
       "short": "Planul agenției tale s-a încheiat, așa că acum nimeni nu poate publica pentru ea."
     }
   },
-  "request": {
-    "intro": "Echipa noastră poate adăuga mai multe anunțuri pentru anul acesta. Spune-ne câte îți trebuie.",
-    "message": "Mesajul tău (opțional)",
-    "send": "Trimite cererea",
-    "sending": "Se trimite…",
-    "sentTitle": "Cererea a fost trimisă",
-    "sentText": "Echipa noastră o va analiza și îți va scrie.",
-    "failedTitle": "Cererea nu a fost trimisă",
-    "failedText": "Verifică conexiunea și încearcă din nou."
-  },
   "membership": {
     "label": "Agenția ta",
     "daysLeft": "Zile rămase: {{days}}",

@@ -8,6 +8,7 @@ import { isAgencyAgentProduct } from '../../../utils/planListingLimit';
 import { memberAgencyOf } from '../../identity/infrastructure/memberAgency';
 import { DATES_MESSAGE, datesProblem, GIVEN_BY_STAFF } from '../domain/givenPlan';
 import { planAccess } from '../domain/planAccess';
+import { freeAccess } from '../infrastructure/freePlan';
 import { writePlan } from '../infrastructure/userPlan';
 import { agencyPlanGiven, planChanged } from '../infrastructure/planChange';
 import { currentSubscriptionOf } from './currentSubscription';
@@ -88,7 +89,7 @@ export const givePlan = async (gift: PlanGift): Promise<{ user: HydratedDocument
 
   const record = await saveRecord(user, productId, startsAt, expiresAt, await recordToContinue(user, productId, running));
   const isOwner = !!agency && String(agency.ownerId) === String(user._id);
-  const access = planAccess(productId, product, { isMember: !!agency, isOwner });
+  const access = planAccess(productId, product, { isMember: !!agency, isOwner }, await freeAccess());
   writePlan(user, {
     productId, productName: product?.name ?? readableName(productId), startsAt, expiresAt,
     subscriptionId: record._id as Types.ObjectId, access,

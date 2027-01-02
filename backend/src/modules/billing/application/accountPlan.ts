@@ -7,6 +7,7 @@ import type { IUser } from '../../../models/User';
 import { memberAgencyOf } from '../../identity/infrastructure/memberAgency';
 import { AGENCY_PLAN_ID, agencyPlanRuns } from '../domain/agencyYear';
 import { planAccess } from '../domain/planAccess';
+import { freeAccess } from '../infrastructure/freePlan';
 import { clearUserPlan, writePlan } from '../infrastructure/userPlan';
 import { currentSubscriptionOf } from './currentSubscription';
 
@@ -49,6 +50,14 @@ const showOldPlan = (user: Account): void => {
   user.planEndedAt = undefined;
 };
 
+/** An account without a plan shows the Free plan as staff set it now. */
+const showFreeNumbers = async (user: Account): Promise<void> => {
+  if (!user.subscription) return;
+  const { listingsLimit, savedSearchesLimit } = await freeAccess();
+  // 0 is kept: an agent who registers starts without listings of their own here
+  Object.assign(user.subscription, { savedSearchesLimit, ...(user.subscription.listingsLimit ? { listingsLimit } : {}) });
+};
+
 /**
  * Writes the plan somebody really has now into their account, or the free one.
  * Whoever gives, ends or changes a plan calls this, so that no two places can
@@ -61,13 +70,14 @@ export const syncAccountPlan = async (user: Account, now = new Date(), memberOf?
     if (await hasOldPlan(user, now)) { showOldPlan(user); return null; }
     const pointsTo = user.activeSubscriptionId;
     if (user.isSubscribed || (user.subscription && user.subscription.tier !== 'free')) clearUserPlan(user, now);
+    await showFreeNumbers(user);
     // A payment that is late still ends with its own message
     if (pointsTo && await Subscription.exists({ _id: pointsTo, status: { $in: ['active', 'grace'] } })) user.activeSubscriptionId = pointsTo;
     return null;
   }
-  const product = await Product.findOne({ productId: plan.productId }).lean();
+  const [product, free] = await Promise.all([Product.findOne({ productId: plan.productId }).lean(), freeAccess()]);
   const isOwner = !!agency && String(agency.ownerId) === String(user._id);
-  const access = planAccess(plan.productId, product, { isMember: !!agency || plan.keepsWithoutAgency === true, isOwner });
+  const access = planAccess(plan.productId, product, { isMember: !!agency || plan.keepsWithoutAgency === true, isOwner }, free);
   writePlan(user, {
     productId: plan.productId, productName: product?.name ?? plan.productId, startsAt: plan.startDate, expiresAt: plan.expirationDate,
     subscriptionId: plan._id as Types.ObjectId, access, source: plan.store,

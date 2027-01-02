@@ -16,6 +16,7 @@ import PropertyManager from './PropertyManager';
 import { ArchivedListingsManager } from './archive/ArchivedListingsManager';
 import AgencyManager from './AgencyManager';
 import { InvoicesAdmin } from '@/src/features/invoices';
+import { LimitRequestsAdmin } from '@/src/features/usage';
 import { ResidencesAdmin } from './residences/ResidencesAdmin';
 import PricingManager from './PricingManager';
 import InquiryManager from './InquiryManager';
@@ -55,6 +56,7 @@ const urlToAdminView: Record<AdminSection, AdminView> = {
   'agencies': 'agencies',
   'residences': 'residences',
   'invoices': 'invoices',
+  'limit-requests': 'limitRequests',
   'pricing': 'pricing',
   'activity': 'activity',
   'settings': 'settings',
@@ -86,6 +88,7 @@ const adminViewToUrl: Record<AdminView, string> = {
   'agencies': 'agencies',
   'residences': 'residences',
   'invoices': 'invoices',
+  'limitRequests': 'limit-requests',
   'pricing': 'pricing',
   'activity': 'activity',
   'settings': 'settings',
@@ -261,6 +264,8 @@ const AdminDashboard: React.FC = () => {
         return <ResidencesAdmin />;
       case 'invoices':
         return <InvoicesAdmin />;
+      case 'limitRequests':
+        return <LimitRequestsAdmin />;
       case 'settings':
         return <SystemSettings />;
       case 'howItWorks':

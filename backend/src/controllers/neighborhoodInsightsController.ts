@@ -10,8 +10,7 @@ import {
 import User from '../models/User';
 import { apiLogger } from '../utils/logger';
 import { readQuota, withMonthlyQuota } from '../utils/monthlyQuota';
-import { FREE_TIER_LIMITS } from '../config/subscriptionConstants';
-import { resolvePlanLimit } from '../utils/planLimits';
+import { hasMoreThanFree, resolvePlanLimit } from '../utils/planLimits';
 
 /**
  * Get neighborhood insights for a property location
@@ -77,7 +76,7 @@ export const getNeighborhoodInsights = async (req: Request, res: Response) => {
 
     // Determine usage limit based on subscription plan from DB
     const monthlyLimit = await resolvePlanLimit(user, 'AI_INSIGHTS');
-    const isSubscribed = monthlyLimit === -1 || monthlyLimit > FREE_TIER_LIMITS.AI_INSIGHTS;
+    const isSubscribed = await hasMoreThanFree(user, 'AI_INSIGHTS');
 
     try {
       const report = await withMonthlyQuota(
@@ -139,7 +138,7 @@ export const getUsageStats = async (req: Request, res: Response) => {
 
     const { used, resetDate } = readQuota(user, 'neighborhoodInsights');
     const monthlyLimit = await resolvePlanLimit(user, 'AI_INSIGHTS');
-    const isSubscribed = monthlyLimit === -1 || monthlyLimit > FREE_TIER_LIMITS.AI_INSIGHTS;
+    const isSubscribed = await hasMoreThanFree(user, 'AI_INSIGHTS');
 
     return res.status(200).json({
       used,

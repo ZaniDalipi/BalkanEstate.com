@@ -147,7 +147,7 @@
     "formatHintInvitation": "Format: AGY-XXXXXX-XXXXXX",
     "formatHintCoupon": "Format: IND-XXXXXXXX",
     "invitationCodeInfo": "The invitation code lets you request to join the agency. The admin will review your request.",
-    "couponCodeInfo": "The agent coupon gives you an agent plan right away: 30 private listings a month, and you post for the agency from its shared listings.",
+    "couponCodeInfo": "The agent coupon gives you an agent plan right away: {{listings}} private listings a month, and you post for the agency from its shared listings.",
     "submitRequest": "Submit Request",
     "redeemCoupon": "Redeem Coupon",
     "proRequiredForInvite": "Invitation codes require a Pro subscription. Use a coupon code provided by the agency to join and get Pro automatically.",

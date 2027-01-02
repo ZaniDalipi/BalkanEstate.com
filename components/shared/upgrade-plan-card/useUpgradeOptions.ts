@@ -9,7 +9,7 @@ interface Plan {
   badge?: string;
   highlighted?: boolean;
   features: string[];
-  listingLimit: number;
+  listingLimit?: number;
 }
 
 interface Product {
@@ -81,7 +81,7 @@ export const useUpgradeOptions = ({
       }
 
       return upgradeOptionsRaw
-        .map(({ key, plan, pricing }) => {
+        .map(({ key, plan, pricing }): UpgradeOption | null => {
           try {
             // Validate required fields
             if (!key || typeof key !== 'string') {
@@ -127,7 +127,7 @@ export const useUpgradeOptions = ({
 
             // Listing numbers in any product text come from the database limit
             const listingValues = {
-              savedSearchesLimit: matchedProduct?.savedSearchesLimit ?? agencyOwnerProductFromDB?.savedSearchesLimit ?? 50,
+              savedSearchesLimit: matchedProduct?.savedSearchesLimit ?? agencyOwnerProductFromDB?.savedSearchesLimit,
               listingsLimit: matchedProduct?.listingsLimit ?? agencyOwnerProductFromDB?.listingsLimit ?? plan.listingLimit,
             };
 

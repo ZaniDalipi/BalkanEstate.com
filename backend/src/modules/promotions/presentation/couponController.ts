@@ -5,6 +5,8 @@ import { recordSecurityEvent } from '../../../infrastructure/audit/securityEvent
 import { AppError, handle } from '../../../shared/http';
 import { number, objectId, oneOf, optional, readFields, text } from '../../../shared/validation';
 import { codeMismatch, couponChangeShape, newCouponShape } from '../domain/codeInput';
+import { couponOwners } from '../application/couponOwners';
+import { withoutAccountId } from '../domain/couponText';
 import { usableCoupon } from '../application/usableCoupon';
 
 /** Coupons for promoting a listing. The routes check the permission. */
@@ -16,7 +18,9 @@ const view = (coupon: IPromotionCoupon) => ({
   maxUsesPerUser: coupon.maxUsesPerUser, currentTotalUses: coupon.currentTotalUses, applicableTiers: coupon.applicableTiers,
   applicableDurations: coupon.applicableDurations, minimumPurchaseAmount: coupon.minimumPurchaseAmount, isPublic: coupon.isPublic,
 });
-const adminView = (coupon: IPromotionCoupon) => ({ ...view(coupon), createdBy: coupon.createdBy, notes: coupon.notes, createdAt: coupon.createdAt });
+const adminView = (coupon: IPromotionCoupon) => ({
+  ...view(coupon), description: withoutAccountId(coupon.description), createdBy: coupon.createdBy, notes: coupon.notes, createdAt: coupon.createdAt,
+});
 const idOf = (req: Request): string => readFields(req.params, { id: objectId() }).id;
 const missing = () => AppError.notFound('Coupon not found');
 
@@ -57,7 +61,10 @@ export const getAllCoupons = handle(async (req, res) => {
   const { status } = readFields(req.query, { status: optional(oneOf(['active', 'expired', 'disabled'] as const)) });
   // Newest first; the page shows them all, so the bound only stops a runaway list.
   const coupons = await PromotionCoupon.find(status ? { status } : {}).populate('createdBy', 'name email').sort({ createdAt: -1 }).limit(2_000);
-  res.json({ coupons: coupons.map((coupon) => ({ ...adminView(coupon), usageCount: coupon.usageHistory?.length ?? 0 })), total: coupons.length });
+  const ownerOf = await couponOwners(coupons.map(({ generatedForUserId }) => generatedForUserId));
+  res.json({
+    coupons: coupons.map((coupon) => ({ ...adminView(coupon), owner: ownerOf(coupon.generatedForUserId), usageCount: coupon.usageHistory?.length ?? 0 })), total: coupons.length,
+  });
 }, 'Error fetching coupons');
 
 export const getPublicCoupons = handle(async (_req, res) => {

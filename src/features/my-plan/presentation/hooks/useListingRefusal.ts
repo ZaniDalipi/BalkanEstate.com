@@ -5,7 +5,8 @@ import { useAlert } from '@/context/AlertContext';
 import { navigate } from '@/src/app/router/navigation';
 import { paths } from '@/src/app/router/paths';
 import { myPlanKeys } from '@/src/shared/query/queryKeys';
-import { getMyPlan, requestMoreListings } from '../../data/myPlanApi';
+import { useAskNow } from '@/src/features/usage/presentation/hooks/useAskNow';
+import { getMyPlan } from '../../data/myPlanApi';
 import { actionsFor, refusalFor, refusalFrom, type ListingRefusal, type RefusalAction } from '../../domain/listingRefusal';
 import type { PostingRole } from '../../domain/plan';
 import { useRefusalText } from './useRefusalText';
@@ -21,17 +22,9 @@ const LABELS: Record<RefusalAction, string> = {
 export function useListingRefusal(userId: string | undefined, onPostPrivate?: () => void) {
   const { t } = useTranslation(['myPlan']);
   const queryClient = useQueryClient();
-  const { showWarning, showSuccess, showError } = useAlert();
+  const { showWarning } = useAlert();
+  const askNow = useAskNow();
   const textOf = useRefusalText();
-
-  const askForMore = useCallback(async () => {
-    try {
-      await requestMoreListings('');
-      showSuccess(t('myPlan:request.sentTitle', 'Request sent'), t('myPlan:request.sentText', 'Our team will look at it and write to you.'));
-    } catch {
-      showError(t('myPlan:request.failedTitle', 'The request was not sent'), t('myPlan:request.failedText', 'Check your connection and try again.'));
-    }
-  }, [showSuccess, showError, t]);
 
   const show = useCallback((refusal: ListingRefusal) => {
     const { title, text, short } = textOf(refusal);
@@ -39,12 +32,12 @@ export function useListingRefusal(userId: string | undefined, onPostPrivate?: ()
     const actions = onPostPrivate ? all : all.filter((action) => action !== 'post_private');
     const message = onPostPrivate ? `${text}\n${t('myPlan:refusal.kept', 'What you entered is kept.')}` : actions.length < all.length ? short : text;
     const run: Record<RefusalAction, () => void> = {
-      get_pro: () => navigate(paths.pricing()), request_more: () => { void askForMore(); }, post_private: () => onPostPrivate?.(), my_listings: () => navigate(paths.account('listings')),
+      get_pro: () => navigate(paths.pricing()), request_more: () => { void askNow('listings'); }, post_private: () => onPostPrivate?.(), my_listings: () => navigate(paths.account('listings')),
     };
     showWarning(title, message, actions.map((action, index) => (
       { label: t(`myPlan:actions.${action}`, LABELS[action]), onClick: run[action], variant: index === 0 ? 'primary' as const : 'secondary' as const }
     )));
-  }, [askForMore, onPostPrivate, showWarning, t, textOf]);
+  }, [askNow, onPostPrivate, showWarning, t, textOf]);
 
   /** True when there is no place: the reason is shown. When the plan cannot be read, the server decides. */
   const refuseBefore = useCallback(async (role: PostingRole): Promise<boolean> => {

@@ -38,7 +38,7 @@ import {
 import { propertyLogger } from '../utils/logger';
 import { invalidateCache } from '../middleware/cache';
 import { refreshAccount } from '../modules/agencies';
-import { refusalError, reserveStatus } from '../modules/billing';
+import { planNumbers, refusalError, reserveStatus } from '../modules/billing';
 import { isDraftListingKey } from '../services/media/mediaKeys';
 import { endPassedRental, listingNumberProblems, makeAvailable, mayView, PRICE, recountListings, type Viewer } from '../modules/properties';
 import { getObjectIdParam, getParam } from '../utils/validateParams';
@@ -276,7 +276,7 @@ export const createProperty = async (
     // Buyers without a plan cannot create listings. Buyer Pro may have a few online.
     if (user.role === 'buyer' && user.subscription.tier === 'free') {
       res.status(403).json({
-        message: 'Buyers cannot create property listings. Upgrade to Buyer Pro to post up to 3 listings.',
+        message: `Buyers cannot create property listings. Upgrade to Buyer Pro to post up to ${(await planNumbers()).buyer.listings} listings.`,
         code: 'BUYER_CANNOT_CREATE_LISTING',
         availableRoles: user.availableRoles,
       });

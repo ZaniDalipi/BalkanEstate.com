@@ -61,14 +61,15 @@ describe('AI listing creator failures', () => {
         expect(showWarning).toHaveBeenCalledWith('newListing:errors.aiTemporarilyUnavailable', 'newListing:errors.continueManualEntry');
     });
 
-    it('says how many AI photos are left when the monthly limit is reached', async () => {
+    it('says how many AI photos are left when the monthly limit is reached, and offers to ask for more', async () => {
         await generateAndFail(429, { limit: 90, remaining: 4 });
-        expect(showWarning).toHaveBeenCalledWith('newListing:errors.aiLimitReached', 'newListing:errors.aiPhotosLeft newListing:errors.continueManualEntry');
+        expect(showWarning).toHaveBeenCalledWith('newListing:errors.aiLimitReached', 'newListing:errors.aiPhotosLeft newListing:errors.continueManualEntry',
+            [expect.objectContaining({ label: 'usage:requestMore' }), expect.objectContaining({ label: 'common:close' })]);
     });
 
     it('gives no number when the 429 has none', async () => {
         await generateAndFail(429);
-        expect(showWarning).toHaveBeenCalledWith('newListing:errors.aiLimitReached', 'newListing:errors.continueManualEntry');
+        expect(showWarning).toHaveBeenCalledWith('newListing:errors.aiLimitReached', 'newListing:errors.continueManualEntry', undefined);
     });
 
     it('still gives the reason for other failures', async () => {

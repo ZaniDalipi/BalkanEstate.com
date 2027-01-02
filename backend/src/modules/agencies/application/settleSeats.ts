@@ -3,7 +3,7 @@ import { tellAccount } from '../../../infrastructure/realtime/rooms';
 import Agency, { type IAgency } from '../../../models/Agency';
 import User from '../../../models/User';
 import { memberRecord } from '../../agencyAccess';
-import { agencyPlanRuns, heldPlans, syncAccountPlan } from '../../billing';
+import { agencyPlanRuns, heldPlans, planNumbers, syncAccountPlan } from '../../billing';
 import { standingOf, type Standing } from '../domain/memberStanding';
 import { messages } from '../domain/messages';
 import { codeOf, codesWithoutSeat, LEAVE_NOTICE_DAYS } from '../domain/seats';
@@ -51,8 +51,8 @@ const stopCodesWithoutSeat = async (agencyId: unknown, seats: number): Promise<v
 const giveSeat = async (agency: IAgency, member: Member, seats: number, now: Date): Promise<boolean> => {
   await ensureRecord(agency._id, member.userId);
   if (!(await takeSeat(agency._id, member.userId, seats, now))) return false;
-  const name = await nameOf(member.userId);
-  await Promise.all([tell(member.userId, messages.seatTaken(agency)), tell(agency.ownerId, messages.ownerSeatTaken(agency, name))]);
+  const [name, { free, pro }] = await Promise.all([nameOf(member.userId), planNumbers()]);
+  await Promise.all([tell(member.userId, messages.seatTaken(agency, { free: free.listings, pro: pro.privateListings })), tell(agency.ownerId, messages.ownerSeatTaken(agency, name))]);
   tellAccount(member.userId, { type: 'plan-changed' });
   return true;
 };

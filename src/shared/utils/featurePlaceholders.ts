@@ -33,6 +33,9 @@ export interface ProductValues {
 
   // Other limits
   savedSearchesLimit?: number;
+  roomStyleLimit?: number;
+  /** Private listings a month for a member of an agency */
+  privateListings?: number;
   maxActiveSubscriptions?: number;
 
   // Residences
@@ -59,6 +62,8 @@ export const availablePlaceholders = [
   { key: '{aiInsightsLimit}', label: 'AI Insights', description: 'AI insights per month (-1 = unlimited)', example: '50' },
   { key: '{imageDescriptionLimit}', label: 'Image Descriptions', description: 'Auto image descriptions per month', example: '20' },
   { key: '{savedSearchesLimit}', label: 'Saved Searches', description: 'Saved searches limit (-1 = unlimited)', example: '10' },
+  { key: '{roomStyleLimit}', label: 'Room Styles', description: 'AI room styles per month (-1 = unlimited)', example: '50' },
+  { key: '{privateListings}', label: 'Private Listings', description: 'Private listings per month for a member of an agency', example: '30' },
   { key: '{price}', label: 'Price', description: 'Product price', example: '29' },
   { key: '{durationDays}', label: 'Duration Days', description: 'Subscription duration in days', example: '30' },
   { key: '{durationMonths}', label: 'Duration Months', description: 'Duration in whole months (from the days)', example: '12' },
@@ -106,6 +111,8 @@ export function replacePlaceholders(feature: string, product: ProductValues): st
   result = result.replace(/\{aiInsightsLimit\}/g, formatValue(product.aiInsightsLimit));
   result = result.replace(/\{imageDescriptionLimit\}/g, formatValue(product.imageDescriptionLimit));
   result = result.replace(/\{savedSearchesLimit\}/g, formatValue(product.savedSearchesLimit));
+  result = result.replace(/\{roomStyleLimit\}/g, formatValue(product.roomStyleLimit));
+  result = result.replace(/\{privateListings\}/g, formatValue(product.privateListings));
   result = result.replace(/\{maxActiveSubscriptions\}/g, formatValue(product.maxActiveSubscriptions));
   result = result.replace(/\{price\}/g, formatValue(product.price));
   result = result.replace(/\{durationDays\}/g, formatValue(product.durationDays));
@@ -163,6 +170,8 @@ const featurePatterns: Array<{ pattern: RegExp; key: string; extractValues?: (ma
   { pattern: /^(\d[\d,]*|Unlimited)\s*listings?\s*per\s*year,\s*shared\s*by\s*the\s*team\s*\(expandable\)$/i, key: 'teamListingsPerYear', extractValues: (m) => ({ count: m[1] }) },
   { pattern: /^(\d+)\s*private\s*listings?\s*per\s*month$/i, key: 'privateListingsPerMonth', extractValues: (m) => ({ count: m[1] }) },
 
+  { pattern: /^(\d[\d,]*)\s*active\s*listings?$/i, key: 'activeListings', extractValues: (m) => ({ count: m[1] }) },
+
   // Analytics & Dashboard
   { pattern: /^Advanced analytics dashboard$/i, key: 'advancedAnalyticsDashboard' },
   { pattern: /^Basic analytics$/i, key: 'basicAnalytics' },
@@ -189,7 +198,7 @@ const featurePatterns: Array<{ pattern: RegExp; key: string; extractValues?: (ma
     key: 'promotedCouponsAdvanced',
     extractValues: (m) => ({ count: m[1], premium: m[2], highlighted: m[3], featured: m[4] })
   },
-  { pattern: /^(\d+)\s*promo\s*coupons?\/month$/i, key: 'promoCouponsPerMonth', extractValues: (m) => ({ count: m[1] }) },
+  { pattern: /^(\d+)\s*promo(?:tion)?\s*coupons?\/month$/i, key: 'promoCouponsPerMonth', extractValues: (m) => ({ count: m[1] }) },
 
   // AI features
   { pattern: /^Unlimited AI messages? per month$/i, key: 'unlimitedAiMessages' },
@@ -216,6 +225,7 @@ const featurePatterns: Array<{ pattern: RegExp; key: string; extractValues?: (ma
 
   // Team members
   { pattern: /^Unlimited team members$/i, key: 'unlimitedTeamMembers' },
+  { pattern: /^(\d+) team members? included$/i, key: 'teamMembersIncluded', extractValues: (m) => ({ count: m[1] }) },
   { pattern: /^Up to (\d+) team members$/i, key: 'limitedTeamMembers', extractValues: (m) => ({ count: m[1] }) },
 
   // Other features
@@ -231,7 +241,34 @@ const featurePatterns: Array<{ pattern: RegExp; key: string; extractValues?: (ma
   { pattern: /^(\d+)\s*AI messages$/i, key: 'aiMessages', extractValues: (m) => ({ count: m[1] }) },
   { pattern: /^(\d+)\s*Generate Insights$/i, key: 'generateInsights', extractValues: (m) => ({ count: m[1] }) },
   { pattern: /^(\d+)\s*Auto labeling images when creating new listing$/i, key: 'autoLabelingImages', extractValues: (m) => ({ count: m[1] }) },
+
+  // The other lines of the plans we sell
+  { pattern: /^Instant email & SMS notifications$/i, key: 'instantEmailSms' },
+  { pattern: /^Price drop notifications$/i, key: 'priceDropNotifications' },
+  { pattern: /^Investment calculator$/i, key: 'investmentCalculator' },
+  { pattern: /^Mortgage pre-qualification$/i, key: 'mortgagePrequalification' },
+  { pattern: /^Ad-free browsing$/i, key: 'adFreeBrowsing' },
+  { pattern: /^Photo gallery \(up to 10 images\)$/i, key: 'photoGallery' },
+  { pattern: /^Advanced analytics & insights$/i, key: 'advancedAnalyticsInsights' },
+  { pattern: /^Lead management dashboard$/i, key: 'leadManagementDashboard' },
+  { pattern: /^All Pro Monthly features$/i, key: 'allProMonthlyFeatures' },
+  { pattern: /^Save vs monthly billing$/i, key: 'saveVsMonthly' },
+  { pattern: /^Agent registration codes$/i, key: 'agentRegistrationCodes' },
+  { pattern: /^Team dashboard & analytics$/i, key: 'teamDashboardAnalytics' },
+  { pattern: /^Full analytics$/i, key: 'fullAnalytics' },
+  { pattern: /^Agency team support$/i, key: 'agencyTeamSupport' },
+  { pattern: /^Basic property details$/i, key: 'basicPropertyDetails' },
+  { pattern: /^(\d+) free new-build projects? per year$/i, key: 'freeProjectsPerYear', extractValues: (m) => ({ count: m[1] }) },
 ];
+
+const COUPON_KEYS: Record<string, string> = { highlighted: 'couponHighlighted', premium: 'couponPremium', premier: 'couponPremium', featured: 'couponFeatured' };
+
+/** "2 highlighted", inside the brackets of a coupon line. */
+const translateCoupons = (part: string, t: any): string => {
+  const [count, word] = part.split(' ');
+  const key = COUPON_KEYS[word?.toLowerCase()];
+  return key ? `${count} ${t(`pricing:featureTranslations.${key}`, { defaultValue: word })}` : part;
+};
 
 /**
  * Translate a feature string to the current language
@@ -240,6 +277,8 @@ const featurePatterns: Array<{ pattern: RegExp; key: string; extractValues?: (ma
  * @returns Translated feature string, or original if no translation found
  */
 export function translateFeature(feature: string, t: any): string {
+  const breakdown = feature.match(/^(\d+ promo(?:tion)? coupons?\/month) \((.+)\)$/i);
+  if (breakdown) return `${translateFeature(breakdown[1], t)} (${breakdown[2].split(' + ').map((part) => translateCoupons(part, t)).join(' + ')})`;
   // Try to match against known patterns
   for (const { pattern, key, extractValues } of featurePatterns) {
     const match = feature.match(pattern);

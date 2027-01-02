@@ -20,10 +20,11 @@ const account = (tier: string, agent = false, more: object = {}): User => ({
 }) as unknown as User;
 
 const onRoleSelect = vi.fn();
+const onSwitchRole = vi.fn();
 const show = (user: User, plan: MyPlan | Error, selected = UserRole.PRIVATE_SELLER) => {
   apiRequest.mockImplementation(async () => { if (plan instanceof Error) throw plan; return { data: plan }; });
   const client = createTestQueryClient();
-  return render(<QueryClientProvider client={client}><RoleSelector currentUser={user} selectedRole={selected} onRoleSelect={onRoleSelect} /></QueryClientProvider>);
+  return render(<QueryClientProvider client={client}><RoleSelector currentUser={user} selectedRole={selected} onRoleSelect={onRoleSelect} onSwitchRole={onSwitchRole} /></QueryClientProvider>);
 };
 const card = (name: string) => screen.getByText(name, { selector: 'h4' }).closest('button') as HTMLButtonElement;
 
@@ -48,7 +49,10 @@ describe('RoleSelector', () => {
     const buyer = (tier: string) => ({ ...account(tier), role: 'buyer' }) as User;
     const { unmount } = show(buyer('free'), planWith({ own: own('online', 3, 0), agency: null }));
     expect(screen.getByRole('alert')).toHaveTextContent('Buyers cannot create property listings');
-    expect(screen.getByRole('button', { name: 'Switch Role' })).toBeEnabled();
+    fireEvent.click(screen.getByRole('button', { name: 'Switch Role' }));
+    expect(onSwitchRole).toHaveBeenCalledOnce();
+    // It is inside the listing form, which must not be sent by it
+    expect(screen.getByRole('button', { name: 'Switch Role' })).toHaveAttribute('type', 'button');
     expect(screen.queryByText('Private Seller', { selector: 'h4' })).toBeNull();
     unmount();
     show(buyer('buyer'), planWith({ own: own('online', 3, 0), agency: null }));

@@ -537,10 +537,7 @@
       "whatsIncluded": "Što je Uključeno",
       "features": {
         "listings": "Godišnji oglasi, zajednički za tim",
-        "teamMembers": "5 članova tima uključeno",
-        "promotions": "5 promotivnih kupona/mjesec",
         "branding": "Stranica brendiranja agencije",
-        "ai": "Neograničena AI upotreba za sve agente",
         "accountManager": "Posvećeni upravitelj računa",
         "analytics": "Kontrolna ploča analitike tima"
       }
@@ -557,7 +554,7 @@
       },
       "generateCoupons": {
         "title": "Generirajte Kupone",
-        "desc": "Kreirajte do 5 kodova kupona za pozivanje agenata u svoj tim"
+        "desc": "Kreirajte do {{seats}} kodova kupona za pozivanje agenata u svoj tim"
       },
       "growTogether": {
         "title": "Rastite Zajedno",
@@ -585,12 +582,10 @@
       "planType": "Pro Pretplata",
       "price": "€25",
       "period": "/mjesec",
-      "yearlyNote": "ili €200/godišnje (uštedite 33%)",
+      "yearlyNote": "ili €{{price}}/godišnje (uštedite {{percent}}%)",
       "features": {
         "listings": "Mjesečna kvota oglasa",
-        "promotions": "3 promotivna kupona/mjesec",
         "profile": "Osobni profil agenta",
-        "ai": "Neograničeni AI razgovor",
         "analytics": "Napredna kontrolna ploča analitike",
         "support": "Prioritetna podrška"
       }
@@ -645,13 +640,12 @@
     },
     "proPlan": {
       "title": "Buyer Pro",
-      "trial": "7-DNEVNO BESPLATNO PROBNO RAZDOBLJE",
+      "trial": "{{days}}-DNEVNO BESPLATNO PROBNO RAZDOBLJE",
       "price": "€3",
       "period": "/mjesec",
       "tagline": "Budite ispred drugih kupaca s premium značajkama",
       "features": {
         "notifications": "Trenutne obavijesti putem email-a i SMS-a",
-        "savedSearches": "Neograničena spremljena pretraživanja",
         "earlyAccess": "Rani pristup novim oglasima",
         "insights": "Napredni uvidi u tržište",
         "priceDrops": "Obavijesti o padu cijena",
@@ -735,9 +729,6 @@
       "period": "/mjesec",
       "tagline": "Savršeno za privatne prodavače s nekoliko nekretnina",
       "features": {
-        "listings": "3 aktivna oglasa",
-        "searches": "3 spremljena pretraživanja",
-        "ai": "3 AI poruke u razgovoru",
         "photos": "Galerija fotografija (do 10 slika)",
         "messaging": "Izravno slanje poruka",
         "analytics": "Osnovna analitika"
@@ -748,13 +739,10 @@
       "popular": "NAJPOPULARNIJI",
       "price": "€25",
       "period": "/mjesec",
-      "yearlyNote": "ili €200/godišnje (uštedite 33%)",
+      "yearlyNote": "ili €{{price}}/godišnje (uštedite {{percent}}%)",
       "tagline": "Za ozbiljne prodavače koji žele maksimalnu izloženost",
       "features": {
         "listings": "Mjesečna kvota oglasa",
-        "promotions": "3 promotivna kupona/mjesec",
-        "ai": "Neograničeni AI razgovor",
-        "searches": "50 spremljenih pretraživanja",
         "analytics": "Napredna kontrolna ploča analitike",
         "leads": "Alati za upravljanje potencijalnim klijentima",
         "support": "Prioritetna podrška"
@@ -839,7 +827,7 @@
     },
     "q2": {
       "question": "Kako funkcioniraju kodovi kupona agencije?",
-      "answer": "Agencija ima 5 mjesta i za svako može izraditi kod kupona. Agent koji iskoristi kod pridružuje se agenciji uz besplatan agentski plan. On vrijedi dok je agent u agenciji i dok traje plan agencije."
+      "answer": "Agencija ima {{seats}} mjesta i za svako može izraditi kod kupona. Agent koji iskoristi kod pridružuje se agenciji uz besplatan agentski plan. On vrijedi dok je agent u agenciji i dok traje plan agencije."
     },
     "q3": {
       "question": "Mogu li se prebaciti iz neovisnog agenta u agenta agencije?",
@@ -851,7 +839,7 @@
     },
     "q5": {
       "question": "Kako funkcioniraju promotivni krediti?",
-      "answer": "Promotivni krediti vam omogućuju da promovirate svoje oglase kako bi se pojavljivali više u rezultatima pretraživanja. Pro korisnici dobivaju 3 kredita/mjesec, agencije dobivaju 15 za dijeljenje među svojim timom."
+      "answer": "Promotivni krediti vam omogućuju da promovirate svoje oglase kako bi se pojavljivali više u rezultatima pretraživanja. Pro korisnici dobivaju {{pro}} kredita/mjesec, agencije dobivaju {{agency}} za dijeljenje među svojim timom."
     }
   },
   "guide": {

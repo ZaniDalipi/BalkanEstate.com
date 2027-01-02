@@ -13,8 +13,9 @@ import { OwnPlanFailed, OwnPlanLoading } from './subscription/OwnPlanStates';
 import { paidValue, RefundSection } from '@/src/features/my-plan';
 import { PlanTimeLeft } from '@/src/features/subscription';
 import { UpgradeOptionsGrid, useUpgradeOptions } from './upgrade-plan-card';
-import { RoomStylerUsageCard } from '../../src/features/room-styler';
-import { replacePlaceholders, translateAndReplacePlaceholders, translateFeature, type ProductValues } from '../../src/shared/utils/featurePlaceholders';
+import WithPlanNumbers from '../../src/features/pricing/components/WithPlanNumbers';
+import { amountText } from '../../src/features/pricing/domain/planNumbers';
+import { translateAndReplacePlaceholders, translateFeature, type ProductValues } from '../../src/shared/utils/featurePlaceholders';
 import { API_URL } from '../../src/shared/api/config';
 import { apiRequest, csrfHeaders, ensureCsrfToken } from '../../src/shared/api/httpClient';
 import { tokenService } from '../../src/shared/api/tokenService';
@@ -79,6 +80,8 @@ interface ProductData {
   teamMembersLimit?: number;
   savedSearchesLimit?: number;
   aiMessagesLimit?: number;
+  roomStyleLimit?: number;
+  privateListings?: number;
   aiInsightsLimit?: number;
   imageDescriptionLimit?: number;
   durationDays?: number;
@@ -92,7 +95,7 @@ interface Plan {
   period: string;
   periodMonths: number;
   features: string[];
-  listingLimit: number;
+  listingLimit?: number;
   color: string;
   tier: number;
   badge?: string;
@@ -106,41 +109,34 @@ interface Plan {
   supportType?: 'email' | 'priority' | 'agency';
 }
 
-// Default free plan (not in products DB)
+// Until the plan is loaded: no numbers, because those are only in the database
 const FREE_PLAN: Plan = {
   id: 'free',
   name: 'Free',
   price: 0,
   period: 'forever',
   periodMonths: 0,
-  features: ['3 active listings', '3 saved searches', '3 AI messages', '3 generate insights', 'Basic property details'],
-  listingLimit: 3,
+  features: [],
   color: '#6b7280',
   tier: 0,
-  savedSearchesLimit: 3,
   promotionCouponsMonthly: 0,
-  aiMessagesLimit: 3,
   analyticsLevel: 'basic',
   supportType: 'email',
 };
 
-// Agency agent plan fallback (obtained via coupon redemption, not purchasable)
-// This is only used if the DB product fetch fails — real values come from DB
+// The plan of an agency code, until its product is loaded
 const AGENCY_AGENT_PLAN: Plan = {
   id: 'agency_agent_yearly',
   name: 'Agency Pro',
   price: 0,
   period: 'month',
   periodMonths: 1,
-  features: ['30 private listings per month', '50 saved searches', 'Unlimited AI chat', 'Full analytics', 'Agency team support'],
-  listingLimit: 30,
+  features: ['Full analytics', 'Agency team support'],
   color: '#0d9488',
   tier: 2,
   badge: 'Agency Member',
   badgeColor: 'emerald',
-  savedSearchesLimit: 50,
   promotionCouponsMonthly: 'shared',
-  aiMessagesLimit: 'unlimited',
   analyticsLevel: 'full',
   supportType: 'agency',
 };
@@ -318,16 +314,16 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
       periodMonths: PERIOD_TO_MONTHS[product.billingPeriod] || 1,
       features: product.features,
       // Use actual DB values for all limits
-      listingLimit: product.listingsLimit ?? FREE_PLAN.listingLimit,
+      listingLimit: product.listingsLimit,
       color: PLAN_COLORS[product.productId] || (tier >= 3 ? '#ea580c' : tier >= 1 ? '#0252CD' : '#6b7280'),
       tier: tier,
       badge: product.badge,
       badgeColor: product.badgeColor,
       highlighted: product.highlighted,
       // Use actual DB values - (-1 means unlimited)
-      savedSearchesLimit: savedSearches === -1 ? 'unlimited' : (savedSearches ?? 3),
+      savedSearchesLimit: savedSearches === -1 ? 'unlimited' : savedSearches,
       promotionCouponsMonthly: promoCoupons ?? 0,
-      aiMessagesLimit: aiMessages === -1 ? 'unlimited' : (aiMessages ?? 3),
+      aiMessagesLimit: aiMessages === -1 ? 'unlimited' : aiMessages,
       // These are tier-based features (not stored in DB)
       analyticsLevel: isEnterprise ? 'full' : isPro ? 'advanced' : 'basic',
       supportType: isEnterprise ? 'priority' : isPro ? 'priority' : 'email',
@@ -342,6 +338,7 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
     };
     products.forEach(product => {
       plansMap[product.productId] = productToPlan(product);
+      if (product.productId === 'free_tier') plansMap.free = { ...productToPlan(product), id: 'free', period: 'forever', periodMonths: 0, tier: 0 };
     });
     return plansMap;
   }, [products, productToPlan]);
@@ -659,6 +656,9 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
       aiMessagesLimit: product.aiMessagesLimit,
       aiInsightsLimit: product.aiInsightsLimit,
       imageDescriptionLimit: product.imageDescriptionLimit,
+      roomStyleLimit: product.roomStyleLimit,
+      privateListings: product.privateListings,
+      billingPeriod: product.billingPeriod,
       price: product.price,
       durationDays: product.durationDays,
     };
@@ -1028,6 +1028,9 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
     (subscription?.status === 'canceled' && subscriptionDetails?.isExpired) ||
     (subscription?.status === 'expired');
 
+  // Unknown until the plan is loaded; -1 and 'unlimited' are the same
+  const savedSearchesLimit = currentProduct?.savedSearchesLimit ?? subscriptionDetails?.currentPlan.savedSearchesLimit;
+
   if (showNoSubscription && !isCancelledButActive) {
     // Build benefit list from DB product data based on user role
     const isBuyerRole = user?.role === 'buyer';
@@ -1036,13 +1039,13 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
       : products.find(p => p.productId === 'seller_pro_yearly') || products.find(p => p.productId === 'pro_yearly') || products.find(p => p.targetRole === 'seller' && p.billingPeriod === 'yearly');
     const rawBenefits: string[] = featuredProduct?.features?.slice(0, 4) ?? (
       isBuyerRole
-        ? ['Instant Property Alerts', 'Unlimited Saved Searches', 'Early Access to Listings', 'Advanced Market Insights']
-        : ['3 Promo Coupons/Month', 'Unlimited AI Chat', '30 insights per month', '50 saved searches']
+        ? ['Instant Property Alerts', 'Early Access to Listings', 'Advanced Market Insights']
+        : ['Advanced analytics dashboard', 'Priority support']
     );
     // Replace {listingsLimit} and other placeholders with actual product values
     const noBenefits = featuredProduct
-      ? rawBenefits.map(b => replacePlaceholders(b, featuredProduct as ProductValues))
-      : rawBenefits;
+      ? rawBenefits.map(b => translateAndReplacePlaceholders(b, featuredProduct as ProductValues, t))
+      : rawBenefits.map(b => translateFeature(b, t));
 
     return (
       <div className="max-w-2xl mx-auto">
@@ -1200,9 +1203,6 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
         </div>
       </div>
 
-      {/* AI Room Styler usage */}
-      <RoomStylerUsageCard enabled={!!user} />
-
       {/* What's Included in Your Plan - Prominent Feature Breakdown */}
       <div className="bg-white rounded-xl border border-neutral-200 p-6 shadow-sm">
         <h3 className="text-lg font-bold text-neutral-800 mb-4 flex items-center gap-2">
@@ -1211,19 +1211,19 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* Saved Searches - from DB product */}
-          <div className="flex items-start gap-3 p-3 bg-purple-50 rounded-lg">
+          {savedSearchesLimit !== undefined && <div className="flex items-start gap-3 p-3 bg-purple-50 rounded-lg">
             <SoftIcon name="search" className="w-9 h-9 flex-shrink-0" />
             <div>
               <p className="font-semibold text-neutral-800">
-                {(currentProduct?.savedSearchesLimit ?? subscriptionDetails.currentPlan.savedSearchesLimit) === -1 || subscriptionDetails.currentPlan.savedSearchesLimit === 'unlimited'
+                {savedSearchesLimit === -1 || savedSearchesLimit === 'unlimited'
                   ? t('management.unlimitedSavedSearches', 'Unlimited Saved Searches')
-                  : t('management.savedSearchesCount', { count: currentProduct?.savedSearchesLimit ?? subscriptionDetails.currentPlan.savedSearchesLimit ?? 3, defaultValue: '{{count}} Saved Searches' })}
+                  : t('management.savedSearchesCount', { count: savedSearchesLimit, defaultValue: '{{count}} Saved Searches' })}
               </p>
               <p className="text-sm text-neutral-500">
                 {t('management.whatsIncluded.savedSearchesDesc')}
               </p>
             </div>
-          </div>
+          </div>}
 
           {/* Promotion Coupons - from DB product */}
           {(() => {
@@ -1317,7 +1317,7 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
             <div className="flex items-center justify-between">
               <div>
                 <p className="font-semibold text-neutral-800">{t('management.whatsIncluded.wantMoreFeatures')}</p>
-                <p className="text-sm text-neutral-600">{t('management.whatsIncluded.upgradeToProDesc')}</p>
+                <p className="text-sm text-neutral-600"><WithPlanNumbers>{({ pro }) => t('management.whatsIncluded.upgradeToProDesc', { listings: amountText(pro.listings), defaultValue: 'Upgrade to Pro for {{listings}} listings, promotions, and more!' })}</WithPlanNumbers></p>
               </div>
               <a
                 href="/subscribe"
@@ -1854,7 +1854,7 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
                   </li>
                   <li className="flex items-start gap-2">
                     <XCircleIcon className="w-4 h-4 text-yellow-600 mt-0.5 flex-shrink-0" />
-                    <span>{t('management.cancelModal.revertToFree', "After expiration, you'll revert to the free plan (3 listings max)")}</span>
+                    <span><WithPlanNumbers>{({ free }) => t('management.cancelModal.revertToFree', { listings: amountText(free.listings), defaultValue: "After expiration, you'll revert to the free plan ({{listings}} listings max)" })}</WithPlanNumbers></span>
                   </li>
                 </ul>
                 <div className="mt-3 pt-3 border-t border-yellow-200">
@@ -1879,7 +1879,7 @@ const SubscriptionManagement: React.FC<SubscriptionManagementProps> = ({ userId 
                     </li>
                     <li className="flex items-start gap-2">
                       <XCircleIcon className="w-4 h-4 text-red-500 mt-0.5 flex-shrink-0" />
-                      <span>{t('management.cancelModal.revertToFreePaid', "After that, you'll revert to the free plan (3 listings max)")}</span>
+                      <span><WithPlanNumbers>{({ free }) => t('management.cancelModal.revertToFreePaid', { listings: amountText(free.listings), defaultValue: "After that, you'll revert to the free plan ({{listings}} listings max)" })}</WithPlanNumbers></span>
                     </li>
                   </ul>
                 </div>

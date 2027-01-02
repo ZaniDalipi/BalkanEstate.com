@@ -42,6 +42,7 @@ const RULES: Readonly<Record<string, Rule>> = {
   subscriptions: BILLING,
   payments: BILLING,
   invoices: BILLING,
+  'limit-requests': BILLING,
   'featured-subscriptions': BILLING,
   'discount-codes': PROMOTIONS,
   'ad-banners': PROMOTIONS,

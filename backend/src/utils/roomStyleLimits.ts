@@ -1,6 +1,5 @@
-import { FREE_TIER_LIMITS } from '../config/subscriptionConstants';
 import { readQuota } from './monthlyQuota';
-import { resolvePlanLimit } from './planLimits';
+import { hasMoreThanFree, resolvePlanLimit } from './planLimits';
 
 export interface RoomStyleUsageStats {
   used: number;
@@ -19,6 +18,6 @@ export const getRoomStyleUsageStats = async (user: any): Promise<RoomStyleUsageS
     limit,
     remaining: limit === -1 ? -1 : Math.max(0, limit - used),
     resetDate,
-    isPremium: limit === -1 || limit > FREE_TIER_LIMITS.ROOM_STYLES,
+    isPremium: await hasMoreThanFree(user, 'ROOM_STYLES'),
   };
 };

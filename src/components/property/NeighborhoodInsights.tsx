@@ -3,6 +3,8 @@
 
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import WithPlanNumbers from '@/src/features/pricing/components/WithPlanNumbers';
+import { amountText } from '@/src/features/pricing/domain/planNumbers';
 import i18n from 'i18next';
 import { useAppContext } from '../../../context/AppContext';
 import { StarIcon } from '../../../constants';
@@ -10,6 +12,9 @@ import { parseMarkdown } from '../../utils/markdown';
 import { createSanitizedMarkup } from '../../shared/utils/sanitize';
 import { validateCoordinates } from '../../shared/utils/validation';
 import { apiRequest } from '../../shared/api';
+import { LimitNotice } from '@/src/features/usage';
+import { usageKeys } from '@/src/shared/query/queryKeys';
+import { useQueryClient } from '@tanstack/react-query';
 import { SoftIcon } from '@/src/shared/illustrations';
 
 // Map language codes to full language names for AI prompt
@@ -50,7 +55,7 @@ interface NeighborhoodInsightsProps {
  *
  * Features:
  * - Requires authentication
- * - Usage limits (3/month free, 20/month premium)
+ * - Monthly amount from the plan; when it is used up, when new ones start and how to get more
  * - Powered by AI
  */
 export const NeighborhoodInsights: React.FC<NeighborhoodInsightsProps> = ({
@@ -71,6 +76,8 @@ export const NeighborhoodInsights: React.FC<NeighborhoodInsightsProps> = ({
     limit: number;
     remaining: number;
   } | null>(null);
+  const [usedUp, setUsedUp] = useState<{ allowed: number; renewsAt: string | null; proHelps: boolean } | null>(null);
+  const queryClient = useQueryClient();
 
   const fetchInsights = async () => {
     // Check authentication
@@ -97,6 +104,7 @@ export const NeighborhoodInsights: React.FC<NeighborhoodInsightsProps> = ({
     setIsRequested(true);
     setLoading(true);
     setError(null);
+    setUsedUp(null);
 
     try {
       // Get current language for AI response
@@ -113,10 +121,10 @@ export const NeighborhoodInsights: React.FC<NeighborhoodInsightsProps> = ({
       setUsage(data.usage);
     } catch (err: any) {
       if (err.statusCode === 429) {
-        setError(t('neighborhood.limitReached', 'You have reached your AI limit. Please try again later.'));
-        // Only the plan's monthly limit comes with numbers; "too many requests" has none to show.
-        const { used, limit } = err.details ?? {};
-        setUsage(typeof limit === 'number' ? { used: used ?? limit, limit, remaining: 0 } : null);
+        // Only the plan's monthly limit comes with numbers; the other 429 is "too many requests at once".
+        const { limit, resetDate, isSubscribed } = err.details ?? {};
+        if (typeof limit === 'number') setUsedUp({ allowed: limit, renewsAt: resetDate ?? null, proHelps: !isSubscribed });
+        else setError(t('neighborhood.tooManyRequests', 'Too many requests at once. Wait a minute, then try again.'));
       } else if (err.statusCode === 503) {
         setError(t('neighborhood.serviceUnavailable', 'AI service is temporarily unavailable. Please try again later.'));
       } else if (err instanceof Error) {
@@ -126,6 +134,7 @@ export const NeighborhoodInsights: React.FC<NeighborhoodInsightsProps> = ({
       }
     } finally {
       setLoading(false);
+      void queryClient.invalidateQueries({ queryKey: usageKeys.mine() });
     }
   };
 
@@ -146,7 +155,7 @@ export const NeighborhoodInsights: React.FC<NeighborhoodInsightsProps> = ({
           </p>
           {!isAuthenticated && (
             <p className="text-xs sm:text-sm text-amber-600 mb-4 font-semibold">
-              <SoftIcon name="lock" className="inline-block w-4 h-4 mr-1 align-[-3px]" />{t('neighborhood.loginRequired')}
+              <SoftIcon name="lock" className="inline-block w-4 h-4 mr-1 align-[-3px]" /><WithPlanNumbers>{({ free, pro }) => t('neighborhood.loginRequired', { free: amountText(free.aiInsights), pro: amountText(pro.aiInsights) })}</WithPlanNumbers>
             </p>
           )}
           <button
@@ -171,19 +180,16 @@ export const NeighborhoodInsights: React.FC<NeighborhoodInsightsProps> = ({
       );
     }
 
+    if (usedUp) return <LimitNotice name="ai_insights" {...usedUp} />;
+
     if (error) {
       return (
-        <div className="p-4 bg-red-50 text-red-700 rounded-lg border border-red-200">
+        <div role="alert" className="p-4 bg-red-50 text-red-700 rounded-lg border border-red-200">
           <p className="text-center">
             <strong>{error}</strong>
           </p>
-          {usage && usage.limit !== -1 && (
-            <p className="text-sm text-center mt-2">
-              {t('neighborhood.usageInfo', { used: usage.used, limit: usage.limit })}
-            </p>
-          )}
           <div className="text-center">
-            <button onClick={fetchInsights} className="mt-3 text-sm font-semibold underline">
+            <button onClick={fetchInsights} className="mt-1 min-h-[44px] px-4 text-sm font-semibold underline">
               {t('neighborhood.tryAgain')}
             </button>
           </div>
@@ -205,11 +211,6 @@ export const NeighborhoodInsights: React.FC<NeighborhoodInsightsProps> = ({
                   ? t('neighborhood.unlimitedInsights', 'Unlimited insights available with your plan')
                   : t('neighborhood.remainingInfo', { remaining: usage.remaining, limit: usage.limit })
                 }
-                {usage.remaining === 0 && usage.limit !== -1 && !state.currentUser?.isSubscribed && (
-                  <span className="block mt-1 text-xs">
-                    {t('neighborhood.upgradePrompt')}
-                  </span>
-                )}
               </p>
             </div>
           )}

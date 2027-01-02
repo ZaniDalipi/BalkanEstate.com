@@ -18,11 +18,10 @@ import {
   type LocationContext,
 } from '../modules/ai';
 import User from '../models/User';
-import { FREE_TIER_LIMITS } from '../config/subscriptionConstants';
 import { isPropertyType, PROPERTY_TYPES_LABEL } from '../config/propertyTypes';
 import { getRoomStyle } from '../data/roomStyles';
 import { withMonthlyQuota } from '../utils/monthlyQuota';
-import { resolvePlanLimit } from '../utils/planLimits';
+import { freeLimit, resolvePlanLimit } from '../utils/planLimits';
 import { getRoomStyleUsageStats } from '../utils/roomStyleLimits';
 import { isCloudflareImagesConfigured, usesCloudflareImages } from '../services/roomStyler/cloudflareImages';
 import { fetchFeedPhoto, photoOwnerFromBody } from '../services/roomStyler/feedPhotoSource';
@@ -251,7 +250,7 @@ export const restyleRoom = async (req: Request, res: Response): Promise<void> =>
     // account status (agency/pro/buyer via embedded subscription, Subscription
     // doc, proSubscription, or the isSubscribed flag) — not just `isSubscribed`,
     // so paying/agency users are never wrongly capped at the free tier.
-    let resolvedLimit: number = FREE_TIER_LIMITS.ROOM_STYLES;
+    let resolvedLimit: number = await freeLimit('ROOM_STYLES');
     const refuseAtLimit = (used: number, resetDate: Date): void => {
       res.status(429).json({
         message: `Room styler limit reached. You have used all ${resolvedLimit} restyles for this month.`,

@@ -419,8 +419,8 @@
       "title": "Dosegnut limit AI poruka",
       "message": "Iskoristili ste svih {{limit}} besplatnih AI poruka ovog mjeseca.",
       "resetsOn": "Vaše besplatne poruke se obnavljaju {{date}}.",
-      "upgradeToSellerPro": "Nadogradite na Prodavač Pro za neograničene AI poruke:",
-      "upgradeToBuyerPro": "Nadogradite na Kupac Pro za neograničene AI poruke:",
+      "upgradeToSellerPro": "Nadogradite na Prodavač Pro:",
+      "upgradeToBuyerPro": "Nadogradite na Kupac Pro:",
       "benefit1": "Neograničene poruke AI asistenta za nekretnine",
       "sellerBenefit2": "Oglasite do 500 nekretnina godišnje",
       "sellerBenefit3": "AI opisi i uvidi o nekretninama",
@@ -429,7 +429,7 @@
       "viewSellerPlans": "Pogledajte planove za prodavače",
       "viewBuyerPlans": "Pogledajte planove za kupce",
       "freeNote": "Besplatni plan uključuje {{limit}} AI poruka mjesečno.",
-      "chatMessage": "Dosegnuli ste mjesečni limit od {{limit}} besplatnih AI poruka. Nadogradite plan za neograničen pristup."
+      "chatMessage": "Dosegnuli ste mjesečni limit od {{limit}} besplatnih AI poruka. Nadogradite plan."
     }
   },
   "energyRatings": {

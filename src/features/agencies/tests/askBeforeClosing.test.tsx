@@ -1,4 +1,6 @@
 /** The window for a join code: clicking outside, Esc, X or Cancel never throws away a typed code without asking. */
+import { QueryClientProvider } from '@tanstack/react-query';
+import { createTestQueryClient } from '@/src/tests/test-utils';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -18,7 +20,7 @@ beforeEach(() => onClose.mockClear());
 
 describe('the join code window', () => {
   const open = (onSubmit = vi.fn()) =>
-    render(<InvitationCodeModal isOpen onClose={onClose} onSubmit={onSubmit} agencyName="Adria Homes" />);
+    render(<QueryClientProvider client={createTestQueryClient()}><InvitationCodeModal isOpen onClose={onClose} onSubmit={onSubmit} agencyName="Adria Homes" /></QueryClientProvider>);
   const type = () => fireEvent.change(screen.getByRole('textbox'), { target: { value: 'AGY-ADRIAH-KIYOF5' } });
 
   it.each([

@@ -1,0 +1,44 @@
+{
+  "title": "Ce ai folosit",
+  "names": {
+    "listings": "Anunțuri",
+    "agency_listings": "Anunțurile agenției",
+    "saved_searches": "Căutări salvate",
+    "ai_messages": "Mesaje AI",
+    "ai_insights": "Analize de cartier",
+    "image_descriptions": "Descrieri foto AI",
+    "room_styles": "Stiluri de cameră AI",
+    "promotion_coupons": "Cupoane de promovare"
+  },
+  "used": "{{used}} din {{allowed}} folosite",
+  "unlimited": "Nelimitat",
+  "notIncluded": "Nu este în planul tău",
+  "shared": "Comune în {{agency}}",
+  "renews": "Altele noi pe {{date}}",
+  "getPro": "Obține Pro",
+  "requestMore": "Cere mai multe",
+  "requestMoreOf": "Cere mai multe: {{name}}",
+  "asked": "Ai cerut mai multe pe {{date}}. Echipa noastră îți va scrie.",
+  "loadFailed": "Ce ai folosit nu s-a putut încărca. Verifică conexiunea.",
+  "newOn": "Cele noi încep pe {{date}}.",
+  "helpPro": "Ai nevoie de mai multe acum? Obține Pro sau întreabă echipa noastră.",
+  "helpAsk": "Ai nevoie de mai multe până atunci? Întreabă echipa noastră.",
+  "reached": {
+    "ai_messages": "Ai folosit toate mesajele AI pentru luna aceasta ({{allowed}})",
+    "ai_insights": "Ai folosit toate analizele pentru luna aceasta ({{allowed}})",
+    "image_descriptions": "Ai folosit toate descrierile foto AI pentru luna aceasta ({{allowed}})",
+    "room_styles": "Ai folosit toate stilurile de cameră pentru luna aceasta ({{allowed}})"
+  },
+  "ask": {
+    "intro": "Echipa noastră poate adăuga mai multe în contul tău. Spune-ne ce îți trebuie.",
+    "wanted": "Câte în plus? (opțional)",
+    "wantedProblem": "Introdu un număr întreg de la 1 la 10000 sau lasă gol.",
+    "message": "Mesajul tău (opțional)",
+    "send": "Trimite cererea",
+    "sending": "Se trimite…",
+    "sentTitle": "Cererea a fost trimisă",
+    "sentText": "Echipa noastră o va analiza și îți va scrie.",
+    "failedTitle": "Cererea nu a fost trimisă",
+    "failedText": "Verifică conexiunea și încearcă din nou."
+  }
+}

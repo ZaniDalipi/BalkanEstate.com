@@ -56,7 +56,7 @@ describe('no place left for a listing', () => {
     expect(showRefused(new Error('offline'))).toBe(false);
     expect(showRefused({ code: 'YEARLY_LISTING_LIMIT_REACHED', details: { limit: 500, renewsAt: '2027-01-20T12:00:00.000Z' } })).toBe(true);
     expect(shown().text).toContain('all 500. New ones start on 20 January 2027');
-    apiRequest.mockResolvedValueOnce({});
+    apiRequest.mockResolvedValueOnce({ data: { name: 'listings', askedAt: '2027-01-02T10:00:00Z' } });
     await act(async () => { shown().actions[0].onClick(); });
     expect(alerts.showSuccess).toHaveBeenCalledWith('Request sent', expect.any(String));
   });

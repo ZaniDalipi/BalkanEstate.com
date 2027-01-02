@@ -30,6 +30,7 @@ import { FILE_LIMITS } from '@/src/shared/constants/app.constants';
 import type { OpenHouseDraft } from '@/src/features/open-houses/types';
 import type { ListingAuction } from '@/src/shared/types/property.types';
 import { auctionToForm, draftAuction, type AuctionError, type AuctionFormValues } from '@/src/features/auctions/utils/auctionDraft';
+import { useAskNow } from '@/src/features/usage/presentation/hooks/useAskNow';
 
 /**
  * Maximum images a listing can carry. The backend applies the same cap to both
@@ -217,10 +218,11 @@ export const useListingForm = (
     prefill?: ListingPrefill | null,
     initialListingType: 'sale' | 'rent' = 'sale',
 ) => {
-    const { t } = useTranslation(['newListing', 'seller', 'common', 'validation', 'modals']);
+    const { t } = useTranslation(['newListing', 'seller', 'common', 'validation', 'modals', 'usage']);
     const { state, dispatch, updateUser, createListing, updateListing } = useAppContext();
     const { currentUser, properties, isAuthenticating, isLoadingUserData } = state;
     const { showError, showWarning, showSuccess, showInfo } = useAlert();
+    const askNow = useAskNow();
     const [mode, setMode] = useState<Mode>('manual');
     const [step, setStep] = useState<Step>('init');
     const [images, setImages] = useState<ImageData[]>([]);
@@ -296,6 +298,7 @@ export const useListingForm = (
     };
 
     const [selectedRole, setSelectedRole] = useState<UserRole>(getInitialRole());
+    const [isSwitchingRole, setIsSwitchingRole] = useState(false);
     const { refuseBefore, showRefused } = useListingRefusal(currentUser?.id, useCallback(() => setSelectedRole(UserRole.PRIVATE_SELLER), []));
 
     // Upload Progress State
@@ -1019,7 +1022,11 @@ export const useListingForm = (
                 const photosLeft = typeof details?.limit === 'number'
                     ? `${t('newListing:errors.aiPhotosLeft', { remaining: details.remaining ?? 0, limit: details.limit, defaultValue: 'AI photos left this month: {{remaining}} of {{limit}}.' })} `
                     : '';
-                showWarning(t('newListing:errors.aiLimitReached', 'AI Limit Reached'), `${photosLeft}${t('newListing:errors.continueManualEntry')}`);
+                const text = `${photosLeft}${t('newListing:errors.continueManualEntry')}`;
+                showWarning(t('newListing:errors.aiLimitReached', 'AI Limit Reached'), text, photosLeft ? [
+                    { label: t('usage:requestMore', 'Request more'), onClick: () => { void askNow('image_descriptions'); }, variant: 'primary' },
+                    { label: t('common:close', 'Close'), onClick: () => {}, variant: 'secondary' },
+                ] : undefined);
             } else if (e instanceof Error && statusCode !== 503) {
                 showWarning(t('newListing:errors.aiGenerationFailed'), `${e.message}. ${t('newListing:errors.continueManualEntry')}`);
             } else {
@@ -1607,10 +1614,7 @@ export const useListingForm = (
                     [
                         {
                             label: t('seller:actions.switchRole'),
-                            onClick: () => {
-                                // User can switch roles in their account
-                                navigate(paths.account());
-                            },
+                            onClick: () => setIsSwitchingRole(true),
                             variant: 'primary',
                         },
                         {
@@ -1737,7 +1741,7 @@ export const useListingForm = (
         isGenerating,
         wantToPromote, setWantToPromote,
         pendingPropertyData,
-        selectedRole, setSelectedRole,
+        selectedRole, setSelectedRole, isSwitchingRole, setIsSwitchingRole,
         uploadProgress,
         isCompressing,
         isUploading,

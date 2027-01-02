@@ -1,0 +1,44 @@
+{
+  "title": "What you have used",
+  "names": {
+    "listings": "Listings",
+    "agency_listings": "The agency's listings",
+    "saved_searches": "Saved searches",
+    "ai_messages": "AI messages",
+    "ai_insights": "Neighborhood insights",
+    "image_descriptions": "AI photo descriptions",
+    "room_styles": "AI room styles",
+    "promotion_coupons": "Promotion coupons"
+  },
+  "used": "{{used}} of {{allowed}} used",
+  "unlimited": "Unlimited",
+  "notIncluded": "Not in your plan",
+  "shared": "Shared in {{agency}}",
+  "renews": "New ones on {{date}}",
+  "getPro": "Get Pro",
+  "requestMore": "Request more",
+  "requestMoreOf": "Request more: {{name}}",
+  "asked": "You asked for more on {{date}}. Our team will write to you.",
+  "loadFailed": "What you have used could not be loaded. Check your connection.",
+  "newOn": "New ones start on {{date}}.",
+  "helpPro": "Need more now? Get Pro, or ask our team.",
+  "helpAsk": "Need more before then? Ask our team.",
+  "reached": {
+    "ai_messages": "You've used all {{allowed}} AI messages for this month",
+    "ai_insights": "You've used all {{allowed}} insights for this month",
+    "image_descriptions": "You've used all {{allowed}} AI photo descriptions for this month",
+    "room_styles": "You've used all {{allowed}} room styles for this month"
+  },
+  "ask": {
+    "intro": "Our team can add more to your account. Tell us what you need.",
+    "wanted": "How many more? (optional)",
+    "wantedProblem": "Enter a whole number from 1 to 10000, or leave it empty.",
+    "message": "Your message (optional)",
+    "send": "Send request",
+    "sending": "Sending…",
+    "sentTitle": "Request sent",
+    "sentText": "Our team will look at it and write to you.",
+    "failedTitle": "The request was not sent",
+    "failedText": "Check your connection and try again."
+  }
+}

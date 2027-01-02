@@ -8,6 +8,7 @@
  */
 
 import { useState } from 'react';
+import { numbersToPlaceholders } from '@/src/shared/utils/syncProductNumbers';
 import {
   useProducts,
   useUpdateProduct,
@@ -94,7 +95,7 @@ export function usePricingManager() {
     if (!editingProduct || !newFeature.trim()) return;
     setEditingProduct({
       ...editingProduct,
-      features: [...(editingProduct.features || []), newFeature.trim()],
+      features: [...(editingProduct.features || []), numbersToPlaceholders(newFeature.trim(), editingProduct)],
     });
     setNewFeature('');
   };
@@ -176,14 +177,14 @@ export function usePricingManager() {
 
     const updatePayload = {
       name: editingProduct.name,
-      description: editingProduct.description || '',
+      description: numbersToPlaceholders(editingProduct.description || '', editingProduct),
       type: editingProduct.type,
       tier: editingProduct.tier || '',
       price: Number(editingProduct.price) || 0,
       currency: editingProduct.currency,
       billingPeriod: editingProduct.billingPeriod,
       durationDays: Number(editingProduct.durationDays) || 30,
-      features: editingProduct.features || [],
+      features: (editingProduct.features || []).map((feature) => numbersToPlaceholders(feature, editingProduct)),
       targetRole: editingProduct.targetRole,
       displayOrder: Number(editingProduct.displayOrder) || 0,
       badge: editingProduct.badge || '',

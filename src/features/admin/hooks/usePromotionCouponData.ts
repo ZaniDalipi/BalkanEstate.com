@@ -11,9 +11,14 @@ import { apiRequest } from '@/src/shared/api/httpClient';
 // Types
 // ============================================================================
 
+/** Who a code was made for; `gone` when the account was deleted. */
+export type CouponOwner = { kind: 'agency'; name: string; person: string } | { kind: 'agent' | 'user'; name: string; email: string } | { kind: 'gone' };
+
 export interface PromotionCoupon {
   id: string;
   code: string;
+  /** Missing for codes anybody can use. */
+  owner?: CouponOwner | null;
   description?: string;
   discountType: 'percentage' | 'fixed';
   discountValue: number;

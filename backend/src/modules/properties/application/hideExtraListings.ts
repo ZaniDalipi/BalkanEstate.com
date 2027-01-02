@@ -30,9 +30,9 @@ const hide = async (ids: readonly unknown[], now: Date): Promise<number> => {
   return modifiedCount;
 };
 
-const tellHidden = (userId: unknown, count: number): Promise<unknown> => createNotificationWithPush({
+const tellHidden = (userId: unknown, count: number, staying: number): Promise<unknown> => createNotificationWithPush({
   userId: String(userId), type: 'listings_hidden', title: count === 1 ? 'One listing is now hidden' : `${count} listings are now hidden`, icon: 'eye-off', priority: 'high',
-  message: 'Your plan ended more than 30 days ago, so 3 listings stay online. The others are not deleted: they come back as soon as you have a plan again.',
+  message: `Your plan ended more than 30 days ago, so ${staying === 1 ? 'one listing stays' : `${staying} listings stay`} online. The others are not deleted: they come back as soon as you have a plan again.`,
   data: { actionUrl: '/account/listings', actionLabel: 'See my listings', count },
 }).catch((error: unknown) => propertyLogger.error('Telling about hidden listings failed:', error instanceof Error ? error.message : error));
 
@@ -49,7 +49,7 @@ export const settleHiddenListings = async (user: Seller, now = new Date()): Prom
   const extras = extraListings(await onlineOf(user._id, rule), user.keepListings ?? [], rule.limit);
   if (extras.length === 0) return { hidden: 0, back };
   const hidden = await changed(hide(extras.map(({ _id }) => _id), now));
-  if (hidden > 0) await tellHidden(user._id, hidden);
+  if (hidden > 0) await tellHidden(user._id, hidden, rule.limit);
   return { hidden, back };
 };
 

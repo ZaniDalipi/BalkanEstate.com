@@ -36,8 +36,8 @@ export const refusalFrom = (error: unknown): ListingRefusal | null => {
 };
 
 const ACTIONS: Record<RefusalCode, readonly RefusalAction[]> = {
-  FREE_LISTING_LIMIT_REACHED: ['get_pro', 'my_listings'],
-  MONTHLY_LISTING_LIMIT_REACHED: ['get_pro', 'my_listings'],
+  FREE_LISTING_LIMIT_REACHED: ['get_pro', 'request_more', 'my_listings'],
+  MONTHLY_LISTING_LIMIT_REACHED: ['get_pro', 'request_more', 'my_listings'],
   YEARLY_LISTING_LIMIT_REACHED: ['request_more', 'my_listings'],
   AGENCY_LISTING_LIMIT_REACHED: ['post_private', 'my_listings'],
   AGENCY_PLAN_ENDED: ['post_private', 'my_listings'],

@@ -466,7 +466,7 @@
     "reviewDetails": "Review Agency Details",
     "createAgency": "Create My Agency",
     "created": "Your agency \"{{name}}\" has been created.",
-    "codesEmailed": "We emailed you the 5 codes for your agents.",
+    "codesEmailed": "We emailed you the codes for your agents.",
     "codes": "The codes for your agents: {{codes}}.",
     "codesInDashboard": "The codes for your agents are in the agency dashboard."
   },
@@ -514,11 +514,11 @@
       "phone": "Phone",
       "license": "License",
       "enterprisePlanActive": "✓ Enterprise Plan Active",
-      "n5AgentRegistrationCodesWill": "• 5 agent registration codes will be emailed to you",
       "monthlyListingPromotionCouponsIncluded": "• Monthly listing promotion coupons included",
       "n7DayFeaturedAgencyTrial": "• 7-day featured agency trial starts immediately",
       "plan": "Plan",
-      "coupon": "Coupon ("
+      "coupon": "Coupon (",
+      "agentCodesWillBeEmailed": "• {{codes}} agent registration codes will be emailed to you"
     },
     "createAgencyPage": {
       "facebookComYourpage": "facebook.com/yourpage",

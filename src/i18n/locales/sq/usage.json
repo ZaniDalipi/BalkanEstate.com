@@ -1,0 +1,44 @@
+{
+  "title": "Çfarë keni përdorur",
+  "names": {
+    "listings": "Shpalljet",
+    "agency_listings": "Shpalljet e agjencisë",
+    "saved_searches": "Kërkime të ruajtura",
+    "ai_messages": "Mesazhe AI",
+    "ai_insights": "Analiza të lagjes",
+    "image_descriptions": "Përshkrime fotosh me AI",
+    "room_styles": "Stile dhomash me AI",
+    "promotion_coupons": "Kuponë promovimi"
+  },
+  "used": "{{used}} nga {{allowed}} të përdorura",
+  "unlimited": "Pa kufi",
+  "notIncluded": "Jo në planin tuaj",
+  "shared": "Të përbashkëta në {{agency}}",
+  "renews": "Të reja më {{date}}",
+  "getPro": "Merrni Pro",
+  "requestMore": "Kërkoni më shumë",
+  "requestMoreOf": "Kërkoni më shumë: {{name}}",
+  "asked": "Kërkuat më shumë më {{date}}. Ekipi ynë do t'ju shkruajë.",
+  "loadFailed": "Nuk u ngarkua çfarë keni përdorur. Kontrolloni lidhjen.",
+  "newOn": "Të rejat fillojnë më {{date}}.",
+  "helpPro": "Ju duhen më shumë tani? Merrni Pro ose pyesni ekipin tonë.",
+  "helpAsk": "Ju duhen më shumë përpara? Pyesni ekipin tonë.",
+  "reached": {
+    "ai_messages": "Keni përdorur të gjitha {{allowed}} mesazhet AI për këtë muaj",
+    "ai_insights": "Keni përdorur të gjitha {{allowed}} analizat për këtë muaj",
+    "image_descriptions": "Keni përdorur të gjitha {{allowed}} përshkrimet e fotove me AI për këtë muaj",
+    "room_styles": "Keni përdorur të gjitha {{allowed}} stilet e dhomave për këtë muaj"
+  },
+  "ask": {
+    "intro": "Ekipi ynë mund të shtojë më shumë në llogarinë tuaj. Na tregoni çfarë ju duhet.",
+    "wanted": "Sa më shumë? (opsionale)",
+    "wantedProblem": "Shkruani një numër të plotë nga 1 deri në 10000, ose lëreni bosh.",
+    "message": "Mesazhi juaj (opsional)",
+    "send": "Dërgo kërkesën",
+    "sending": "Duke dërguar…",
+    "sentTitle": "Kërkesa u dërgua",
+    "sentText": "Ekipi ynë do ta shohë dhe do t'ju shkruajë.",
+    "failedTitle": "Kërkesa nuk u dërgua",
+    "failedText": "Kontrolloni lidhjen dhe provoni përsëri."
+  }
+}

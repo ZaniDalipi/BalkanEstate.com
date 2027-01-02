@@ -11,6 +11,9 @@ export interface Product {
   currency: string;
   billingPeriod?: string;
   trialPeriodDays?: number;
+  listingsLimit?: number;
+  teamMembersLimit?: number;
+  promotionCoupons?: number;
   features: string[];
   targetRole: 'buyer' | 'seller' | 'agent' | 'all';
   displayOrder: number;

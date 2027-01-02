@@ -147,7 +147,7 @@
     "formatHintInvitation": "Format: AGY-XXXXXX-XXXXXX",
     "formatHintCoupon": "Format: IND-XXXXXXXX",
     "invitationCodeInfo": "Kod pozivnice vam omogućava da zatražite pridruživanje agenciji. Administrator će razmotriti vaš zahtjev.",
-    "couponCodeInfo": "Kupon za agenta vam odmah daje agentski plan: 30 privatnih oglasa mjesečno, a za agenciju objavljujete iz njenih zajedničkih oglasa.",
+    "couponCodeInfo": "Kupon za agenta vam odmah daje agentski plan: {{listings}} privatnih oglasa mjesečno, a za agenciju objavljujete iz njenih zajedničkih oglasa.",
     "submitRequest": "Pošalji zahtjev",
     "redeemCoupon": "Iskoristi kupon",
     "proRequiredForInvite": "Kodovi pozivnice zahtijevaju Pro pretplatu. Koristite kod kupona dobijen od agencije da se pridružite i dobijete Pro automatski.",

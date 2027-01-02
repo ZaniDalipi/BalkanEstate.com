@@ -51,16 +51,6 @@
       "short": "Plani i agjencisë suaj ka mbaruar, prandaj askush nuk mund të publikojë për të tani."
     }
   },
-  "request": {
-    "intro": "Ekipi ynë mund të shtojë më shumë shpallje për këtë vit. Na tregoni sa ju duhen.",
-    "message": "Mesazhi juaj (opsional)",
-    "send": "Dërgo kërkesën",
-    "sending": "Duke dërguar…",
-    "sentTitle": "Kërkesa u dërgua",
-    "sentText": "Ekipi ynë do ta shohë dhe do t'ju shkruajë.",
-    "failedTitle": "Kërkesa nuk u dërgua",
-    "failedText": "Kontrolloni lidhjen dhe provoni përsëri."
-  },
   "membership": {
     "label": "Agjencia juaj",
     "daysLeft": "Ditë të mbetura: {{days}}",

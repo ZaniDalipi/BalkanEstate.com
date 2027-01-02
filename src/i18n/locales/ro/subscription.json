@@ -111,7 +111,6 @@
     "features": {
       "prioritySupport": "Suport Prioritar",
       "advancedAnalytics": "Analize Avansate",
-      "listings25": "30 Anunțuri",
       "premiumPlacement": "Poziționare Premium"
     },
     "cancelModal": {
@@ -124,11 +123,11 @@
       "trialContinues": "Perioada de probă gratuită continuă până pe {{date}}",
       "keepPremium": "Până atunci vei păstra toate funcțiile premium",
       "noChargeAfter": "Nu vei fi taxat după încheierea perioadei de probă",
-      "revertToFree": "După expirare vei reveni la planul gratuit (max. 3 anunțuri)",
+      "revertToFree": "După expirare vei reveni la planul gratuit (max. {{listings}} anunțuri)",
       "nothingToRefund": "Nu ai plătit nimic pentru acest plan, deci nu există rambursare. Se încheie de la sine și nu vei fi taxat.",
       "keepAccessUntil": "Vei avea acces până pe {{date}}",
       "listingsActive": "Anunțurile tale vor rămâne active în această perioadă",
-      "revertToFreePaid": "După aceea vei reveni la planul gratuit (max. 3 anunțuri)",
+      "revertToFreePaid": "După aceea vei reveni la planul gratuit (max. {{listings}} anunțuri)",
       "cancellingAction": "Se anulează...",
       "yesCancel": "Da, anulează",
       "keepSub": "Păstrează abonamentul"
@@ -157,7 +156,7 @@
       "verifiedBadgeDesc": "Arată cumpărătorilor că ești un vânzător de încredere",
       "noBadgeDesc": "Treci la un plan superior pentru insigna Pro",
       "wantMoreFeatures": "Vrei mai multe funcții?",
-      "upgradeToProDesc": "Treci la Pro pentru 30 de anunțuri, promovări și altele!"
+      "upgradeToProDesc": "Treci la Pro pentru {{listings}} de anunțuri, promovări și altele!"
     },
     "validation": {
       "confirmCancel": "Sigur vrei să îți anulezi abonamentul?",
@@ -403,15 +402,6 @@
     "perWeek": "pe săptămână",
     "perMonth": "pe lună",
     "perYear": "pe an"
-  },
-  "noSubscription": {
-    "title": "Îmbunătățește-ți anunțurile",
-    "subtitle": "Publică mai multe anunțuri, crește vizibilitatea și dezvoltă-ți afacerea",
-    "benefit1": "Mai multe anunțuri în fiecare lună",
-    "benefit2": "3 cupoane promoționale/lună",
-    "benefit3": "Chat AI nelimitat",
-    "benefit4": "30 analize/lună",
-    "viewPlans": "Vezi planurile și prețurile"
   },
   "errors": {
     "loadingPlans": "Încărcarea planurilor a eșuat",

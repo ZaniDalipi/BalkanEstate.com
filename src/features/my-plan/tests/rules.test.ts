@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { codeErrorFrom, readAgentCode } from '../domain/agentCode';
 import { listingsToChooseFrom, toggleKept } from '../domain/keepListings';
 import { actionsFor, refusalFor, refusalFrom } from '../domain/listingRefusal';
-import { canAskForMore, isNearlyUsedUp, sideOf } from '../domain/plan';
+import { isNearlyUsedUp, sideOf } from '../domain/plan';
 import { needsPro, proOffers } from '../domain/proOffer';
 import { member, own, planWith, RENEWS, shared } from './plans';
 
@@ -17,10 +17,7 @@ describe('which listings a post counts for', () => {
     expect(sideOf(alone('month', 30, 0), 'agent').of).toBe('own');
   });
 
-  it('only lets a year be raised, and warns from 80%', () => {
-    expect(canAskForMore(sideOf(alone('year', 500, 0), 'agent'))).toBe(true);
-    expect(canAskForMore(sideOf(alone('month', 30, 30), 'agent'))).toBe(false);
-    expect(canAskForMore(sideOf(inAgency(0, false), 'agent'))).toBe(false);
+  it('warns from 80%', () => {
     expect([399, 400].map((used) => isNearlyUsedUp(sideOf(alone('year', 500, used), 'agent')))).toEqual([false, true]);
   });
 });

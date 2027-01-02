@@ -4,4 +4,3 @@
  */
 
 // Components
-export { default as NoSubscriptionView } from './NoSubscriptionView';

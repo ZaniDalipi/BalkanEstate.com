@@ -501,7 +501,7 @@
     "reviewDetails": "Verifică detaliile agenției",
     "createAgency": "Creează-mi agenția",
     "created": "Agenția dvs. „{{name}}” a fost creată.",
-    "codesEmailed": "V-am trimis pe e-mail cele 5 coduri pentru agenții dvs.",
+    "codesEmailed": "V-am trimis pe e-mail codurile pentru agenții dvs.",
     "codes": "Codurile pentru agenții dvs.: {{codes}}.",
     "codesInDashboard": "Codurile pentru agenții dvs. sunt în panoul agenției."
   },
@@ -548,11 +548,11 @@
       "phone": "Telefon",
       "license": "Licență",
       "enterprisePlanActive": "✓ Planul Enterprise este activ",
-      "n5AgentRegistrationCodesWill": "• 5 coduri de înregistrare pentru agenți îți vor fi trimise pe email",
       "monthlyListingPromotionCouponsIncluded": "• Cupoane lunare de promovare a anunțurilor incluse",
       "n7DayFeaturedAgencyTrial": "• Perioada de probă de 7 zile ca agenție recomandată începe imediat",
       "plan": "Plan",
-      "coupon": "Cupon ("
+      "coupon": "Cupon (",
+      "agentCodesWillBeEmailed": "• {{codes}} coduri de înregistrare pentru agenți îți vor fi trimise pe email"
     },
     "createAgencyPage": {
       "n900Am500": "9:00 - 17:00"

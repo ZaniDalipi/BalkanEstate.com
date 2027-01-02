@@ -11,6 +11,7 @@ import { useAppContext } from '../../context/AppContext';
 import MyListings from './MyListings';
 import SubscriptionManagement from './SubscriptionManagement';
 import { MyPlanSection, PlanCodeForm } from '@/src/features/my-plan';
+import { UsageSection } from '@/src/features/usage';
 import ProfileStatistics from './ProfileStatistics';
 import MyPromotions from './MyPromotions';
 import MyMeasurements from './MyMeasurements';
@@ -2309,6 +2310,7 @@ const MyAccountPage: React.FC = () => {
                     <>
                         <PlanCodeForm />
                         <MyPlanSection userId={state.currentUser!.id} />
+                        <UsageSection />
                         <SubscriptionManagement userId={state.currentUser!.id} />
                     </>
                  );

@@ -537,10 +537,7 @@
       "whatsIncluded": "Ce este Inclus",
       "features": {
         "listings": "Anunțuri anuale, comune pentru echipă",
-        "teamMembers": "5 membri ai echipei incluși",
-        "promotions": "5 cupoane de promovare/lună",
         "branding": "Pagină de branding pentru agenție",
-        "ai": "Utilizare AI nelimitată pentru toți agenții",
         "accountManager": "Manager de cont dedicat",
         "analytics": "Tablou de bord analitice echipă"
       }
@@ -557,7 +554,7 @@
       },
       "generateCoupons": {
         "title": "Generează Cupoane",
-        "desc": "Creează până la 5 coduri de cupon pentru a invita agenți în echipa ta"
+        "desc": "Creează până la {{seats}} coduri de cupon pentru a invita agenți în echipa ta"
       },
       "growTogether": {
         "title": "Crește Împreună",
@@ -585,12 +582,10 @@
       "planType": "Abonament Pro",
       "price": "€25",
       "period": "/lună",
-      "yearlyNote": "sau €200/an (economisești 33%)",
+      "yearlyNote": "sau €{{price}}/an (economisești {{percent}}%)",
       "features": {
         "listings": "Cotă lunară de anunțuri",
-        "promotions": "3 cupoane de promovare/lună",
         "profile": "Profil personal de agent",
-        "ai": "Chat AI nelimitat",
         "analytics": "Tablou de bord analitice avansate",
         "support": "Suport prioritar"
       }
@@ -645,13 +640,12 @@
     },
     "proPlan": {
       "title": "Cumpărător Pro",
-      "trial": "PROBĂ GRATUITĂ 7 ZILE",
+      "trial": "PROBĂ GRATUITĂ {{days}} ZILE",
       "price": "€3",
       "period": "/lună",
       "tagline": "Fii înaintea altor cumpărători cu funcții premium",
       "features": {
         "notifications": "Notificări instant prin email și SMS",
-        "savedSearches": "Căutări salvate nelimitate",
         "earlyAccess": "Acces anticipat la anunțuri noi",
         "insights": "Informații avansate despre piață",
         "priceDrops": "Notificări reduceri de preț",
@@ -735,9 +729,6 @@
       "period": "/lună",
       "tagline": "Perfect pentru vânzători privați cu doar câteva proprietăți",
       "features": {
-        "listings": "3 anunțuri active",
-        "searches": "3 căutări salvate",
-        "ai": "3 mesaje chat AI",
         "photos": "Galerie foto (până la 10 imagini)",
         "messaging": "Mesagerie directă",
         "analytics": "Analize de bază"
@@ -748,13 +739,10 @@
       "popular": "CEL MAI POPULAR",
       "price": "€25",
       "period": "/lună",
-      "yearlyNote": "sau €200/an (economisești 33%)",
+      "yearlyNote": "sau €{{price}}/an (economisești {{percent}}%)",
       "tagline": "Pentru vânzători serioși care vor expunere maximă",
       "features": {
         "listings": "Cotă lunară de anunțuri",
-        "promotions": "3 cupoane de promovare/lună",
-        "ai": "Chat AI nelimitat",
-        "searches": "50 de căutări salvate",
         "analytics": "Tablou de bord analitice avansate",
         "leads": "Instrumente de gestionare a clienților potențiali",
         "support": "Suport prioritar"
@@ -839,7 +827,7 @@
     },
     "q2": {
       "question": "Cum funcționează codurile de cupon pentru agenții?",
-      "answer": "O agenție are 5 locuri și poate crea un cod de cupon pentru fiecare. Agentul care folosește un cod intră în agenție cu un plan de agent gratuit. Acesta este valabil cât timp agentul este în agenție și planul agenției este activ."
+      "answer": "O agenție are {{seats}} locuri și poate crea un cod de cupon pentru fiecare. Agentul care folosește un cod intră în agenție cu un plan de agent gratuit. Acesta este valabil cât timp agentul este în agenție și planul agenției este activ."
     },
     "q3": {
       "question": "Pot trece de la agent independent la agent de agenție?",
@@ -851,7 +839,7 @@
     },
     "q5": {
       "question": "Cum funcționează creditele de promovare?",
-      "answer": "Creditele de promovare îți permit să crești vizibilitatea anunțurilor pentru a apărea mai sus în rezultatele de căutare. Utilizatorii Pro primesc 3 credite/lună, agențiile primesc 15 pentru a împărți între echipa lor."
+      "answer": "Creditele de promovare îți permit să crești vizibilitatea anunțurilor pentru a apărea mai sus în rezultatele de căutare. Utilizatorii Pro primesc {{pro}} credite/lună, agențiile primesc {{agency}} pentru a împărți între echipa lor."
     }
   },
   "guide": {

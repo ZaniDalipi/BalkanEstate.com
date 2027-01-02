@@ -41,6 +41,7 @@ export interface Product {
   aiMessagesLimit?: number;
   aiInsightsLimit?: number;
   imageDescriptionLimit?: number;
+  roomStyleLimit?: number;
   // Other
   maxActiveSubscriptions?: number;
 }
@@ -126,9 +127,9 @@ export function useProducts() {
   return useQuery({
     queryKey: ['products'],
     queryFn: fetchProducts,
-    staleTime: 5 * 60 * 1000, // 5 minutes — products rarely change mid-session
+    staleTime: 30 * 1000, // staff can change a plan at any time
     gcTime: 10 * 60 * 1000,
-    refetchOnWindowFocus: false,
+    refetchOnWindowFocus: true,
     refetchOnReconnect: true,
     retry: 3,
   });
