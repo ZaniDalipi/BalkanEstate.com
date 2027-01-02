@@ -215,8 +215,12 @@ export const changePassword = async (
 };
 
 /** Changing the email signs the user out everywhere until the new address is verified. */
-export const changeEmail = async (newEmail: string): Promise<{ message: string; requiresVerification: boolean }> => {
-  const body = await encryptSensitiveFields({ newEmail }, ['newEmail']);
+/** `password`: the account's current one; accounts that sign in with Google or Apple have none. */
+export const changeEmail = async (newEmail: string, password?: string): Promise<{ message: string; requiresVerification: boolean }> => {
+  const body = await encryptSensitiveFields(
+    { newEmail, ...(password ? { password } : {}) },
+    password ? ['newEmail', 'password'] : ['newEmail'],
+  );
   const response = await apiRequest<{ message: string; requiresVerification: boolean }>('/auth/change-email', {
     method: 'POST',
     requiresAuth: true,

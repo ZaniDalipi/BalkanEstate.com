@@ -4,11 +4,13 @@ import AgencyJoinRequest from '../infrastructure/models/AgencyJoinRequest';
 import Agency from '../infrastructure/models/Agency';
 import { User, IUser } from '../../users/models';
 import Agent from '../infrastructure/models/Agent';
-import { getSocketInstance } from '../../../infrastructure/realtime/socketInstance';
 import { agencyLogger } from '../../../infrastructure/logging/logger';
-import { getObjectIdParam } from '../../../shared/utils/validateParams';
 import { syncAgentAttributesToAgency } from '../application/agencyAttributeSyncService';
 import { createNotificationWithPush, sendAgentJoinedAgencyEmail, sendAgencyNewMemberEmail } from '../../notifications';
+import { tellAccount, tellAgencyManagers, tellAgencyVisitors } from '../../../infrastructure/realtime/rooms';
+import { getObjectIdParam, isValidObjectId } from '../../../shared/utils/validateParams';
+import { answerAppError } from '../../../shared/http/coded';
+import { agencyByInvitationCode, readInvitationCode } from '../application/invitationCode';
 
 // Create a join request
 export const createJoinRequest = async (req: Request, res: Response): Promise<void> => {
@@ -50,7 +52,7 @@ export const createJoinRequest = async (req: Request, res: Response): Promise<vo
     }
 
     // Check if agency exists
-    const agency = await Agency.findById(agencyId);
+    const agency = isValidObjectId(agencyId) ? await Agency.findById(agencyId) : null;
     if (!agency) {
       res.status(404).json({ message: 'Agency not found' });
       return;
@@ -58,7 +60,7 @@ export const createJoinRequest = async (req: Request, res: Response): Promise<vo
 
     // If invitation code is provided, validate it
     if (invitationCode) {
-      if (agency.invitationCode !== invitationCode) {
+      if (agency.invitationCode?.toUpperCase() !== (await readInvitationCode(invitationCode, agentId))) {
         res.status(400).json({ message: 'Invalid invitation code' });
         return;
       }
@@ -92,26 +94,23 @@ export const createJoinRequest = async (req: Request, res: Response): Promise<vo
     await joinRequest.save();
 
     // Emit socket event to notify agency owner/admins in real-time
-    const io = getSocketInstance();
-    if (io) {
-      io.emit(`agency-update-${String(agencyId)}`, {
-        type: 'join-request-new',
-        agencyId: String(agencyId),
-        joinRequest: {
-          _id: String(joinRequest._id),
-          agentId: String(agentId),
-          requesterName: user.name,
-          requesterEmail: user.email,
-          message,
-          status: 'pending',
-          requestedAt: joinRequest.requestedAt,
-        },
-      });
-    }
+    tellAgencyManagers(agency, {
+      type: 'join-request-new',
+      agencyId: String(agencyId),
+      joinRequest: {
+        _id: String(joinRequest._id),
+        agentId: String(agentId),
+        requesterName: user.name,
+        requesterEmail: user.email,
+        message,
+        status: 'pending',
+        requestedAt: joinRequest.requestedAt,
+      },
+    });
 
     // Create notification for agency owner
     try {
-      const codeInfo = invitationCode ? ` with invitation code: ${invitationCode}` : '';
+      const codeInfo = invitationCode ? ' with an invitation code' : '';
       await createNotificationWithPush({
         userId: agency.ownerId,
         type: 'agency_join_request',
@@ -138,6 +137,7 @@ export const createJoinRequest = async (req: Request, res: Response): Promise<vo
       joinRequest,
     });
   } catch (error) {
+    if (answerAppError(error, res)) return;
     agencyLogger.error('Error creating join request:', error);
     res.status(500).json({ message: 'Server error' });
   }
@@ -318,34 +318,30 @@ export const approveJoinRequest = async (req: Request, res: Response): Promise<v
     );
 
     // Emit socket event to notify the agent in real-time
-    const io = getSocketInstance();
-    if (io) {
-      // Notify the agent who joined
-      io.emit(`user-update-${String(joinRequest.agentId)}`, {
-        type: 'agency-joined',
-        message: `You have been accepted to ${agency.name}!`,
-        user: {
-          id: String(agent._id),
-          agencyId: String(agent.agencyId),
-          agencyName: agent.agencyName,
-        },
-        agency: {
-          id: String(agency._id),
-          name: agency.name,
-          logo: agency.logo,
-          city: agency.city,
-          country: agency.country,
-        },
-      });
+    // Notify the agent who joined
+    tellAccount(joinRequest.agentId, {
+      type: 'agency-joined',
+      message: `You have been accepted to ${agency.name}!`,
+      user: {
+        id: String(agent._id),
+        agencyId: String(agent.agencyId),
+        agencyName: agent.agencyName,
+      },
+      agency: {
+        id: String(agency._id),
+        name: agency.name,
+        logo: agency.logo,
+        city: agency.city,
+        country: agency.country,
+      },
+    });
 
-      // Notify all viewers of the agency page that the member list has changed
-      io.emit(`agency-update-${String(agency._id)}`, {
-        type: 'member-added',
-        agencyId: String(agency._id),
-        agentId: String(agent._id),
-        agentName: agent.name,
-      });
-    }
+    // Notify all viewers of the agency page that the member list has changed
+    tellAgencyVisitors(agency._id, {
+      type: 'member-added',
+      agentId: String(agent._id),
+      agentName: agent.name,
+    });
 
     // Send email notifications (non-blocking)
     try {
@@ -518,7 +514,7 @@ export const joinByInvitationCode = async (req: Request, res: Response): Promise
     }
 
     // Find agency by invitation code (case-insensitive)
-    const agency = await Agency.findOne({ invitationCode: invitationCode.toUpperCase() });
+    const agency = await agencyByInvitationCode(invitationCode, agentId);
     if (!agency) {
       res.status(404).json({ message: 'Invalid invitation code' });
       return;
@@ -552,22 +548,19 @@ export const joinByInvitationCode = async (req: Request, res: Response): Promise
     await joinRequest.save();
 
     // Emit socket event to notify agency owner
-    const io = getSocketInstance();
-    if (io) {
-      io.emit(`agency-update-${String(agency._id)}`, {
-        type: 'join-request-new',
-        agencyId: String(agency._id),
-        joinRequest: {
-          _id: String(joinRequest._id),
-          agentId: String(agentId),
-          requesterName: user.name,
-          requesterEmail: user.email,
-          message,
-          status: 'pending',
-          requestedAt: joinRequest.requestedAt,
-        },
-      });
-    }
+    tellAgencyManagers(agency, {
+      type: 'join-request-new',
+      agencyId: String(agency._id),
+      joinRequest: {
+        _id: String(joinRequest._id),
+        agentId: String(agentId),
+        requesterName: user.name,
+        requesterEmail: user.email,
+        message,
+        status: 'pending',
+        requestedAt: joinRequest.requestedAt,
+      },
+    });
 
     // Create notification for agency owner
     try {
@@ -575,7 +568,7 @@ export const joinByInvitationCode = async (req: Request, res: Response): Promise
         userId: agency.ownerId,
         type: 'agency_join_request',
         title: 'New Join Request',
-        message: `${user.name} has requested to join ${agency.name} with invitation code: ${invitationCode}`,
+        message: `${user.name} has requested to join ${agency.name} with an invitation code`,
         priority: 'high',
         data: {
           agencyId: String(agency._id),
@@ -604,6 +597,7 @@ export const joinByInvitationCode = async (req: Request, res: Response): Promise
       },
     });
   } catch (error) {
+    if (answerAppError(error, res)) return;
     agencyLogger.error('Error joining by invitation code:', error);
     res.status(500).json({ message: 'Server error' });
   }

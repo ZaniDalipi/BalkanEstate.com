@@ -6,6 +6,7 @@ import { User } from '../../users/models';
 import { Inquiry } from '../../messaging/models';
 import { agencyLogger } from '../../../infrastructure/logging/logger';
 import { formatResponseTime } from './agencyDashboardShared';
+import { ownWork } from './dashboardScope';
 
 // @desc    Get agency analytics (views, inquiries, conversions over time)
 // @route   GET /api/agency-dashboard/:agencyId/analytics
@@ -15,10 +16,9 @@ export const getAnalytics = async (
   res: Response
 ): Promise<void> => {
   try {
-    const agency = req.agency as IAgency;
     const { period = '30d' } = req.query;
 
-    const agentUserIds = agency.agents.map((id) => new mongoose.Types.ObjectId(String(id)));
+    const agentUserIds = ownWork(req).map((id) => new mongoose.Types.ObjectId(id));
 
     // Calculate date range based on period
     const now = new Date();
@@ -248,7 +248,7 @@ export const exportAnalytics = async (
     const agency = req.agency as IAgency;
     const { period = '30d' } = req.query;
 
-    const agentUserIds = agency.agents.map((id) => new mongoose.Types.ObjectId(String(id)));
+    const agentUserIds = ownWork(req).map((id) => new mongoose.Types.ObjectId(id));
 
     const now = new Date();
     let startDate: Date;
@@ -291,7 +291,7 @@ export const exportAnalytics = async (
 
     // Per-agent summary
     const agentSummary = await Promise.all(
-      agency.agents.map(async (agentUserId) => {
+      ownWork(req).map(async (agentUserId) => {
         const agentObjId = new mongoose.Types.ObjectId(String(agentUserId));
         const agent = await User.findById(agentObjId).select('name email').lean();
 

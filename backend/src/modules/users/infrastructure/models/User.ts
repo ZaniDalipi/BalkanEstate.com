@@ -134,10 +134,16 @@ export interface IUser extends Document {
   lastFailedLogin?: Date;
   lastSuccessfulLogin?: Date;
   passwordChangedAt?: Date;
+  /** Raised to end every session at once: tokens carry the value they were made with. */
+  sessionVersion?: number;
+  /** When the password was last asked again and confirmed; see requireRecentPassword. */
+  passwordConfirmedAt?: Date;
+  usedRefreshTokens?: Array<{ token: string; family: string; usedAt: Date }>;
 
   // Refresh Token Management
   refreshTokens?: Array<{
     token: string;
+    family?: string;
     createdAt: Date;
     expiresAt: Date;
     deviceInfo?: string;
@@ -600,12 +606,27 @@ const UserSchema: Schema = new Schema(
     passwordChangedAt: {
       type: Date,
     },
+    passwordConfirmedAt: {
+      type: Date,
+    },
+    sessionVersion: {
+      type: Number,
+      default: 0,
+    },
+    // Hashes of refresh tokens that were already exchanged. Seeing one again
+    // later means that it was copied.
+    usedRefreshTokens: {
+      type: [{ _id: false, token: String, family: String, usedAt: Date }],
+      select: false,
+      default: undefined,
+    },
     // Refresh Token Management
     refreshTokens: [{
       token: {
         type: String,
         required: true,
       },
+      family: String,
       createdAt: {
         type: Date,
         default: Date.now,
@@ -1025,6 +1046,10 @@ const UserSchema: Schema = new Schema(
         delete ret.__v;
         delete ret.password;
         delete ret.refreshTokens;
+        delete ret.usedRefreshTokens;
+        delete ret.sessionVersion;
+        delete ret.passwordConfirmedAt;
+        delete ret.unsubscribeToken;
         delete ret.resetPasswordToken;
         delete ret.resetPasswordExpires;
         delete ret.emailVerificationToken;

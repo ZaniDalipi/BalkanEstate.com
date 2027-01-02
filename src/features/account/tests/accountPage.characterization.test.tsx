@@ -471,9 +471,11 @@ describe('profile tab', () => {
     renderAt(BUYER, 'profile');
     fireEvent.change(screen.getByLabelText('profile.email'), { target: { value: 'new@example.test' } });
     expect(screen.getByText('profile.emailChangeWarning')).toBeInTheDocument();
+    // Since main's security phase 2: an account with a password confirms it first
+    fireEvent.change(screen.getByLabelText('security.enterPasswordToConfirm'), { target: { value: 'Current-Passw0rd!' } });
     save();
     await waitFor(() => expect(requests('POST', '/auth/change-email')).toHaveLength(1));
-    expect(lastBody('POST', '/auth/change-email')).toEqual({ newEmail: 'new@example.test' });
+    expect(lastBody('POST', '/auth/change-email')).toEqual({ newEmail: 'new@example.test', password: 'Current-Passw0rd!' });
     await waitFor(() => expect(h.logout).toHaveBeenCalled());
     expect(h.updateUser).not.toHaveBeenCalled();
   });
@@ -482,10 +484,20 @@ describe('profile tab', () => {
     h.confirm.mockResolvedValueOnce(false);
     renderAt(BUYER, 'profile');
     fireEvent.change(screen.getByLabelText('profile.email'), { target: { value: 'new@example.test' } });
+    fireEvent.change(screen.getByLabelText('security.enterPasswordToConfirm'), { target: { value: 'Current-Passw0rd!' } });
     save();
     await waitFor(() => expect(h.confirm).toHaveBeenCalled());
     expect(requests('POST', '/auth/change-email')).toHaveLength(0);
     expect(h.updateUser).not.toHaveBeenCalled();
+  });
+
+  it('asks for the password before changing the email of an account that has one', async () => {
+    renderAt(BUYER, 'profile');
+    fireEvent.change(screen.getByLabelText('profile.email'), { target: { value: 'new@example.test' } });
+    save();
+    expect(await screen.findByRole('alert')).toHaveTextContent('security.enterPasswordToConfirm');
+    expect(h.confirm).not.toHaveBeenCalled();
+    expect(requests('POST', '/auth/change-email')).toHaveLength(0);
   });
 
   describe('role', () => {

@@ -4,21 +4,23 @@ import { User } from '../../users/models';
 import { Agent, Agency } from '../../agencies/models';
 import { validatePassword, passwordContainsUserInfo } from '../domain/passwordValidator';
 import { sendVerificationEmail } from '../application/emailVerificationService';
-import { generateTokenPair } from '../application/refreshTokenService';
 import { activityLogger } from '../../../infrastructure/audit/activityLogger';
 import { notifyAdmins } from '../../notifications';
 import { authLogger } from '../../../infrastructure/logging/logger';
 import { generateSecureAgentId } from '../../../shared/utils/secureRandom';
 import { setRefreshTokenCookie } from './cookieUtils';
 import { FREE_TIER_LIMITS } from '../../billing';
-import { buildSafeUserResponse } from './userResponse';
+import { signedInUser } from './signedInUser';
+import { readSignup } from '../domain/accountFields';
+import { deviceOf, startSession } from '../application/sessions';
+import { answerAppError } from '../../../shared/http/coded';
 
 // @desc    Register new user
 // @route   POST /api/auth/signup
 // @access  Public
 export const signup = async (req: Request, res: Response): Promise<void> => {
   try {
-    const { email, password, confirmPassword, name, phone, role, licenseNumber, agencyInvitationCode, languages } = req.body;
+    const { password, confirmPassword, role } = req.body ?? {};
 
     // ============================================
     // STEP 0: Enforce allowed registration roles
@@ -31,17 +33,15 @@ export const signup = async (req: Request, res: Response): Promise<void> => {
     // STEP 1: Validate ALL inputs BEFORE any database writes
     // ============================================
 
-    // Validate required fields
-    if (!email || !password || !name) {
+    // The codes the registration form already knows
+    if (!req.body?.email || !password || !req.body?.name) {
       res.status(400).json({
         message: 'Email, password, and name are required',
         code: 'MISSING_REQUIRED_FIELDS'
       });
       return;
     }
-
-    // Validate phone number (required for all signups)
-    if (!phone || typeof phone !== 'string' || phone.trim() === '') {
+    if (typeof req.body.phone !== 'string' || req.body.phone.trim() === '') {
       res.status(400).json({
         message: 'Phone number is required',
         code: 'PHONE_REQUIRED'
@@ -49,29 +49,11 @@ export const signup = async (req: Request, res: Response): Promise<void> => {
       return;
     }
 
-    // Phone must start with + and a valid country code, followed by 6-12 digits
-    const phoneRegex = /^\+\d{1,4}\d{6,12}$/;
-    const cleanPhone = phone.replace(/[\s\-()]/g, '');
-    if (!phoneRegex.test(cleanPhone)) {
-      res.status(400).json({
-        message: 'Invalid phone number format. Must include country code (e.g., +383 44 123 456)',
-        code: 'INVALID_PHONE_FORMAT'
-      });
-      return;
-    }
-
-    // Validate email format
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
-      res.status(400).json({
-        message: 'Invalid email format',
-        code: 'INVALID_EMAIL_FORMAT'
-      });
-      return;
-    }
+    // Reads only what a new account may say about itself
+    const { email, name, phone, licenseNumber, agencyInvitationCode, languages } = readSignup(req.body);
 
     // Validate password confirmation if provided
-    if (confirmPassword && password !== confirmPassword) {
+    if (typeof password !== 'string' || (confirmPassword && password !== confirmPassword)) {
       res.status(400).json({
         message: 'Passwords do not match',
         code: 'PASSWORD_MISMATCH'
@@ -125,25 +107,6 @@ export const signup = async (req: Request, res: Response): Promise<void> => {
       // License number is optional — agents can register without one
       // and provide it later from their profile
       if (licenseNumber) {
-        // Validate license number format
-        const licenseRegex = /^[A-Z0-9-]+$/i;
-        if (!licenseRegex.test(licenseNumber)) {
-          res.status(400).json({
-            message: 'Invalid license number format. Only letters, numbers, and hyphens are allowed.',
-            code: 'INVALID_LICENSE_FORMAT'
-          });
-          return;
-        }
-
-        // Validate license number length
-        if (licenseNumber.length < 5 || licenseNumber.length > 30) {
-          res.status(400).json({
-            message: 'License number must be between 5 and 30 characters',
-            code: 'INVALID_LICENSE_LENGTH'
-          });
-          return;
-        }
-
         // Check if license number already exists in User or Agent collection
         // Use a generic error message to prevent license enumeration
         const existingUserWithLicense = await User.findOne({ licenseNumber: licenseNumber });
@@ -194,7 +157,7 @@ export const signup = async (req: Request, res: Response): Promise<void> => {
       email: email.toLowerCase(),
       password,
       name,
-      phone: cleanPhone,
+      phone,
       role: sanitizedRole,
       licenseNumber: sanitizedRole === 'agent' && licenseNumber ? licenseNumber : undefined,
       agencyName: agencyName,
@@ -224,8 +187,8 @@ export const signup = async (req: Request, res: Response): Promise<void> => {
           agencyId: agencyId || undefined,
           agentId: generatedAgentId!,
           ...(hasLicense ? { licenseNumber } : {}),
-          licenseVerified: hasLicense,
-          licenseVerificationDate: hasLicense ? new Date() : undefined,
+          // Only an admin who has seen the licence can verify it
+          licenseVerified: false,
           licenseStatus: hasLicense ? 'pending' : 'none',
           languages: agentLanguages,
           isActive: true,
@@ -294,11 +257,7 @@ export const signup = async (req: Request, res: Response): Promise<void> => {
     }
 
     // Generate token pair
-    const deviceInfo = {
-      userAgent: req.headers['user-agent'],
-      ipAddress: req.ip || req.socket.remoteAddress,
-    };
-    const tokens = await generateTokenPair(user, deviceInfo);
+    const tokens = await startSession(user, deviceOf(req));
 
     // Log successful signup
     activityLogger.logSignup(String(user._id), user.email, sanitizedRole, req);
@@ -318,13 +277,14 @@ export const signup = async (req: Request, res: Response): Promise<void> => {
       accessToken: tokens.accessToken,
       // refreshToken is set as httpOnly cookie only - never exposed in response body
       user: {
-        ...buildSafeUserResponse(user),
+        ...signedInUser(user),
         availableRoles: user.availableRoles,
         activeRole: user.activeRole,
         requiresSubscription: sanitizedRole === 'agent' && !user.isSubscribed,
       },
     });
   } catch (error: any) {
+    if (answerAppError(error, res)) return;
     authLogger.error('Signup error:', error);
 
     // Handle MongoDB duplicate key errors with generic messages

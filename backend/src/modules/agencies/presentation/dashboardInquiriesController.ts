@@ -6,6 +6,7 @@ import { Inquiry } from '../../messaging/models';
 import { getObjectIdParam } from '../../../shared/utils/validateParams';
 import { agencyLogger } from '../../../infrastructure/logging/logger';
 import { parsePagination } from './agencyDashboardShared';
+import { ownWork } from './dashboardScope';
 
 // @desc    Get inquiries for agency properties with filtering and pagination
 // @route   GET /api/agency-dashboard/:agencyId/inquiries
@@ -15,11 +16,10 @@ export const getInquiries = async (
   res: Response
 ): Promise<void> => {
   try {
-    const agency = req.agency as IAgency;
     const { page, limit, skip } = parsePagination(req.query);
     const { status, type, agentId } = req.query;
 
-    const agentUserIds = agency.agents.map((id) => new mongoose.Types.ObjectId(String(id)));
+    const agentUserIds = ownWork(req).map((id) => new mongoose.Types.ObjectId(id));
 
     const filter: any = {
       recipientId: { $in: agentUserIds },
@@ -34,10 +34,7 @@ export const getInquiries = async (
     }
 
     if (agentId && typeof agentId === 'string') {
-      const isAgencyAgent = agency.agents.some(
-        (id) => String(id) === agentId
-      );
-      if (isAgencyAgent) {
+      if (ownWork(req).includes(agentId)) {
         filter.recipientId = new mongoose.Types.ObjectId(agentId);
       }
     }

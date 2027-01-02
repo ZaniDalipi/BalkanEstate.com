@@ -4,9 +4,9 @@ import { User, IUser } from '../../users/models';
 import { Subscription, Product } from '../../billing/models';
 import { getObjectIdParam } from '../../../shared/utils/validateParams';
 import { ENTERPRISE_TIER_LIMITS } from '../../billing';
-import { getSocketInstance } from '../../../infrastructure/realtime/socketInstance';
 import { agencyLogger } from '../../../infrastructure/logging/logger';
 import { createNotificationWithPush } from '../../notifications';
+import { tellAgencyVisitors } from '../../../infrastructure/realtime/rooms';
 
 // @desc    Generate agent coupon codes (5 yearly Pro subscriptions)
 // @route   POST /api/agencies/:id/coupons/generate
@@ -417,11 +417,8 @@ export const redeemAgentCoupon = async (
 
     // Notify all viewers of the agency page so the new agent appears in real-time
     try {
-      const io = getSocketInstance();
-      if (!io) throw new Error('Socket not available');
-      io.emit(`agency-update-${String(agency._id)}`, {
+      tellAgencyVisitors(agency._id, {
         type: 'member-added',
-        agencyId: String(agency._id),
         agentId: String(user._id),
         agentName: user.name,
       });

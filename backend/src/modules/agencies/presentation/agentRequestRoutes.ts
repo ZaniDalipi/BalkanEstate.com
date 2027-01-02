@@ -1,4 +1,5 @@
 import express from 'express';
+import { requirePermission } from '../../../middleware/requirePermission';
 import {
   createAgentRequest,
   getAllAgentRequests,
@@ -6,7 +7,6 @@ import {
   updateAgentRequestStatus,
   getAgentRequestStats,
 } from './agentRequestController';
-import { checkAdminRole } from '../../../middleware/adminAuth';
 import { protect } from '../../../middleware/auth';
 
 const router = express.Router();
@@ -18,8 +18,8 @@ router.post('/', createAgentRequest);
 router.get('/agent/:agentId', protect, getAgentRequests);
 
 // Admin routes: requests hold visitors' email and phone
-router.get('/stats', protect, checkAdminRole, getAgentRequestStats);
-router.get('/', protect, checkAdminRole, getAllAgentRequests);
-router.patch('/:id/status', protect, checkAdminRole, updateAgentRequestStatus);
+router.get('/stats', protect, requirePermission('inquiries.read'), getAgentRequestStats);
+router.get('/', protect, requirePermission('inquiries.read'), getAllAgentRequests);
+router.patch('/:id/status', protect, requirePermission('inquiries.manage'), updateAgentRequestStatus);
 
 export default router;

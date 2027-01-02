@@ -26,6 +26,11 @@ export function useProfileForm(user: User, onLogout: () => void) {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const savedFlash = useSavedFlash();
+  // The address is how the account is recovered, so changing it takes the password.
+  const needsPasswordForEmail = user.hasPassword === true;
+  const [emailPassword, setEmailPasswordValue] = useState('');
+  const [emailPasswordError, setEmailPasswordError] = useState<string | null>(null);
+  const setEmailPassword = (value: string) => { setEmailPasswordValue(value); setEmailPasswordError(null); };
 
   // A new signed-in user (a save elsewhere, a role switch) refills the form.
   const [shownUser, setShownUser] = useState(user);
@@ -46,6 +51,10 @@ export function useProfileForm(user: User, onLogout: () => void) {
   }
 
   const changeEmailAndLeave = async () => {
+    if (needsPasswordForEmail && !emailPassword) {
+      setEmailPasswordError(t('security.enterPasswordToConfirm', 'Enter your password to confirm'));
+      return;
+    }
     const confirmed = await confirm({
       title: t('profile.emailChangeTitle', 'Change Email Address?'),
       message: t('profile.emailChangeConfirm', 'Changing your email to "{{email}}" will require you to verify the new address. You will be logged out and need to verify before logging back in.').replace('{{email}}', formData.email),
@@ -54,10 +63,12 @@ export function useProfileForm(user: User, onLogout: () => void) {
     if (!confirmed) return;
     setSaving(true);
     try {
-      await changeEmail(formData.email);
+      await changeEmail(formData.email, emailPassword || undefined);
       onLogout();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to change email');
+      const reason = err instanceof Error ? err.message : 'Failed to change email';
+      if (needsPasswordForEmail) setEmailPasswordError(reason);
+      else setError(reason);
       setSaving(false);
     }
   };
@@ -96,6 +107,7 @@ export function useProfileForm(user: User, onLogout: () => void) {
   return {
     formData, setFormData, agentForm, setAgentForm, saving, setSaving, error, setError,
     saved: savedFlash.saved, flash: savedFlash.flash, save,
+    needsPasswordForEmail, emailPassword, setEmailPassword, emailPasswordError,
   };
 }
 

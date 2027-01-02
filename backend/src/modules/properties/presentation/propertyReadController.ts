@@ -1,3 +1,4 @@
+import { sameId } from '../../../shared/authorization';
 import { Request, Response } from 'express';
 import mongoose from 'mongoose';
 import { escapeRegex } from '../../../shared/utils/escapeRegex';
@@ -121,7 +122,7 @@ export const getProperty = async (
         if (agency) seller.agencyLogo = agency.logo;
       }
 
-      res.json({ property: sanitizeProperty(enrichedProperty, 'detail') });
+      res.json({ property: sanitizeProperty(enrichedProperty, 'detail', { forOwner: sameId(seller?._id, (req.user as IUser | undefined)?._id) }) });
       return;
     }
 
@@ -151,7 +152,7 @@ export const getProperty = async (
     }
 
     // Sanitize: detail context keeps phone for "Call Seller" button, strips email/license
-    res.json({ property: sanitizeProperty(enrichedProperty, 'detail') });
+    res.json({ property: sanitizeProperty(enrichedProperty, 'detail', { forOwner: sameId(seller?._id, (req.user as IUser | undefined)?._id) }) });
   } catch (error: any) {
     propertyLogger.error('Get property error:', error);
     res.status(500).json({ message: 'Error fetching property' });

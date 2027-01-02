@@ -1,26 +1,28 @@
 import { Request, Response } from 'express';
 import AgentRequest from '../infrastructure/models/AgentRequest';
 import Agent from '../infrastructure/models/Agent';
-import type { IUser } from '../../users/models';
 import Agency from '../infrastructure/models/Agency';
 import { emailService } from '../../notifications';
 import { geocodeFreeformLocation, calculateDistanceKm } from '../../geo';
 import { apiLogger } from '../../../infrastructure/logging/logger';
 import { getParam, getObjectIdParam } from '../../../shared/utils/validateParams';
 import { escapeRegex } from '../../../shared/utils/escapeRegex';
+import { escapeHtml } from '../../../shared/utils/escapeHtml';
+import { answerAppError } from '../../../shared/http/coded';
+import { hasPermission, sameId } from '../../../shared/authorization';
+import { email as readEmail, integer, oneOf, optional, readFields, text } from '../../../shared/validation';
 
 const SEARCH_RADIUS_KM = 25; // 20-25 km radius for finding nearby agents
 
 // Create a new agent request
 export const createAgentRequest = async (req: Request, res: Response): Promise<void> => {
   try {
-    const { email, phone, location, propertyDescription } = req.body;
-
-    // Validate required fields (the place is matched as text, so it must be text)
-    if (!email || !phone || !location || typeof location !== 'string' || !propertyDescription) {
-       res.status(400).json({ message: 'All fields are required' });
-       return
-    }
+    const { email, phone, location, propertyDescription } = readFields(req.body, {
+      email: readEmail(),
+      phone: text({ min: 5, max: 40 }),
+      location: text({ min: 2, max: 200 }),
+      propertyDescription: text({ max: 3_000 }),
+    });
 
     // Create the request
     const agentRequest = new AgentRequest({
@@ -216,6 +218,7 @@ export const createAgentRequest = async (req: Request, res: Response): Promise<v
       },
     });
   } catch (error) {
+    if (answerAppError(error, res)) return;
     apiLogger.error('Error creating agent request:', error);
     res.status(500).json({ message: 'Server error' });
   }
@@ -233,7 +236,10 @@ function generateAgentNotificationEmail(params: {
   distance: string;
   isAgency?: boolean;
 }): string {
-  const { agentName, clientEmail, clientPhone, location, propertyDescription, distance, isAgency } = params;
+  const { isAgency } = params;
+  // Everything here was typed by a visitor or an agent.
+  const [agentName, clientEmail, clientPhone, location, propertyDescription, distance] =
+    [params.agentName, params.clientEmail, params.clientPhone, params.location, params.propertyDescription, params.distance].map(escapeHtml);
   const recipientType = isAgency ? 'Agency' : 'Agent';
 
   return `
@@ -308,12 +314,12 @@ function generateAgentNotificationEmail(params: {
 // Get all agent requests (admin only - can be added later)
 export const getAllAgentRequests = async (req: Request, res: Response): Promise<void> => {
   try {
-    const { status, page = 1, limit = 20 } = req.query;
-
-    const query: any = {};
-    if (status) {
-      query.status = status;
-    }
+    const { status, page = 1, limit = 20 } = readFields(req.query, {
+      status: optional(oneOf(['pending', 'assigned', 'contacted', 'completed', 'cancelled'])),
+      page: optional(integer({ min: 1, max: 10_000 })),
+      limit: optional(integer({ min: 1, max: 100 })),
+    });
+    const query = status ? { status } : {};
 
     const agentRequests = await AgentRequest.find(query)
       .sort({ createdAt: -1 })
@@ -333,6 +339,7 @@ export const getAllAgentRequests = async (req: Request, res: Response): Promise<
       },
     });
   } catch (error) {
+    if (answerAppError(error, res)) return;
     apiLogger.error('Error fetching agent requests:', error);
     res.status(500).json({ message: 'Server error' });
   }
@@ -344,16 +351,11 @@ export const getAgentRequests = async (req: Request, res: Response): Promise<voi
     const agentId = getParam(req, 'agentId');
 
     const agent = await Agent.findOne({ agentId });
-    if (!agent) {
+    // These carry the contact details of private people: only for the agent they were sent to, and staff.
+    const mayRead = agent && req.user && (sameId(agent.userId, req.user._id) || hasPermission(req.user.role, 'inquiries.read'));
+    if (!agent || !mayRead) {
        res.status(404).json({ message: 'Agent not found' });
         return;
-    }
-
-    // The requests hold visitors' contact details: only their agent and admins may read them
-    const user = req.user as IUser;
-    if (String(agent.userId) !== String(user._id) && !['admin', 'super_admin'].includes(user.role)) {
-      res.status(403).json({ message: 'Not authorized to view these requests' });
-      return;
     }
 
     const agentRequests = await AgentRequest.find({

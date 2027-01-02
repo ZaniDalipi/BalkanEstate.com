@@ -84,14 +84,16 @@ describe('POST /api/agent-requests', () => {
   it('turns away a place that is not text, before saving anything', async () => {
     const res = await ask(['Tirana']);
     expect(res.status).toBe(400);
-    expect(res.body.message).toBe('All fields are required');
+    // Since main's field readers: the answer names the field
+    expect(res.body.message).toBe('location must be text');
     expect(await AgentRequest.countDocuments()).toBe(0);
   });
 
   it('requires every field', async () => {
     const res = await request(app).post('/api/agent-requests').send({ email: 'ana@example.com', location: 'Tirana' });
     expect(res.status).toBe(400);
-    expect(res.body.message).toBe('All fields are required');
+    // Since main's field readers: the answer names the first missing field
+    expect(res.body.message).toBe('phone must be text');
     expect(await AgentRequest.countDocuments()).toBe(0);
   });
 });

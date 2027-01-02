@@ -5,6 +5,9 @@ import { Agent, Agency } from '../../agencies/models';
 import { authLogger } from '../../../infrastructure/logging/logger';
 import { generateSecureAgentId } from '../../../shared/utils/secureRandom';
 import { validateLicenseNumber } from '../../agencies';
+import { readRoleChange } from '../domain/accountFields';
+import { memberAgencyOf } from '../../agencies';
+import { answerAppError } from '../../../shared/http/coded';
 
 // @desc    Switch user role (with license validation for agent)
 // @route   POST /api/auth/switch-role
@@ -16,7 +19,8 @@ export const switchRole = async (req: Request, res: Response): Promise<void> => 
       return;
     }
 
-    const { role, licenseNumber, licenseCountry, agencyInvitationCode, agentId, languages, phone } = req.body;
+    const { role } = req.body ?? {};
+    const { licenseNumber, licenseCountry, agencyInvitationCode, languages, phone } = readRoleChange(req.body);
 
     // Validate role
     const validRoles = ['buyer', 'private_seller', 'agent'];
@@ -91,7 +95,14 @@ export const switchRole = async (req: Request, res: Response): Promise<void> => 
         user.agencyName = existingAgentRecord.agencyName;
         user.agentId = existingAgentRecord.agentId;
         user.licenseNumber = existingAgentRecord.licenseNumber;
-        user.agencyId = existingAgentRecord.agencyId;
+        // Back into the agency only while the agency still counts them in
+        const stillMemberOf = await memberAgencyOf(user._id);
+        if (!stillMemberOf) {
+          existingAgentRecord.agencyId = undefined;
+          existingAgentRecord.agencyName = 'Independent Agent';
+          user.agencyName = 'Independent Agent';
+        }
+        user.agencyId = stillMemberOf?._id as typeof user.agencyId;
         existingAgentRecord.isActive = true;
         await existingAgentRecord.save();
         await user.save();
@@ -173,8 +184,7 @@ export const switchRole = async (req: Request, res: Response): Promise<void> => 
         agencyName = agency.name; // Use verified agency name
       }
 
-      // Generate agent ID if not provided using secure random
-      const generatedAgentId = agentId || generateSecureAgentId();
+      const generatedAgentId = generateSecureAgentId();
 
       // Start a MongoDB session for atomic operations
       const session = await mongoose.startSession();
@@ -283,7 +293,6 @@ export const switchRole = async (req: Request, res: Response): Promise<void> => 
       user.role = role;
       await user.save();
     }
-
 
     res.json({
       message: 'Role updated successfully',
@@ -398,7 +407,8 @@ export const addRole = async (req: Request, res: Response): Promise<void> => {
       return;
     }
 
-    const { newRole, licenseNumber, licenseCountry, agencyName } = req.body;
+    const { newRole } = req.body ?? {};
+    const { licenseNumber, licenseCountry } = readRoleChange(req.body);
 
     if (!newRole) {
       res.status(400).json({ message: 'New role is required' });
@@ -447,7 +457,8 @@ export const addRole = async (req: Request, res: Response): Promise<void> => {
         user.licenseNumber = licenseNumber;
         user.licenseVerified = false; // Pending admin review
       }
-      user.agencyName = agencyName;
+      // An agency's name comes with its membership, never from the request
+      if (!user.agencyId) user.agencyName = 'Independent Agent';
     }
 
     // Add role to availableRoles
@@ -484,6 +495,7 @@ export const addRole = async (req: Request, res: Response): Promise<void> => {
       },
     });
   } catch (error: any) {
+    if (answerAppError(error, res)) return;
     authLogger.error('Add role error:', error);
     res.status(500).json({ message: 'Error adding role' });
   }

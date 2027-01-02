@@ -11,7 +11,8 @@ The admin panel's endpoints (`/api/admin/*`) are listed in one table, `administr
 their handlers live in the module that owns the data.
 
 ### administration
-The admin panel's route table and its overview, users, settings screens. Owns no collection.
+The admin panel's route table and its overview, users, settings screens; which permission each admin address needs
+(`domain/adminRoutePermissions.ts`, `requireAdminPermission`). Owns no collection.
 
 | | |
 |---|---|
@@ -26,6 +27,8 @@ The admin panel's route table and its overview, users, settings screens. Owns no
 
 ### agencies
 Agencies, agents, membership, join requests, invitations, agent requests, scores, licences and credentials, agency dashboard.
+Who may do what in an agency is `shared/authorization/agencyPolicy.ts`; the dashboard's scope is `presentation/dashboardScope.ts`.
+`index.ts` also offers `memberAgencyOf`, `withoutMemberFields`, the invitation-code readers and `requireAgencyManager`.
 
 | | |
 |---|---|
@@ -139,11 +142,14 @@ Geocoding, places nearby, routes, terrain, cadastre and map proxies, city bounda
 
 ### identity
 Sign-up, sign-in, sessions, tokens, OAuth, password reset, email verification.
+`index.ts`: `authenticateToken`, `isCurrentSession`, `isSessionAlive`, `startSession`, `endAllSessions`, `requireRecentPassword`.
+It reads the account collection through `infrastructure/accounts.ts`, which the composition root fills with the users
+module's model (`setAccountModel`); request sign-in reaches it through `infrastructure/security/accountAuthenticator`.
 
 | | |
 |---|---|
 | Size | 21 files, 4,499 lines; layers: domain, application, infrastructure, presentation |
-| Entries | `module.ts` |
+| Entries | `index.ts`, `module.ts` |
 | Endpoints under | `/api/auth` |
 | Collections (models) | none |
 | Scheduled jobs | none |
@@ -180,12 +186,12 @@ Uploads, file records, retention, image proxy, access to files.
 | Tests in the module | 0 files (more in `backend/src/__tests__/`) |
 
 ### messaging
-Conversations, messages, inquiries, the chat socket.
+Conversations, messages, inquiries, open connections (`presentation/setupRealtime.ts`: sign-in, private rooms, limits).
 
 | | |
 |---|---|
 | Size | 12 files, 2,233 lines; layers: domain, application, infrastructure, presentation |
-| Entries | `models.ts`, `module.ts` |
+| Entries | `index.ts`, `models.ts`, `module.ts` |
 | Endpoints under | `/api/conversations`, `/api/inquiries` |
 | Collections (models) | `Conversation`, `Inquiry`, `Message` |
 | Scheduled jobs | none |

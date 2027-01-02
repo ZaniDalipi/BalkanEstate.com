@@ -1,5 +1,6 @@
 import type { NextFunction, Request, RequestHandler, Response } from 'express';
 import { isAppError } from './AppError';
+import { answerAppError } from './coded';
 
 export interface HandleOptions {
   /**
@@ -30,6 +31,7 @@ export const handle = (
         res.status(err.status).json(err.body);
         return;
       }
+      if (answerAppError(err, res)) return;
       res.status(500).json(
         options.exposeError ? { message: fallbackMessage, error: String(err) } : { message: fallbackMessage },
       );

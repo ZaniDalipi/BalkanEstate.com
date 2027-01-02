@@ -6,6 +6,7 @@ import { Notification } from '../../notifications/models';
 import { createNotificationWithPush } from '../../notifications';
 import { agencyLogger } from '../../../infrastructure/logging/logger';
 import { parsePagination } from './agencyDashboardShared';
+import { ownWork } from './dashboardScope';
 
 // @desc    Get team activity feed (notifications for agency members)
 // @route   GET /api/agency-dashboard/:agencyId/team-feed
@@ -15,10 +16,9 @@ export const getTeamFeed = async (
   res: Response
 ): Promise<void> => {
   try {
-    const agency = req.agency as IAgency;
     const { page, limit, skip } = parsePagination(req.query);
 
-    const agentUserIds = agency.agents.map((id) => new mongoose.Types.ObjectId(String(id)));
+    const agentUserIds = ownWork(req).map((id) => new mongoose.Types.ObjectId(id));
 
     // Fetch agency-related notifications for all team members
     const agencyNotificationTypes = [

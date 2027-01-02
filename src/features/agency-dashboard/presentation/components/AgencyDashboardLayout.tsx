@@ -27,7 +27,7 @@ const AgencyDashboardLayout: React.FC<AgencyDashboardLayoutProps> = ({
   const [sidebarMobileOpen, setSidebarMobileOpen] = useState(false);
   const { overview, isLoading: isLoadingOverview } = useAgencyOverview(agencyId);
 
-  const pendingJoinRequestCount = usePendingJoinRequestCount(agencyId);
+  const pendingJoinRequestCount = usePendingJoinRequestCount(agencyId, !!overview?.canManage);
   // Agents leaving or joining, and new join requests, show without a reload.
   useAgencyLiveUpdates(agencyId);
 

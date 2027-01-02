@@ -12,10 +12,11 @@ import { previewCityMarketDigest } from '../application/cityMarketDigestService'
 import { apiLogger } from '../../../infrastructure/logging/logger';
 import { getParam, getPlaceParam } from '../../../shared/utils/validateParams';
 import { encodeId } from '../../../shared/utils/idObfuscation';
+import { hasPermission } from '../../../shared/authorization';
 
 /** Admin gate used by the write endpoints in this controller. */
 const isAdmin = (req: Request): boolean =>
-  Boolean(req.user) && (req.user as { role?: string }).role === 'admin';
+  hasPermission(req.user?.role, 'market.manage');
 
 /**
  * @desc    Get featured city recommendations
@@ -106,7 +107,7 @@ export const getCityMarketDataController = async (req: Request, res: Response): 
 export const triggerMarketDataUpdateController = async (req: Request, res: Response): Promise<void> => {
   try {
     // Check if user is admin (you can add proper auth middleware)
-    if (!req.user || (req.user as any).role !== 'admin') {
+    if (!isAdmin(req)) {
       res.status(403).json({
         success: false,
         message: 'Admin access required',
@@ -206,7 +207,7 @@ export const runCityMarketDigestController = async (req: Request, res: Response)
  */
 export const refreshCityImagesController = async (req: Request, res: Response): Promise<void> => {
   try {
-    if (!req.user || (req.user as any).role !== 'admin') {
+    if (!isAdmin(req)) {
       res.status(403).json({ success: false, message: 'Admin access required' });
       return;
     }
@@ -336,7 +337,7 @@ export const getCityGeoDataController = async (req: Request, res: Response): Pro
  */
 export const seedCityImagesController = async (req: Request, res: Response): Promise<void> => {
   try {
-    if (!req.user || (req.user as { role?: string }).role !== 'admin') {
+    if (!isAdmin(req)) {
       res.status(403).json({ success: false, message: 'Admin access required' });
       return;
     }

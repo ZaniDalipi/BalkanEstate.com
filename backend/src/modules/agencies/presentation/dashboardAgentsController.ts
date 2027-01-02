@@ -7,6 +7,7 @@ import { Inquiry } from '../../messaging/models';
 import { getObjectIdParam } from '../../../shared/utils/validateParams';
 import { agencyLogger } from '../../../infrastructure/logging/logger';
 import { formatResponseTime, parsePagination } from './agencyDashboardShared';
+import { ownWork, mayManage } from './dashboardScope';
 
 // @desc    Get list of agency agents with details
 // @route   GET /api/agency-dashboard/:agencyId/agents
@@ -77,7 +78,7 @@ export const getAgents = async (
         listingsCount: agent.listingsCount || 0,
         joinedAt: agentDetail?.joinedAt,
         isActive: agentDetail?.isActive ?? true,
-        couponCode: agentDetail?.couponCode,
+        couponCode: mayManage(req) ? agentDetail?.couponCode : undefined,
         avgResponseTime: formatResponseTime(responseTimeMap.get(String(agent._id))),
       };
     });
@@ -112,7 +113,7 @@ export const getAgentPerformance = async (
     const isAgencyAgent = agency.agents.some(
       (id) => String(id) === agentId
     );
-    if (!isAgencyAgent) {
+    if (!isAgencyAgent || !ownWork(req).includes(agentId)) {
       res.status(404).json({ message: 'Agent not found in this agency' });
       return;
     }

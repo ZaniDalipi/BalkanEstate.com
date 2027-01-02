@@ -5,10 +5,13 @@ import { User, IUser } from '../../users/models';
 import Agent from '../infrastructure/models/Agent';
 import { getObjectIdParam } from '../../../shared/utils/validateParams';
 import { FREE_TIER_LIMITS, revokeAgencyCouponSubscription } from '../../billing';
-import { getSocketInstance } from '../../../infrastructure/realtime/socketInstance';
 import { agencyLogger } from '../../../infrastructure/logging/logger';
 import { createNotificationWithPush } from '../../notifications';
 import { syncAgentAttributesToAgency, recalculateAgencyAttributes } from '../application/agencyAttributeSyncService';
+import { tellAccount, tellAgencyVisitors } from '../../../infrastructure/realtime/rooms';
+import { isValidObjectId } from '../../../shared/utils/validateParams';
+import { canRemoveMember } from '../../../shared/authorization';
+import { approvePendingJoinRequest } from '../application/joinRequests';
 
 // @desc    Add agent to agency
 // @route   POST /api/agencies/:id/agents
@@ -26,7 +29,11 @@ export const addAgentToAgency = async (
     const id = getObjectIdParam(req, res, 'id');
     if (!id) return;
 
-    const { agentUserId } = req.body;
+    const { agentUserId } = req.body ?? {};
+    if (!isValidObjectId(agentUserId)) {
+      res.status(400).json({ message: 'A valid agentUserId is required' });
+      return;
+    }
     const agency = await Agency.findById(id);
 
     if (!agency) {
@@ -55,6 +62,13 @@ export const addAgentToAgency = async (
     // Check if agent is already in the agency
     if (agency.agents.some(id => id.toString() === agentUserId)) {
       res.status(400).json({ message: 'Agent is already part of this agency' });
+      return;
+    }
+
+    // An agent joins because they asked to: an owner cannot take over somebody's account.
+    const request = await approvePendingJoinRequest(agentUserId, agency._id, (req.user as IUser)._id);
+    if (!request) {
+      res.status(403).json({ message: 'This agent has not asked to join your agency', code: 'JOIN_REQUEST_REQUIRED' });
       return;
     }
 
@@ -111,10 +125,18 @@ export const removeAgentFromAgency = async (
       return;
     }
 
-    // Remove agent from agency
+    // Everything below downgrades the account's plan, so it has to be one of this agency's people.
+    const removable = canRemoveMember(agency, agentId);
+    if (removable.allowed === false) {
+      res.status(400).json({ message: removable.reason, code: 'NOT_A_MEMBER' });
+      return;
+    }
+
+    // Remove agent from agency, and from its admins: an admin who left must not keep the keys
     agency.agents = agency.agents.filter(
       id => id.toString() !== agentId
     );
+    agency.admins = agency.admins?.filter((adminId) => String(adminId) !== agentId);
     agency.totalAgents = agency.agents.length;
     await agency.save();
 
@@ -200,45 +222,38 @@ export const removeAgentFromAgency = async (
     await recalculateAgencyAttributes(id);
 
     // Emit real-time update to the removed agent's frontend
-    const io = getSocketInstance();
-    if (io) {
-      io.emit(`user-update-${String(agentId)}`, {
-        type: 'agency-left',
-        message: `You have been removed from ${agency.name}.`,
-        user: {
-          id: String(agentId),
-          agencyId: null,
-          agencyName: 'Independent Agent',
-        },
-        subscriptionRevoked,
-        ...(subscriptionRevoked ? {
-          subscription: {
-            tier: 'free',
-            status: 'expired',
-            listingsLimit: FREE_TIER_LIMITS.LISTINGS,
-            savedSearchesLimit: FREE_TIER_LIMITS.SAVED_SEARCHES,
-            promotionCoupons: {
-              monthly: FREE_TIER_LIMITS.PROMOTION_COUPONS,
-              available: FREE_TIER_LIMITS.PROMOTION_COUPONS,
-              used: 0,
-              rollover: 0,
-            },
+    tellAccount(agentId, {
+      type: 'agency-left',
+      message: `You have been removed from ${agency.name}.`,
+      user: {
+        id: String(agentId),
+        agencyId: null,
+        agencyName: 'Independent Agent',
+      },
+      subscriptionRevoked,
+      ...(subscriptionRevoked ? {
+        subscription: {
+          tier: 'free',
+          status: 'expired',
+          listingsLimit: FREE_TIER_LIMITS.LISTINGS,
+          savedSearchesLimit: FREE_TIER_LIMITS.SAVED_SEARCHES,
+          promotionCoupons: {
+            monthly: FREE_TIER_LIMITS.PROMOTION_COUPONS,
+            available: FREE_TIER_LIMITS.PROMOTION_COUPONS,
+            used: 0,
+            rollover: 0,
           },
-        } : {}),
-      });
-    }
+        },
+      } : {}),
+    });
 
     // Notify the agency dashboard in real-time (coupon freed, agent list changed)
-    if (io) {
-      io.emit(`agency-update-${String(agency._id)}`, {
-        type: 'member-removed',
-        agencyId: String(agency._id),
-        agentId: String(agentId),
-        agentName: agentUser?.name || 'Agent',
-        subscriptionRevoked,
-        totalAgents: agency.agents.length,
-      });
-    }
+    tellAgencyVisitors(agency._id, {
+      type: 'member-removed',
+      agentId: String(agentId),
+      agentName: agentUser?.name || 'Agent',
+      totalAgents: agency.agents.length,
+    });
 
     // Notify the removed agent
     if (agentUser) {
@@ -516,17 +531,12 @@ export const leaveAgency = async (
     await recalculateAgencyAttributes(agency._id);
 
     // Notify agency dashboard in real-time (agent list + coupon status changed)
-    const io = getSocketInstance();
-    if (io) {
-      io.emit(`agency-update-${String(agency._id)}`, {
-        type: 'member-removed',
-        agencyId: String(agency._id),
-        agentId: String(user._id),
-        agentName: user.name || 'Agent',
-        subscriptionRevoked,
-        totalAgents: agency.agents.length,
-      });
-    }
+    tellAgencyVisitors(agency._id, {
+      type: 'member-removed',
+      agentId: String(user._id),
+      agentName: user.name || 'Agent',
+      totalAgents: agency.agents.length,
+    });
 
     // Notify agency owner that an agent left
     createNotificationWithPush({

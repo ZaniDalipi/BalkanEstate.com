@@ -6,6 +6,7 @@ import { IUser } from '../../users/models';
 import { agencyLogger } from '../../../infrastructure/logging/logger';
 import { archiveDeletedListings } from '../../properties';
 import { parsePagination } from './agencyDashboardShared';
+import { ownWork, PROPERTY_SORTS } from './dashboardScope';
 
 // @desc    Get agency properties with filtering and pagination
 // @route   GET /api/agency-dashboard/:agencyId/properties
@@ -15,11 +16,10 @@ export const getProperties = async (
   res: Response
 ): Promise<void> => {
   try {
-    const agency = req.agency as IAgency;
     const { page, limit, skip } = parsePagination(req.query);
     const { status, listingType, agentId, sortBy = 'createdAt', order = 'desc' } = req.query;
 
-    const agentUserIds = agency.agents.map((id) => new mongoose.Types.ObjectId(String(id)));
+    const agentUserIds = ownWork(req).map((id) => new mongoose.Types.ObjectId(id));
 
     const filter: any = {
       sellerId: { $in: agentUserIds },
@@ -36,16 +36,13 @@ export const getProperties = async (
 
     if (agentId && typeof agentId === 'string') {
       // Verify the filtered agent belongs to this agency
-      const isAgencyAgent = agency.agents.some(
-        (id) => String(id) === agentId
-      );
-      if (isAgencyAgent) {
+      if (ownWork(req).includes(agentId)) {
         filter.sellerId = new mongoose.Types.ObjectId(agentId);
       }
     }
 
     const sortOrder = order === 'asc' ? 1 : -1;
-    const sortField = typeof sortBy === 'string' ? sortBy : 'createdAt';
+    const sortField = PROPERTY_SORTS.find((field) => field === sortBy) ?? 'createdAt';
 
     const [properties, total] = await Promise.all([
       Property.find(filter)
@@ -104,7 +101,7 @@ export const bulkPropertyAction = async (
       return;
     }
 
-    const agentUserIds = agency.agents.map((id) => String(id));
+    const agentUserIds = ownWork(req);
 
     // Validate all property IDs are valid ObjectIds
     const validPropertyIds = propertyIds.filter(

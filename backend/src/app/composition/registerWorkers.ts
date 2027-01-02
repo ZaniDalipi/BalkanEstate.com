@@ -1,6 +1,6 @@
 import { startTrialManagementJob, startMonthlyResetWorker, scheduleReconciliation, scheduleExpirationWorker } from '../../modules/billing/module';
 import { startCityMarketDataUpdateJob } from '../../modules/market/module';
-import { cleanupAllExpiredTokens } from '../../modules/identity/module';
+import { removeExpiredSessions } from '../../modules/identity/module';
 import { serverLogger } from '../../infrastructure/logging/logger';
 import { startPromotionRefreshWorker } from '../../modules/promotions/module';
 
@@ -19,8 +19,8 @@ export const registerWorkers = (): void => {
   startPromotionRefreshWorker();
   serverLogger.info('✅ Promotion refresh worker started');
 
-  // Agent trial reminders and expirations; the expired refresh tokens are cleared with it
-  startTrialManagementJob(cleanupAllExpiredTokens);
+  // Agent trial reminders and expirations; the expired sessions are cleared with it
+  startTrialManagementJob(removeExpiredSessions);
   serverLogger.info('✅ Trial management job started');
 
   // Biweekly updates on 1st and 15th

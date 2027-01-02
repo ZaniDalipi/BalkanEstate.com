@@ -14,6 +14,10 @@ import { apiLogger } from '../../../infrastructure/logging/logger';
 import { sanitizeConversation } from '../../properties';
 import { getObjectIdParam } from '../../../shared/utils/validateParams';
 import { resolveId, encodeId } from '../../../shared/utils/idObfuscation';
+import { closeConversationRoom, conversationRoom } from '../../../infrastructure/realtime/rooms';
+import { answerAppError } from '../../../shared/http/coded';
+import { messagePhoto } from '../application/messagePhoto';
+import { readMessage } from '../domain/messageInput';
 
 const { isValidObjectId } = mongoose;
 
@@ -154,14 +158,18 @@ export const createConversation = async (
     }
 
     const buyerId = String((req.user as IUser)._id);
-    const rawPropertyId = req.body.propertyId;
-    const rawSellerId = req.body.sellerId;
+    const rawPropertyId = req.body?.propertyId;
+    const rawSellerId = req.body?.sellerId;
+    // Ids are text; an object here would become part of a database query.
+    if ([rawPropertyId, rawSellerId].some((id) => id && typeof id !== 'string')) {
+      res.status(400).json({ message: 'propertyId and sellerId must be ids' });
+      return;
+    }
 
     // ── Mode 1: Property-based conversation ─────────────────────────────────
     if (rawPropertyId) {
-      const propertyId = resolveId(rawPropertyId) || rawPropertyId;
-
-      const property = await Property.findById(propertyId);
+      const propertyId = resolveId(rawPropertyId);
+      const property = propertyId ? await Property.findById(propertyId) : null;
       if (!property) {
         res.status(404).json({ message: 'Property not found' });
         return;
@@ -296,13 +304,9 @@ export const sendMessage = async (
       return;
     }
 
-    const { text, imageUrl, imagePublicId, encryptedMessage, encryptedKeys, iv } = req.body;
-
-    // Either have E2E encrypted data or plain text/image
-    if (!encryptedMessage && !text && !imageUrl) {
-      res.status(400).json({ message: 'Message content is required' });
-      return;
-    }
+    const input = readMessage(req.body);
+    const { imageUrl } = input;
+    const text = input.content && 'text' in input.content ? input.content.text : undefined;
 
     const id = getObjectIdParam(req, res, 'id');
     if (!id) return;
@@ -328,24 +332,12 @@ export const sendMessage = async (
 
     // Create message (E2E encrypted or plain text)
     // If text is provided, it will be sanitized by pre-save hook
-    const messageData: any = {
+    const message = await Message.create({
       conversationId: conversation._id,
       senderId: String((req.user as IUser)._id),
-      imageUrl,
-      imagePublicId, // Stored photo key, for cleanup
-    };
-
-    // E2E encrypted message
-    if (encryptedMessage && encryptedKeys && iv) {
-      messageData.encryptedMessage = encryptedMessage;
-      messageData.encryptedKeys = encryptedKeys;
-      messageData.iv = iv;
-    } else if (text) {
-      // Plain text (will be sanitized by pre-save hook)
-      messageData.text = text;
-    }
-
-    const message = await Message.create(messageData);
+      ...(await messagePhoto(imageUrl, id)),
+      ...input.content,
+    });
 
     // Update conversation atomically (avoids race condition on concurrent messages)
     const unreadField = isBuyer ? 'sellerUnreadCount' : 'buyerUnreadCount';
@@ -411,7 +403,7 @@ export const sendMessage = async (
       };
 
       // Rooms are keyed by raw hex; emit encoded ID so frontend handlers can match
-      io.to(rawConversationId).emit('message-received', {
+      io.to(conversationRoom(rawConversationId)).emit('message-received', {
         conversationId: encodeId(rawConversationId) || rawConversationId,
         message: safeMessage,
       });
@@ -447,6 +439,7 @@ export const sendMessage = async (
 
     res.status(201).json(response);
   } catch (error: any) {
+    if (answerAppError(error, res)) return;
     apiLogger.error('Send message error:', error);
     res.status(500).json({ message: 'Error sending message' });
   }
@@ -689,6 +682,7 @@ export const deleteConversation = async (
 
     // Delete the conversation
     await Conversation.findByIdAndDelete(id);
+    closeConversationRoom(id);
 
     apiLogger.info(`🗑️  Deleted conversation ${id} and ${messagesWithImages.length} images`);
 

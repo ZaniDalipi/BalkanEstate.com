@@ -8,6 +8,8 @@ interface InquiryTableProps {
   inquiries: DashboardInquiry[];
   isLoading: boolean;
   agents: { id: string; name: string }[];
+  /** Members see who has a lead; only the people who run the agency hand them out. */
+  canAssign: boolean;
   onAssign: (inquiryId: string, agentId: string) => void;
   total: number;
   page: number;
@@ -32,7 +34,7 @@ const SkeletonRow: React.FC = () => (
 );
 
 const InquiryTable: React.FC<InquiryTableProps> = ({
-  inquiries, isLoading, agents, onAssign, total, page, limit, onPageChange,
+  inquiries, isLoading, agents, canAssign, onAssign, total, page, limit, onPageChange,
 }) => {
   const { t } = useTranslation(['agencyDashboard', 'common']);
   const totalPages = Math.max(1, Math.ceil(total / limit));
@@ -92,13 +94,18 @@ const InquiryTable: React.FC<InquiryTableProps> = ({
                     </span>
                   </td>
                   <td className="px-4 py-3 relative">
-                    <button
+                    {!canAssign && (
+                      <span className="text-xs text-gray-700">
+                        {inq.assignedAgentName || t('agencyDashboard:leads.unassigned', 'Unassigned')}
+                      </span>
+                    )}
+                    {canAssign && <button
                       onClick={() => setOpenDropdown(openDropdown === inq.id ? null : inq.id)}
                       className="px-2 py-1 text-xs font-medium text-indigo-700 bg-indigo-50 rounded-lg hover:bg-indigo-100 transition-colors whitespace-nowrap"
                     >
                       {inq.assignedAgentName || t('agencyDashboard:leads.unassigned', 'Unassigned')}
                       <span className="ml-1 text-[10px]">&#9662;</span>
-                    </button>
+                    </button>}
                     {openDropdown === inq.id && (
                       <div className="absolute right-4 top-10 z-20 w-48 bg-white border border-gray-200 rounded-lg shadow-lg py-1">
                         {agents.map((agent) => (

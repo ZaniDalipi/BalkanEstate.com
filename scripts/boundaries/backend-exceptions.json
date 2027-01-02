@@ -142,8 +142,6 @@
   "foreign-models: modules/gamification/presentation/gameRewardController → modules/billing/models",
   "foreign-models: modules/gamification/presentation/gameRewardController → modules/users/models",
   "foreign-models: modules/geo/presentation/measurementController → modules/users/models",
-  "foreign-models: modules/identity/application/emailVerificationService → modules/users/models",
-  "foreign-models: modules/identity/application/refreshTokenService → modules/users/models",
   "foreign-models: modules/identity/infrastructure/passport → modules/users/models",
   "foreign-models: modules/identity/presentation/accountDeletionController → modules/agencies/models",
   "foreign-models: modules/identity/presentation/accountDeletionController → modules/billing/models",
@@ -153,7 +151,6 @@
   "foreign-models: modules/identity/presentation/currentUserController → modules/billing/models",
   "foreign-models: modules/identity/presentation/currentUserController → modules/properties/models",
   "foreign-models: modules/identity/presentation/currentUserController → modules/users/models",
-  "foreign-models: modules/identity/presentation/emailAddressController → modules/users/models",
   "foreign-models: modules/identity/presentation/emailPreferencesController → modules/users/models",
   "foreign-models: modules/identity/presentation/loginController → modules/users/models",
   "foreign-models: modules/identity/presentation/passwordController → modules/users/models",
@@ -165,7 +162,6 @@
   "foreign-models: modules/identity/presentation/signupController → modules/users/models",
   "foreign-models: modules/identity/presentation/userController → modules/properties/models",
   "foreign-models: modules/identity/presentation/userController → modules/users/models",
-  "foreign-models: modules/identity/presentation/userResponse → modules/users/models",
   "foreign-models: modules/market/application/cityMarketDataService → modules/properties/models",
   "foreign-models: modules/market/application/cityMarketDigestService → modules/saved-searches/models",
   "foreign-models: modules/market/application/cityMarketDigestService → modules/users/models",
@@ -438,7 +434,6 @@
   "presentation-models: modules/market/presentation/cityShowcaseController → modules/market/infrastructure/models/CityShowcase",
   "presentation-models: modules/market/presentation/villaDestinationAdminController → modules/market/infrastructure/models/VillaDestination",
   "presentation-models: modules/market/presentation/villaDestinationController → modules/market/infrastructure/models/VillaDestination",
-  "presentation-models: modules/messaging/presentation/chatSocket → modules/messaging/infrastructure/models/Conversation",
   "presentation-models: modules/messaging/presentation/conversationController → modules/messaging/infrastructure/models/Conversation",
   "presentation-models: modules/messaging/presentation/conversationController → modules/messaging/infrastructure/models/Message",
   "presentation-models: modules/messaging/presentation/inquiryController → modules/messaging/infrastructure/models/Inquiry",
@@ -491,6 +486,5 @@
   "presentation-models: modules/saved-searches/presentation/resultsController → modules/saved-searches/infrastructure/models/SavedSearch",
   "presentation-models: modules/saved-searches/presentation/savedSearchController → modules/saved-searches/infrastructure/models/SavedSearch",
   "presentation-models: modules/visits/presentation/viewingController → modules/visits/infrastructure/models/Viewing",
-  "shared-uses-module: middleware/adminAuth → modules/users/models",
-  "shared-uses-module: middleware/auth → modules/users/models"
+  "shared-uses-module: middleware/adminAuth → modules/users/models"
 ]

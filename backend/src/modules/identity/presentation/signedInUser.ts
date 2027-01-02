@@ -1,11 +1,10 @@
-/** What the client may know about the signed-in user. */
-import { IUser } from '../../users/models';
+import type { IUser } from '../../users/models';
 
 /**
  * Build a sanitized user response object for public-facing auth endpoints (login/signup).
  * Only includes fields the frontend needs; strips internal/sensitive details.
  */
-export const buildSafeUserResponse = (user: IUser) => ({
+export const signedInUser = (user: IUser) => ({
   id: String(user._id),
   email: user.email,
   name: user.name,

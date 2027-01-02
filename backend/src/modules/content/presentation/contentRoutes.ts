@@ -45,7 +45,7 @@ adminContentRouter.post('/articles', logAdminAction('CREATE_ARTICLE'), articles.
 adminContentRouter.patch('/articles/:id', logAdminAction('UPDATE_ARTICLE'), articles.adminUpdateArticle);
 adminContentRouter.patch('/articles/:id/publish', logAdminAction('TOGGLE_ARTICLE_STATUS'), articles.adminTogglePublish);
 adminContentRouter.delete('/articles/:id', logAdminAction('DELETE_ARTICLE'), articles.adminDeleteArticle);
-adminContentRouter.get('/articles/:id', articles.adminGetArticle);
+adminContentRouter.get('/articles/:id', logAdminAction('VIEW_ARTICLE'), articles.adminGetArticle);
 adminContentRouter.post(
   '/articles/upload-image',
   logAdminAction('UPLOAD_ARTICLE_IMAGE'),

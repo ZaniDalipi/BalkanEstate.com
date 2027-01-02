@@ -710,7 +710,8 @@ const AppShell: React.FC = () => {
 
     useEffect(() => {
         const urlParams = new URLSearchParams(window.location.search);
-        const token = urlParams.get('token');
+        // The server hands the token over behind the '#', which never leaves the browser.
+        const token = new URLSearchParams(window.location.hash.slice(1)).get('token') ?? urlParams.get('token');
         const refreshToken = urlParams.get('refresh');
         const error = urlParams.get('error');
         const pathname = window.location.pathname;

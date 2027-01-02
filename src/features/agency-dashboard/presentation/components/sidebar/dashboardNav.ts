@@ -56,7 +56,8 @@ export const dashboardNavGroups = (t: TFunction, overview: OverviewData | null, 
     items: [
       { id: 'properties', label: t('agencyDashboard:sidebar.properties', 'Properties'), icon: 'home', badge: overview?.activeListings },
       { id: 'analytics', label: t('agencyDashboard:sidebar.analytics', 'Analytics'), icon: 'trendUp' },
-      { id: 'financial', label: t('agencyDashboard:sidebar.financial', 'Financial'), icon: 'cash' },
+      // Money is for the owner and admins only
+      ...(overview?.canManage ? [{ id: 'financial' as const, label: t('agencyDashboard:sidebar.financial', 'Financial'), icon: 'cash' as const }] : []),
     ],
   },
   {

@@ -220,7 +220,8 @@ export const createFeaturedSubscription = (
   apiRequest(`/agencies/${agencyId}/featured-subscription`, { method: 'POST', body: data, requiresAuth: true, encryptResponse: true });
 
 export const getFeaturedSubscription = (agencyId: string): Promise<{ subscription?: FeaturedSubscription | null; agency?: FeaturedAgencyStatus; isFeatured?: boolean }> =>
-  apiRequest(`/agencies/${agencyId}/featured-subscription`, { requiresAuth: false });
+  // Public, but the people who run the agency also see how it was paid.
+  apiRequest(`/agencies/${agencyId}/featured-subscription`, { requiresAuth: true });
 
 export const cancelFeaturedSubscription = (agencyId: string, immediately = false): Promise<ApiAck> =>
   apiRequest(`/agencies/${agencyId}/featured-subscription`, { method: 'DELETE', body: { immediately }, requiresAuth: true, encryptResponse: true });

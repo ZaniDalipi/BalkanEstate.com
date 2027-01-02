@@ -12,6 +12,8 @@ import { decodeId } from '../../../shared/utils/idObfuscation';
 import { PUBLIC_ID_PATTERN } from '../../../contracts/ids';
 import { withPublicIds } from '../domain/leaderboardIds';
 import { generateAgentId } from '../domain/agentId';
+import { withoutMemberFields } from '../domain/publicAgency';
+import { agencyRoleOf, isManager } from '../../../shared/authorization';
 
 // @desc    Get all agencies (public, with featured rotation)
 // @route   GET /api/agencies
@@ -107,7 +109,7 @@ export const getAgencies = async (
       const totalProperties = agentIds.reduce(
         (sum: number, id: any) => sum + (countByAgent.get(String(id)) || 0), 0
       );
-      return { ...agency, totalProperties, totalAgents: agency.agents?.length || 0 };
+      return { ...withoutMemberFields(agency), totalProperties, totalAgents: agency.agents?.length || 0 };
     });
 
     const total = ranked ? ranked.total : await Agency.countDocuments(filter);
@@ -352,17 +354,16 @@ export const getAgency = async (
     const ownerId = String(agency.ownerId._id || agency.ownerId);
     const adminIds = agency.admins?.map((id: any) => String(id._id || id)) || [];
     const agentIds = agency.agents.map((agent: any) => String(agent._id || agent));
-    const isMemberOrAdmin = requestUserId && (
-      requestUserId === ownerId ||
-      adminIds.includes(requestUserId) ||
-      agentIds.includes(requestUserId)
-    );
+    const viewerRole = requestUserId ? agencyRoleOf({ ownerId, admins: adminIds, agents: agentIds }, requestUserId) : null;
+    const isManagerView = isManager(viewerRole);
 
-    const { invitationCode, __v, agentCoupons: rawAgentCoupons, ...publicAgencyFields } = agency.toObject();
+    const agencyFields = agency.toObject();
+    const { invitationCode, agentCoupons: rawAgentCoupons, promotionCoupons, subscription } = agencyFields;
+    const publicAgencyFields = withoutMemberFields(agencyFields as unknown as Record<string, unknown>);
 
     // Transform agentCoupons from raw array to structured object for frontend
     let agentCouponsData: Record<string, unknown> | undefined;
-    if (isMemberOrAdmin && rawAgentCoupons && Array.isArray(rawAgentCoupons)) {
+    if (isManagerView && rawAgentCoupons && Array.isArray(rawAgentCoupons)) {
       const populatedCoupons = await Promise.all(
         rawAgentCoupons.map(async (c: any) => {
           let usedByInfo = null;
@@ -398,7 +399,7 @@ export const getAgency = async (
 
     const agencyWithStats = {
       ...publicAgencyFields,
-      ...(isMemberOrAdmin ? { invitationCode } : {}),
+      ...(viewerRole ? { invitationCode, promotionCoupons, subscription } : {}),
       ...(agentCouponsData ? { agentCoupons: agentCouponsData } : {}),
       salesStats,
       totalProperties: activeProperties.length,
@@ -449,7 +450,7 @@ export const getFeaturedAgencies = async (
           status: { $in: ['active', 'pending'] }
         });
         return {
-          ...agency,
+          ...withoutMemberFields(agency),
           totalProperties: propertyCount,
           totalAgents: agency.agents?.length || 0,
         };
@@ -595,7 +596,7 @@ export const getTopAgencies = async (req: Request, res: Response): Promise<void>
       const totalProperties = sellerIds.reduce(
         (sum: number, id: unknown) => sum + (countBySeller.get(String(id)) || 0), 0
       );
-      return { ...agency, totalProperties, totalAgents: agency.agents?.length || 0 };
+      return { ...(withoutMemberFields(agency) as typeof agency), totalProperties, totalAgents: agency.agents?.length || 0 };
     });
 
     // Re-sort after computing live totalProperties so tiebreaks favour agencies with more listings

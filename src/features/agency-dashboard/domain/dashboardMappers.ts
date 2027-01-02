@@ -22,6 +22,7 @@ export const toOverview = (raw: Raw): OverviewData => ({
   inquiriesThisMonth: (raw.inquiriesThisMonth as number) ?? 0,
   totalViews: (raw.totalPropertyViews as number) ?? (raw.totalViews as number) ?? 0,
   conversionRate: (raw.conversionRate as number) ?? 0,
+  canManage: raw.canManage === true,
   subscriptionStatus: ((raw.subscription as Raw)?.status as OverviewData['subscriptionStatus']) ?? 'none',
   recentInquiries: ((raw.recentInquiries as DashboardInquiry[]) ?? []),
   topProperties: ((raw.topProperties as DashboardProperty[]) ?? []),

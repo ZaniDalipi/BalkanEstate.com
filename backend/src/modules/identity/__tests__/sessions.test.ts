@@ -1,53 +1,96 @@
-/** Refresh tokens: each works once, and signing out ends them. */
-process.env.FRONTEND_DIST_PATH = '/nonexistent';
-
-import request from 'supertest';
-import { createApp } from '../../../app/composition/createApp';
-import { csrfHeaders, getAuthToken, readRefreshCookie } from '../../../__tests__/setup';
 import { User } from '../../users/models';
+import { createTestUserInDb } from '../../../__tests__/setup';
+import { generateAccessToken, generateRefreshToken } from '../infrastructure/jwt';
+import { authenticateToken } from '../application/authenticateToken';
+import { continueSession, endAllSessions, endSession, listSessions, maskIp, startSession } from '../application/sessions';
 
-jest.mock('../../../modules/notifications', () => ({
-  ...jest.requireActual('../../../modules/notifications'),
-  sendEmailVerification: jest.fn(async () => undefined),
-}));
+const DEVICE = { userAgent: 'Test browser', ipAddress: '192.0.2.7' };
+const tokensOf = async (id: unknown) => (await User.findById(id).lean())!.refreshTokens ?? [];
+const signIn = async () => {
+  const user = await createTestUserInDb();
+  return { user, pair: await startSession(user, DEVICE) };
+};
+/** As if the token had been exchanged a while ago. */
+const age = (id: unknown) => User.updateOne({ _id: id }, { $set: { 'usedRefreshTokens.$[].usedAt': new Date(Date.now() - 10 * 60_000) } });
 
-const app = createApp();
-const refresh = (token: string) => request(app).post('/api/auth/refresh-token').set('Cookie', `balkan_rt=${encodeURIComponent(token)}`).send({});
-
-describe('refresh tokens', () => {
-  it('gives a new token each time and refuses one that was already used', async () => {
-    const { refreshToken } = await getAuthToken(app, { email: 'rotate@example.com' });
-    const first = await refresh(refreshToken!);
-    expect(first.status).toBe(200);
-    const next = readRefreshCookie(first)!.token;
-    expect(next).not.toBe(refreshToken);
-
-    expect((await refresh(refreshToken!)).status).toBe(401);
-    expect((await refresh(next)).status).toBe(200);
+describe('sessions', () => {
+  it('stores only a hash of the refresh token', async () => {
+    const { user, pair } = await signIn();
+    const [stored] = await tokensOf(user._id);
+    expect(stored.token).toMatch(/^[a-f0-9]{64}$/);
+    expect(JSON.stringify(stored)).not.toContain(pair.refreshToken);
   });
 
-  it('refuses a token whose time is up, even with a valid signature', async () => {
-    const { refreshToken } = await getAuthToken(app, { email: 'old@example.com' });
-    await User.updateOne({ email: 'old@example.com' }, { $set: { 'refreshTokens.$[].expiresAt': new Date(Date.now() - 1000) } });
-    expect((await refresh(refreshToken!)).status).toBe(401);
+  it('gives a new token on every use and keeps one session', async () => {
+    const { user, pair } = await signIn();
+    const next = await continueSession(pair.refreshToken, DEVICE);
+    expect(next!.refreshToken).not.toBe(pair.refreshToken);
+    expect(await tokensOf(user._id)).toHaveLength(1);
+    expect((await authenticateToken(next!.accessToken)).ok).toBe(true);
   });
 
-  it('refuses every token after signing out of all devices', async () => {
-    const { refreshToken, accessToken } = await getAuthToken(app, { email: 'everywhere@example.com' });
-    const out = await request(app).post('/api/auth/logout-all').set({ ...csrfHeaders, Authorization: `Bearer ${accessToken}` }).send({});
-    expect(out.status).toBe(200);
-    expect((await refresh(refreshToken!)).status).toBe(401);
+  it('lets a second tab repeat the same token for a moment', async () => {
+    const { pair } = await signIn();
+    const both = await Promise.all([continueSession(pair.refreshToken, DEVICE), continueSession(pair.refreshToken, DEVICE)]);
+    expect(both.every(Boolean)).toBe(true);
   });
 
-  it('refuses an access token in place of a refresh token', async () => {
-    const { accessToken } = await getAuthToken(app, { email: 'swap@example.com' });
-    expect((await refresh(accessToken)).status).toBe(401);
+  it('ends the sign-in when a used token comes back later, on every copy of it', async () => {
+    const { user, pair } = await signIn();
+    const thief = await continueSession(pair.refreshToken, DEVICE);
+    await age(user._id);
+    expect(await continueSession(pair.refreshToken, DEVICE)).toBeNull();
+    expect(await continueSession(thief!.refreshToken, DEVICE)).toBeNull();
+    expect(await authenticateToken(thief!.accessToken)).toEqual({ ok: false, code: 'SESSION_REVOKED' });
   });
 
-  it('stores only a hash of the token', async () => {
-    const { refreshToken } = await getAuthToken(app, { email: 'hash@example.com' });
-    const user = await User.findOne({ email: 'hash@example.com' }).select('+refreshTokens').lean();
-    expect(user!.refreshTokens).toHaveLength(1);
-    expect(user!.refreshTokens![0].token).not.toBe(refreshToken);
+  it('leaves the other devices signed in', async () => {
+    const { user, pair } = await signIn();
+    const other = await startSession((await User.findById(user._id))!, DEVICE);
+    await continueSession(pair.refreshToken, DEVICE);
+    await age(user._id);
+    await continueSession(pair.refreshToken, DEVICE);
+    expect(await continueSession(other.refreshToken, DEVICE)).not.toBeNull();
+  });
+
+  it('signs out one device, or all of them at once', async () => {
+    const { user, pair } = await signIn();
+    const other = await startSession((await User.findById(user._id))!, DEVICE);
+    await endSession(String(user._id), pair.refreshToken);
+    expect(await continueSession(pair.refreshToken)).toBeNull();
+    expect((await authenticateToken(other.accessToken)).ok).toBe(true);
+
+    await endAllSessions(String(user._id), 'test');
+    expect(await authenticateToken(other.accessToken)).toEqual({ ok: false, code: 'SESSION_REVOKED' });
+    expect(await continueSession(other.refreshToken)).toBeNull();
+  });
+
+  it('keeps at most ten sessions', async () => {
+    const { user } = await signIn();
+    for (let i = 0; i < 12; i += 1) await startSession((await User.findById(user._id))!, DEVICE);
+    expect(await tokensOf(user._id)).toHaveLength(10);
+  });
+
+  it('refuses a refresh token as an access token, and the other way round', async () => {
+    const { user, pair } = await signIn();
+    await expect(authenticateToken(pair.refreshToken)).rejects.toThrow();
+    expect(await continueSession(pair.accessToken)).toBeNull();
+  });
+
+  it('refuses a well-signed refresh token that was never stored', async () => {
+    const { user } = await signIn();
+    expect(await continueSession(generateRefreshToken(String(user._id)))).toBeNull();
+  });
+
+  it('refuses the token of an account that is gone', async () => {
+    const { user } = await signIn();
+    await User.deleteOne({ _id: user._id });
+    expect(await authenticateToken(generateAccessToken(String(user._id)))).toEqual({ ok: false, code: 'USER_NOT_FOUND' });
+  });
+
+  it('shows devices without the full address', async () => {
+    const { user } = await signIn();
+    expect(await listSessions(String(user._id))).toEqual([expect.objectContaining({ ipAddress: '192.0.***.***', deviceInfo: 'Test browser' })]);
+    expect(maskIp('2001:db8:1::1')).toBe('2001:db8:***');
   });
 });

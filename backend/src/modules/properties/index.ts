@@ -24,6 +24,7 @@ export { type ViewedListing, type Viewer, isPublicListing, mayView } from './dom
 export { countListings, findListings, idsAmong } from './infrastructure/listingRepository';
 export {
   emitListingIngestProgress,
+  type ListingIngestProgress,
   emitPropertyCreated,
   emitPropertyUpdated,
 } from './infrastructure/propertySocket';

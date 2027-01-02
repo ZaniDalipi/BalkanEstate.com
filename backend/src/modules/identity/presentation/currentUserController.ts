@@ -3,6 +3,7 @@ import { User, IUser } from '../../users/models';
 import { authLogger } from '../../../infrastructure/logging/logger';
 import { FREE_TIER_LIMITS, PRO_TIER_LIMITS, ENTERPRISE_TIER_LIMITS } from '../../billing';
 import { defaultAvatarOptionsForUser } from '../../users';
+import { memberAgencyOf } from '../../agencies';
 
 // @desc    Get current user
 // @route   GET /api/auth/me
@@ -27,19 +28,9 @@ export const getMe = async (req: Request, res: Response): Promise<void> => {
 
     // **AUTO-SYNC AGENCY DATA**: Comprehensive sync for users in agencies
     // This fixes users who joined via coupon before the sync fix was implemented
-    const Agency = (await import('../../agencies/models')).Agency;
     const Agent = (await import('../../agencies/models')).Agent;
-    let memberAgency: any = null;
-
-    // Method 1: Check if user has agency.agencyId reference
-    if (user.agency?.agencyId) {
-      memberAgency = await Agency.findById(user.agency.agencyId);
-    }
-
-    // Method 2: Check if user is in an agency's agents array
-    if (!memberAgency) {
-      memberAgency = await Agency.findOne({ agents: user._id });
-    }
+    // Membership is what the agency's own lists say, not what the account remembers
+    const memberAgency = await memberAgencyOf(user._id);
 
     // If user is in an agency, sync ALL relevant fields
     if (memberAgency) {
@@ -75,7 +66,6 @@ export const getMe = async (req: Request, res: Response): Promise<void> => {
       if (!user.subscription || user.subscription.tier === 'free') {
         // Get expiration from agency or use 1 year from now
         const expiresAt = memberAgency.subscription?.expiresAt ||
-                          memberAgency.featuredSubscription?.expiresAt ||
                           new Date(Date.now() + 365 * 24 * 60 * 60 * 1000);
 
         const Product = (await import('../../billing/models')).Product;
@@ -249,7 +239,6 @@ export const getMe = async (req: Request, res: Response): Promise<void> => {
     // **CRITICAL: Check Subscriptions collection - this is the source of truth**
     // Handle both ObjectId and string userId formats for compatibility
     const userIdVariants = [user._id, String(user._id)];
-
 
     // PRIORITY 1: Check for active/trial subscriptions
     let dbSubscription = await Subscription.findOne({

@@ -2,6 +2,9 @@ import { Request, Response } from 'express';
 import { User, IUser } from '../../users/models';
 import { Agent, Agency } from '../../agencies/models';
 import { authLogger } from '../../../infrastructure/logging/logger';
+import { endAllSessions } from '../application/sessions';
+import { confirmPassword } from '../application/credentials';
+import { answerAppError } from '../../../shared/http/coded';
 
 // @desc    Delete user account permanently
 // @route   POST /api/auth/delete-account
@@ -28,11 +31,7 @@ export const deleteAccount = async (req: Request, res: Response): Promise<void> 
         res.status(400).json({ message: 'Password is required to delete your account' });
         return;
       }
-      const isMatch = await user.comparePassword(password);
-      if (!isMatch) {
-        res.status(401).json({ message: 'Incorrect password' });
-        return;
-      }
+      await confirmPassword(user, password, req);
     }
 
     // If user owns an agency, prevent deletion (must delete agency first)
@@ -47,13 +46,12 @@ export const deleteAccount = async (req: Request, res: Response): Promise<void> 
     }
 
     // Clean up related data
-    const { revokeAllRefreshTokens } = await import('../application/refreshTokenService');
     const Property = (await import('../../properties/models')).Property;
     const Subscription = (await import('../../billing/models')).Subscription;
     const PromotionCoupon = (await import('../../billing/models')).PromotionCoupon;
 
     // Revoke all refresh tokens
-    await revokeAllRefreshTokens(userId);
+    await endAllSessions(userId, 'account_deleted');
 
     // Cancel active subscriptions
     await Subscription.updateMany(
@@ -99,10 +97,11 @@ export const deleteAccount = async (req: Request, res: Response): Promise<void> 
     // Delete the user
     await User.findByIdAndDelete(userId);
 
-    authLogger.info(`🗑️ Account deleted: ${user.email} (${userId})`);
+    authLogger.info(`🗑️ Account deleted: ${userId}`);
 
     res.json({ message: 'Your account has been permanently deleted.' });
   } catch (error: any) {
+    if (answerAppError(error, res)) return;
     authLogger.error('Error deleting account:', error);
     res.status(500).json({ message: 'Error deleting account' });
   }

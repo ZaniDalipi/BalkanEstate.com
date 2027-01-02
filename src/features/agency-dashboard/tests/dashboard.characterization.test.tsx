@@ -45,7 +45,7 @@ beforeEach(() => {
     const url = new URL(String(input instanceof Request ? input.url : input), 'http://localhost');
     const path = url.pathname.replace(/^\/api/, '');
     sent.push(path);
-    if (path === '/agency-dashboard/ag1/overview') return json({ totalAgents: 7, inquiriesThisMonth: 0, activeListings: 3 });
+    if (path === '/agency-dashboard/ag1/overview') return json({ totalAgents: 7, inquiriesThisMonth: 0, activeListings: 3, canManage: true });
     if (path === '/agency-join-requests/agency/ag1') return json({ joinRequests });
     return json({});
   }));

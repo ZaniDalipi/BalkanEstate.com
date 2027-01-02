@@ -1,12 +1,15 @@
 import { Request, Response } from 'express';
 import { User, IUser } from '../../users/models';
-import { generateTokenPair } from '../application/refreshTokenService';
-import { loginRateLimiterAccount, resetLoginRateLimit } from '../../../middleware/rateLimiter';
+import { resetLoginRateLimit } from '../../../middleware/rateLimiter';
 import { activityLogger } from '../../../infrastructure/audit/activityLogger';
 import { authLogger } from '../../../infrastructure/logging/logger';
 import { setRefreshTokenCookie } from './cookieUtils';
 import { buildFrontendRedirectUrl } from '../../../shared/utils/redirectValidation';
-import { buildSafeUserResponse } from './userResponse';
+import { email as emailField } from '../../../shared/validation';
+import { signedInUser } from './signedInUser';
+import { deviceOf, startSession } from '../application/sessions';
+import { checkSignIn } from '../application/credentials';
+import { answerAppError } from '../../../shared/http/coded';
 
 // @desc    Login user
 // @route   POST /api/auth/login
@@ -26,66 +29,27 @@ export const login = async (req: Request, res: Response): Promise<void> => {
       return;
     }
 
-    // Find user by email or phone
-    let user;
-    const identifier = email ? email.toLowerCase() : phone?.trim();
+    // An operator or a list is not an address
+    const byEmail = email ? emailField()(email) : null;
+    const identifier = byEmail?.ok ? byEmail.value : (typeof phone === 'string' ? phone.trim().slice(0, 40) : '');
+    const user = identifier
+      ? await User.findOne(byEmail?.ok ? { email: identifier } : { phone: identifier })
+      : null;
 
-    if (email) {
-      user = await User.findOne({ email: identifier });
-    } else if (phone) {
-      user = await User.findOne({ phone: identifier });
-    }
-
-    // Generic error message to prevent account enumeration
-    const invalidCredentialsMsg = 'Invalid credentials';
-
-    if (!user) {
-      // Use timing-safe comparison to prevent timing attacks
-      // Perform fake password comparison to maintain consistent response time
-      await User.findOne({ email: 'nonexistent@example.com' });
-      res.status(401).json({ message: invalidCredentialsMsg });
-      return;
-    }
-
-    // Check account-level rate limiting
-    const rateLimitResult = loginRateLimiterAccount(user.email);
-    if (!rateLimitResult.allowed) {
-      res.status(429).json({
-        message: 'Too many failed login attempts for this account. Please try again later.',
-        retryAfter: rateLimitResult.retryAfter,
-      });
-      return;
-    }
-
-    // Check if account is locked (production only — skip in dev to allow free testing)
-    if (process.env.NODE_ENV === 'production' && user.isAccountLocked()) {
-      const lockTime = user.lockUntil!.getTime() - Date.now();
-      const minutesRemaining = Math.ceil(lockTime / (60 * 1000));
-
-      res.status(423).json({
-        message: `Account temporarily locked due to multiple failed login attempts. Please try again in ${minutesRemaining} minutes.`,
-        lockedUntil: user.lockUntil,
-      });
-      return;
-    }
-
-    // Check if user has a password (local auth)
-    // Use generic message to avoid revealing that the account exists or uses social login
-    if (!user.password) {
-      res.status(401).json({
-        message: invalidCredentialsMsg,
-      });
-      return;
-    }
-
-    // Check password
-    const isMatch = await user.comparePassword(password);
+    // Unknown account, wrong password and an account without a password look the same
+    const isMatch = await checkSignIn(user, identifier || String(email ?? '').slice(0, 254), password, req);
 
     // Get client info for logging
     const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
     const userAgent = req.headers['user-agent'] || 'unknown';
 
-    if (!isMatch) {
+    if (!user || !isMatch) {
+      if (!user) {
+        activityLogger.logLoginFailed(identifier, 'Unknown account', req);
+        res.status(401).json({ message: 'Invalid credentials' });
+        return;
+      }
+
       // Log failed login attempt
       if (!user.loginHistory) user.loginHistory = [];
       user.loginHistory.push({
@@ -102,15 +66,12 @@ export const login = async (req: Request, res: Response): Promise<void> => {
         user.loginHistory = user.loginHistory.slice(-100);
       }
 
-      // Increment failed login attempts (production only)
-      if (process.env.NODE_ENV === 'production') {
-        await user.incrementLoginAttempts();
-      }
+      await user.save();
 
       // Log failed login attempt
-      activityLogger.logLoginFailed(email, 'Invalid password', req);
+      activityLogger.logLoginFailed(user.email, 'Invalid password', req);
 
-      res.status(401).json({ message: invalidCredentialsMsg });
+      res.status(401).json({ message: 'Invalid credentials' });
       return;
     }
 
@@ -158,11 +119,7 @@ export const login = async (req: Request, res: Response): Promise<void> => {
     resetLoginRateLimit(user.email, clientIp, isAdminUser);
 
     // Generate token pair (access + refresh)
-    const deviceInfo = {
-      userAgent: req.headers['user-agent'],
-      ipAddress: clientIp,
-    };
-    const tokens = await generateTokenPair(user, deviceInfo);
+    const tokens = await startSession(user, deviceOf(req));
 
     // Set refresh token as httpOnly cookie (not accessible to JS)
     setRefreshTokenCookie(res, tokens.refreshToken);
@@ -170,9 +127,10 @@ export const login = async (req: Request, res: Response): Promise<void> => {
     res.json({
       accessToken: tokens.accessToken,
       // refreshToken is set as httpOnly cookie only - never exposed in response body
-      user: buildSafeUserResponse(user),
+      user: signedInUser(user),
     });
   } catch (error: any) {
+    if (answerAppError(error, res)) return;
     authLogger.error('Login error:', error);
     res.status(500).json({ message: 'An error occurred during login' });
   }
@@ -193,21 +151,18 @@ export const oauthCallback = async (req: Request, res: Response): Promise<void> 
     }
 
     // Generate tokens using the refresh token service (same as normal login)
-    const deviceInfo = {
-      userAgent: req.headers['user-agent'],
-      ipAddress: req.ip || req.socket.remoteAddress,
-    };
-    const tokens = await generateTokenPair(user, deviceInfo);
+    const tokens = await startSession(user, deviceOf(req));
 
     const token = tokens.accessToken;
 
     // Set refresh token as httpOnly cookie (same as login/signup)
     setRefreshTokenCookie(res, tokens.refreshToken);
 
-    // SECURITY: Only pass access token in URL, NOT refresh token or user data
+    // SECURITY: Only pass access token, NOT refresh token or user data, and pass it
+    // behind the '#', which stays in the browser (no server log, no Referer).
     // The refresh token is in the httpOnly cookie (not visible to JS or URL logs).
     // User data will be fetched securely via /api/auth/me endpoint.
-    const redirectUrl = buildFrontendRedirectUrl('/auth/callback', { token });
+    const redirectUrl = buildFrontendRedirectUrl('/auth/callback', undefined, { token });
     res.redirect(redirectUrl);
   } catch (error: any) {
     const redirectUrl = buildFrontendRedirectUrl('/auth/callback', { error: 'server_error' });

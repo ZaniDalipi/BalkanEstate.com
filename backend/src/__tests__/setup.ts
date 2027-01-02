@@ -7,6 +7,16 @@ import { MongoMemoryServer } from 'mongodb-memory-server';
 import mongoose from 'mongoose';
 import request from 'supertest';
 import express from 'express';
+import { setAccountAuthenticator } from '../infrastructure/security/accountAuthenticator';
+import { setAccountModel } from '../modules/identity/infrastructure/accounts';
+import { setSessionEnder } from '../modules/users/application/sessionEnder';
+
+// What the composition root does at start-up: requests are signed in by the identity module.
+// Loaded when first used, so a suite's jest.mock of a model still applies.
+type Identity = typeof import('../modules/identity');
+setAccountAuthenticator((token) => (require('../modules/identity') as Identity).authenticateToken(token));
+setAccountModel(() => (require('../modules/users/models') as typeof import('../modules/users/models')).User);
+setSessionEnder((userId, reason) => (require('../modules/identity') as Identity).endAllSessions(userId, reason));
 
 let mongoServer: MongoMemoryServer | undefined;
 

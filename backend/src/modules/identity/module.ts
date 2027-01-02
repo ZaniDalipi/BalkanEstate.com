@@ -1,3 +1,4 @@
 /** identity: what the composition root wires up (routers, scheduled jobs, start-up tasks). */
-export { cleanupAllExpiredTokens } from './application/refreshTokenService';
+export { removeExpiredSessions } from './application/sessions';
+export { setAccountModel } from './infrastructure/accounts';
 export { default as authRoutes } from './presentation/authRoutes';

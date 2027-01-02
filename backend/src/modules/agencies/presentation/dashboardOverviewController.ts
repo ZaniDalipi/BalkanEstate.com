@@ -6,6 +6,7 @@ import { User } from '../../users/models';
 import { Inquiry } from '../../messaging/models';
 import { PromotionCoupon } from '../../billing/models';
 import { agencyLogger } from '../../../infrastructure/logging/logger';
+import { ownWork, mayManage } from './dashboardScope';
 
 // @desc    Get agency dashboard overview with aggregated stats
 // @route   GET /api/agency-dashboard/:agencyId/overview
@@ -16,7 +17,7 @@ export const getOverview = async (
 ): Promise<void> => {
   try {
     const agency = req.agency as IAgency;
-    const agentUserIds = agency.agents.map((id) => new mongoose.Types.ObjectId(String(id)));
+    const agentUserIds = ownWork(req).map((id) => new mongoose.Types.ObjectId(id));
 
     // Start of current month for "this month" queries
     const now = new Date();
@@ -137,6 +138,8 @@ export const getOverview = async (
     res.status(200).json({
       activeListings: activeListingsCount,
       totalAgents: agency.agents.length,
+      // Money, exports and handing out leads are for the owner and admins; the page hides them for others.
+      canManage: mayManage(req),
       inquiriesThisMonth,
       totalPropertyViews: views,
       totalViews: views,
@@ -173,7 +176,7 @@ export const getFinancial = async (
 ): Promise<void> => {
   try {
     const agency = req.agency as IAgency;
-    const agentUserIds = agency.agents.map((id) => new mongoose.Types.ObjectId(String(id)));
+    const agentUserIds = ownWork(req).map((id) => new mongoose.Types.ObjectId(id));
 
     // Revenue from sold and rented properties
     const [soldRevenue, rentedRevenue, promotedCount] = await Promise.all([

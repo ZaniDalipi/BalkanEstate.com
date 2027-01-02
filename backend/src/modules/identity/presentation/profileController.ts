@@ -2,6 +2,8 @@ import { Request, Response } from 'express';
 import { User, IUser } from '../../users/models';
 import { uploadImage, deleteImage, isMediaStorageConfigured } from '../../media';
 import { authLogger } from '../../../infrastructure/logging/logger';
+import { readProfile, readPublicKey } from '../domain/accountFields';
+import { answerAppError } from '../../../shared/http/coded';
 
 // @desc    Update user profile
 // @route   PUT /api/auth/profile
@@ -16,7 +18,7 @@ export const updateProfile = async (
       return;
     }
 
-    const { name, phone, city, country, address, avatarUrl, gender } = req.body;
+    const { name, phone, city, country, address, avatarUrl, gender } = readProfile(req.body);
 
     const currentUser = req.user as IUser;
     const user = await User.findById(String(currentUser._id));
@@ -65,7 +67,6 @@ export const updateProfile = async (
 
     await user.save();
 
-
     res.json({
       user: {
         id: user._id,
@@ -88,6 +89,7 @@ export const updateProfile = async (
       },
     });
   } catch (error: any) {
+    if (answerAppError(error, res)) return;
     authLogger.error('Update profile error:', error);
     res.status(500).json({ message: 'Error updating profile' });
   }
@@ -110,10 +112,7 @@ export const setPublicKey = async (req: Request, res: Response): Promise<void> =
       return;
     }
 
-    // Validate that it's a valid JWK format (basic check)
-    try {
-      JSON.parse(publicKey);
-    } catch (error) {
+    if (!readPublicKey(publicKey)) {
       res.status(400).json({ message: 'Invalid public key format' });
       return;
     }
@@ -172,7 +171,6 @@ export const uploadAvatar = async (
       return;
     }
 
-
     // Delete old avatar if exists
     if (user.avatarPublicId) {
       try {
@@ -195,7 +193,6 @@ export const uploadAvatar = async (
     user.avatarPublicId = uploadResult.publicId;
     user.avatarOptions = undefined;
     await user.save();
-
 
     res.json({
       avatarUrl: uploadResult.url,
@@ -237,6 +234,11 @@ export const saveAvatarOptions = async (req: Request, res: Response): Promise<vo
     let { avatarOptions } = req.body;
     if (!avatarOptions) {
       res.status(400).json({ message: 'avatarOptions is required' });
+      return;
+    }
+
+    if (JSON.stringify(avatarOptions).length > 4_000) {
+      res.status(400).json({ message: 'avatarOptions is too large' });
       return;
     }
 

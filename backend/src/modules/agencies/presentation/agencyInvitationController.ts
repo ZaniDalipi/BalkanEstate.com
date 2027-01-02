@@ -7,6 +7,8 @@ import { getObjectIdParam } from '../../../shared/utils/validateParams';
 import { agencyLogger } from '../../../infrastructure/logging/logger';
 import { createNotificationWithPush } from '../../notifications';
 import { syncAgentAttributesToAgency } from '../application/agencyAttributeSyncService';
+import { answerAppError } from '../../../shared/http/coded';
+import { agencyByInvitationCode, readInvitationCode } from '../application/invitationCode';
 
 // @desc    Join agency by invitation code
 // @route   POST /api/agencies/join-by-code
@@ -22,11 +24,6 @@ export const joinAgencyByInvitationCode = async (
     }
 
     const { invitationCode, agencyId } = req.body;
-
-    if (!invitationCode) {
-      res.status(400).json({ message: 'Invitation code is required' });
-      return;
-    }
 
     const currentUser = req.user as IUser;
     const user = await User.findById(String(currentUser._id));
@@ -57,7 +54,7 @@ export const joinAgencyByInvitationCode = async (
     }
 
     // Find agency by invitation code
-    const agency = await Agency.findOne({ invitationCode: invitationCode.toUpperCase() });
+    const agency = await agencyByInvitationCode(invitationCode, user._id);
 
     if (!agency) {
       res.status(404).json({ message: 'Invalid invitation code' });
@@ -87,6 +84,7 @@ export const joinAgencyByInvitationCode = async (
           oldAgency.agents = oldAgency.agents.filter(
             agentId => agentId.toString() !== String(user._id)
           );
+          oldAgency.admins = oldAgency.admins?.filter((adminId) => String(adminId) !== String(user._id));
           oldAgency.totalAgents = oldAgency.agents.length;
           await oldAgency.save();
           agencyLogger.info(`✅ Removed agent from old agency: ${oldAgency.name}`);
@@ -356,6 +354,7 @@ export const joinAgencyByInvitationCode = async (
       agent: updatedAgent,
     });
   } catch (error: any) {
+    if (answerAppError(error, res)) return;
     agencyLogger.error('Join agency by invitation code error:', error);
     res.status(500).json({ message: 'Error joining agency' });
   }
@@ -371,12 +370,7 @@ export const verifyInvitationCode = async (
   try {
     const id = getObjectIdParam(req, res, 'id');
     if (!id) return;
-    const { code } = req.body;
-
-    if (!code) {
-      res.status(400).json({ valid: false, message: 'Invitation code is required' });
-      return;
-    }
+    const code = await readInvitationCode(req.body?.code, req.user?._id);
 
     // Find the agency by ID
     const agency = await Agency.findById(id);
@@ -388,7 +382,7 @@ export const verifyInvitationCode = async (
 
     // Compare the invitation codes (case-insensitive)
     const isValid = agency.invitationCode &&
-                    agency.invitationCode.toUpperCase() === code.toUpperCase();
+                    agency.invitationCode.toUpperCase() === code;
 
     if (isValid) {
       agencyLogger.info(`✅ Valid invitation code for agency: ${agency.name}`);
@@ -398,6 +392,7 @@ export const verifyInvitationCode = async (
       res.json({ valid: false, message: 'Invalid invitation code' });
     }
   } catch (error: any) {
+    if (answerAppError(error, res)) return;
     agencyLogger.error('Verify invitation code error:', error);
     res.status(500).json({ valid: false, message: 'Error verifying invitation code' });
   }
@@ -411,21 +406,9 @@ export const findAgencyByInvitationCode = async (
   res: Response
 ): Promise<void> => {
   try {
-    const { code } = req.body;
-
-    if (!code) {
-      res.status(400).json({ message: 'Invitation code is required' });
-      return;
-    }
-
-    agencyLogger.info(`🔍 Looking up agency with invitation code: ${code.toUpperCase()}`);
-
-    // Find agency by invitation code
-    const agency = await Agency.findOne({ invitationCode: code.toUpperCase() })
-      .populate('ownerId', 'name email');
+    const agency = await agencyByInvitationCode(req.body?.code, req.user?._id);
 
     if (!agency) {
-      agencyLogger.info(`❌ No agency found with invitation code: ${code.toUpperCase()}`);
       res.status(404).json({ message: 'Invalid invitation code. Please check and try again.' });
       return;
     }
@@ -447,6 +430,7 @@ export const findAgencyByInvitationCode = async (
       }
     });
   } catch (error: any) {
+    if (answerAppError(error, res)) return;
     agencyLogger.error('Find agency by invitation code error:', error);
     res.status(500).json({ message: 'Error looking up agency' });
   }

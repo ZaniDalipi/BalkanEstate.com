@@ -11,6 +11,7 @@ import { escapeRegex } from '../../../shared/utils/escapeRegex';
 import type { IUser } from '../../users/models';
 import { changeUserRole, claimFirstSuperAdmin, superAdminStatus, decideAccountDeletion } from '../../users';
 import { adminActor } from './adminShared';
+import { disconnectUser } from '../../../infrastructure/realtime/rooms';
 
 // @desc    Get all users with filters
 // @route   GET /api/admin/users
@@ -80,7 +81,7 @@ export const updateUserAdmin = async (req: Request, res: Response): Promise<void
       'name', 'phone', 'city', 'country',
       'status', 'isEmailVerified', 'licenseVerified',
       'licenseNumber', 'bio', 'languages', 'specializations',
-      'serviceAreas', 'avatarUrl avatarOptions gender', 'avatarOptions',
+      'serviceAreas', 'avatarOptions',
       'agencyName',
     ];
 
@@ -242,6 +243,7 @@ export const deleteUser = async (req: Request, res: Response): Promise<void> => 
     await archiveDeletedListings(listings, adminActor(req));
     await Property.deleteMany({ sellerId: id });
     await user.deleteOne();
+    disconnectUser(id);
 
     // The user and their listings are gone: remove the listings' media and the
     // user's personal files. Best-effort — logged, never blocks the delete.

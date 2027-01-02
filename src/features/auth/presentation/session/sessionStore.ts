@@ -7,7 +7,8 @@ import { sessionReducer, signedOutSession, type SessionAction, type SessionState
 const isOAuthCallbackInProgress = () =>
   typeof window !== 'undefined' &&
   window.location.pathname.includes('auth/callback') &&
-  !!new URLSearchParams(window.location.search).get('token');
+  // The token arrives behind the '#' (older links: in the query)
+  !!(new URLSearchParams(window.location.hash.slice(1)).get('token') ?? new URLSearchParams(window.location.search).get('token'));
 
 /** Restoring a session (a session hint or an OAuth callback) shows the loader from the start. */
 const startingSession = () => signedOutSession(hasLikelyValidSession() || isOAuthCallbackInProgress());

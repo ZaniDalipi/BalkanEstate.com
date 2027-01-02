@@ -48,7 +48,8 @@ describe('admin-only endpoints outside /api/admin', () => {
     await visitorRequest([agent._id]);
     const read = (headers: Record<string, string>) => request(app).get('/api/agent-requests/agent/AG-1').set(headers);
 
-    expect((await read((await userWith('agent')).headers)).status).toBe(403);
+    // Another agent is told the agent does not exist (main's change: 403 became 404)
+    expect((await read((await userWith('agent')).headers)).status).toBe(404);
     expect((await read(mine.headers)).body.agentRequests).toHaveLength(1);
     expect((await read((await userWith('admin')).headers)).body.agentRequests).toHaveLength(1);
   });

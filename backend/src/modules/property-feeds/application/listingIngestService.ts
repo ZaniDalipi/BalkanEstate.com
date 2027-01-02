@@ -6,11 +6,16 @@ import { listingLimitService } from '../../billing';
 import { getAdapter } from '../infrastructure/adapters';
 import { normalize } from './listingNormalizerService';
 import { countPending, queueForReview } from './importReviewService';
-import { emitPropertyCreated, emitPropertyUpdated, emitListingIngestProgress } from '../../properties';
 import { cronLogger } from '../../../infrastructure/logging/logger';
 import type { RawListing } from '../infrastructure/adapters/types';
 import { isJobCancelled, throwIfCancelled } from '../../../infrastructure/jobs/jobCancellation';
 import { typeSafeUpdate } from '../../../shared/listing/typeAttributes';
+import {
+  emitPropertyCreated,
+  emitPropertyUpdated,
+  emitListingIngestProgress,
+  type ListingIngestProgress,
+} from '../../properties';
 
 export interface IngestStats {
   sourceSlug: string;
@@ -51,7 +56,7 @@ interface RunOptions {
   signal?: AbortSignal;
 }
 
-export type IngestProgress = Parameters<typeof emitListingIngestProgress>[1];
+export type IngestProgress = ListingIngestProgress;
 
 const log = cronLogger;
 
@@ -176,7 +181,7 @@ export const runSource = async (
   // Progress goes to the socket and, when the caller watches the run (a
   // background job the page polls), to the caller too.
   const report = (progress: IngestProgress): void => {
-    emitListingIngestProgress(String(source._id), progress);
+    emitListingIngestProgress(String(source._id), progress, source.userId);
     options.onProgress?.(progress);
   };
   const reviewMode = Boolean(source.userId);

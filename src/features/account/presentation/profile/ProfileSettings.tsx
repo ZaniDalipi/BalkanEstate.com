@@ -51,7 +51,10 @@ const ProfileSettings: React.FC<{ user: User; onLogout: () => void }> = ({ user,
         )}
         <AvatarSection formData={formData} preview={avatar.preview} uploading={avatar.uploading} onSaveAvatar={avatar.saveOptions} onUploadPhoto={avatar.uploadPhoto} />
         <GenderSection gender={formData.gender} onChange={changeGender} />
-        <PersonalInfoFields formData={formData} savedEmail={user.email} onChange={p => setFormData(prev => ({ ...prev, ...p }))} />
+        <PersonalInfoFields
+          formData={formData} savedEmail={user.email} onChange={p => setFormData(prev => ({ ...prev, ...p }))}
+          emailPassword={form.needsPasswordForEmail ? { value: form.emailPassword, onChange: form.setEmailPassword, error: form.emailPasswordError } : undefined}
+        />
         {formData.role === 'agent' && (
           <AgentProfileFields formData={formData} setFormData={setFormData} agentForm={form.agentForm} setAgentForm={form.setAgentForm} />
         )}
